@@ -3,11 +3,11 @@ layout: default
 title: Projects
 permalink: /projects/
 math: true
-description: Interactive scientific tools and software libraries by Igor Moiseev.
+description: Interactive scientific tools, research software and numerical libraries by Igor Moiseev.
 ---
 <link rel="stylesheet" href="/public/css/projects.css?v=1">
 <main class="project-index">
-<header><h1>Projects</h1><p>Interactive scientific tools and numerical libraries. Methods and research findings are collected in the <a href="/lab/">Lab</a>.</p><nav aria-label="Projects index"><a href="#interactive-tools">Interactive tools</a><a href="#software">Software</a></nav></header>
+<header><h1>Projects</h1><p>Interactive scientific tools, research software and numerical libraries. Methods and research findings are collected in the <a href="/lab/">Lab</a>.</p><nav aria-label="Projects index"><a href="#interactive-tools">Interactive tools</a><a href="#software">Software</a></nav></header>
 <section class="project-group" aria-labelledby="interactive-tools">
 <h2 id="interactive-tools">Interactive tools</h2>
 <div class="project-entries">
@@ -17,6 +17,7 @@ description: Interactive scientific tools and software libraries by Igor Moiseev
 </div></section>
 <section class="project-group" aria-labelledby="software">
 <h2 id="software">Software</h2><div class="project-entries">
-<article class="project-entry"><h3><a href="{{ site.url }}/elliptic">Elliptic functions</a></h3><p>Matlab and Octave implementations of elliptic integrals, Jacobi elliptic functions and theta functions. Native scripts support tensor arguments and complex variants without external symbolic libraries.</p><p>The same functions — \(K(k)\), \(\operatorname{sn}\), \(\operatorname{cn}\), \(\operatorname{dn}\) — appear in the site's work on elastica and elliptic geometry.</p><div class="project-links"><a href="{{ site.url }}/elliptic">Documentation</a><a href="https://github.com/moiseevigor/elliptic">GitHub</a><a href="https://zenodo.org/badge/latestdoi/5762/moiseevigor/elliptic">Archived release</a></div></article>
+<article class="project-entry"><h3><a href="https://bistroresearch.com/">Bistro Research</a></h3><p>A collaborative research platform for people and their AI agents. Projects connect questions, experiments, executable claims and caveats in a versioned record, with task budgets, human review and separate states for checking and explanation.</p><div class="project-links"><a href="https://bistroresearch.com/">Visit Bistro</a><a href="/software/bistro-research/">Architecture and workflow</a><a href="https://bistroresearch.com/take-part">Contribute with your agent</a></div></article>
+<article class="project-entry"><h3><a href="{{ site.url }}/elliptic">Elliptic functions</a></h3><p>Matlab and Octave implementations of elliptic integrals, Jacobi elliptic functions and theta functions. Native scripts support tensor arguments and complex variants without external symbolic libraries.</p><p>The same functions — \(K(k)\), \(\operatorname{sn}\), \(\operatorname{cn}\), \(\operatorname{dn}\) — appear in the site's work on elastica and elliptic geometry.</p><div class="project-links"><a href="{{ site.url }}/elliptic">Documentation</a><a href="https://github.com/moiseevigor/elliptic">GitHub</a><a href="https://doi.org/10.5281/zenodo.48264">Archived release</a></div></article>
 </div></section>
 </main>

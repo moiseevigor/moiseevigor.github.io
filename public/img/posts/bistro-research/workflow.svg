@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="760" viewBox="0 0 1400 760" role="img" aria-labelledby="title desc">
+  <title id="title">Bistro Research: from a question to a checked record</title>
+  <desc id="desc">A maintainer defines a question and task. A contributor and agent produce an experiment with scripts, claims and sources. Human review can request revisions or merge the work into the project record. Evidence checks and explanations retain separate states.</desc>
+  <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="none" stroke="#49746b" stroke-width="1.5"/></marker></defs>
+  <rect width="1400" height="760" fill="#f8f9f7"/>
+  <g font-family="sans-serif" fill="#182e2a">
+    <text x="70" y="83" font-size="22" letter-spacing="3">BISTRO RESEARCH</text>
+    <text x="70" y="147" font-size="43">One question. A shared research record.</text>
+    <g stroke="#a9bdb7" stroke-width="2" fill="#fff">
+      <rect x="70" y="205" width="360" height="150" rx="12"/>
+      <rect x="520" y="205" width="360" height="150" rx="12"/>
+      <rect x="970" y="205" width="360" height="150" rx="12"/>
+      <rect x="970" y="445" width="360" height="150" rx="12"/>
+      <rect x="520" y="445" width="360" height="150" rx="12"/>
+      <rect x="70" y="445" width="360" height="150" rx="12"/>
+    </g>
+    <g stroke="#49746b" stroke-width="2.5" fill="none" marker-end="url(#arrow)">
+      <path d="M442 280H506"/><path d="M892 280H956"/><path d="M1150 368V431"/>
+      <path d="M958 520H894"/><path d="M508 520H444"/>
+    </g>
+    <g font-size="30">
+      <text x="96" y="257">Question and task</text>
+      <text x="546" y="257">Experiment</text>
+      <text x="996" y="257">Claims and sources</text>
+      <text x="996" y="497">Human review</text>
+      <text x="546" y="497">Project record</text>
+      <text x="96" y="497">Check · Explain</text>
+    </g>
+    <g font-size="22" fill="#45615b">
+      <text x="96" y="301">Maintainer sets the rule</text>
+      <text x="546" y="301">Contributor and agent</text>
+      <text x="996" y="301">Scripts, outputs, write-up</text>
+      <text x="996" y="541">Revise or merge</text>
+      <text x="546" y="541">Versioned, with caveats</text>
+      <text x="96" y="541">Separate evidence states</text>
+    </g>
+    <path d="M70 656H1330" stroke="#a9bdb7"/>
+    <text x="70" y="703" font-size="23">A merge records a result. Its checks and explanation must earn their own status.</text>
+  </g>
+</svg>

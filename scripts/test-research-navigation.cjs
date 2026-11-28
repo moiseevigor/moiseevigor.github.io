@@ -26,12 +26,14 @@ const check=(ok,message)=>{if(!ok)throw Error(message)};
   await page.locator('.site-nav-links').getByRole('link',{name:'Projects',exact:true}).click();
   await contentReady('.project-entry');
   check(await page.locator('#interactive-tools + .project-entries .project-entry').count()===3,'Interactive tool roles should be distinct');
-  check(await page.locator('.project-entry').count()===4,'Software entry missing');
+  check(await page.locator('.project-entry').count()===5,'Software entry missing');
+  check(await page.locator('#software + .project-entries .project-entry').count()===2,'Research platform or numerical library missing');
+  check(await page.getByRole('link',{name:'Architecture and workflow',exact:true}).getAttribute('href')==='/software/bistro-research/','Bistro article route missing');
   // A nonessential pending request must not hold up checks of ready page content.
   let requested,release;const pending=new Promise(resolve=>requested=resolve);
   await page.route('**/__navigation_pending__',async route=>{requested();await new Promise(resolve=>release=resolve);await route.fulfill({body:'done'});});
   await page.evaluate(()=>{window.__navigationPending=fetch('/__navigation_pending__').catch(()=>null);});await pending;
-  await contentReady('.project-entry');check(await page.locator('.project-entry').count()===4,'Ready projects hidden by background request');release();await page.evaluate(()=>window.__navigationPending);await page.unroute('**/__navigation_pending__');
+  await contentReady('.project-entry');check(await page.locator('.project-entry').count()===5,'Ready projects hidden by background request');release();await page.evaluate(()=>window.__navigationPending);await page.unroute('**/__navigation_pending__');
 
   await page.locator('.project-entry').getByRole('link',{name:'Proof Atlas',exact:true}).click();
   await contentReady('.atlas-overview-route');
@@ -82,6 +84,6 @@ const check=(ok,message)=>{if(!ok)throw Error(message)};
    }
   }
   check(!errors.length,'Browser errors: '+errors.join('; '));
-  console.log(JSON.stringify({status:'PASS',topics:6,tools:3,software:1,orderedAtlasSteps:3,accessibilityAudits:audits,sharedExpressionRoute:true,compiledAuditPacket:true,readyContentIndependentOfPendingRequest:true,screenshots:shots}));
+  console.log(JSON.stringify({status:'PASS',topics:6,tools:3,software:2,orderedAtlasSteps:3,accessibilityAudits:audits,sharedExpressionRoute:true,compiledAuditPacket:true,readyContentIndependentOfPendingRequest:true,screenshots:shots}));
  }finally{await browser.close()}
 })().catch(e=>{console.error(e.stack);process.exit(1)});
