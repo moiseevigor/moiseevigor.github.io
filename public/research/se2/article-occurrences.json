@@ -820,9 +820,12 @@
             "SE2Fold.RightFace.simultaneous_negation",
             "SE2Fold.RightFace.common_end",
             "SE2Fold.RightFace.face_identity",
-            "SE2Fold.RightFace.face_negative"
+            "SE2Fold.RightFace.face_negative",
+            "SE2Fold.RightFace.margin_polynomial_negative",
+            "SE2Fold.RightFace.full_face_negative",
+            "SE2Fold.RightFace.signed_face_negative"
           ],
-          "coverage": "Lean verifies the simultaneous sign symmetry of Q and its zero under the normalized common-end data. On the boundary ab=1 it verifies the affine modulus formula and proves Q<0 throughout the regime g squared at most 1−4h squared. The other boundary regime, the second face, and the full right-sheet sign conclusion remain to be formalized."
+          "coverage": "Lean verifies the simultaneous sign symmetry of Q and its zero under the normalized common-end data. On the entire normalized ab=1 boundary, the affine modulus formula and the strictly convex quadratic give Q<0 under the physical margin, including equality. Step 5 on the other boundary, the reduction from the physical sheet and the full open-sheet sign still need Lean proofs."
         }
       ],
       "mapped_step": {
@@ -1339,9 +1342,12 @@
             "SE2Fold.RightFace.simultaneous_negation",
             "SE2Fold.RightFace.common_end",
             "SE2Fold.RightFace.face_identity",
-            "SE2Fold.RightFace.face_negative"
+            "SE2Fold.RightFace.face_negative",
+            "SE2Fold.RightFace.margin_polynomial_negative",
+            "SE2Fold.RightFace.full_face_negative",
+            "SE2Fold.RightFace.signed_face_negative"
           ],
-          "scope": "Lean verifies the simultaneous sign symmetry of Q and its zero under the normalized common-end data. On the boundary ab=1 it verifies the affine modulus formula and proves Q<0 throughout the regime g squared at most 1−4h squared. The other boundary regime, the second face, and the full right-sheet sign conclusion remain to be formalized."
+          "scope": "Lean verifies the simultaneous sign symmetry of Q and its zero under the normalized common-end data. On the entire normalized ab=1 boundary, the affine modulus formula and the strictly convex quadratic give Q<0 under the physical margin, including equality. Step 5 on the other boundary, the reduction from the physical sheet and the full open-sheet sign still need Lean proofs."
         }
       ]
     },
@@ -9129,6 +9135,36 @@
       "dependency": "SE2Fold.RightFace.face_identity",
       "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/value/fn/fn/fn/fn/fn/fn/fn",
       "scope": "On the ab=1 face with g,h positive, s squared equal to 1−g squared and m<1, the inequality g squared at most 1−4h squared implies Q<0 for b=g(1−h), a=1/b and c=−g."
+    },
+    "SE2Fold.RightFace.margin_polynomial_negative": {
+      "module": "SE2Conjugate.RightFaceComplete",
+      "article": "first_caustic_se2",
+      "claim": "prop:app-right",
+      "line": 3226,
+      "line_end": 3237,
+      "dependency": "SE2Fold.RightFace.marginPolynomial",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/type/fn/arg/fn/fn",
+      "scope": "For 0<h<1, the margin quadratic is strictly negative whenever max(0,1−4h²)<r<1/(1+4h²). Its positive quadratic coefficient puts the graph below the chord between its endpoint values."
+    },
+    "SE2Fold.RightFace.full_face_negative": {
+      "module": "SE2Conjugate.RightFaceComplete",
+      "article": "first_caustic_se2",
+      "claim": "prop:app-right",
+      "line": 3235,
+      "line_end": 3238,
+      "dependency": "SE2Fold.RightFace.margin_polynomial_negative",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/arg/body/body/body/body/body/body/body/body/body/value/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "On the normalized ab=1 face, take 0<g,h,m<1, s²=1−g² and m(1−g²)²≤1−g²−4g²h². Then Q is strictly negative for b=g(1−h), a=1/b and c=−g. The non-strict margin includes equality."
+    },
+    "SE2Fold.RightFace.signed_face_negative": {
+      "module": "SE2Conjugate.RightFaceComplete",
+      "article": "first_caustic_se2",
+      "claim": "prop:app-right",
+      "line": 3186,
+      "line_end": 3192,
+      "dependency": "SE2Fold.RightFace.full_face_negative",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/arg/arg/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "For signed coordinates a,b with ab=1 and b=g(1−h), the original sheet margin S_V≥0 implies Q(a,b,−g,s,m)<0 under the normalized open coordinate ranges and s²=1−g². Multiplication by the positive modulus gives the required bound even at equality."
     }
   },
   "modules": {
@@ -9241,6 +9277,7 @@
     "SE2Conjugate.TailEndpointLimit": "95d24d1acf506873b4f2527d229d7a4c9cea59c0fd6a68893d02b716c90207c8",
     "SE2Conjugate.RayCutResidue": "831d9ead5164516d33b5f24d3e933b0ae03d595f72a88f5588a4be15aefa615a",
     "SE2Conjugate.RayCutLimit": "71fc7b63bf09d14789c422724a41874a334bf40923e7adc95cbebaf3ee4aaf4f",
-    "SE2Conjugate.RightFoldFace": "f3cb60b50276da6ab095780474290bb72647de34f88eb6198c63912720678feb"
+    "SE2Conjugate.RightFoldFace": "f3cb60b50276da6ab095780474290bb72647de34f88eb6198c63912720678feb",
+    "SE2Conjugate.RightFaceComplete": "9f18c2fe5a63ec18f1c9b7c8a6671c5f386e10010ab042c673f9feb72bff2a25"
   }
 }

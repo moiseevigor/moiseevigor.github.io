@@ -16,6 +16,9 @@ PAPERS = {
     'inversion_counts_se2': ('Geodesic counts', 'se2-geodesic-counts'),
 }
 NAMES = {
+    'margin_polynomial_negative': 'Why the boundary quadratic stays negative',
+    'full_face_negative': 'The sign on the whole normalized boundary',
+    'signed_face_negative': 'Applying the sheet margin to signed coordinates',
     'simultaneous_negation': 'Reversing the three signs',
     'common_end': 'Why the fold polynomial vanishes at the common end',
     'face_identity': 'An affine formula on the boundary',
