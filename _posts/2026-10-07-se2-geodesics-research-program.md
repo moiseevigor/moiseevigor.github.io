@@ -163,7 +163,9 @@ Increasing the period moves the long-branch intersection to a smaller modulus an
 
 At the half-period edge, the modulus column of the endpoint differential vanishes exactly at the critical modulus. Lean now checks the jump in kernel dimension and identifies the image in half-angle coordinates. [Edge differential](/articles/se2-conjugate-locus/#edge-differential) · [Critical image](/articles/se2-conjugate-locus/#critical-image-axis).
 
-The critical cubic printed in the manuscript now has a checked discriminant, polynomial Jacobi algebra and independent parameter classes. The geometric higher derivatives and smooth germ recognition remain outside this result. [Read the polynomial proof](/articles/se2-conjugate-locus/#critical-cubic-algebra).
+The critical cubic printed in the manuscript now has a checked discriminant, polynomial Jacobi algebra and independent parameter classes. The physical coordinate derivatives are now checked separately. Smooth germ recognition remains open in Lean. [Read the polynomial proof](/articles/se2-conjugate-locus/#critical-cubic-algebra).
+
+At the critical caustic source the physical endpoint now gives all five printed quadratic coefficients in the manuscript frame. The regular direction and kernel directions are checked by differentiating the target coordinates. [Physical critical derivatives](/articles/se2-conjugate-locus/#physical-critical-jet).
 
 For the open-patch embedding theorem, Lean now gives the exact interval of moduli with a prescribed positive slope and a unique interior source time at each such modulus. [Read the level-set argument](/articles/se2-conjugate-locus/#slope-levels).
 

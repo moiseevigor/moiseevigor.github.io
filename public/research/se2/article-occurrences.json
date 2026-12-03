@@ -322,7 +322,7 @@
           "kind": "proposition",
           "line": 589,
           "statement_sha256": "51655b2508d01026a8c0be68742488c800f1aa907907c082880eb427f1fd3eac",
-          "coverage": "At the critical modulus the image of the physical differential in the article’s half-angle target coordinates is exactly the V-axis. This establishes the first-order image assertion in the proof. For the printed jet, Lean checks the pairing constraints, negative discriminant, the four-dimensional polynomial Jacobi algebra, the independent parameter class and the homogeneous quartic basis. The identification of the jet with the physical higher derivatives and the passage to a smooth generating-family germ remain open Lean obligations.",
+          "coverage": "At the critical modulus the image of the physical differential in the article’s half-angle target coordinates is exactly the V-axis. This establishes the first-order image assertion in the proof. For the printed jet, Lean checks the pairing constraints, negative discriminant, the four-dimensional polynomial Jacobi algebra, the independent parameter class and the homogeneous quartic basis. In the physical amplitude chart, the V partials select the stated frame, the six U partials give a,b,c up to the pure regular square, and the W quadratic variation gives d,f. A full formal proof still needs the smooth coordinate and generating-family equivalences that classify the germ.",
           "evidence": [
             "JacobiConcrete.AmplitudeChart.edge_half_coordinates_eq",
             "JacobiConcrete.AmplitudeChart.critical_half_differential",
@@ -337,7 +337,18 @@
             "JacobiConcrete.Umbilic.critical_jacobi_coordinates",
             "JacobiConcrete.Umbilic.parameter_reduction",
             "JacobiConcrete.Umbilic.parameter_class_independent",
-            "JacobiConcrete.Umbilic.quartic_jet_basis"
+            "JacobiConcrete.Umbilic.quartic_jet_basis",
+            "JacobiConcrete.Umbilic.geometric_target_components",
+            "JacobiConcrete.Umbilic.critical_regular_coordinate",
+            "JacobiConcrete.Umbilic.critical_phase_slice",
+            "JacobiConcrete.Umbilic.critical_phase_curvature",
+            "JacobiConcrete.Umbilic.critical_amplitude_curvature",
+            "JacobiConcrete.Umbilic.critical_modulus_curvature",
+            "JacobiConcrete.Umbilic.geometric_mixed_slices",
+            "JacobiConcrete.Umbilic.critical_U_partials",
+            "JacobiConcrete.Umbilic.geometric_U_quadratic",
+            "JacobiConcrete.Umbilic.geometric_heading_quadratic",
+            "JacobiConcrete.Umbilic.geometric_heading_jet"
           ]
         },
         {
@@ -874,6 +885,24 @@
             "JacobiConcrete.Umbilic.parameter_reduction",
             "JacobiConcrete.Umbilic.parameter_class_independent",
             "JacobiConcrete.Umbilic.quartic_jet_basis"
+          ]
+        },
+        {
+          "id": "prop:d4",
+          "line": 602,
+          "scope": "At the critical modulus the image of the physical differential in the article’s half-angle target coordinates is exactly the V-axis. This establishes the first-order image assertion in the proof. For the printed jet, Lean checks the pairing constraints, negative discriminant, the four-dimensional polynomial Jacobi algebra, the independent parameter class and the homogeneous quartic basis. In the physical amplitude chart, the V partials select the stated frame, the six U partials give a,b,c up to the pure regular square, and the W quadratic variation gives d,f. A full formal proof still needs the smooth coordinate and generating-family equivalences that classify the germ.",
+          "terms": [
+            "JacobiConcrete.Umbilic.geometric_target_components",
+            "JacobiConcrete.Umbilic.critical_regular_coordinate",
+            "JacobiConcrete.Umbilic.critical_phase_slice",
+            "JacobiConcrete.Umbilic.critical_phase_curvature",
+            "JacobiConcrete.Umbilic.critical_amplitude_curvature",
+            "JacobiConcrete.Umbilic.critical_modulus_curvature",
+            "JacobiConcrete.Umbilic.geometric_mixed_slices",
+            "JacobiConcrete.Umbilic.critical_U_partials",
+            "JacobiConcrete.Umbilic.geometric_U_quadratic",
+            "JacobiConcrete.Umbilic.geometric_heading_quadratic",
+            "JacobiConcrete.Umbilic.geometric_heading_jet"
           ]
         }
       ]
@@ -4334,6 +4363,105 @@
       "dependency": "MvPolynomial.pderiv_X",
       "path": "value/body/body/value/body/fn/arg/arg/fn/arg/arg/fn/arg/arg/fn/arg/arg/fn/arg/arg/fn/arg/arg/arg/arg/fn/arg/fn/arg/arg/arg/fn/arg/fn/arg/arg/fn/arg/arg/fn/arg/fn/fn/fn/fn/fn/fn",
       "scope": "Every binary homogeneous quartic has unique coefficients in the five displayed multiples of the partial derivatives of x²y+y³. The smooth homotopy argument is a further step."
+    },
+    "JacobiConcrete.Umbilic.geometric_target_components": {
+      "module": "SE2Conjugate.UmbilicGeometry",
+      "article": "first_caustic_se2",
+      "claim": "prop:d4",
+      "line": 598,
+      "dependency": "JacobiCore.half_angle_atlas",
+      "path": "value/body/body/body/body/body/body/body/body/body/arg/arg/arg/fn/arg/arg/arg/fn/fn/fn/fn",
+      "scope": "The full physical endpoint in half-angle target coordinates is expressed in the actual Jacobi amplitudes A,B and modulus k before restriction to the caustic."
+    },
+    "JacobiConcrete.Umbilic.critical_regular_coordinate": {
+      "module": "SE2Conjugate.UmbilicGeometry",
+      "article": "first_caustic_se2",
+      "claim": "prop:d4",
+      "line": 599,
+      "dependency": "JacobiConcrete.Umbilic.critical_phase_slice",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/value/value/body/arg/fn/fn/fn/fn",
+      "scope": "The three V partial derivatives are k, 0 and K/(1−k²). Evaluated on the stated frame, their contraction is the regular parameter."
+    },
+    "JacobiConcrete.Umbilic.critical_phase_slice": {
+      "module": "SE2Conjugate.UmbilicGeometry",
+      "article": "first_caustic_se2",
+      "claim": "prop:d4",
+      "line": 602,
+      "dependency": "JacobiConcrete.Umbilic.geometric_target_components",
+      "path": "value/body/body/body/body/fn/arg/arg/arg/fn/fn/fn/fn",
+      "scope": "At critical modulus and A=π the exact physical slice is (K dn(B), kK sin(B),0), where dn(B) here denotes the amplitude speed √(1−k²sin²B)."
+    },
+    "JacobiConcrete.Umbilic.critical_phase_curvature": {
+      "module": "SE2Conjugate.UmbilicGeometry",
+      "article": "first_caustic_se2",
+      "claim": "prop:d4",
+      "line": 612,
+      "dependency": "JacobiConcrete.Umbilic.critical_phase_slice",
+      "path": "value/body/body/body/body/value/body/body/arg/arg/body/arg/fn/fn/fn/fn",
+      "scope": "The physical U curvature in the B direction equals twice the printed quadratic coefficient a."
+    },
+    "JacobiConcrete.Umbilic.critical_amplitude_curvature": {
+      "module": "SE2Conjugate.UmbilicGeometry",
+      "article": "first_caustic_se2",
+      "claim": "prop:d4",
+      "line": 602,
+      "dependency": "JacobiConcrete.hasDerivAt_speed_amplitude",
+      "path": "value/body/body/body/body/value/arg/fn/fn/fn/fn",
+      "scope": "In the A direction the second U partial at the critical source is Kk²√(1−k²)."
+    },
+    "JacobiConcrete.Umbilic.critical_modulus_curvature": {
+      "module": "SE2Conjugate.UmbilicGeometry",
+      "article": "first_caustic_se2",
+      "claim": "prop:d4",
+      "line": 602,
+      "dependency": "JacobiConcrete.gap_deriv",
+      "path": "value/body/body/body/body/body/body/body/body/arg/value/arg/fn/fn",
+      "scope": "In the modulus direction the second U partial at fixed A=π and B=π/2 is −K/(1−k²)^(3/2)."
+    },
+    "JacobiConcrete.Umbilic.geometric_mixed_slices": {
+      "module": "SE2Conjugate.UmbilicGeometry",
+      "article": "first_caustic_se2",
+      "claim": "prop:d4",
+      "line": 602,
+      "dependency": "JacobiConcrete.Umbilic.geometric_target_components",
+      "path": "value/body/body/body/body/arg/body/value/arg/arg/body/arg/fn/fn/fn/fn",
+      "scope": "Two first partials vanish identically on their corresponding coordinate slices. Differentiating those identities supplies the mixed U partials."
+    },
+    "JacobiConcrete.Umbilic.critical_U_partials": {
+      "module": "SE2Conjugate.UmbilicGeometry",
+      "article": "first_caustic_se2",
+      "claim": "prop:d4",
+      "line": 602,
+      "dependency": "JacobiConcrete.Umbilic.critical_amplitude_curvature",
+      "path": "value/body/body/body/body/body/body/fn/arg/arg/fn/fn/fn",
+      "scope": "All three diagonal and one mixed second partial for each pair are evaluated directly for the physical U coordinate at the critical source."
+    },
+    "JacobiConcrete.Umbilic.geometric_U_quadratic": {
+      "module": "SE2Conjugate.UmbilicGeometry",
+      "article": "first_caustic_se2",
+      "claim": "prop:d4",
+      "line": 608,
+      "dependency": "JacobiConcrete.Umbilic.critical_U_partials",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/fn/arg/fn/fn/fn",
+      "scope": "Contracting the six physical U partials in the manuscript frame gives the printed a,b,c terms and the explicitly isolated pure regular square."
+    },
+    "JacobiConcrete.Umbilic.geometric_heading_quadratic": {
+      "module": "SE2Conjugate.UmbilicGeometry",
+      "article": "first_caustic_se2",
+      "claim": "prop:d4",
+      "line": 609,
+      "dependency": "JacobiConcrete.Umbilic.geometric_target_components",
+      "path": "value/body/body/body/body/body/body/body/arg/arg/arg/body/body/arg/arg/arg/body/body/fn/arg/arg/arg/fn/fn/fn/fn",
+      "scope": "Along every affine chart direction the physical half-angle heading factors as the square of the path parameter times a continuous coefficient, with limiting value −k times the A and B rates."
+    },
+    "JacobiConcrete.Umbilic.geometric_heading_jet": {
+      "module": "SE2Conjugate.UmbilicGeometry",
+      "article": "first_caustic_se2",
+      "claim": "prop:d4",
+      "line": 613,
+      "dependency": "JacobiConcrete.Umbilic.geometric_heading_quadratic",
+      "path": "value/body/body/body/body/body/body/body/fn/arg/fn/fn/fn/fn/fn",
+      "scope": "In the manuscript frame the W quadratic term is ek times the product of the kernel variables minus the product of regular parameter and first kernel variable."
     }
   },
   "modules": {
@@ -4392,6 +4520,7 @@
     "SE2Conjugate.EdgeDifferential": "1d969e464e6f81389bd6280e72084250522ef6ef096c989ebc211c3fd2a73d54",
     "SE2Conjugate.EdgePhase": "9511ad9831e6842cf4217d082d53c2e24a3157634f53b2335b71d2073734eac5",
     "SE2Conjugate.UmbilicAlgebra": "06f3dadd9659caef2211a47b06990f29d26ff130b2f151ac0894abd8ec94cdbc",
-    "SE2Conjugate.UmbilicCubic": "90ffc50fb1e6accf91206bda71613588e7b0b512edd9c6404c7f5b342f453425"
+    "SE2Conjugate.UmbilicCubic": "90ffc50fb1e6accf91206bda71613588e7b0b512edd9c6404c7f5b342f453425",
+    "SE2Conjugate.UmbilicGeometry": "fca0347e3d2174e7c48bb8945811c967c5304122249d84ee1c35503acf91ed17"
   }
 }

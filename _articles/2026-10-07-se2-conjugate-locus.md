@@ -90,7 +90,19 @@ One way to obtain the modulus column is to differentiate the endpoint along the 
 
 The Jacobi algebra is the quotient of the polynomial ring by the two partial derivatives of $F$. In that quotient $xy=0$ and $y^2=-(a/b)x^2$. Multiplying these relations eliminates every monomial of degree at least three. Comparing the constant, linear and pure quadratic coefficients proves that each class has exactly one representative $r+s x+t y+u x^2$. The regular parameter contributes a positive multiple of $x^2$, which supplies the direction missing from the two linear classes. [Gradient ideal](/projects/proof-atlas/se2-articles/#cubic_gradient_ideal) · [Unique representatives](/projects/proof-atlas/se2-articles/#critical_jacobi_coordinates) · [Parameter class](/projects/proof-atlas/se2-articles/#parameter_class_independent).
 
-For the rescaled cubic $x^2y+y^3$, Lean also checks that the five quartic multiples of its partial derivatives listed in the paper form a basis. These results verify the polynomial calculations for the printed jet. Identifying that jet with the physical endpoint’s higher derivatives and proving the smooth equivalence of germs are still open formalization steps. [Quartic basis](/projects/proof-atlas/se2-articles/#quartic_jet_basis).
+For the rescaled cubic $x^2y+y^3$, Lean also checks that the five quartic multiples of its partial derivatives listed in the paper form a basis. These results verify the polynomial calculations for the printed jet. The physical coordinate derivatives are checked below. The smooth equivalence of germs remains an open formalization step. [Quartic basis](/projects/proof-atlas/se2-articles/#quartic_jet_basis).
+
+<span id="physical-critical-jet"></span>The five quadratic coefficients can also be recovered from the physical endpoint. Write $e=K(k)=2E(k)$ and $h=\sqrt{1-k^2}$ at the critical modulus. At the critical source $(A,B)=(\pi,\pi/2)$ the three diagonal second derivatives of $U$, in the order $A,B,k$, are
+$$
+ e k^2h,\qquad e k^2/h,\qquad -e/h^3 .
+$$
+The three mixed terms vanish. For example, on the full slice $A=\pi$ the first amplitude derivative is zero for every admissible $k$ and every $B$. Differentiating that identity supplies two of the mixed terms. [Physical amplitude chart](/projects/proof-atlas/se2-articles/#geometric_target_components) · [Coordinate derivatives](/projects/proof-atlas/se2-articles/#critical_U_partials).
+
+Let $z$ denote the regular variation and $x,y$ the two kernel variations. In the manuscript’s frame the amplitudes vary by $\delta A=z/k-ey$ and $\delta B=x$, and the modulus varies by $\delta k=kh^2y$. The three first derivatives of $V$ give $\delta V=z$. Half the contraction of the $U$ second derivatives with this direction yields
+$$
+ \frac{eh}{2}z^2+a x^2+b y^2+c zy .
+$$
+This isolates the pure regular square removed in the manuscript. Along the same straight source line, $W$ is the square of the line parameter times a continuous factor whose value at zero is $ekxy-zx$. Thus the two coefficient calculations use the actual endpoint in the displayed frame. A full formal classification still requires the smooth change to the regular coordinate and the generating-family recognition argument. [Regular direction](/projects/proof-atlas/se2-articles/#critical_regular_coordinate) · [Spatial quadratic form](/projects/proof-atlas/se2-articles/#geometric_U_quadratic) · [Heading quadratic term](/projects/proof-atlas/se2-articles/#geometric_heading_jet).
 
 The later-cell seam statements require their own labels and conditions; they are given in the PDF. The $D_4^+$ argument uses the intrinsic cubic sign **and** the parameter classes needed for versality. These are separate requirements. A quartic zero of the scalar determinant along one curve is not enough to infer that classification.
 
