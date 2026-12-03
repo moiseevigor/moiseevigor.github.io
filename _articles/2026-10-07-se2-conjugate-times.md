@@ -103,7 +103,11 @@ $$K=2E,\qquad \psi\equiv K\pmod{2K},$$
 
 when both are $p=2nK$. The unique critical modulus is $k_0\approx0.90890855755$.
 
-The half-open convention is essential. At $\psi\equiv-p_n^1$, the left root is $p_n^1$ itself. Omitting that endpoint changes the open-cell count. At the critical phase, the coincident determinant zero has order four:
+<span id="distinct-cell-times"></span>Passing to the open cell deletes exactly one possible root, the left endpoint. It is a root precisely when $\psi\equiv-p_n^1\pmod{2K}$. The critical collision occurs strictly inside the cell. Thus the open cell contains one distinct time in either exceptional case and two otherwise. Multiplication by $2k$ carries these roots bijectively to the physical stationary times for either rotation sign. [Inspect the ratio test for the two brackets](/projects/proof-atlas/se2-articles/#cell_bracket_interior), [the open-cell count](/projects/proof-atlas/se2-articles/#open_cell_count) and [the physical-time count](/projects/proof-atlas/se2-articles/#physical_cell_counts).
+
+The tangency test counts phases on each bracket individually. Below or at the critical modulus neither bracket has an interior tangent phase. Above it each bracket has exactly one such phase modulo $2K$, and the corresponding determinant zero is cubic. [Inspect the phase-class count](/projects/proof-atlas/se2-articles/#critical_contact_phases) and [the cubic contact](/projects/proof-atlas/se2-articles/#counted_contact).
+
+At the critical collision the leading quartic coefficient is positive for every lift of the exceptional phase. [Inspect the coefficient limit](/projects/proof-atlas/se2-articles/#cell_quartic). The manuscript gives the expansion
 
 $$J_2(K+2nK+\sigma,2nK+\sigma,k_0)
 =\frac{1-k_0^2}{3}\sigma^4+O(\sigma^6).$$

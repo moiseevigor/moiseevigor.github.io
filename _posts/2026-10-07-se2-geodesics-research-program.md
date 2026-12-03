@@ -139,6 +139,8 @@ Lean verifies the zero-transverse contribution on the positive half-heading ray,
 
 Two further proofs connect the first-time and first-caustic articles. [Each interior first time has two determinant phase classes](/articles/se2-conjugate-times/#first-time-phase-fiber), merging at each extremal value. [The first determinant sheet has nonzero differential outside its critical corner](/articles/se2-conjugate-locus/#regular-determinant-sheet).
 
+[The count in each Maxwell cell](/articles/se2-conjugate-times/#distinct-cell-times) now includes the endpoint convention. Passing to an open interval loses the left root exactly at its corner phase. At the critical modulus and exceptional phase the two branches meet at a single interior time with a positive quartic coefficient.
+
 </div>
 
 {% include se2-figure.html mode="ray" kicker="A count with explicit thresholds" title="How the rotating fiber grows along a ray" caption="The ray is q(R) = (R(sin α, −cos α), 2α), with α = 0.35. The diagram evaluates the manuscript's threshold formula using tabulated numerical thresholds. It shows values away from equality cases; purple guides identify Sₙ. The formula in Article C states the exact threshold values." %}

@@ -47,13 +47,37 @@
           "id": "thm:cells",
           "kind": "theorem",
           "line": 561,
-          "statement_sha256": "70e284dd6324a42a89cd40d7347d36d87d7ff574142baada19f8f99d5799bf5e"
+          "statement_sha256": "70e284dd6324a42a89cd40d7347d36d87d7ff574142baada19f8f99d5799bf5e",
+          "coverage": "The two ratio tests locate the open brackets. The oriented lift is strictly increasing with slope at least one, and each closed bracket has a unique root. For either rotation sign, the half-open cell contains two distinct physical stationary times except at the critical collision. The scalar determinant has order one, three or four under the specified phase and endpoint conditions.",
+          "evidence": [
+            "JacobiFull.cell_bracket_interior",
+            "SBracket.oriented_cell_lift",
+            "JacobiFull.left_exact_time",
+            "JacobiFull.right_exact_time",
+            "JacobiFull.cell_roots",
+            "JacobiFull.cell_root_pair",
+            "JacobiConcrete.exact_cell_count",
+            "SBracket.determinant_crossing_order",
+            "JacobiCore.CellEndpointOrder.outer_corner",
+            "JacobiCore.CellEndpointOrder.inner_corner",
+            "JacobiCore.cell_quartic",
+            "JacobiConcrete.AmplitudeChart.stationary_time_image",
+            "JacobiConcrete.AmplitudeChart.physical_cell_counts"
+          ]
         },
         {
           "id": "prop:tangency-count",
           "kind": "proposition",
           "line": 716,
-          "statement_sha256": "5feb3a3bba5f6ddd5ddbfcda3b9b8a717a7d368cd813508cb297ef957c146219"
+          "statement_sha256": "5feb3a3bba5f6ddd5ddbfcda3b9b8a717a7d368cd813508cb297ef957c146219",
+          "coverage": "A regularized scalar test counts the unit-slope points. Up to and including the critical modulus neither open bracket has a tangent phase. Above it each bracket contributes exactly one phase class, with cubic contact. The two counts refer to the individual brackets.",
+          "evidence": [
+            "SBracket.mem_tangentPoints",
+            "JacobiFull.interior_tangency_count",
+            "JacobiConcrete.cell_tangencies",
+            "SBracket.counted_contact",
+            "JacobiConcrete.critical_contact_phases"
+          ]
         },
         {
           "id": "thm:floquet",
@@ -96,6 +120,49 @@
             "JacobiConcrete.FirstRoot.conditional_cut_comparison",
             "JacobiFull.first_phase_pair",
             "JacobiFull.first_phase_count"
+          ]
+        },
+        {
+          "id": "thm:cells",
+          "line": 561,
+          "scope": "The two ratio tests locate the open brackets. The oriented lift is strictly increasing with slope at least one, and each closed bracket has a unique root. For either rotation sign, the half-open cell contains two distinct physical stationary times except at the critical collision. The scalar determinant has order one, three or four under the specified phase and endpoint conditions.",
+          "terms": [
+            "JacobiFull.cell_bracket_interior",
+            "SBracket.oriented_cell_lift",
+            "JacobiFull.left_exact_time",
+            "JacobiFull.right_exact_time",
+            "JacobiFull.cell_roots",
+            "JacobiFull.cell_root_pair",
+            "JacobiConcrete.exact_cell_count",
+            "SBracket.determinant_crossing_order",
+            "JacobiCore.CellEndpointOrder.outer_corner",
+            "JacobiCore.CellEndpointOrder.inner_corner",
+            "JacobiCore.cell_quartic",
+            "JacobiConcrete.AmplitudeChart.stationary_time_image",
+            "JacobiConcrete.AmplitudeChart.physical_cell_counts"
+          ]
+        },
+        {
+          "id": "rem:coincident",
+          "line": 657,
+          "scope": "The open cell contains one distinct root when its left endpoint is a root or when the brackets share a root at the critical center, and two otherwise. The quartic coefficient at coalescence is positive.",
+          "terms": [
+            "JacobiFull.cell_left_root_iff",
+            "JacobiFull.open_cell_count",
+            "JacobiCore.cell_quartic",
+            "JacobiConcrete.AmplitudeChart.physical_cell_counts"
+          ]
+        },
+        {
+          "id": "prop:tangency-count",
+          "line": 716,
+          "scope": "A regularized scalar test counts the unit-slope points. Up to and including the critical modulus neither open bracket has a tangent phase. Above it each bracket contributes exactly one phase class, with cubic contact. The two counts refer to the individual brackets.",
+          "terms": [
+            "SBracket.mem_tangentPoints",
+            "JacobiFull.interior_tangency_count",
+            "JacobiConcrete.cell_tangencies",
+            "SBracket.counted_contact",
+            "JacobiConcrete.critical_contact_phases"
           ]
         }
       ]
@@ -1988,6 +2055,186 @@
       "dependency": "JacobiCore.first_sheet_nonzero_partial",
       "path": "value/body/body/body/body/body/body/body/body/body/body/value/fn/fn/fn/fn/fn/fn",
       "scope": "The full differential of the midpoint determinant is nonzero on its closed first sheet outside the critical corner."
+    },
+    "JacobiFull.cell_bracket_interior": {
+      "module": "SE2Conjugate.OpenCell",
+      "article": "conjugate_times_se2",
+      "claim": "thm:cells",
+      "line": 562,
+      "dependency": "JacobiFull.X_neg_gap",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/value/fn/arg/body/body/body/body/arg/body/value/arg/body/arg/body/arg/body/fn/arg/fn/fn/fn/fn",
+      "scope": "Inside a half-open cell, both open-unit-interval tests, for X/ℓ and for z/D, select precisely the two open brackets."
+    },
+    "SBracket.oriented_cell_lift": {
+      "module": "SE2Conjugate.OpenCell",
+      "article": "conjugate_times_se2",
+      "claim": "thm:cells",
+      "line": 564,
+      "dependency": "SBracket.psiP_monotone",
+      "path": "value/body/arg/arg/fn/arg/body/body/body/body/body/value/fn/fn/fn/fn/fn/fn",
+      "scope": "The oriented lift on a closed bracket runs strictly from zero to K with derivative at least one in its interior."
+    },
+    "JacobiFull.left_exact_time": {
+      "module": "SE2Conjugate.LeftBracket",
+      "article": "conjugate_times_se2",
+      "claim": "thm:cells",
+      "line": 565,
+      "dependency": "SBracket.exact_time",
+      "path": "value/body/body/body/fn/fn",
+      "scope": "There is exactly one determinant root on the closed left bracket."
+    },
+    "JacobiFull.right_exact_time": {
+      "module": "SE2Conjugate.RightBracket",
+      "article": "conjugate_times_se2",
+      "claim": "thm:cells",
+      "line": 565,
+      "dependency": "SBracket.exact_time",
+      "path": "value/body/body/body/fn/fn",
+      "scope": "There is exactly one determinant root on the closed right bracket."
+    },
+    "JacobiFull.cell_roots": {
+      "module": "SE2Conjugate.CellCount",
+      "article": "conjugate_times_se2",
+      "claim": "thm:cells",
+      "line": 566,
+      "dependency": "JacobiFull.J2_neg_gap",
+      "path": "value/body/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/body/body/body/arg/arg/arg/arg/fn/arg/arg/body/arg/fn/arg/body/arg/body/body/arg/body/fn/arg/body/arg/arg/fn/fn/fn/fn/fn",
+      "scope": "The half-open cell contains only its two bracket roots. The proof excludes the gap and the interval after the right bracket."
+    },
+    "JacobiFull.cell_root_pair": {
+      "module": "SE2Conjugate.ExactCellCount",
+      "article": "conjugate_times_se2",
+      "claim": "thm:cells",
+      "line": 568,
+      "dependency": "JacobiFull.center_root_iff",
+      "path": "value/body/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/body/body/body/arg/arg/arg/arg/arg/fn/arg/fn/arg/body/arg/body/body/arg/fn/arg/fn/fn/fn",
+      "scope": "The two roots coincide exactly at the critical modulus and exceptional phase, and their common value is the cell center."
+    },
+    "JacobiConcrete.exact_cell_count": {
+      "module": "SE2Conjugate.ExactCellCount",
+      "article": "conjugate_times_se2",
+      "claim": "thm:cells",
+      "line": 569,
+      "dependency": "JacobiFull.cell_root_pair",
+      "path": "value/body/body/body/body/body/arg/body/fn/arg/fn/fn/fn",
+      "scope": "For the concrete elliptic functions, the half-open cell has one distinct root at coalescence and two otherwise."
+    },
+    "SBracket.determinant_crossing_order": {
+      "module": "SE2Conjugate.CrossingOrder",
+      "article": "conjugate_times_se2",
+      "claim": "thm:cells",
+      "line": 570,
+      "dependency": "SBracket.scalar_crossing_order",
+      "path": "value/body/body/body/body/body/body/body/body/fn/arg/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "At an interior branch root the reduced determinant has a nonzero leading coefficient of degree three for signed slope one and degree one otherwise."
+    },
+    "JacobiCore.CellEndpointOrder.outer_corner": {
+      "module": "SE2Conjugate.CellEndpointOrder",
+      "article": "conjugate_times_se2",
+      "claim": "thm:cells",
+      "line": 570,
+      "dependency": "JacobiCore.CellEndpointOrder.outer",
+      "path": "value/body/body/body/body/body/body/body/body/value/fn/fn/fn/fn",
+      "scope": "At an outer corner the scalar determinant has a simple zero, including at the critical modulus."
+    },
+    "JacobiCore.CellEndpointOrder.inner_corner": {
+      "module": "SE2Conjugate.CellEndpointOrder",
+      "article": "conjugate_times_se2",
+      "claim": "thm:cells",
+      "line": 570,
+      "dependency": "JacobiCore.CellEndpointOrder.inner",
+      "path": "value/body/body/body/body/body/body/body/body/body/value/fn/fn/fn/fn/fn",
+      "scope": "The inner corners have simple determinant zeros when the modulus is noncritical."
+    },
+    "JacobiCore.cell_quartic": {
+      "module": "SE2Conjugate.OpenCell",
+      "article": "conjugate_times_se2",
+      "claim": "thm:cells",
+      "line": 571,
+      "dependency": "JacobiCore.critical_quartic_limit",
+      "path": "value/body/body/body/body/body/arg/body/body/fn/fn/arg/arg/fn/body/arg/fn/fn/fn",
+      "scope": "For every representative of the exceptional phase the determinant divided by the fourth power of the scaled-time displacement tends to (1−k²)/3, which is positive."
+    },
+    "JacobiFull.cell_left_root_iff": {
+      "module": "SE2Conjugate.OpenCell",
+      "article": "conjugate_times_se2",
+      "claim": "rem:coincident",
+      "line": 658,
+      "dependency": "SBracket.J2_eq_zero_iff",
+      "path": "value/body/body/body/body/value/fn/fn/fn/fn",
+      "scope": "The left endpoint is a root exactly in the phase class of its negative modulo 2K."
+    },
+    "JacobiFull.open_cell_count": {
+      "module": "SE2Conjugate.OpenCell",
+      "article": "conjugate_times_se2",
+      "claim": "rem:coincident",
+      "line": 658,
+      "dependency": "Set.ncard_sdiff_singleton_of_mem",
+      "path": "value/body/body/body/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/fn/arg/body/body/body/body/body/arg/arg/fn/arg/body/arg/fn/arg/arg/arg/fn/fn/fn/fn",
+      "scope": "Deleting the left endpoint leaves one distinct root at the endpoint phase or the critical collision and two otherwise."
+    },
+    "JacobiConcrete.AmplitudeChart.stationary_time_image": {
+      "module": "SE2Conjugate.OpenCell",
+      "article": "conjugate_times_se2",
+      "claim": "thm:cells",
+      "line": 566,
+      "dependency": "JacobiConcrete.AmplitudeChart.stationaryVariation_scaled",
+      "path": "value/body/body/body/body/body/body/body/body/arg/body/fn/arg/body/arg/body/body/body/arg/fn/arg/arg/fn/arg/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "For any scaled-time set, multiplication by 2k gives exactly the physical times admitting a stationary variation of the normalized rotating endpoint."
+    },
+    "JacobiConcrete.AmplitudeChart.physical_cell_counts": {
+      "module": "SE2Conjugate.OpenCell",
+      "article": "conjugate_times_se2",
+      "claim": "thm:cells",
+      "line": 567,
+      "dependency": "JacobiFull.open_cell_count",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/arg/arg/arg/arg/arg/arg/fn/fn/fn",
+      "scope": "The corresponding physical stationary times for either rotation sign satisfy both the half-open and the open-cell cardinality formulas."
+    },
+    "SBracket.mem_tangentPoints": {
+      "module": "SE2Conjugate.TangencyCount",
+      "article": "conjugate_times_se2",
+      "claim": "prop:tangency-count",
+      "line": 719,
+      "dependency": "JacobiData.tangentTest_eq",
+      "path": "value/body/body/arg/arg/body/body/body/body/body/body/fn/arg/arg/arg/fn/fn/fn/fn/fn",
+      "scope": "A unit-slope point in the bracket interior is precisely a zero of the regularized tangency test."
+    },
+    "JacobiFull.interior_tangency_count": {
+      "module": "SE2Conjugate.TangencyCount",
+      "article": "conjugate_times_se2",
+      "claim": "prop:tangency-count",
+      "line": 718,
+      "dependency": "JacobiFull.tangentTest_monotone",
+      "path": "value/body/body/body/body/body/body/body/arg/arg/arg/fn/arg/fn/fn",
+      "scope": "Monotonicity and endpoint signs give no interior contact on either bracket when K≤2E and one on each when K>2E."
+    },
+    "JacobiConcrete.cell_tangencies": {
+      "module": "SE2Conjugate.TangencyCount",
+      "article": "conjugate_times_se2",
+      "claim": "prop:tangency-count",
+      "line": 717,
+      "dependency": "JacobiFull.interior_tangency_count",
+      "path": "value/body/body/body/body/body/body/body/body/value/fn/fn",
+      "scope": "The concrete modulus regimes include equality on the side with no interior tangencies."
+    },
+    "SBracket.counted_contact": {
+      "module": "SE2Conjugate.TangencyCount",
+      "article": "conjugate_times_se2",
+      "claim": "prop:tangency-count",
+      "line": 721,
+      "dependency": "SBracket.determinant_crossing_order",
+      "path": "value/body/body/body/arg/body/body/body/body/arg/body/body/arg/arg/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "Only the co-oriented sign is tangent. Every period translate of its phase has a nonzero cubic leading coefficient."
+    },
+    "JacobiConcrete.critical_contact_phases": {
+      "module": "SE2Conjugate.OpenCell",
+      "article": "conjugate_times_se2",
+      "claim": "prop:tangency-count",
+      "line": 720,
+      "dependency": "JacobiConcrete.unique_critical_modulus",
+      "path": "value/fn/arg",
+      "scope": "There is one uniquely characterized critical modulus for all cells. Each bracket has zero tangent phase classes modulo 2K up to that modulus and exactly one above it."
     }
   },
   "modules": {
@@ -2003,6 +2250,14 @@
     "SE2Conjugate.SeamUpper": "96861bef44908d68fa18c7d362a46524aaa6684f0e068a9395b8f5814021d7ec",
     "SE2Conjugate.SeamCellCount": "624695bcf3203ec02d1df431b81092532f1179e1781114a1102804f31e54d92e",
     "SE2Conjugate.FirstTimeAtlas": "d2f57356233376aa0cb5a4875eb1b747eb291107c2e5a3447fc0e28b997f2b00",
-    "SE2Conjugate.SheetRegularity": "9fa669217143d60b5395889960103644d0f5ebe94f82dbc30b9b2f2547695f2c"
+    "SE2Conjugate.SheetRegularity": "9fa669217143d60b5395889960103644d0f5ebe94f82dbc30b9b2f2547695f2c",
+    "SE2Conjugate.CellCount": "9bbb219479e09ba342cad3845dc4686a12283311cfc2444ada6f5a7111be2fe1",
+    "SE2Conjugate.CellEndpointOrder": "19a75643e46e1af7ec5a35104bc6f607575f3859119c18d7ad58a44cd30d7210",
+    "SE2Conjugate.CrossingOrder": "568874ccdd17c3bff8258b53a44c5dc09952a49aa6c11df1916a97adb02a8f88",
+    "SE2Conjugate.ExactCellCount": "da1667e23a1c8ec74669377aa41d09efdf4e28d7d8aec42eaba31b7cf2d52d27",
+    "SE2Conjugate.LeftBracket": "fc9c4a71b19bcfb712d9a7f790dfe1c4e869b41770d1972534126c6289427150",
+    "SE2Conjugate.OpenCell": "c93d99f5a50736c9ab4dc9b185f1183189e2cbb30663fedeb87075482df861fa",
+    "SE2Conjugate.RightBracket": "e2a54bda145c53260c29cd3d780b5326c6bb06199b8a4f3171aa977edc31985b",
+    "SE2Conjugate.TangencyCount": "dda4fd761f1466366733fe78eb0864b543674a805cbd233b136c2fcc188ed54a"
   }
 }
