@@ -322,11 +322,22 @@
           "kind": "proposition",
           "line": 589,
           "statement_sha256": "51655b2508d01026a8c0be68742488c800f1aa907907c082880eb427f1fd3eac",
-          "coverage": "At the critical modulus the image of the physical differential in the article’s half-angle target coordinates is exactly the V-axis. This establishes the first-order image assertion in the proof. The quadratic and cubic calculations and the versality criterion remain separate.",
+          "coverage": "At the critical modulus the image of the physical differential in the article’s half-angle target coordinates is exactly the V-axis. This establishes the first-order image assertion in the proof. For the printed jet, Lean checks the pairing constraints, negative discriminant, the four-dimensional polynomial Jacobi algebra, the independent parameter class and the homogeneous quartic basis. The identification of the jet with the physical higher derivatives and the passage to a smooth generating-family germ remain open Lean obligations.",
           "evidence": [
             "JacobiConcrete.AmplitudeChart.edge_half_coordinates_eq",
             "JacobiConcrete.AmplitudeChart.critical_half_differential",
-            "JacobiConcrete.AmplitudeChart.critical_half_range"
+            "JacobiConcrete.AmplitudeChart.critical_half_range",
+            "JacobiConcrete.Umbilic.critical_coefficient_signs",
+            "JacobiConcrete.Umbilic.pairing_constraints",
+            "JacobiConcrete.Umbilic.dehomogenized_cubic",
+            "JacobiConcrete.Umbilic.critical_discriminant",
+            "JacobiConcrete.Umbilic.cubic_real_zero_iff",
+            "JacobiConcrete.Umbilic.jacobi_normal_form",
+            "JacobiConcrete.Umbilic.cubic_gradient_ideal",
+            "JacobiConcrete.Umbilic.critical_jacobi_coordinates",
+            "JacobiConcrete.Umbilic.parameter_reduction",
+            "JacobiConcrete.Umbilic.parameter_class_independent",
+            "JacobiConcrete.Umbilic.quartic_jet_basis"
           ]
         },
         {
@@ -845,6 +856,24 @@
             "JacobiConcrete.AmplitudeChart.period_edge_differential",
             "JacobiConcrete.AmplitudeChart.period_edge_kernel_dimension",
             "JacobiConcrete.AmplitudeChart.unique_corank_two_period_edge"
+          ]
+        },
+        {
+          "id": "prop:d4",
+          "line": 629,
+          "scope": "At the critical modulus the image of the physical differential in the article’s half-angle target coordinates is exactly the V-axis. This establishes the first-order image assertion in the proof. For the printed jet, Lean checks the pairing constraints, negative discriminant, the four-dimensional polynomial Jacobi algebra, the independent parameter class and the homogeneous quartic basis. The identification of the jet with the physical higher derivatives and the passage to a smooth generating-family germ remain open Lean obligations.",
+          "terms": [
+            "JacobiConcrete.Umbilic.critical_coefficient_signs",
+            "JacobiConcrete.Umbilic.pairing_constraints",
+            "JacobiConcrete.Umbilic.dehomogenized_cubic",
+            "JacobiConcrete.Umbilic.critical_discriminant",
+            "JacobiConcrete.Umbilic.cubic_real_zero_iff",
+            "JacobiConcrete.Umbilic.jacobi_normal_form",
+            "JacobiConcrete.Umbilic.cubic_gradient_ideal",
+            "JacobiConcrete.Umbilic.critical_jacobi_coordinates",
+            "JacobiConcrete.Umbilic.parameter_reduction",
+            "JacobiConcrete.Umbilic.parameter_class_independent",
+            "JacobiConcrete.Umbilic.quartic_jet_basis"
           ]
         }
       ]
@@ -4206,6 +4235,105 @@
       "dependency": "JacobiConcrete.AmplitudeChart.critical_half_differential",
       "path": "value/body/body/body/body/body/body/arg/body/fn/arg/body/arg/body/body/fn/fn/arg/arg/arg/arg/fn/arg/arg/arg/fn/fn/fn/fn/fn",
       "scope": "The image of the critical differential is exactly the V-axis, establishing the first-order input to the umbilic analysis. The higher jets and versality require separate proofs."
+    },
+    "JacobiConcrete.Umbilic.critical_coefficient_signs": {
+      "module": "SE2Conjugate.UmbilicCubic",
+      "article": "first_caustic_se2",
+      "claim": "prop:d4",
+      "line": 612,
+      "dependency": "JacobiConcrete.completeSecond_ge_one",
+      "path": "value/body/body/body/value/arg/body/arg/arg/arg/fn/arg/arg/arg/fn/fn",
+      "scope": "At the actual critical modulus the printed quadratic jet coefficients a, b and d are positive, with K>1."
+    },
+    "JacobiConcrete.Umbilic.pairing_constraints": {
+      "module": "SE2Conjugate.UmbilicCubic",
+      "article": "first_caustic_se2",
+      "claim": "prop:d4",
+      "line": 622,
+      "dependency": "JacobiConcrete.Umbilic.critical_coefficient_signs",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/fn/arg/fn/fn/fn",
+      "scope": "For the printed coefficients the three Hessian symmetry equations force the pairing to be off diagonal. This checks the algebra after the symmetry equations are supplied."
+    },
+    "JacobiConcrete.Umbilic.dehomogenized_cubic": {
+      "module": "SE2Conjugate.UmbilicAlgebra",
+      "article": "first_caustic_se2",
+      "claim": "prop:d4",
+      "line": 628,
+      "dependency": "MvPolynomial.eval_X",
+      "path": "value/body/body/fn/arg/arg/fn/arg/arg/arg/fn/arg/arg/arg/fn/arg/arg/arg/fn/arg/arg/arg/fn/arg/fn/arg/arg/fn/fn/fn/fn/fn",
+      "scope": "Setting x=1 in the binary polynomial gives exactly the univariate cubic used for the discriminant."
+    },
+    "JacobiConcrete.Umbilic.critical_discriminant": {
+      "module": "SE2Conjugate.UmbilicCubic",
+      "article": "first_caustic_se2",
+      "claim": "prop:d4",
+      "line": 629,
+      "dependency": "JacobiConcrete.Umbilic.critical_coefficient_signs",
+      "path": "value/body/body/body/fn/arg/fn/fn/fn",
+      "scope": "The mathlib cubic discriminant is the stated negative rational expression at K=2E."
+    },
+    "JacobiConcrete.Umbilic.cubic_real_zero_iff": {
+      "module": "SE2Conjugate.UmbilicCubic",
+      "article": "first_caustic_se2",
+      "claim": "prop:d4",
+      "line": 628,
+      "dependency": "JacobiConcrete.Umbilic.critical_coefficient_signs",
+      "path": "value/body/body/body/body/body/fn/arg/fn/fn/fn",
+      "scope": "The homogeneous cubic vanishes over the reals precisely on the line y=0. This is a geometric consequence of the printed cubic."
+    },
+    "JacobiConcrete.Umbilic.jacobi_normal_form": {
+      "module": "SE2Conjugate.UmbilicAlgebra",
+      "article": "first_caustic_se2",
+      "claim": "prop:d4",
+      "line": 632,
+      "dependency": "MvPolynomial.induction_on",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/value/body/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "For any nonzero ratio, every binary polynomial modulo the normalized gradient ideal has unique coordinates on 1, x, y and x²."
+    },
+    "JacobiConcrete.Umbilic.cubic_gradient_ideal": {
+      "module": "SE2Conjugate.UmbilicAlgebra",
+      "article": "first_caustic_se2",
+      "claim": "prop:d4",
+      "line": 631,
+      "dependency": "Ideal.span_le",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/arg/arg/body/body/body/body/fn/arg/fn/arg/fn/fn/fn/fn",
+      "scope": "The ideal generated by the actual polynomial partial derivatives equals the normalized ideal generated by xy and y²+(a/b)x²."
+    },
+    "JacobiConcrete.Umbilic.critical_jacobi_coordinates": {
+      "module": "SE2Conjugate.UmbilicAlgebra",
+      "article": "first_caustic_se2",
+      "claim": "prop:d4",
+      "line": 632,
+      "dependency": "JacobiConcrete.Umbilic.jacobi_normal_form",
+      "path": "value/body/body/body/body/arg/arg/body/body/body/body/fn/fn/fn",
+      "scope": "The four normal-form coordinates exist and are unique for every polynomial in the Jacobi algebra of the printed critical cubic."
+    },
+    "JacobiConcrete.Umbilic.parameter_reduction": {
+      "module": "SE2Conjugate.UmbilicCubic",
+      "article": "first_caustic_se2",
+      "claim": "prop:d4",
+      "line": 634,
+      "dependency": "JacobiConcrete.Umbilic.critical_coefficient_signs",
+      "path": "value/body/body/body/body/fn/arg/fn/fn/fn",
+      "scope": "After subtracting an explicit multiple of the y-partial, the regular-parameter quadratic has the positive x² coefficient k/[2k′(K²−1)]."
+    },
+    "JacobiConcrete.Umbilic.parameter_class_independent": {
+      "module": "SE2Conjugate.UmbilicAlgebra",
+      "article": "first_caustic_se2",
+      "claim": "prop:d4",
+      "line": 634,
+      "dependency": "JacobiConcrete.Umbilic.critical_jacobi_coordinates",
+      "path": "value/body/body/body/body/arg/body/body/fn/arg/body/body/body/fn/arg/body/body/body/body/arg/arg/body/body/body/body/value/fn/fn/fn/fn/arg/fn/fn/fn/fn",
+      "scope": "In the polynomial quotient the regular parameter is independent of 1, x and y; together the displayed parameters supply all three nonconstant directions."
+    },
+    "JacobiConcrete.Umbilic.quartic_jet_basis": {
+      "module": "SE2Conjugate.UmbilicAlgebra",
+      "article": "first_caustic_se2",
+      "claim": "prop:d4",
+      "line": 639,
+      "dependency": "MvPolynomial.pderiv_X",
+      "path": "value/body/body/value/body/fn/arg/arg/fn/arg/arg/fn/arg/arg/fn/arg/arg/fn/arg/arg/fn/arg/arg/arg/arg/fn/arg/fn/arg/arg/arg/fn/arg/fn/arg/arg/fn/arg/arg/fn/arg/fn/fn/fn/fn/fn/fn",
+      "scope": "Every binary homogeneous quartic has unique coefficients in the five displayed multiples of the partial derivatives of x²y+y³. The smooth homotopy argument is a further step."
     }
   },
   "modules": {
@@ -4262,6 +4390,8 @@
     "SE2Conjugate.MaxwellJoin": "00b0d54bde7712a6c2e58c1ce054f49547c4940b80bfe7821dcd6ae444731d8b",
     "SE2Conjugate.MaxwellOrder": "8df23e6d852fbe08865936c79ada7be669ab61b73d6aa4543194ee4a1eea1f13",
     "SE2Conjugate.EdgeDifferential": "1d969e464e6f81389bd6280e72084250522ef6ef096c989ebc211c3fd2a73d54",
-    "SE2Conjugate.EdgePhase": "9511ad9831e6842cf4217d082d53c2e24a3157634f53b2335b71d2073734eac5"
+    "SE2Conjugate.EdgePhase": "9511ad9831e6842cf4217d082d53c2e24a3157634f53b2335b71d2073734eac5",
+    "SE2Conjugate.UmbilicAlgebra": "06f3dadd9659caef2211a47b06990f29d26ff130b2f151ac0894abd8ec94cdbc",
+    "SE2Conjugate.UmbilicCubic": "90ffc50fb1e6accf91206bda71613588e7b0b512edd9c6404c7f5b342f453425"
   }
 }
