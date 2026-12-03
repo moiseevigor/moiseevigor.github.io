@@ -177,7 +177,7 @@ For the counts paper, Lean now proves finiteness on the entire nonzero target se
 
 The small-heading inverse-square law for the rotating count is also verified, with an explicit error estimate uniform across a compact interval of positive radii. [Proof and coefficient](/articles/se2-geodesic-counts/#uniform-heading-asymptotic).
 
-For the scalar inverse, a degree-seven bound now controls the number of slopes at which admissibility can change. The off-seam finiteness proof has verified period, time and momentum bounds. Its analytic root-count steps are recorded with their remaining physical hypotheses. [Polynomial cuts](/articles/se2-geodesic-counts/#polynomial-domain-cuts) · [Positive periods](/articles/se2-geodesic-counts/#positive-period-cutoff) · [Period zero](/articles/se2-geodesic-counts/#period-zero-bounds).
+For the scalar inverse, the two quadratic boundary factors split into four affine factors by a rotation identity. Together with three linear boundaries they give an exact domain test using at most eight sample slopes. [Eight slope tests](/articles/se2-geodesic-counts/#eight-slope-tests). The off-seam finiteness proof has verified period, time and momentum bounds. Its analytic root-count steps are recorded with their remaining physical hypotheses. [Polynomial cuts](/articles/se2-geodesic-counts/#polynomial-domain-cuts) · [Positive periods](/articles/se2-geodesic-counts/#positive-period-cutoff) · [Period zero](/articles/se2-geodesic-counts/#period-zero-bounds).
 
 For the open-patch embedding theorem, Lean now gives the exact interval of moduli with a prescribed positive slope and a unique interior source time at each such modulus. [Read the level-set argument](/articles/se2-conjugate-locus/#slope-levels).
 

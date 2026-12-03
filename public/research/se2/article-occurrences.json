@@ -981,7 +981,7 @@
           "kind": "proposition",
           "line": 398,
           "statement_sha256": "1e76535795976a45a99544dc690d943695f760ca8d7042ff16d5ff33aef1382e",
-          "coverage": "full stated conclusion on the off-seam rotating chart. The accompanying domain factorization is checked. For any target admitting a slope, at most seven distinct real cut roots suffice, and admissibility is constant on every connected interval avoiding them.",
+          "coverage": "full stated conclusion on the off-seam rotating chart. The accompanying domain factorization is checked. For any target admitting a slope, at most seven distinct real cut roots suffice, and admissibility is constant on every connected interval avoiding them. The rotation identity further splits both quadratics. Explicit midpoint and tail tests at at most eight slopes recover the admissible intervals and decide whether the domain is empty, with identically zero factors handled separately.",
           "evidence": [
             "SE2Inverse.Trial.data_spec",
             "JacobiConcrete.signed_phase",
@@ -998,7 +998,15 @@
             "SE2Inverse.Trial.cut_degree",
             "SE2Inverse.Trial.admissible_not_cut",
             "SE2Inverse.Trial.finite_domain_cuts",
-            "SE2Inverse.Trial.admissible_on_cut_interval"
+            "SE2Inverse.Trial.admissible_on_cut_interval",
+            "SE2Inverse.Trial.affine_cut_product",
+            "SE2Inverse.Trial.degenerate_cut_empty",
+            "SE2Inverse.Trial.affine_cut_roots",
+            "SE2Inverse.Trial.admissible_between_affine_cuts",
+            "SE2Inverse.Trial.test_count",
+            "SE2Inverse.Trial.finite_sign_tests",
+            "SE2Inverse.Trial.right_angle_domain",
+            "SE2Inverse.Trial.admissible_test_iff"
           ]
         },
         {
@@ -1954,6 +1962,21 @@
             "JacobiConcrete.rotating_radius_le_time",
             "JacobiConcrete.zero_period_time_bounds",
             "JacobiConcrete.initial_vertical_bound"
+          ]
+        },
+        {
+          "id": "prop:inverse",
+          "line": 457,
+          "scope": "full stated conclusion on the off-seam rotating chart. The accompanying domain factorization is checked. For any target admitting a slope, at most seven distinct real cut roots suffice, and admissibility is constant on every connected interval avoiding them. The rotation identity further splits both quadratics. Explicit midpoint and tail tests at at most eight slopes recover the admissible intervals and decide whether the domain is empty, with identically zero factors handled separately.",
+          "terms": [
+            "SE2Inverse.Trial.affine_cut_product",
+            "SE2Inverse.Trial.degenerate_cut_empty",
+            "SE2Inverse.Trial.affine_cut_roots",
+            "SE2Inverse.Trial.admissible_between_affine_cuts",
+            "SE2Inverse.Trial.test_count",
+            "SE2Inverse.Trial.finite_sign_tests",
+            "SE2Inverse.Trial.right_angle_domain",
+            "SE2Inverse.Trial.admissible_test_iff"
           ]
         }
       ]
@@ -5010,6 +5033,78 @@
       "dependency": "JacobiConcrete.half_heading_modulus",
       "path": "value/body/body/body/body/body/body/body/value/fn/fn/fn",
       "scope": "The initial vertical momentum has absolute value at most 2/|sin(θ/2)| when this denominator is nonzero."
+    },
+    "SE2Inverse.Trial.affine_cut_product": {
+      "module": "SE2Conjugate.AffineSlopeCuts",
+      "article": "inversion_counts_se2",
+      "claim": "prop:inverse",
+      "line": 454,
+      "dependency": "Real.sin_sq_add_cos_sq",
+      "path": "value/body/body/body/body/body/body/body/value/arg/fn/arg/fn/arg/fn",
+      "scope": "The rotation identity splits the two quadratic factors, giving seven explicit affine factors for the entire cut polynomial."
+    },
+    "SE2Inverse.Trial.degenerate_cut_empty": {
+      "module": "SE2Conjugate.AffineSlopeCuts",
+      "article": "inversion_counts_se2",
+      "claim": "prop:inverse",
+      "line": 457,
+      "dependency": "SE2Inverse.Trial.affine_cut_product",
+      "path": "value/body/body/body/body/body/fn/arg/body/arg/fn/arg/arg/arg/fn/fn",
+      "scope": "If any affine factor vanishes identically, the target has no admissible scalar slope."
+    },
+    "SE2Inverse.Trial.affine_cut_roots": {
+      "module": "SE2Conjugate.AffineSlopeCuts",
+      "article": "inversion_counts_se2",
+      "claim": "prop:inverse",
+      "line": 456,
+      "dependency": "SE2Inverse.Trial.affine_cut_product",
+      "path": "value/body/body/arg/body/arg/fn/arg/arg/arg/fn/fn",
+      "scope": "In all other cases the distinct real cut roots are exactly the ratios −a/b from the nonconstant factors a+bz."
+    },
+    "SE2Inverse.Trial.admissible_between_affine_cuts": {
+      "module": "SE2Conjugate.AffineSlopeCuts",
+      "article": "inversion_counts_se2",
+      "claim": "prop:inverse",
+      "line": 457,
+      "dependency": "SE2Inverse.Trial.admissible_on_cut_interval",
+      "path": "value/body/body/body/body/body/body/body/body/arg/body/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "The explicit ratios determine a valid interval sign test for every target, including the empty-domain case."
+    },
+    "SE2Inverse.Trial.test_count": {
+      "module": "SE2Conjugate.AffineSlopeCuts",
+      "article": "inversion_counts_se2",
+      "claim": "prop:inverse",
+      "line": 457,
+      "dependency": "Finset.card_insert_le",
+      "path": "value/body/body/fn/arg/fn/fn/fn/fn",
+      "scope": "The midpoint and exterior test set contains at most eight points, including degenerate and repeated candidate cuts."
+    },
+    "SE2Inverse.Trial.finite_sign_tests": {
+      "module": "SE2Conjugate.AffineSlopeCuts",
+      "article": "inversion_counts_se2",
+      "claim": "prop:inverse",
+      "line": 457,
+      "dependency": "SE2Inverse.Trial.admissible_between_affine_cuts",
+      "path": "value/body/body/body/body/value/body/body/body/body/body/body/body/arg/arg/arg/arg/arg/arg/body/body/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "Each non-cut slope belongs to a connected interval on which admissibility agrees with one listed test, constructed from adjacent distinct cut slopes."
+    },
+    "SE2Inverse.Trial.right_angle_domain": {
+      "module": "SE2Conjugate.AffineSlopeCuts",
+      "article": "inversion_counts_se2",
+      "claim": "prop:inverse",
+      "line": 457,
+      "dependency": "SE2Inverse.Trial.admissible_factor_signs",
+      "path": "value/body/fn/arg/fn",
+      "scope": "Illustration of the domain test. For target (1/2,0,π/2) the admissible slopes are exactly the open interval (1/2,3/2)."
+    },
+    "SE2Inverse.Trial.admissible_test_iff": {
+      "module": "SE2Conjugate.AffineSlopeCuts",
+      "article": "inversion_counts_se2",
+      "claim": "prop:inverse",
+      "line": 457,
+      "dependency": "SE2Inverse.Trial.finite_sign_tests",
+      "path": "value/body/fn/arg/body/arg/body/body/body/body/fn/arg/fn/fn/fn",
+      "scope": "An admissible slope exists if and only if one of the explicit finite set of at most eight tests is admissible."
     }
   },
   "modules": {
@@ -5075,6 +5170,7 @@
     "SE2Conjugate.UmbilicSpatial": "e26a3f009e8ec87984f66a1ba9b760fe1592588806d9a9f889e73ce59984f6b8",
     "SE2Conjugate.SeamReflection": "8f8818ead20a20d774dd453b56a662436f39cd3839022a5e8d1b7c63a6c9d3f9",
     "SE2Conjugate.RaySmallHeading": "15aef85332d75edef5a66c1ddef11d3304b011345b5d7f98e8d9e1360d9ecec8",
-    "SE2Conjugate.OffSeamBounds": "f8ce805e174b48ffe0f37b47c83b6cfa7efa45e797b566820d35c5fb4a75d07c"
+    "SE2Conjugate.OffSeamBounds": "f8ce805e174b48ffe0f37b47c83b6cfa7efa45e797b566820d35c5fb4a75d07c",
+    "SE2Conjugate.AffineSlopeCuts": "d886da2ff6c8e84e33f8d3192488ccc36da64632670acb4b68818e006024b8b9"
   }
 }
