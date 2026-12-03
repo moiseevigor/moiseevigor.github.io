@@ -270,6 +270,18 @@ After extracting $1/n^2$ from the remaining error, the resulting function is con
 
 Lean proofs: [scaled polynomial](/projects/proof-atlas/se2-articles/#scaled_polynomial) · [cell drifts](/projects/proof-atlas/se2-articles/#cell_drifts) · [residual bounds](/projects/proof-atlas/se2-articles/#residual_bounds) · [physical reduction](/projects/proof-atlas/se2-articles/#physical_reduction) · [error continuous](/projects/proof-atlas/se2-articles/#error_continuous) · [error identity](/projects/proof-atlas/se2-articles/#error_identity) · [leading identity](/projects/proof-atlas/se2-articles/#leading_identity) · [uniform remainder](/projects/proof-atlas/se2-articles/#uniform_remainder) · [leading period](/projects/proof-atlas/se2-articles/#leading_period) · [leading sides](/projects/proof-atlas/se2-articles/#leading_sides) · [uniform sign](/projects/proof-atlas/se2-articles/#uniform_sign).
 
+<span id="sheet-levels"></span>**Reading the sheet from a scalar root.** At an admissible trial slope the two canonical Jacobi phases determine a forward arc $0<\delta<4K$. If the recovered positive-sign source hits the target, its scalar level $N$ is its actual number of complete periods. Its scaled time $p=t/(2k)$ satisfies
+
+$$
+\frac{p}{2K}=N+\frac{\delta}{4K}.
+$$
+
+Thus the integer and fractional parts recover both open bracket labels. The left bracket of sheet $n$ has level $n-1$ and $2K<\delta<4K$. The right bracket has level $n$ and $0<\delta<2K$. Each test works in both directions. The midpoint $\delta=2K$ belongs to neither open half. The equivalence between a stationary scalar level and a singular endpoint differential is a separate clause.
+
+**Two roots below an attained height.** On each admissible component, every positive superlevel is compact in both the slope and principal-angle coordinates. Suppose $N(x)>\ell>0$. Take the least and greatest points of that superlevel on the component. Each must have value exactly $\ell$: a larger value would, by continuity and openness of the component, put a neighboring point beyond the corresponding extremum. The point $x$ lies strictly between the two roots. At a positive integer level, the two distinct slopes give two distinct rotating sources at the same target, each with that period count. This lower bound uses no assertion about the number or type of critical points. The upper bound in the manuscript also uses its critical-point predicate.
+
+Lean proofs: [level source](/projects/proof-atlas/se2-articles/#level_source) · [arc mem](/projects/proof-atlas/se2-articles/#arc_mem) · [hit clock](/projects/proof-atlas/se2-articles/#hit_clock) · [half cells](/projects/proof-atlas/se2-articles/#half_cells) · [bracket levels](/projects/proof-atlas/se2-articles/#bracket_levels) · [sheet component superlevel](/projects/proof-atlas/se2-articles/#sheet_component_superlevel) · [compact angle superlevel](/projects/proof-atlas/se2-articles/#compact_angle_superlevel) · [attained maximum](/projects/proof-atlas/se2-articles/#attained_maximum) · [two boundary roots](/projects/proof-atlas/se2-articles/#two_boundary_roots) · [two rotating sources](/projects/proof-atlas/se2-articles/#two_rotating_sources).
+
 ## The incidence bridge to the scalar inverse
 
 Article C reconstructs rotating sources from integer intersections of a target-dependent function $N$. A critical integer intersection is a singular source. This turns questions about incidences of conjugate sheets into questions about critical points and integer levels of $N$.

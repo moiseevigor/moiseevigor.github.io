@@ -621,7 +621,15 @@
           "id": "prop:level",
           "kind": "proposition",
           "line": 1096,
-          "statement_sha256": "9d4f44608130d78e79ca3b127ceabda705401b5f6858a6b65a1a2b3b97a567ab"
+          "statement_sha256": "9d4f44608130d78e79ca3b127ceabda705401b5f6858a6b65a1a2b3b97a567ab",
+          "coverage": "At an admissible slope Lean identifies integer levels with actual unique positive-sign rotating sources. The trial phases supply the forward arc. For a source hitting the trial, both open half-cell membership tests are equivalences in the level and the arc. Identifying a critical slope with singularity of the endpoint differential remains open in this trace.",
+          "evidence": [
+            "SE2Inverse.Trial.Sheet.level_source",
+            "SE2Inverse.Trial.Sheet.arc_mem",
+            "SE2Inverse.Trial.Sheet.hit_clock",
+            "SE2Inverse.Trial.Sheet.half_cells",
+            "SE2Inverse.Trial.Sheet.bracket_levels"
+          ]
         },
         {
           "id": "lem:modulus",
@@ -709,13 +717,24 @@
           "id": "lem:positive-superlevels",
           "kind": "lemma",
           "line": 2502,
-          "statement_sha256": "3fa7d3da385973f9bc6a3b5e84949488ce7c39febe24fb7501d435dfdd2c7579"
+          "statement_sha256": "3fa7d3da385973f9bc6a3b5e84949488ce7c39febe24fb7501d435dfdd2c7579",
+          "coverage": "The positive superlevel is compact on each admissible component, both in the slope and in the principal angle under the manuscript heading and off-seam hypotheses.",
+          "evidence": [
+            "SE2Inverse.Trial.Sheet.sheet_component_superlevel",
+            "SE2Inverse.Trial.Sheet.compact_angle_superlevel"
+          ]
         },
         {
           "id": "cor:verified-counts",
           "kind": "corollary",
           "line": 2543,
-          "statement_sha256": "8f34b4a001e118818b47ac2eedc3bc0faab61b48adbcff4de2a7e239239a9e59"
+          "statement_sha256": "8f34b4a001e118818b47ac2eedc3bc0faab61b48adbcff4de2a7e239239a9e59",
+          "coverage": "Lean proves attainment of any positive component maximum once a positive superlevel is nonempty. Every point strictly above a positive level has a level root on either side. The upper bound of two and uniqueness at the maximum still need the manuscript predicate argument.",
+          "evidence": [
+            "SE2Inverse.Trial.Sheet.attained_maximum",
+            "SE2Inverse.Trial.Sheet.two_boundary_roots",
+            "SE2Inverse.Trial.Sheet.two_rotating_sources"
+          ]
         },
         {
           "id": "conj:two-maxima",
@@ -1197,6 +1216,37 @@
             "SE2Fold.Late.leading_period",
             "SE2Fold.Late.leading_sides",
             "SE2Fold.Late.uniform_sign"
+          ]
+        },
+        {
+          "id": "prop:level",
+          "line": 1096,
+          "scope": "At an admissible slope Lean identifies integer levels with actual unique positive-sign rotating sources. The trial phases supply the forward arc. For a source hitting the trial, both open half-cell membership tests are equivalences in the level and the arc. Identifying a critical slope with singularity of the endpoint differential remains open in this trace.",
+          "terms": [
+            "SE2Inverse.Trial.Sheet.level_source",
+            "SE2Inverse.Trial.Sheet.arc_mem",
+            "SE2Inverse.Trial.Sheet.hit_clock",
+            "SE2Inverse.Trial.Sheet.half_cells",
+            "SE2Inverse.Trial.Sheet.bracket_levels"
+          ]
+        },
+        {
+          "id": "lem:positive-superlevels",
+          "line": 2502,
+          "scope": "The positive superlevel is compact on each admissible component, both in the slope and in the principal angle under the manuscript heading and off-seam hypotheses.",
+          "terms": [
+            "SE2Inverse.Trial.Sheet.sheet_component_superlevel",
+            "SE2Inverse.Trial.Sheet.compact_angle_superlevel"
+          ]
+        },
+        {
+          "id": "cor:verified-counts",
+          "line": 2543,
+          "scope": "Lean proves attainment of any positive component maximum once a positive superlevel is nonempty. Every point strictly above a positive level has a level root on either side. The upper bound of two and uniqueness at the maximum still need the manuscript predicate argument.",
+          "terms": [
+            "SE2Inverse.Trial.Sheet.attained_maximum",
+            "SE2Inverse.Trial.Sheet.two_boundary_roots",
+            "SE2Inverse.Trial.Sheet.two_rotating_sources"
           ]
         }
       ]
@@ -7757,6 +7807,96 @@
       "dependency": "SE2Fold.Late.uniform_remainder",
       "path": "value/body/body/body/body/fn/arg/body/body/arg/body/body/arg/body/body/body/fn/arg/fn",
       "scope": "On each compact set of interior offsets avoiding zero, the original physical Q eventually has the stated sign uniformly in the offset."
+    },
+    "SE2Inverse.Trial.Sheet.level_source": {
+      "module": "SE2Conjugate.SheetLevels",
+      "article": "first_caustic_se2",
+      "claim": "prop:level",
+      "line": 1104,
+      "dependency": "SE2Inverse.Trial.intersection_iff_unique",
+      "path": "value/body/body/body/body/body/arg/fn/fn/fn/fn",
+      "scope": "A physical level equal to a nonnegative integer is equivalent to exactly one canonical positive-sign rotating source hitting this trial in that period."
+    },
+    "SE2Inverse.Trial.Sheet.arc_mem": {
+      "module": "SE2Conjugate.SheetLevels",
+      "article": "first_caustic_se2",
+      "claim": "prop:level",
+      "line": 1107,
+      "dependency": "SE2Inverse.forwardArc_range",
+      "path": "value/body/body/arg/body/body/arg/body/body/arg/body/body/fn/fn/fn/fn/fn/fn",
+      "scope": "The two reconstructed trial phases give a forward residual argument strictly between zero and one full Jacobi period."
+    },
+    "SE2Inverse.Trial.Sheet.hit_clock": {
+      "module": "SE2Conjugate.SheetLevels",
+      "article": "first_caustic_se2",
+      "claim": "prop:level",
+      "line": 1109,
+      "dependency": "SE2Inverse.Trial.exhaust",
+      "path": "value/body/body/body/body/body/body/fn/arg/body/body/body/body/body/body/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/fn/arg/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "A physical source hitting the trial has the recovered modulus, the actual period count equals the scalar level, and the scaled time equals 2NK plus half the trial arc."
+    },
+    "SE2Inverse.Trial.Sheet.half_cells": {
+      "module": "SE2Conjugate.SheetLevels",
+      "article": "first_caustic_se2",
+      "claim": "prop:level",
+      "line": 1123,
+      "dependency": "le_antisymm",
+      "path": "value/body/body/body/body/value/body/body/fn/fn/fn/fn/fn/fn",
+      "scope": "For an integer plus a fractional part between zero and one, membership in either open half-cell determines both the integer and which side of one half contains the fraction."
+    },
+    "SE2Inverse.Trial.Sheet.bracket_levels": {
+      "module": "SE2Conjugate.SheetLevels",
+      "article": "first_caustic_se2",
+      "claim": "prop:level",
+      "line": 1114,
+      "dependency": "SE2Inverse.Trial.Sheet.hit_clock",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/fn/arg/fn/fn/fn/fn/fn/fn",
+      "scope": "For every actual reconstructed source, membership in either open sheet bracket is equivalent in both directions to the prescribed scalar level and residual half-period inequality."
+    },
+    "SE2Inverse.Trial.Sheet.sheet_component_superlevel": {
+      "module": "SE2Conjugate.SheetLevels",
+      "article": "first_caustic_se2",
+      "claim": "lem:positive-superlevels",
+      "line": 2505,
+      "dependency": "SE2Inverse.Trial.physical_component_compact",
+      "path": "value/body/body/body/body/body/body/body/body/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "Every positive superlevel on an admissible component is compact in the slope coordinate under the strict heading and off-seam hypotheses."
+    },
+    "SE2Inverse.Trial.Sheet.compact_angle_superlevel": {
+      "module": "SE2Conjugate.SheetLevels",
+      "article": "first_caustic_se2",
+      "claim": "lem:positive-superlevels",
+      "line": 2506,
+      "dependency": "SE2Inverse.Trial.Sheet.sheet_component_superlevel",
+      "path": "value/body/body/body/body/body/body/body/body/value/fn/arg/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "The positive superlevel in the principal axis angle is compact, via the exact arctangent image of the slope component."
+    },
+    "SE2Inverse.Trial.Sheet.attained_maximum": {
+      "module": "SE2Conjugate.SheetLevels",
+      "article": "first_caustic_se2",
+      "claim": "cor:verified-counts",
+      "line": 2581,
+      "dependency": "SE2Inverse.Trial.Sheet.sheet_component_superlevel",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/fn/arg/fn/fn/fn/arg/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "Whenever a positive level is reached on a component, its global maximum is attained in the open component and the slope derivative there vanishes."
+    },
+    "SE2Inverse.Trial.Sheet.two_boundary_roots": {
+      "module": "SE2Conjugate.SheetLevels",
+      "article": "first_caustic_se2",
+      "claim": "cor:verified-counts",
+      "line": 2582,
+      "dependency": "SE2Inverse.Trial.Sheet.sheet_component_superlevel",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/value/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "Any point above a positive level lies strictly between two distinct solutions on its own component, without a numerical predicate assumption."
+    },
+    "SE2Inverse.Trial.Sheet.two_rotating_sources": {
+      "module": "SE2Conjugate.SheetLevels",
+      "article": "first_caustic_se2",
+      "claim": "cor:verified-counts",
+      "line": 2559,
+      "dependency": "SE2Inverse.Trial.Sheet.two_boundary_roots",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/fn/arg/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "Above a positive integer level there are at least two distinct canonical positive-sign rotating sources at the same target with that period count, one on either side in the slope variable."
     }
   },
   "modules": {
@@ -7855,6 +7995,7 @@
     "SE2Conjugate.HalfTurnSpectrum": "ae78006b4b0d48168f50f5b4f1f8e96293f382e9a35bc0e7d42c3472a92d4e01",
     "SE2Conjugate.HalfTurnOffset": "936add7cc7e6acec20f71500c9eb205468a4a8b5b686ca024943a343aca58022",
     "SE2Conjugate.WindingReconstruction": "871696540908382f05fb7bfce6fd46a37823ffd3cd14ce8cef263e67cef5ca9d",
-    "SE2Conjugate.LateFoldExpansion": "68667c3327cc798c719da3870b8e4d33b3a06b846ae5be3d2c73a76bf732cfb6"
+    "SE2Conjugate.LateFoldExpansion": "68667c3327cc798c719da3870b8e4d33b3a06b846ae5be3d2c73a76bf732cfb6",
+    "SE2Conjugate.SheetLevels": "f1beffa11a6689e389b0261989689a19a2839956d5af570bcf831bacd96f52b5"
   }
 }

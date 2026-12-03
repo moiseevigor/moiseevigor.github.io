@@ -149,6 +149,8 @@ The [zero-heading winding reconstruction](/articles/se2-geodesic-counts/#winding
 
 The [first-caustic late-sheet expansion](/articles/se2-conjugate-locus/#late-fold-expansion) now has a Lean proof for the original fold polynomial. Its fixed-modulus remainder is uniform through both ends of the offset interval, and its sign stabilizes uniformly on compact sets avoiding the zeros of the leading term.
 
+The [sheet and level proof](/articles/se2-conjugate-locus/#sheet-levels) now identifies the integer period count and residual half-period for each open bracket. Compact positive superlevels give two distinct roots whenever the component reaches a height strictly above the level. The conditional upper bound of two remains a separate proof obligation.
+
 Lean verifies the zero-transverse contribution on the positive half-heading ray, including the shared branch endpoint. Each positive period cell contributes zero, one or two sources according to the target radius relative to its minimum. The sum differs from twice the radius divided by the limiting cell drift by at most four. [Read the exact seam count and its hypotheses](/articles/se2-geodesic-counts/#physical-seam-fiber).
 
 Two further proofs connect the first-time and first-caustic articles. [Each interior first time has two determinant phase classes](/articles/se2-conjugate-times/#first-time-phase-fiber), merging at each extremal value. [The first determinant sheet has nonzero differential outside its critical corner](/articles/se2-conjugate-locus/#regular-determinant-sheet).
