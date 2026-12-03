@@ -149,6 +149,8 @@ The upper endpoint is the maximum of the first-time function over the phase circ
 
 For the open-patch embedding theorem, Lean now gives the exact interval of moduli with a prescribed positive slope and a unique interior source time at each such modulus. [Read the level-set argument](/articles/se2-conjugate-locus/#slope-levels).
 
+Lean verifies the first-caustic fold polynomial is positive throughout the open first sheet and at the supercritical upper edge. It also checks how nonvanishing of the projection determinant would imply injectivity. [Read the certificate proof](/articles/se2-conjugate-locus/#fold-polynomial-certificate) and [the Rolle argument](/articles/se2-conjugate-locus/#projection-level-derivative).
+
 </div>
 
 {% include se2-figure.html mode="ray" kicker="A count with explicit thresholds" title="How the rotating fiber grows along a ray" caption="The ray is q(R) = (R(sin α, −cos α), 2α), with α = 0.35. The diagram evaluates the manuscript's threshold formula using tabulated numerical thresholds. It shows values away from equality cases; purple guides identify Sₙ. The formula in Article C states the exact threshold values." %}

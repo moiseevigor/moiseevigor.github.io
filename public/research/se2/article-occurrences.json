@@ -215,7 +215,16 @@
           "id": "thm:fold",
           "kind": "theorem",
           "line": 452,
-          "statement_sha256": "4cdbbc2e2b0c7ab70560169475f55ea84c4d6a634a3a9ac281723991f8353f29"
+          "statement_sha256": "4cdbbc2e2b0c7ab70560169475f55ea84c4d6a634a3a9ac281723991f8353f29",
+          "coverage": "Lean verifies all 216 certificate coefficients and proves the strict positivity of the nineteen-term Q at every interior first-sheet source and on its supercritical alpha edge. The identity relating Q to the exponential-map kernel derivative remains a separate formal obligation.",
+          "evidence": [
+            "SE2Fold.certificate_identity",
+            "SE2Fold.certificate_positive",
+            "SE2Fold.Q_scale",
+            "SE2Fold.Q_pos_of_sheet_bounds",
+            "JacobiConcrete.first_sheet_Q_pos",
+            "JacobiConcrete.open_and_edge_Q_positive"
+          ]
         },
         {
           "id": "thm:edges",
@@ -298,11 +307,21 @@
           "kind": "theorem",
           "line": 804,
           "statement_sha256": "8c3e281ad3a9d86ca895a4b9a816df2aa27f3ca781b07df26ab6493fe61476d6",
-          "coverage": "On the fundamental open patch, every positive slope has a unique threshold modulus. Exactly the moduli between the threshold and one admit an interior source at that slope, and the scaled source time is unique for each of them. Positivity of the derivative of U along a level and global injectivity of the projected patch are further clauses.",
+          "coverage": "On the fundamental open patch, each positive slope has a unique threshold modulus and a unique interior source per admissible modulus. The derivative of the first projected coordinate along its level is the actual projection determinant in (k,p) order divided by U times the positive time derivative of the slope. Nonvanishing of that determinant implies global injectivity by Rolle’s theorem. The geometric nonvanishing hypothesis remains to be discharged.",
           "evidence": [
             "JacobiConcrete.unique_slope_threshold",
             "JacobiConcrete.open_slope_fiber",
-            "JacobiConcrete.slope_level_moduli"
+            "JacobiConcrete.slope_level_moduli",
+            "JacobiConcrete.patchUV_eq",
+            "JacobiConcrete.continuous_lower_time",
+            "JacobiConcrete.patchSource_isOpen",
+            "JacobiConcrete.patchH_time_positive",
+            "JacobiConcrete.patch_joint_regular",
+            "JacobiConcrete.levelU_implicit_derivative",
+            "JacobiConcrete.levelU_projection_derivative",
+            "JacobiConcrete.level_coordinate_injOn",
+            "JacobiConcrete.patch_injective_of_level_regular",
+            "JacobiConcrete.patch_injective_of_det_ne"
           ]
         },
         {
@@ -620,6 +639,36 @@
             "JacobiConcrete.unique_slope_threshold",
             "JacobiConcrete.open_slope_fiber",
             "JacobiConcrete.slope_level_moduli"
+          ]
+        },
+        {
+          "id": "thm:univalence",
+          "line": 804,
+          "scope": "On the fundamental open patch, each positive slope has a unique threshold modulus and a unique interior source per admissible modulus. The derivative of the first projected coordinate along its level is the actual projection determinant in (k,p) order divided by U times the positive time derivative of the slope. Nonvanishing of that determinant implies global injectivity by Rolle’s theorem. The geometric nonvanishing hypothesis remains to be discharged.",
+          "terms": [
+            "JacobiConcrete.patchUV_eq",
+            "JacobiConcrete.continuous_lower_time",
+            "JacobiConcrete.patchSource_isOpen",
+            "JacobiConcrete.patchH_time_positive",
+            "JacobiConcrete.patch_joint_regular",
+            "JacobiConcrete.levelU_implicit_derivative",
+            "JacobiConcrete.levelU_projection_derivative",
+            "JacobiConcrete.level_coordinate_injOn",
+            "JacobiConcrete.patch_injective_of_level_regular",
+            "JacobiConcrete.patch_injective_of_det_ne"
+          ]
+        },
+        {
+          "id": "thm:fold",
+          "line": 452,
+          "scope": "Lean verifies all 216 certificate coefficients and proves the strict positivity of the nineteen-term Q at every interior first-sheet source and on its supercritical alpha edge. The identity relating Q to the exponential-map kernel derivative remains a separate formal obligation.",
+          "terms": [
+            "SE2Fold.certificate_identity",
+            "SE2Fold.certificate_positive",
+            "SE2Fold.Q_scale",
+            "SE2Fold.Q_pos_of_sheet_bounds",
+            "JacobiConcrete.first_sheet_Q_pos",
+            "JacobiConcrete.open_and_edge_Q_positive"
           ]
         }
       ]
@@ -2857,6 +2906,150 @@
       "dependency": "JacobiConcrete.open_slope_fiber",
       "path": "value/body/body/body/body/body/arg/body/fn/arg/body/arg/body/body/arg/body/body/arg/body/body/body/body/body/fn/arg/fn/arg/fn/fn/fn/fn/fn/fn/fn",
       "scope": "The set of moduli with any interior source at that slope is the open interval from its unique threshold to one."
+    },
+    "JacobiConcrete.patchUV_eq": {
+      "module": "SE2Conjugate.ProjectionRolle",
+      "article": "first_caustic_se2",
+      "claim": "thm:univalence",
+      "line": 805,
+      "dependency": "JacobiFull.patch_slope_ratio",
+      "path": "value/body/body/body/body/body/body/body/body/fn/arg/body/body/body/body/value/fn/fn/fn/fn/fn/fn",
+      "scope": "At an actual first-sheet phase with nonnegative Jacobi sine, the reduced coordinate pair equals the manuscript’s parametric pair (qD/d, k f₁ S/d)."
+    },
+    "JacobiConcrete.continuous_lower_time": {
+      "module": "SE2Conjugate.ProjectionRolle",
+      "article": "first_caustic_se2",
+      "claim": "thm:univalence",
+      "line": 811,
+      "dependency": "IsCompact.continuous_sInf",
+      "path": "value/body/value/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "The minimum first time depends continuously on the modulus, including through the critical change of upper boundary."
+    },
+    "JacobiConcrete.patchSource_isOpen": {
+      "module": "SE2Conjugate.ProjectionRolle",
+      "article": "first_caustic_se2",
+      "claim": "thm:univalence",
+      "line": 811,
+      "dependency": "JacobiConcrete.continuous_lower_time",
+      "path": "value/body/body/value/fn/arg/fn/arg/fn/arg",
+      "scope": "In modulus and scaled time the fundamental open patch has open source domain."
+    },
+    "JacobiConcrete.patchH_time_positive": {
+      "module": "SE2Conjugate.ProjectionRolle",
+      "article": "first_caustic_se2",
+      "claim": "thm:univalence",
+      "line": 816,
+      "dependency": "JacobiFull.patch_log_slope",
+      "path": "value/body/body/arg/arg/fn/fn/fn",
+      "scope": "The slope has strictly positive partial derivative with respect to the scaled time on the entire open patch."
+    },
+    "JacobiConcrete.patch_joint_regular": {
+      "module": "SE2Conjugate.ProjectionRolle",
+      "article": "first_caustic_se2",
+      "claim": "thm:univalence",
+      "line": 811,
+      "dependency": "HasStrictFDerivAt.congr_of_eventuallyEq",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/value/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "The physical slope has a joint strict derivative and the reduced first target coordinate is differentiable at every interior source."
+    },
+    "JacobiConcrete.levelU_implicit_derivative": {
+      "module": "SE2Conjugate.ProjectionRolle",
+      "article": "first_caustic_se2",
+      "claim": "thm:univalence",
+      "line": 816,
+      "dependency": "HasStrictFDerivAt.hasStrictFDerivAt_implicitFunctionOfProdDomain",
+      "path": "value/body/body/body/arg/body/body/body/body/body/body/body/body/body/body/value/arg/arg/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "The implicit function theorem and uniqueness of the source time identify the derivative of the actual slope level."
+    },
+    "JacobiConcrete.levelU_projection_derivative": {
+      "module": "SE2Conjugate.ProjectionRolle",
+      "article": "first_caustic_se2",
+      "claim": "thm:univalence",
+      "line": 816,
+      "dependency": "JacobiConcrete.levelU_implicit_derivative",
+      "path": "value/body/body/arg/body/body/body/body/body/body/body/fn/arg/fn/arg/fn",
+      "scope": "In source order (k,p) the level derivative is the (U,V) determinant divided by U times the positive time derivative of H."
+    },
+    "JacobiConcrete.level_coordinate_injOn": {
+      "module": "SE2Conjugate.ProjectionRolle",
+      "article": "first_caustic_se2",
+      "claim": "thm:univalence",
+      "line": 818,
+      "dependency": "exists_deriv_eq_zero",
+      "path": "value/body/body/body/value/body/body/body/body/body/body/body/body/fn/arg/fn/fn/fn/fn/fn/fn",
+      "scope": "Rolle’s theorem excludes two moduli with equal first target coordinate on one level whenever its derivative is nonzero throughout."
+    },
+    "JacobiConcrete.patch_injective_of_level_regular": {
+      "module": "SE2Conjugate.ProjectionRolle",
+      "article": "first_caustic_se2",
+      "claim": "thm:univalence",
+      "line": 819,
+      "dependency": "JacobiConcrete.level_coordinate_injOn",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/fn/arg/body/body/arg/body/body/arg/body/body/arg/body/body/body/body/value/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "Nonvanishing of the first-coordinate derivative on all positive levels implies injectivity of the fundamental open projected patch."
+    },
+    "JacobiConcrete.patch_injective_of_det_ne": {
+      "module": "SE2Conjugate.ProjectionRolle",
+      "article": "first_caustic_se2",
+      "claim": "thm:univalence",
+      "line": 805,
+      "dependency": "JacobiConcrete.levelU_projection_derivative",
+      "path": "value/body/arg/body/body/body/body/body/body/body/body/arg/body/body/arg/body/body/arg/body/body/body/body/fn/arg/fn",
+      "scope": "Global injectivity of the fundamental projected patch follows from nonvanishing of its actual two-variable determinant. That nonvanishing is an explicit hypothesis."
+    },
+    "SE2Fold.certificate_identity": {
+      "module": "SE2Conjugate.FoldCertificate",
+      "article": "first_caustic_se2",
+      "claim": "thm:fold",
+      "line": 478,
+      "dependency": "SE2Fold.P",
+      "path": "value/body/body/body/body/fn/arg/fn/arg/arg/fn/fn/fn/fn",
+      "scope": "The 216 positive rational Bernstein coefficients, scaled by the common denominator 105 after including binomial factors, reproduce the manuscript polynomial exactly."
+    },
+    "SE2Fold.certificate_positive": {
+      "module": "SE2Conjugate.FoldCertificate",
+      "article": "first_caustic_se2",
+      "claim": "thm:fold",
+      "line": 488,
+      "dependency": "SE2Fold.certificate_identity",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/arg/body/arg/arg/fn/arg/arg/fn/arg/arg/arg/fn/fn/fn/fn",
+      "scope": "The polynomial is strictly positive in the open cube with L positive and both domain margins nonnegative, including the face Z=0."
+    },
+    "SE2Fold.Q_scale": {
+      "module": "SE2Conjugate.FoldCertificate",
+      "article": "first_caustic_se2",
+      "claim": "thm:fold",
+      "line": 474,
+      "dependency": "SE2Fold.Q",
+      "path": "value/body/body/body/body/body/body/body/fn/arg/fn/arg/fn/arg/fn/arg/fn/fn/fn/fn/fn",
+      "scope": "The nineteen-term Riccati polynomial satisfies the exact scaling identity after changing variables and using the Jacobi circle relation."
+    },
+    "SE2Fold.Q_pos_of_sheet_bounds": {
+      "module": "SE2Conjugate.FoldPositive",
+      "article": "first_caustic_se2",
+      "claim": "thm:fold",
+      "line": 474,
+      "dependency": "SE2Fold.certificate_positive",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/value/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "The two Bernstein domain margins factor through the geometric inequalities e>1 and ab≤1, transferring strict positivity to Q."
+    },
+    "JacobiConcrete.first_sheet_Q_pos": {
+      "module": "SE2Conjugate.FoldPositive",
+      "article": "first_caustic_se2",
+      "claim": "thm:fold",
+      "line": 453,
+      "dependency": "SE2Fold.Q_pos_of_sheet_bounds",
+      "path": "value/body/body/body/body/body/body/body/body/body/fn/arg/body/body/fn/arg/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/arg/arg/arg/value/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "The concrete Jacobi data satisfy all bounds on the first bracket after its lower endpoint and before 2K, including the supercritical alpha endpoint."
+    },
+    "JacobiConcrete.open_and_edge_Q_positive": {
+      "module": "SE2Conjugate.FoldPositive",
+      "article": "first_caustic_se2",
+      "claim": "thm:fold",
+      "line": 453,
+      "dependency": "JacobiConcrete.first_sheet_Q_pos",
+      "path": "value/body/body/body/body/fn/arg/body/body/fn/fn/fn/fn/fn",
+      "scope": "Strict positivity of Q holds on the entire open first sheet and on its supercritical alpha edge. The kernel-derivative identity for the geometric fold classification is a separate claim."
     }
   },
   "modules": {
@@ -2886,6 +3079,9 @@
     "SE2Conjugate.MovingUpperEdge": "1167e6522466e695e176956a558ba392e3e6e48bfff4e730dc3dafc0bd2db65e",
     "SE2Conjugate.EdgeFactorRates": "3d5f38b10bf6ac06521e7c3afe3c28a23cc7f6f3eaee4a3d14ade984b5921977",
     "SE2Conjugate.EdgeSignIdentity": "3b42c525749d19b12291bfee0454234e3a12340a2e1f8c3c75fbaa311ed48639",
-    "SE2Conjugate.SlopeLevels": "58600a6144eaf7af7815132a987a70ebe26bf460833d0dc4170e477687a75ce5"
+    "SE2Conjugate.SlopeLevels": "58600a6144eaf7af7815132a987a70ebe26bf460833d0dc4170e477687a75ce5",
+    "SE2Conjugate.FoldCertificate": "c0ad4894fc01f7c28c8448cad1e85dd2075ac870c5c2d673749b6c617f3ad578",
+    "SE2Conjugate.FoldPositive": "e1589614e3e3dda1274feb79175dd75c4e1b84358558c395205178058585b585",
+    "SE2Conjugate.ProjectionRolle": "2311b001513d0d8f5966222c423f176197c31b013664140fc089a32576182279"
   }
 }
