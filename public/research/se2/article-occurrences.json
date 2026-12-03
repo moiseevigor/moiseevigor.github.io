@@ -284,7 +284,7 @@
           "kind": "theorem",
           "line": 378,
           "statement_sha256": "f4efa4188d706c49f61831f3b845fbd18652f545aa65820fb184375e8d7d3ed5",
-          "coverage": "Lean verifies the phase derivatives of the reduced Jacobian and physical endpoint heading, the two endpoint gamma identities, and the denominator identity on the zero sheet. It also proves all four fixed-argument Jacobi modulus derivatives and the physical heading derivative at fixed initial phase and flight time. Lean proves cancellation of midpoint gamma in the physical kernel derivative and gives its explicit rational form before restriction to the zero sheet. After extracting the signed Jacobi factor, the remaining function is affine in midpoint sine squared. Lean evaluates it on the open first zero sheet and reduces the last comparison with Q to a half-time scalar identity.",
+          "coverage": "Lean verifies the phase derivatives of the reduced Jacobian and physical endpoint heading, the two endpoint gamma identities, and the denominator identity on the zero sheet. It also proves all four fixed-argument Jacobi modulus derivatives and the physical heading derivative at fixed initial phase and flight time. Lean proves cancellation of midpoint gamma in the physical kernel derivative and gives its explicit rational form before restriction to the zero sheet. After extracting the signed Jacobi factor, the remaining function is affine in midpoint sine squared. Lean evaluates it on the open first zero sheet and reduces the last comparison with Q to a half-time scalar identity. Four further declarations verify cancellation of the half-time term in the amplitude rate and the algebraic reduction of both scaled coefficient rates to polynomials. The identification with Q is still checked separately by symbolic algebra.",
           "evidence": [
             "JacobiCore.FoldMidpoint.phase_J2",
             "JacobiCore.FoldMidpoint.sheet_delta",
@@ -318,7 +318,11 @@
             "JacobiConcrete.FoldPencil.physical_pencil",
             "JacobiConcrete.FoldPencil.sheet_evaluation",
             "JacobiConcrete.FoldPencil.physical_sheet_value",
-            "JacobiConcrete.FoldPencil.cleared_sheet_kernel"
+            "JacobiConcrete.FoldPencil.cleared_sheet_kernel",
+            "SE2Fold.scaled_amplitude_algebra",
+            "SE2Fold.Scalar.scaled_rates",
+            "SE2Fold.Scalar.scaled_products",
+            "SE2Fold.Scalar.scaled_coefficient_pair"
           ]
         },
         {
@@ -1047,6 +1051,17 @@
             "JacobiConcrete.FoldPencil.sheet_evaluation",
             "JacobiConcrete.FoldPencil.physical_sheet_value",
             "JacobiConcrete.FoldPencil.cleared_sheet_kernel"
+          ]
+        },
+        {
+          "id": "thm:fold-identity",
+          "line": 426,
+          "scope": "Lean verifies the phase derivatives of the reduced Jacobian and physical endpoint heading, the two endpoint gamma identities, and the denominator identity on the zero sheet. It also proves all four fixed-argument Jacobi modulus derivatives and the physical heading derivative at fixed initial phase and flight time. Lean proves cancellation of midpoint gamma in the physical kernel derivative and gives its explicit rational form before restriction to the zero sheet. After extracting the signed Jacobi factor, the remaining function is affine in midpoint sine squared. Lean evaluates it on the open first zero sheet and reduces the last comparison with Q to a half-time scalar identity. Four further declarations verify cancellation of the half-time term in the amplitude rate and the algebraic reduction of both scaled coefficient rates to polynomials. The identification with Q is still checked separately by symbolic algebra.",
+          "terms": [
+            "SE2Fold.scaled_amplitude_algebra",
+            "SE2Fold.Scalar.scaled_rates",
+            "SE2Fold.Scalar.scaled_products",
+            "SE2Fold.Scalar.scaled_coefficient_pair"
           ]
         }
       ]
@@ -6241,6 +6256,42 @@
       "dependency": "JacobiConcrete.FoldPencil.physical_sheet_value",
       "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/fn/arg/body/body/value/fn/fn/fn/fn/fn/fn",
       "scope": "Clearing the manuscript prefactor leaves a half-time expression to compare with the fold polynomial Q. The coefficient comparison itself is a further obligation."
+    },
+    "SE2Fold.scaled_amplitude_algebra": {
+      "module": "SE2Conjugate.FoldRateAlgebra",
+      "article": "first_caustic_se2",
+      "claim": "thm:fold-identity",
+      "line": 410,
+      "dependency": "div_mul_cancel₀",
+      "path": "value/body/body/body/body/body/body/body/body/arg/arg/fn/arg/arg/arg/fn/fn/fn/fn/fn",
+      "scope": "At fixed flight time the terms involving the half-time p cancel from the scaled amplitude-rate expression."
+    },
+    "SE2Fold.Scalar.scaled_rates": {
+      "module": "SE2Conjugate.FoldRateReduction",
+      "article": "first_caustic_se2",
+      "claim": "thm:fold-identity",
+      "line": 423,
+      "dependency": "SE2Fold.scaled_amplitude_algebra",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/value/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "The same scale clears all five rates in the half-time calculation, assuming k, 1−k² and d are nonzero."
+    },
+    "SE2Fold.Scalar.scaled_products": {
+      "module": "SE2Conjugate.FoldRateReduction",
+      "article": "first_caustic_se2",
+      "claim": "thm:fold-identity",
+      "line": 423,
+      "dependency": "sub_add_cancel",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/arg/fn/arg/arg/arg/fn/fn/fn/fn",
+      "scope": "Scaling each rate commutes with the two coefficient product rules."
+    },
+    "SE2Fold.Scalar.scaled_coefficient_pair": {
+      "module": "SE2Conjugate.FoldRateReduction",
+      "article": "first_caustic_se2",
+      "claim": "thm:fold-identity",
+      "line": 426,
+      "dependency": "SE2Fold.Scalar.scaled_products",
+      "path": "value/body/body/body/body/body/body/body/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "After substituting the five explicit rates, the two scaled coefficient expressions are polynomials in the half-time data. This is a scalar statement."
     }
   },
   "modules": {
@@ -6317,6 +6368,9 @@
     "SE2Conjugate.FoldMidpoint": "2a0beb730c8e4920d7d9a1cb5616728723fcc397e55bbc958072a71107f0f7a6",
     "SE2Conjugate.FixedArgument": "ac3551d69ec2ab40cd81b22e18311365668bd780464d3c079bc8acb791f3c841",
     "SE2Conjugate.FoldShear": "e3c023942f886c7dadfd6ca9cac63339b7fab67d9e18d90d6f67c27835c892b1",
-    "SE2Conjugate.FoldPencil": "65b393178bd76697427854249182052faddcd41872edc591aa33d7a8f185f331"
+    "SE2Conjugate.FoldPencil": "65b393178bd76697427854249182052faddcd41872edc591aa33d7a8f185f331",
+    "SE2Conjugate.FoldRateAlgebra": "b1d3d19130ef2c622acc8c89785ad606f9c0ef7abe8e75e0028e3847a5e7db2b",
+    "SE2Conjugate.FoldRateReduction": "b5ed618fc8d85e25d28f139cad8af153f7b1c8741a2859143ca71a220cd29ff0",
+    "SE2Conjugate.FoldScaleData": "c37afb704b54c527310213651b76c82ee718c3a2f5ce264f25dbd3a231eac7e4"
   }
 }

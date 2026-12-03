@@ -49,6 +49,24 @@ This holds throughout the rotating chart, including before imposing $J_2=0$.
 
 The proof differentiates both half-time coefficients along $p=t/(2k)$ and replaces the endpoint Jacobi triples by their signed addition formulas. The resulting expression uses only the modulus, half-time and Jacobi data at the half-time and midpoint. Its denominators stay regular at $\operatorname{cn}\tau=0$. The subsequent substitution of the zero-sheet relation and identification with the certified polynomial $Q$ still rely on the external symbolic calculation. [Half-time derivative](/projects/proof-atlas/se2-articles/#half_rate) · [Moving amplitude](/projects/proof-atlas/se2-articles/#amplitude_along) · [Physical reduced Jacobian](/projects/proof-atlas/se2-articles/#reduced_eq) · [Four half-time rates](/projects/proof-atlas/se2-articles/#half_jacobi_rates) · [Coefficient derivatives](/projects/proof-atlas/se2-articles/#coefficient_rates) · [Phase column](/projects/proof-atlas/se2-articles/#reduced_phase) · [Jacobian modulus column](/projects/proof-atlas/se2-articles/#jacobian_column) · [Endpoint gamma corrections](/projects/proof-atlas/se2-articles/#endpoint_corrections) · [Heading modulus column](/projects/proof-atlas/se2-articles/#heading_column) · [Cancellation](/projects/proof-atlas/se2-articles/#kernel_gamma_cancels) · [Signed endpoint triples](/projects/proof-atlas/se2-articles/#side_values) · [Physical rational form](/projects/proof-atlas/se2-articles/#kernel_normal_form).
 
+<span id="fold-scaled-rates"></span>**Scaling the five half-time rates.** Write $p=t/(2k)$, $m=k^2$, and use $s,c,d,e$ for the Jacobi values at $p$. At fixed flight time the motion of the half-time contributes a term to the amplitude rate. Substitution of the definition of gamma cancels both terms containing $p$:
+
+$$
+k(1-m)\left(\frac{msc-[e-(1-m)p]d}{k(1-m)}-\frac{p}{k}d\right)=msc-ed.
+$$
+
+Put $u=msc-ed$ and $w=k(1-m)d$. With a dot denoting the modulus rate at fixed flight time, the five scaled expressions reduce to
+
+$$
+\begin{aligned}
+w\dot s &= cdu, & w\dot c &=-sdu,\\
+w\dot d &=-m[(1-m)s^2+scu], & w\dot e &=-(p-e)(1-m)d+d^2u,\\
+w\dot p &=-p(1-m)d .
+\end{aligned}
+$$
+
+The same factor can now be distributed through the two product rules for the coefficients of the Jacobian. Lean verifies these scalar substitutions and both resulting polynomial expressions under the three hypotheses that $k$, $1-m$ and $d$ are nonzero. The final identification with the fold polynomial $Q$ still uses the separate symbolic certificate. [Amplitude cancellation](/projects/proof-atlas/se2-articles/#scaled_amplitude_algebra) · [Five scaled rates](/projects/proof-atlas/se2-articles/#scaled_rates) · [Two product rules](/projects/proof-atlas/se2-articles/#scaled_products) · [Combined coefficient formula](/projects/proof-atlas/se2-articles/#scaled_coefficient_pair).
+
 <span id="fold-affine-phase"></span>**An affine formula for the fold derivative.** Put $r=S^2$, $A=\alpha$, $B=\beta$, and $h=A-B$. A dot denotes the modulus derivative at fixed flight time, including the motion of the half-time $p=t/(2k)$. Use lower-case $s,c,d,e$ for the Jacobi values at $p$ and upper-case $S,C,D$ at the midpoint. The cancellation above gives the following shorter form:
 
 $$
