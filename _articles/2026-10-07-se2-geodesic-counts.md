@@ -71,6 +71,15 @@ $$
 
 At fixed lifted heading, a constant angular control with zero translation attains the bound. Comparing the lifts of the principal heading gives winding zero as a shortest lift. At $\theta=\pi$, winding $-1$ ties it; these are the only two minimizing sources there. At the identity the minimum length is zero, so every positive-time unit-speed source has larger length. [Length bound](/projects/proof-atlas/se2-articles/#lift_length_bound) · [Shortest lifts](/projects/proof-atlas/se2-articles/#shortest_heading_lifts) · [Fixed-lift minimum](/projects/proof-atlas/se2-articles/#least_return_length) · [Minimum over all lifts](/projects/proof-atlas/se2-articles/#minimizing_return_windings) · [Minimizing sources](/projects/proof-atlas/se2-articles/#rotation_source_minimizes_iff) · [Identity](/projects/proof-atlas/se2-articles/#identity_no_positive_minimum).
 
+<span id="rotation-spatial-variation"></span>**The spatial part of the rotation determinant.** Fix the flight time $T$ and vary the two conserved spatial momenta. Assume the lifted heading depends jointly continuously on momentum and time, and equals $\sigma t$ at zero momentum, with $\sigma=\pm1$. In the spatial velocity each trigonometric coefficient is multiplied by a momentum component. At zero momentum the derivative therefore uses only the value of that coefficient. Writing $v(t)=(\cos t,\sigma\sin t)$, the spatial derivative is the Gram matrix
+
+$$
+G(T)=\int_0^T v(t)v(t)^{\mathsf T}\,dt,
+\qquad \det G(T)=\frac{T^2-\sin^2 T}{4}.
+$$
+
+It is positive for every positive flight time. The unit-energy equation also bounds the change in angular speed by the square of the sum of the absolute spatial momenta; integrating gives the same bound times elapsed time for the change in heading. These results concern Cartesian spatial momenta at fixed time. The full determinant stated in the paper uses the pendulum coordinates and a variable flight time. [Product at zero momentum](/projects/proof-atlas/se2-articles/#linear_times_continuous) · [Spatial derivative](/projects/proof-atlas/se2-articles/#spatial_projection_derivative) · [Gram determinant](/projects/proof-atlas/se2-articles/#spatial_momentum_determinant) · [Positive determinant](/projects/proof-atlas/se2-articles/#spatial_momentum_regular) · [Speed estimate](/projects/proof-atlas/se2-articles/#angular_speed_quadratic) · [Heading estimate](/projects/proof-atlas/se2-articles/#heading_quadratic_remainder).
+
 ## A three-variable inverse becomes a scalar equation
 
 Fix $X=(x,y)\ne0$ and a strict heading. For spatial sign $\varepsilon=1$, let $z=\tan a$ and put

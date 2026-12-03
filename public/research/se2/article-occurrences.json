@@ -1840,9 +1840,15 @@
             "SE2Inverse.PureOrientation.least_return_length",
             "SE2Inverse.PureOrientation.minimizing_return_windings",
             "SE2Inverse.PureOrientation.rotation_source_minimizes_iff",
-            "SE2Inverse.PureOrientation.identity_no_positive_minimum"
+            "SE2Inverse.PureOrientation.identity_no_positive_minimum",
+            "SE2Inverse.PureOrientation.linear_times_continuous",
+            "SE2Inverse.PureOrientation.spatial_projection_derivative",
+            "SE2Inverse.PureOrientation.spatial_momentum_determinant",
+            "SE2Inverse.PureOrientation.spatial_momentum_regular",
+            "SE2Inverse.PureOrientation.angular_speed_quadratic",
+            "SE2Inverse.PureOrientation.heading_quadratic_remainder"
           ],
-          "coverage": "For a unit-speed trajectory satisfying the stated SE(2) Hamilton equations, spatial return forces zero translational control and zero spatial momenta. The lift then has constant unit angular speed, and each nonzero displacement fixes the positive time and rotation sign. Lean also verifies positivity of the displayed determinant expression. Identifying that expression with the endpoint determinant remains a separate obligation. Across all integrable horizontal controls returning to the same spatial point, the least length is the absolute principal heading. A positive-time unit-speed rotation attains it precisely in winding zero or, at π, also in winding minus one. The identity has no positive-time minimizing source."
+          "coverage": "For a unit-speed trajectory satisfying the stated SE(2) Hamilton equations, spatial return forces zero translational control and zero spatial momenta. The lift then has constant unit angular speed, and each nonzero displacement fixes the positive time and rotation sign. Lean also verifies positivity of the displayed determinant expression. Identifying that expression with the endpoint determinant remains a separate obligation. Across all integrable horizontal controls returning to the same spatial point, the least length is the absolute principal heading. A positive-time unit-speed rotation attains it precisely in winding zero or, at π, also in winding minus one. The identity has no positive-time minimizing source. For a jointly continuous heading family with unperturbed angle σt, the spatial endpoint defined by the canonical momentum equations has a two-by-two Fréchet derivative in spatial momentum. Its determinant is (T²−sin² T)/4 and is positive for T>0. Separate unit-energy bounds control changes of angular speed and heading on the same sign branch. The full determinant in (γ,c,T) still needs the actual flow and chart identification."
         },
         {
           "id": "thm:pi",
@@ -2422,6 +2428,19 @@
             "SE2Inverse.PureOrientation.minimizing_return_windings",
             "SE2Inverse.PureOrientation.rotation_source_minimizes_iff",
             "SE2Inverse.PureOrientation.identity_no_positive_minimum"
+          ]
+        },
+        {
+          "id": "lem:orientation",
+          "line": 4739,
+          "scope": "For a jointly continuous heading family with unperturbed angle σt, the spatial endpoint defined by the canonical momentum equations has a two-by-two Fréchet derivative in spatial momentum. Its determinant is (T²−sin² T)/4 and is positive for T>0. Separate unit-energy bounds control changes of angular speed and heading on the same sign branch. The full determinant in (γ,c,T) still needs the actual flow and chart identification.",
+          "terms": [
+            "SE2Inverse.PureOrientation.linear_times_continuous",
+            "SE2Inverse.PureOrientation.spatial_projection_derivative",
+            "SE2Inverse.PureOrientation.spatial_momentum_determinant",
+            "SE2Inverse.PureOrientation.spatial_momentum_regular",
+            "SE2Inverse.PureOrientation.angular_speed_quadratic",
+            "SE2Inverse.PureOrientation.heading_quadratic_remainder"
           ]
         }
       ]
@@ -6846,6 +6865,60 @@
       "dependency": "SE2Inverse.PureOrientation.minimizing_return_windings",
       "path": "value/body/body/body/body/value/arg/arg/fn/fn",
       "scope": "At the identity a positive flight time cannot be the least cost."
+    },
+    "SE2Inverse.PureOrientation.linear_times_continuous": {
+      "module": "SE2Conjugate.RotationSpatialVariation",
+      "article": "inversion_counts_se2",
+      "claim": "lem:orientation",
+      "line": 4753,
+      "dependency": "ContinuousLinearMap.isBigO_id",
+      "path": "value/body/body/body/body/arg/arg/value/fn/arg/arg/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "A linear factor vanishing at zero can be differentiated against a merely continuous coefficient. This supplies the product rule used for the integrated spatial velocity."
+    },
+    "SE2Inverse.PureOrientation.spatial_projection_derivative": {
+      "module": "SE2Conjugate.RotationSpatialVariation",
+      "article": "inversion_counts_se2",
+      "claim": "lem:orientation",
+      "line": 4753,
+      "dependency": "SE2Inverse.PureOrientation.linear_times_continuous",
+      "path": "value/body/body/body/body/body/body/body/fn/arg/fn/arg/fn/fn/fn",
+      "scope": "For jointly continuous heading families the two spatial momentum derivatives of each integrated Cartesian velocity projection are the corresponding trigonometric moments."
+    },
+    "SE2Inverse.PureOrientation.spatial_momentum_determinant": {
+      "module": "SE2Conjugate.RotationSpatialVariation",
+      "article": "inversion_counts_se2",
+      "claim": "lem:orientation",
+      "line": 4766,
+      "dependency": "SE2Inverse.PureOrientation.spatial_projection_derivative",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/arg/fn/arg/arg/arg/arg/fn/fn/fn/fn/fn",
+      "scope": "At a pure rotation the determinant of the actual two-by-two spatial derivative in Cartesian momentum coordinates is (T²−sin² T)/4."
+    },
+    "SE2Inverse.PureOrientation.spatial_momentum_regular": {
+      "module": "SE2Conjugate.RotationSpatialVariation",
+      "article": "inversion_counts_se2",
+      "claim": "lem:orientation",
+      "line": 4765,
+      "dependency": "SE2Inverse.PureOrientation.spatial_momentum_determinant",
+      "path": "value/body/body/body/body/body/body/body/arg/fn/arg/arg/arg/fn/fn/fn/fn/fn/fn",
+      "scope": "The fixed-time spatial momentum derivative is nonsingular for every positive flight time and either sign of rotation, under the stated continuous-family hypothesis."
+    },
+    "SE2Inverse.PureOrientation.angular_speed_quadratic": {
+      "module": "SE2Conjugate.RotationSpatialVariation",
+      "article": "inversion_counts_se2",
+      "claim": "lem:orientation",
+      "line": 4752,
+      "dependency": "Real.abs_cos_le_one",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/value/arg/fn/arg/arg/arg/fn",
+      "scope": "On a fixed unit-energy sign branch the deviation of angular speed from its pure-rotation value is at most the squared sum of the absolute spatial momenta."
+    },
+    "SE2Inverse.PureOrientation.heading_quadratic_remainder": {
+      "module": "SE2Conjugate.RotationSpatialVariation",
+      "article": "inversion_counts_se2",
+      "claim": "lem:orientation",
+      "line": 4754,
+      "dependency": "SE2Inverse.PureOrientation.angular_speed_quadratic",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/value/body/body/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "Starting at zero heading, the deviation in lifted angle at each time is at most that time times the squared sum of the absolute spatial momenta."
     }
   },
   "modules": {
@@ -6937,6 +7010,7 @@
     "SE2Conjugate.PaperEndpointDet": "3ffba03885f5a4a4df6005d76eb7a2b87c17097a4023f782ed00156304675a6a",
     "SE2Conjugate.FirstSheetKernel": "54d063f4f5df63972192d9bb1d44c40c822ad9e6a0ffc70e48cf1d8f77ac9d77",
     "SE2Conjugate.PureOrientation": "0317d430cf43aac22f596cc8ac77a1e856c52948feaf9043ac59186ca1c30f48",
-    "SE2Conjugate.RotationLength": "31f2721e1e00f105fd290544a030f9344bde8c77ebe6b38745ec2c14866ef646"
+    "SE2Conjugate.RotationLength": "31f2721e1e00f105fd290544a030f9344bde8c77ebe6b38745ec2c14866ef646",
+    "SE2Conjugate.RotationSpatialVariation": "df65a259e6c85b0ecce689ed7bdbc2695643dc7c06e204affb25d1f4d8d91e82"
   }
 }

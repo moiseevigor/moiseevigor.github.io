@@ -139,6 +139,8 @@ The [pure-orientation proof](/articles/se2-geodesic-counts/#pure-orientation-ret
 
 The [rotation length comparison](/articles/se2-geodesic-counts/#pure-orientation-minimizers) now proves which lifted rotations minimize among all horizontal controls, including the two-way tie at a half-turn.
 
+The [spatial variation of a pure rotation](/articles/se2-geodesic-counts/#rotation-spatial-variation) now has a Lean derivation. Its two-by-two momentum determinant is positive at every positive flight time; transporting it to the full pendulum chart remains open.
+
 Lean verifies the zero-transverse contribution on the positive half-heading ray, including the shared branch endpoint. Each positive period cell contributes zero, one or two sources according to the target radius relative to its minimum. The sum differs from twice the radius divided by the limiting cell drift by at most four. [Read the exact seam count and its hypotheses](/articles/se2-geodesic-counts/#physical-seam-fiber).
 
 Two further proofs connect the first-time and first-caustic articles. [Each interior first time has two determinant phase classes](/articles/se2-conjugate-times/#first-time-phase-fiber), merging at each extremal value. [The first determinant sheet has nonzero differential outside its critical corner](/articles/se2-conjugate-locus/#regular-determinant-sheet).
