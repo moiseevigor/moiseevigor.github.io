@@ -49,6 +49,30 @@ This holds throughout the rotating chart, including before imposing $J_2=0$.
 
 The proof differentiates both half-time coefficients along $p=t/(2k)$ and replaces the endpoint Jacobi triples by their signed addition formulas. The resulting expression uses only the modulus, half-time and Jacobi data at the half-time and midpoint. Its denominators stay regular at $\operatorname{cn}\tau=0$. The subsequent substitution of the zero-sheet relation and identification with the certified polynomial $Q$ still rely on the external symbolic calculation. [Half-time derivative](/projects/proof-atlas/se2-articles/#half_rate) · [Moving amplitude](/projects/proof-atlas/se2-articles/#amplitude_along) · [Physical reduced Jacobian](/projects/proof-atlas/se2-articles/#reduced_eq) · [Four half-time rates](/projects/proof-atlas/se2-articles/#half_jacobi_rates) · [Coefficient derivatives](/projects/proof-atlas/se2-articles/#coefficient_rates) · [Phase column](/projects/proof-atlas/se2-articles/#reduced_phase) · [Jacobian modulus column](/projects/proof-atlas/se2-articles/#jacobian_column) · [Endpoint gamma corrections](/projects/proof-atlas/se2-articles/#endpoint_corrections) · [Heading modulus column](/projects/proof-atlas/se2-articles/#heading_column) · [Cancellation](/projects/proof-atlas/se2-articles/#kernel_gamma_cancels) · [Signed endpoint triples](/projects/proof-atlas/se2-articles/#side_values) · [Physical rational form](/projects/proof-atlas/se2-articles/#kernel_normal_form).
 
+<span id="fold-affine-phase"></span>**An affine formula for the fold derivative.** Put $r=S^2$, $A=\alpha$, $B=\beta$, and $h=A-B$. A dot denotes the modulus derivative at fixed flight time, including the motion of the half-time $p=t/(2k)$. Use lower-case $s,c,d,e$ for the Jacobi values at $p$ and upper-case $S,C,D$ at the midpoint. The cancellation above gives the following shorter form:
+
+$$
+v(J_2)=\frac{2SD}{\Delta_0}
+\left[\frac{2(1-r)h(ec-sd)}{1-m}
+      -ksd\bigl(\dot A r+\dot B(1-r)\bigr)\right].
+$$
+
+To see why the bracket is affine in $r$, combine the two endpoint addition formulas before expanding. The terms from motion of the half-time cancel. The remaining squared midpoint factors simplify by $D^2+mS^2=1$ and $C^2=1-S^2$. No division by $S$ or $C$ is needed.
+
+Now impose $J_2=Ar+B(1-r)=0$. This gives $hr=-B$ and $h(1-r)=A$. Define
+
+$$
+N=2Ah(ec-sd)-ksd(1-m)(A\dot B-B\dot A).
+$$
+
+On the open first sheet $h$ is nonzero, and the derivative is $2SDN/[\Delta_0 h(1-m)]$. Since $hD^2=A-(1-m)B$, the remaining comparison with the fold polynomial involves only half-time data:
+
+$$
+sd\,[A-(1-m)B]N=-(1-m)^2q^4e^4Q .
+$$
+
+Lean verifies the affine formula, its value on the sheet and the clearing of the prefactor. For the last displayed scalar equality, the bundled symbolic checker reads $Q$ from the Lean source, clears the denominators and reduces by the two half-time Jacobi square relations. Its rational polynomial remainder is exactly zero. A Lean proof of this scalar equality remains open. [Physical affine formula](/projects/proof-atlas/se2-articles/#physical_pencil) · [Zero-sheet substitution](/projects/proof-atlas/se2-articles/#sheet_evaluation) · [Open first-sheet value](/projects/proof-atlas/se2-articles/#physical_sheet_value) · [Cleared prefactor](/projects/proof-atlas/se2-articles/#cleared_sheet_kernel).
+
 <span id="fold-modulus-derivatives"></span>**Differentiate the amplitude once.** Fix the Jacobi argument $u$, let $m=k^2$, and write $A$ for the amplitude, so that $F(k,A)=u$. Implicit differentiation gives $A_k=-d F_k$, where $d$ is the Jacobi function $\operatorname{dn}(u,k)$. With $s=\sin A$, $c=\cos A$ and $\gamma=\varepsilon(u)-(1-m)u$, this becomes
 
 $$

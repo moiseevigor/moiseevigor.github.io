@@ -284,7 +284,7 @@
           "kind": "theorem",
           "line": 378,
           "statement_sha256": "f4efa4188d706c49f61831f3b845fbd18652f545aa65820fb184375e8d7d3ed5",
-          "coverage": "Lean verifies the phase derivatives of the reduced Jacobian and physical endpoint heading, the two endpoint gamma identities, and the denominator identity on the zero sheet. It also proves all four fixed-argument Jacobi modulus derivatives and the physical heading derivative at fixed initial phase and flight time. Lean proves cancellation of midpoint gamma in the physical kernel derivative and gives its explicit rational form before restriction to the zero sheet. The final identification with the fold polynomial Q still uses external symbolic algebra.",
+          "coverage": "Lean verifies the phase derivatives of the reduced Jacobian and physical endpoint heading, the two endpoint gamma identities, and the denominator identity on the zero sheet. It also proves all four fixed-argument Jacobi modulus derivatives and the physical heading derivative at fixed initial phase and flight time. Lean proves cancellation of midpoint gamma in the physical kernel derivative and gives its explicit rational form before restriction to the zero sheet. After extracting the signed Jacobi factor, the remaining function is affine in midpoint sine squared. Lean evaluates it on the open first zero sheet and reduces the last comparison with Q to a half-time scalar identity.",
           "evidence": [
             "JacobiCore.FoldMidpoint.phase_J2",
             "JacobiCore.FoldMidpoint.sheet_delta",
@@ -314,7 +314,11 @@
             "JacobiConcrete.FoldShear.heading_column",
             "JacobiConcrete.FoldShear.kernel_gamma_cancels",
             "JacobiConcrete.FoldShear.side_values",
-            "JacobiConcrete.FoldShear.kernel_normal_form"
+            "JacobiConcrete.FoldShear.kernel_normal_form",
+            "JacobiConcrete.FoldPencil.physical_pencil",
+            "JacobiConcrete.FoldPencil.sheet_evaluation",
+            "JacobiConcrete.FoldPencil.physical_sheet_value",
+            "JacobiConcrete.FoldPencil.cleared_sheet_kernel"
           ]
         },
         {
@@ -1032,6 +1036,17 @@
             "JacobiConcrete.FoldShear.kernel_gamma_cancels",
             "JacobiConcrete.FoldShear.side_values",
             "JacobiConcrete.FoldShear.kernel_normal_form"
+          ]
+        },
+        {
+          "id": "thm:fold-identity",
+          "line": 426,
+          "scope": "Lean verifies the phase derivatives of the reduced Jacobian and physical endpoint heading, the two endpoint gamma identities, and the denominator identity on the zero sheet. It also proves all four fixed-argument Jacobi modulus derivatives and the physical heading derivative at fixed initial phase and flight time. Lean proves cancellation of midpoint gamma in the physical kernel derivative and gives its explicit rational form before restriction to the zero sheet. After extracting the signed Jacobi factor, the remaining function is affine in midpoint sine squared. Lean evaluates it on the open first zero sheet and reduces the last comparison with Q to a half-time scalar identity.",
+          "terms": [
+            "JacobiConcrete.FoldPencil.physical_pencil",
+            "JacobiConcrete.FoldPencil.sheet_evaluation",
+            "JacobiConcrete.FoldPencil.physical_sheet_value",
+            "JacobiConcrete.FoldPencil.cleared_sheet_kernel"
           ]
         }
       ]
@@ -6190,6 +6205,42 @@
       "dependency": "JacobiConcrete.FoldShear.kernel_gamma_cancels",
       "path": "value/body/body/body/body/body/body/body/fn/arg/arg/arg/fn/fn/fn/fn",
       "scope": "The physical kernel derivative equals an explicit expression rational in midpoint and half-time data, before the zero-sheet substitution or comparison with Q."
+    },
+    "JacobiConcrete.FoldPencil.physical_pencil": {
+      "module": "SE2Conjugate.FoldPencil",
+      "article": "first_caustic_se2",
+      "claim": "thm:fold-identity",
+      "line": 423,
+      "dependency": "JacobiConcrete.FoldPencil.heading_algebra",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/value/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "After removing the signed factor 2 sn(tau) dn(tau) / Delta, the physical kernel expression is affine in sn(tau) squared at fixed half-time and modulus."
+    },
+    "JacobiConcrete.FoldPencil.sheet_evaluation": {
+      "module": "SE2Conjugate.FoldPencil",
+      "article": "first_caustic_se2",
+      "claim": "thm:fold-identity",
+      "line": 426,
+      "dependency": "JacobiConcrete.FoldPencil.weighted_values",
+      "path": "value/body/body/body/body/body/arg/arg/arg/arg/fn/arg/fn/fn/fn/fn",
+      "scope": "The zero-sheet relation evaluates the affine expression without division and gives an explicit coefficient determinant in the half-time derivatives of alpha and beta."
+    },
+    "JacobiConcrete.FoldPencil.physical_sheet_value": {
+      "module": "SE2Conjugate.FoldPencil",
+      "article": "first_caustic_se2",
+      "claim": "thm:fold-identity",
+      "line": 428,
+      "dependency": "JacobiConcrete.FoldPencil.sheet_evaluation",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/fn/arg/body/value/fn/fn/fn/fn/fn",
+      "scope": "At every point of the open first zero sheet the physical kernel derivative equals the stated half-time numerator times the signed phase factor."
+    },
+    "JacobiConcrete.FoldPencil.cleared_sheet_kernel": {
+      "module": "SE2Conjugate.FoldPencil",
+      "article": "first_caustic_se2",
+      "claim": "thm:fold-identity",
+      "line": 433,
+      "dependency": "JacobiConcrete.FoldPencil.physical_sheet_value",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/fn/arg/body/body/value/fn/fn/fn/fn/fn/fn",
+      "scope": "Clearing the manuscript prefactor leaves a half-time expression to compare with the fold polynomial Q. The coefficient comparison itself is a further obligation."
     }
   },
   "modules": {
@@ -6265,6 +6316,7 @@
     "SE2Conjugate.PhysicalMultiplicity": "5bdcc0ee7c658b518e4ad3ee83a72cc65f5de87507d02ab4e347d032342a9c55",
     "SE2Conjugate.FoldMidpoint": "2a0beb730c8e4920d7d9a1cb5616728723fcc397e55bbc958072a71107f0f7a6",
     "SE2Conjugate.FixedArgument": "ac3551d69ec2ab40cd81b22e18311365668bd780464d3c079bc8acb791f3c841",
-    "SE2Conjugate.FoldShear": "e3c023942f886c7dadfd6ca9cac63339b7fab67d9e18d90d6f67c27835c892b1"
+    "SE2Conjugate.FoldShear": "e3c023942f886c7dadfd6ca9cac63339b7fab67d9e18d90d6f67c27835c892b1",
+    "SE2Conjugate.FoldPencil": "65b393178bd76697427854249182052faddcd41872edc591aa33d7a8f185f331"
   }
 }
