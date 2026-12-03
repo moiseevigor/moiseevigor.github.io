@@ -437,7 +437,19 @@
           "id": "prop:seam",
           "kind": "proposition",
           "line": 927,
-          "statement_sha256": "891a85d26b58c6f1b64d6e80f4e462d71e72803862e60e50bdafd05099d3f6ca"
+          "statement_sha256": "891a85d26b58c6f1b64d6e80f4e462d71e72803862e60e50bdafd05099d3f6ca",
+          "coverage": "partial: fixed-modulus phase-time classification, branch radii in Jacobi coordinates and boundary collision",
+          "evidence": [
+            "JacobiCore.seam_half_heading",
+            "JacobiConcrete.Seam.phase_cases",
+            "JacobiConcrete.Seam.time_forced",
+            "JacobiCore.seam_endpoint",
+            "JacobiConcrete.Seam.source_cases",
+            "JacobiCore.seam_radius",
+            "JacobiConcrete.Seam.branch_radii",
+            "JacobiConcrete.Seam.phase_time_card",
+            "JacobiConcrete.Seam.collision_radius"
+          ]
         },
         {
           "id": "source-line-997",
@@ -846,6 +858,22 @@
             "JacobiCore.inverse_sign",
             "JacobiCore.inverse_endpoint_periodic"
           ]
+        },
+        {
+          "id": "prop:seam",
+          "line": 945,
+          "scope": "For a fixed modulus, positive half-heading and period index, Lean identifies every canonical phase and travel time, evaluates both radii in Jacobi coordinates, and counts the shared source at the boundary once. The integral identity for q, its dependence on the modulus and the resulting count at a prescribed radius across all moduli remain separate proof obligations.",
+          "terms": [
+            "JacobiCore.seam_half_heading",
+            "JacobiConcrete.Seam.phase_cases",
+            "JacobiConcrete.Seam.time_forced",
+            "JacobiCore.seam_endpoint",
+            "JacobiConcrete.Seam.source_cases",
+            "JacobiCore.seam_radius",
+            "JacobiConcrete.Seam.branch_radii",
+            "JacobiConcrete.Seam.phase_time_card",
+            "JacobiConcrete.Seam.collision_radius"
+          ]
         }
       ]
     }
@@ -1115,6 +1143,87 @@
       "dependency": "JacobiCore.endpoint_components",
       "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/fn/arg/fn/fn/fn/fn",
       "scope": "The endpoint is periodic in the initial phase with period 4K, allowing a half-open choice of representative."
+    },
+    "JacobiCore.seam_half_heading": {
+      "module": "SE2Conjugate.SeamPhases",
+      "article": "inversion_counts_se2",
+      "claim": "prop:seam",
+      "line": 942,
+      "dependency": "sq_eq_sq_iff_eq_or_eq_neg",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/fn/fn/arg/fn/arg/fn/fn/fn/fn/fn",
+      "scope": "Zero transverse displacement and nonzero heading force equal Jacobi cosines and opposite Jacobi sines. The initial rotation angle is half the heading."
+    },
+    "JacobiConcrete.Seam.phase_cases": {
+      "module": "SE2Conjugate.SeamPhases",
+      "article": "inversion_counts_se2",
+      "claim": "prop:seam",
+      "line": 945,
+      "dependency": "JacobiConcrete.signed_phase",
+      "path": "value/body/body/body/body/body/body/body/body/arg/body/body/arg/body/body/body/body/body/body/fn/arg/body/arg/body/body/body/body/value/body/body/body/body/body/body/body/body/body/body/fn/fn/fn/fn/arg/fn/fn/fn/fn/fn",
+      "scope": "For a prescribed positive half-heading sine, the canonical initial phases are exactly u and 2K−u."
+    },
+    "JacobiConcrete.Seam.time_forced": {
+      "module": "SE2Conjugate.SeamPhases",
+      "article": "inversion_counts_se2",
+      "claim": "prop:seam",
+      "line": 945,
+      "dependency": "JacobiCore.recover_arc",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/fn/arg/body/body/fn/arg/fn/fn/fn/fn/fn/fn",
+      "scope": "The reflected terminal phase determines a unique travel time for each initial phase and actual period index."
+    },
+    "JacobiCore.seam_endpoint": {
+      "module": "SE2Conjugate.SeamPhases",
+      "article": "inversion_counts_se2",
+      "claim": "prop:seam",
+      "line": 946,
+      "dependency": "JacobiCore.inverse_terminal",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/arg/body/body/arg/body/body/fn/arg/fn/fn/fn/fn",
+      "scope": "Each candidate reaches the seam with positive travel time, the stated heading, longitudinal displacement and actual period index."
+    },
+    "JacobiConcrete.Seam.source_cases": {
+      "module": "SE2Conjugate.SeamPhases",
+      "article": "inversion_counts_se2",
+      "claim": "prop:seam",
+      "line": 945,
+      "dependency": "JacobiConcrete.Seam.time_forced",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/arg/body/body/arg/body/body/body/body/fn/arg/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/body/body/body/body/body/arg/fn/fn/arg/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "At fixed admissible modulus and period index, the two phase-time candidates exhaust the zero-transverse sources of the prescribed positive heading."
+    },
+    "JacobiCore.seam_radius": {
+      "module": "SE2Conjugate.SeamPhases",
+      "article": "inversion_counts_se2",
+      "claim": "prop:seam",
+      "line": 946,
+      "dependency": "JacobiCore.radius_sq",
+      "path": "value/body/body/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/value/fn/fn/fn/fn/fn",
+      "scope": "For positive rotation sign the Euclidean radius equals the positive longitudinal displacement on each of these arcs."
+    },
+    "JacobiConcrete.Seam.branch_radii": {
+      "module": "SE2Conjugate.SeamPhases",
+      "article": "inversion_counts_se2",
+      "claim": "prop:seam",
+      "line": 948,
+      "dependency": "JacobiCore.seam_radius",
+      "path": "value/body/body/body/body/body/body/body/body/body/arg/body/body/arg/body/body/fn/arg/body/body/fn/arg/fn/fn/fn/fn",
+      "scope": "The two Euclidean radii are the cell drifts adjusted by twice the incomplete Jacobi difference u−ε(u). The separate integral representation of q is outside this declaration."
+    },
+    "JacobiConcrete.Seam.phase_time_card": {
+      "module": "SE2Conjugate.SeamPhases",
+      "article": "inversion_counts_se2",
+      "claim": "prop:seam",
+      "line": 952,
+      "dependency": "JacobiConcrete.Seam.quarter_spec",
+      "path": "value/body/body/body/body/body/body/body/body/body/value/arg/arg/fn/fn/fn/fn/fn",
+      "scope": "The two candidate phase-time pairs form a set of cardinality one at m=s² and two at m>s², before imposing a target radius."
+    },
+    "JacobiConcrete.Seam.collision_radius": {
+      "module": "SE2Conjugate.SeamPhases",
+      "article": "inversion_counts_se2",
+      "claim": "prop:seam",
+      "line": 952,
+      "dependency": "JacobiConcrete.Seam.branch_radii",
+      "path": "value/body/body/body/body/body/value/arg/fn/fn/fn/fn/fn/fn",
+      "scope": "At k=s the shared radius equals (n+1/2)L for every nonnegative cell index."
     }
   },
   "modules": {
@@ -1122,6 +1231,7 @@
     "SE2Conjugate.FoldedDeterminant": "d46742e69b264b8e1fa46852e1c9a0ea4b7c3340c30b0c1277d1e57fbc045e2f",
     "SE2Conjugate.FirstVariation": "c55ee0283bf7c0f02732707582cc6f500e1891d40f133eaa72d6fc4924213702",
     "SE2Conjugate.DisplacementBounds": "41626d3ffa1a60cb8dc3f5454caf7ab0b78a7e55e9561b71fbe4230795514c5b",
-    "SE2Conjugate.ScalarInverse": "d76fb0f9124d5fc5176850cc6024fc2cb44c244a96aac65f1b0abddad10936d7"
+    "SE2Conjugate.ScalarInverse": "d76fb0f9124d5fc5176850cc6024fc2cb44c244a96aac65f1b0abddad10936d7",
+    "SE2Conjugate.SeamPhases": "5eb91b2b769c6bd37e2c20028e870510a3b1a76ab7452d0c5513e89a1309d185"
   }
 }
