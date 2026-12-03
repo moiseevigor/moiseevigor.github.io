@@ -53,6 +53,14 @@ $$
 
 This proves the interior bracket sign used in the curvature calculation. The treatment of the origin and the assertions about the minimum slope are separate parts of the manuscript lemma. [Hyperbolic inequality](/projects/proof-atlas/se2-articles/#hyperbolic_deficit_pos) · [Radial bracket sign](/projects/proof-atlas/se2-articles/#radial_bracket_neg).
 
+<span id="pure-orientation-return"></span>**Why a return to the same spatial point forces pure rotation.** Let $a,b$ be the conserved spatial momenta and $u=a\cos\theta+b\sin\theta$ the translational control. The Hamilton equations give
+
+$$
+\frac{d}{dt}(ax+by)=u^2 .
+$$
+
+The projection is nondecreasing. When the spatial endpoints coincide, its endpoint values agree, so it is constant throughout the interval. Its derivative gives $u=0$ in the interior, and continuity includes both endpoints. Unit energy gives nonzero angular speed. Differentiating the zero control at one interior time gives a second linear equation for $a,b$. The two rows form a rotation matrix, hence $a=b=0$. Angular momentum is then constant, with value $+1$ or $-1$. For any nonzero lifted displacement $\Theta=\theta+2\pi\ell$, the time is $|\Theta|$ and the paper’s rotation sign is $-\operatorname{sgn}\Theta$. Lean also checks that the stated determinant expression is positive for every positive time. Its identification with the full endpoint determinant and the minimizing assertions remain separate formalization steps. [Momentum projection](/projects/proof-atlas/se2-articles/#projection_rate) · [Vanishing control](/projects/proof-atlas/se2-articles/#return_control_zero) · [Spatial momenta](/projects/proof-atlas/se2-articles/#return_spatial_momenta_zero) · [Lifted heading](/projects/proof-atlas/se2-articles/#return_rotation_lift) · [Flight time and sign](/projects/proof-atlas/se2-articles/#lift_time_sign) · [Determinant positivity](/projects/proof-atlas/se2-articles/#rotation_determinant_positive).
+
 ## A three-variable inverse becomes a scalar equation
 
 Fix $X=(x,y)\ne0$ and a strict heading. For spatial sign $\varepsilon=1$, let $z=\tan a$ and put

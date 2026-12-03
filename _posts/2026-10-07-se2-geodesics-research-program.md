@@ -135,6 +135,8 @@ The word “count” needs a declared object. The **rotating fiber** is finite a
 
 On one especially tractable half-heading ray, the manuscript gives an exact rotating count at every positive radius. Changes occur at analytically defined seam and cusp thresholds. At a threshold itself, equality matters; the count there cannot be inferred simply by drawing a step between the two neighboring values.
 
+The [pure-orientation proof](/articles/se2-geodesic-counts/#pure-orientation-return) now derives the rotation time and sign from the Hamilton equations: a spatial return forces the translational control to vanish throughout the flight.
+
 Lean verifies the zero-transverse contribution on the positive half-heading ray, including the shared branch endpoint. Each positive period cell contributes zero, one or two sources according to the target radius relative to its minimum. The sum differs from twice the radius divided by the limiting cell drift by at most four. [Read the exact seam count and its hypotheses](/articles/se2-geodesic-counts/#physical-seam-fiber).
 
 Two further proofs connect the first-time and first-caustic articles. [Each interior first time has two determinant phase classes](/articles/se2-conjugate-times/#first-time-phase-fiber), merging at each extremal value. [The first determinant sheet has nonzero differential outside its critical corner](/articles/se2-conjugate-locus/#regular-determinant-sheet).

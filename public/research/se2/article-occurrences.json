@@ -1827,7 +1827,16 @@
           "id": "lem:orientation",
           "kind": "lemma",
           "line": 4739,
-          "statement_sha256": "1b027735b2f31368dc133bc96661103c3520a4ccce92063ec6b90ccd67a7be2d"
+          "statement_sha256": "1b027735b2f31368dc133bc96661103c3520a4ccce92063ec6b90ccd67a7be2d",
+          "evidence": [
+            "SE2Inverse.PureOrientation.projection_rate",
+            "SE2Inverse.PureOrientation.return_control_zero",
+            "SE2Inverse.PureOrientation.return_spatial_momenta_zero",
+            "SE2Inverse.PureOrientation.return_rotation_lift",
+            "SE2Inverse.PureOrientation.lift_time_sign",
+            "SE2Inverse.PureOrientation.rotation_determinant_positive"
+          ],
+          "coverage": "For a unit-speed trajectory satisfying the stated SE(2) Hamilton equations, spatial return forces zero translational control and zero spatial momenta. The lift then has constant unit angular speed, and each nonzero displacement fixes the positive time and rotation sign. Lean also verifies positivity of the displayed determinant expression. Identifying that expression with the endpoint determinant and the minimizing clauses are separate obligations."
         },
         {
           "id": "thm:pi",
@@ -2381,6 +2390,19 @@
           "terms": [
             "SE2Inverse.Separatrix.hyperbolic_deficit_pos",
             "SE2Inverse.Separatrix.radial_bracket_neg"
+          ]
+        },
+        {
+          "id": "lem:orientation",
+          "line": 4739,
+          "scope": "For a unit-speed trajectory satisfying the stated SE(2) Hamilton equations, spatial return forces zero translational control and zero spatial momenta. The lift then has constant unit angular speed, and each nonzero displacement fixes the positive time and rotation sign. Lean also verifies positivity of the displayed determinant expression. Identifying that expression with the endpoint determinant and the minimizing clauses are separate obligations.",
+          "terms": [
+            "SE2Inverse.PureOrientation.projection_rate",
+            "SE2Inverse.PureOrientation.return_control_zero",
+            "SE2Inverse.PureOrientation.return_spatial_momenta_zero",
+            "SE2Inverse.PureOrientation.return_rotation_lift",
+            "SE2Inverse.PureOrientation.lift_time_sign",
+            "SE2Inverse.PureOrientation.rotation_determinant_positive"
           ]
         }
       ]
@@ -6697,6 +6719,60 @@
       "dependency": "JacobiConcrete.AmplitudeChart.first_sheet_kernel_line",
       "path": "value/body/body/body/body/body/body/body/body/body/body/fn/arg/fn/fn/fn/fn/fn/fn/fn/fn",
       "scope": "On the open first sheet the endpoint differential has one-dimensional kernel and two-dimensional image, including at the critical modulus."
+    },
+    "SE2Inverse.PureOrientation.projection_rate": {
+      "module": "SE2Conjugate.PureOrientation",
+      "article": "inversion_counts_se2",
+      "claim": "lem:orientation",
+      "line": 4756,
+      "dependency": "HasDerivAt.add",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/fn/arg/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "The derivative of the projection of position onto conserved spatial momentum equals the squared translation control."
+    },
+    "SE2Inverse.PureOrientation.return_control_zero": {
+      "module": "SE2Conjugate.PureOrientation",
+      "article": "inversion_counts_se2",
+      "claim": "lem:orientation",
+      "line": 4757,
+      "dependency": "SE2Inverse.PureOrientation.projection_rate",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/value/body/body/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "A return to the same spatial point at positive time forces the translation control to vanish on the entire closed time interval."
+    },
+    "SE2Inverse.PureOrientation.return_spatial_momenta_zero": {
+      "module": "SE2Conjugate.PureOrientation",
+      "article": "inversion_counts_se2",
+      "claim": "lem:orientation",
+      "line": 4759,
+      "dependency": "SE2Inverse.PureOrientation.return_control_zero",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/value/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "Under the unit-energy equations, both conserved spatial momenta vanish for a spatial return."
+    },
+    "SE2Inverse.PureOrientation.return_rotation_lift": {
+      "module": "SE2Conjugate.PureOrientation",
+      "article": "inversion_counts_se2",
+      "claim": "lem:orientation",
+      "line": 4761,
+      "dependency": "SE2Inverse.PureOrientation.return_spatial_momenta_zero",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/fn/arg/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "The Hamilton equations for a spatial return give constant unit angular speed, an affine lifted heading and travel time equal to the absolute lifted displacement."
+    },
+    "SE2Inverse.PureOrientation.lift_time_sign": {
+      "module": "SE2Conjugate.PureOrientation",
+      "article": "inversion_counts_se2",
+      "claim": "lem:orientation",
+      "line": 4743,
+      "dependency": "Real.sign_of_pos",
+      "path": "value/body/body/body/body/fn/arg/body/arg/body/body/fn/fn/arg/body/arg/body/body/arg/fn/arg/arg/fn/arg/arg/fn/arg/arg/arg/arg/fn/fn",
+      "scope": "For a prescribed nonzero lifted displacement, the positive flight time and signed rotation direction are uniquely determined."
+    },
+    "SE2Inverse.PureOrientation.rotation_determinant_positive": {
+      "module": "SE2Conjugate.PureOrientation",
+      "article": "inversion_counts_se2",
+      "claim": "lem:orientation",
+      "line": 4766,
+      "dependency": "Real.sin_sq_lt_sq",
+      "path": "value/body/body/fn/arg/arg/fn/fn",
+      "scope": "The scalar expression for the determinant in the manuscript is positive at every positive flight time."
     }
   },
   "modules": {
@@ -6786,6 +6862,7 @@
     "SE2Conjugate.PhysicalFold": "e81b0f7666d8c1d07573de749bee810eb0eb314f8b4d1a78ffa336ca8f7a71df",
     "SE2Conjugate.FoldTransversality": "2ea547080611b1e67132e7354c64c049b71f0bf685d06f844a79ac0eb9f24cf7",
     "SE2Conjugate.PaperEndpointDet": "3ffba03885f5a4a4df6005d76eb7a2b87c17097a4023f782ed00156304675a6a",
-    "SE2Conjugate.FirstSheetKernel": "54d063f4f5df63972192d9bb1d44c40c822ad9e6a0ffc70e48cf1d8f77ac9d77"
+    "SE2Conjugate.FirstSheetKernel": "54d063f4f5df63972192d9bb1d44c40c822ad9e6a0ffc70e48cf1d8f77ac9d77",
+    "SE2Conjugate.PureOrientation": "0317d430cf43aac22f596cc8ac77a1e856c52948feaf9043ac59186ca1c30f48"
   }
 }
