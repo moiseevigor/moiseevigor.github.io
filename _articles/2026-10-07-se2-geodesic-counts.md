@@ -45,7 +45,7 @@ G''(x)=x\cosh x-\sinh x,\qquad
 G^{(3)}(x)=x\sinh x>0.
 $$
 
-Applying strict increase from zero successively gives positivity of $G''$, $G'$ and $G$. Set $x=2P$ and $H=P\coth P-1$. The double-angle formulas give
+Strict increase from zero gives positivity of the second derivative, then the first derivative, then the function itself. Set $x=2P$ and $H=P\coth P-1$. The double-angle formulas give
 
 $$
 \sinh^2 P\,(H'-2H\coth P)=-\tfrac12G(2P)<0.
