@@ -143,6 +143,8 @@ The [spatial variation of a pure rotation](/articles/se2-geodesic-counts/#rotati
 
 The [half-turn time comparison](/articles/se2-geodesic-counts/#half-turn-time-spectrum) now has Lean proofs of the unique radius modulus, the bounds on consecutive time gaps, and their strict increase with winding index. Both gap claims follow from the strict concavity of the complete second integral.
 
+The [radial variation proof](/articles/se2-geodesic-counts/#half-turn-radial-gaps) now gives both time-offset bounds, strict decrease of the gap with radius, and its two limiting values. The large-index asymptotic expansion remains open in Lean.
+
 Lean verifies the zero-transverse contribution on the positive half-heading ray, including the shared branch endpoint. Each positive period cell contributes zero, one or two sources according to the target radius relative to its minimum. The sum differs from twice the radius divided by the limiting cell drift by at most four. [Read the exact seam count and its hypotheses](/articles/se2-geodesic-counts/#physical-seam-fiber).
 
 Two further proofs connect the first-time and first-caustic articles. [Each interior first time has two determinant phase classes](/articles/se2-conjugate-times/#first-time-phase-fiber), merging at each extremal value. [The first determinant sheet has nonzero differential outside its critical corner](/articles/se2-conjugate-locus/#regular-determinant-sheet).

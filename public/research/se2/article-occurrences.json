@@ -1897,9 +1897,20 @@
             "JacobiConcrete.HalfTurn.energy_secant",
             "JacobiConcrete.HalfTurn.pair_gap_sandwich",
             "JacobiConcrete.HalfTurn.consecutive_gap_bounds",
-            "JacobiConcrete.HalfTurn.consecutive_gaps_increase"
+            "JacobiConcrete.HalfTurn.consecutive_gaps_increase",
+            "JacobiConcrete.HalfTurn.energy_at_one",
+            "JacobiConcrete.HalfTurn.energy_tangent_at_one",
+            "JacobiConcrete.HalfTurn.time_offset_bounds",
+            "JacobiConcrete.HalfTurn.modulus_spec",
+            "JacobiConcrete.HalfTurn.modulus_rate",
+            "JacobiConcrete.HalfTurn.pairTime_radial_rate",
+            "JacobiConcrete.HalfTurn.gap_strictAnti_radius",
+            "JacobiConcrete.HalfTurn.modulus_at_infinity",
+            "JacobiConcrete.HalfTurn.modulus_at_origin",
+            "JacobiConcrete.HalfTurn.gap_limit_radius",
+            "JacobiConcrete.HalfTurn.gap_limit_index"
           ],
-          "coverage": "Under the displayed scalar parametrization, strict concavity gives the consecutive gap bounds and strict increase with pair index. Radial monotonicity, endpoint limits, offset bounds and the asymptotic expansion await traces."
+          "coverage": "Under the displayed scalar parametrization, strict concavity gives the consecutive gap bounds and strict increase with pair index. Lean also proves the two-sided time-offset bounds, the strict decrease of gaps with radius, and both gap limits. The fifth-order remainder in the large-index expansion awaits a trace."
         },
         {
           "id": "thm:zero-axes",
@@ -2517,7 +2528,7 @@
         {
           "id": "prop:pi-times",
           "line": 4817,
-          "scope": "Under the displayed scalar parametrization, strict concavity gives the consecutive gap bounds and strict increase with pair index. Radial monotonicity, endpoint limits, offset bounds and the asymptotic expansion await traces.",
+          "scope": "Under the displayed scalar parametrization, strict concavity gives the consecutive gap bounds and strict increase with pair index. ",
           "terms": [
             "JacobiConcrete.HalfTurn.modulus_rates",
             "JacobiConcrete.HalfTurn.energy_strictAnti",
@@ -2541,6 +2552,24 @@
             "JacobiConcrete.HalfTurn.radius_at_one",
             "JacobiConcrete.HalfTurn.radius_bijection",
             "JacobiConcrete.HalfTurn.unique_modulus"
+          ]
+        },
+        {
+          "id": "prop:pi-times",
+          "line": 4817,
+          "scope": "Lean also proves the two-sided time-offset bounds, the strict decrease of gaps with radius, and both gap limits. The fifth-order remainder in the large-index expansion awaits a trace.",
+          "terms": [
+            "JacobiConcrete.HalfTurn.energy_at_one",
+            "JacobiConcrete.HalfTurn.energy_tangent_at_one",
+            "JacobiConcrete.HalfTurn.time_offset_bounds",
+            "JacobiConcrete.HalfTurn.modulus_spec",
+            "JacobiConcrete.HalfTurn.modulus_rate",
+            "JacobiConcrete.HalfTurn.pairTime_radial_rate",
+            "JacobiConcrete.HalfTurn.gap_strictAnti_radius",
+            "JacobiConcrete.HalfTurn.modulus_at_infinity",
+            "JacobiConcrete.HalfTurn.modulus_at_origin",
+            "JacobiConcrete.HalfTurn.gap_limit_radius",
+            "JacobiConcrete.HalfTurn.gap_limit_index"
           ]
         }
       ]
@@ -7316,6 +7345,105 @@
       "dependency": "JacobiConcrete.HalfTurn.radius_bijection",
       "path": "value/body/body/body/body/body/fn/arg/fn/fn/arg",
       "scope": "Every positive radius and positive real pair parameter determine exactly one interior modulus."
+    },
+    "JacobiConcrete.HalfTurn.energy_at_one": {
+      "module": "SE2Conjugate.HalfTurnOffset",
+      "article": "inversion_counts_se2",
+      "claim": "prop:pi-times",
+      "line": 4841,
+      "dependency": "JacobiConcrete.speed",
+      "path": "value/type/body/body/fn/arg/fn/fn",
+      "scope": "At unit modulus the complete second integral equals one."
+    },
+    "JacobiConcrete.HalfTurn.energy_tangent_at_one": {
+      "module": "SE2Conjugate.HalfTurnOffset",
+      "article": "inversion_counts_se2",
+      "claim": "prop:pi-times",
+      "line": 4843,
+      "dependency": "JacobiConcrete.HalfTurn.energy_at_one",
+      "path": "value/body/body/body/arg/body/body/arg/body/body/body/body/body/arg/body/arg/arg/fn/arg/fn/arg/arg/arg/fn/arg/arg",
+      "scope": "At k=1 the tangent line to the complete second integral at any interior modulus lies strictly above one."
+    },
+    "JacobiConcrete.HalfTurn.time_offset_bounds": {
+      "module": "SE2Conjugate.HalfTurnOffset",
+      "article": "inversion_counts_se2",
+      "claim": "prop:pi-times",
+      "line": 4820,
+      "dependency": "JacobiConcrete.HalfTurn.energy_tangent_at_one",
+      "path": "value/body/body/body/body/body/body/arg/body/fn/arg/value/fn/arg/fn/fn",
+      "scope": "The physical time in the scalar half-turn parametrization lies strictly between R+2a and R+aπ."
+    },
+    "JacobiConcrete.HalfTurn.modulus_spec": {
+      "module": "SE2Conjugate.HalfTurnOffset",
+      "article": "inversion_counts_se2",
+      "claim": "prop:pi-times",
+      "line": 4832,
+      "dependency": "JacobiConcrete.HalfTurn.radius_bijection",
+      "path": "value/body/body/fn/arg/fn/fn/arg",
+      "scope": "At every positive normalized radius the selected modulus is interior and maps back to that radius."
+    },
+    "JacobiConcrete.HalfTurn.modulus_rate": {
+      "module": "SE2Conjugate.HalfTurnOffset",
+      "article": "inversion_counts_se2",
+      "claim": "prop:pi-times",
+      "line": 4835,
+      "dependency": "JacobiConcrete.HalfTurn.slope_pos",
+      "path": "value/body/body/body/fn/arg/arg/fn/fn",
+      "scope": "The derivative of the inverse normalized radius is the reciprocal of the positive radius slope."
+    },
+    "JacobiConcrete.HalfTurn.pairTime_radial_rate": {
+      "module": "SE2Conjugate.HalfTurnOffset",
+      "article": "inversion_counts_se2",
+      "claim": "prop:pi-times",
+      "line": 4835,
+      "dependency": "JacobiConcrete.HalfTurn.modulus_rate",
+      "path": "value/body/body/body/body/body/body/body/value/arg/fn/arg/arg/fn/fn",
+      "scope": "At fixed positive pair parameter the radial derivative of travel time equals the selected modulus."
+    },
+    "JacobiConcrete.HalfTurn.gap_strictAnti_radius": {
+      "module": "SE2Conjugate.HalfTurnOffset",
+      "article": "inversion_counts_se2",
+      "claim": "prop:pi-times",
+      "line": 4824,
+      "dependency": "JacobiConcrete.HalfTurn.pairTime_radial_rate",
+      "path": "value/body/body/body/body/body/value/body/body/fn/arg/fn/fn/fn/fn",
+      "scope": "For any two ordered positive pair parameters the time gap decreases strictly with radius."
+    },
+    "JacobiConcrete.HalfTurn.modulus_at_infinity": {
+      "module": "SE2Conjugate.HalfTurnOffset",
+      "article": "inversion_counts_se2",
+      "claim": "prop:pi-times",
+      "line": 4841,
+      "dependency": "JacobiConcrete.HalfTurn.radius_strictMono",
+      "path": "value/arg/fn/arg/body/body/arg/body/body/arg/body/body/body/arg/arg/arg/arg/body/body/body/arg/fn/arg/fn/fn/fn/fn/arg",
+      "scope": "The selected modulus tends to one as its normalized radius tends to infinity."
+    },
+    "JacobiConcrete.HalfTurn.modulus_at_origin": {
+      "module": "SE2Conjugate.HalfTurnOffset",
+      "article": "inversion_counts_se2",
+      "claim": "prop:pi-times",
+      "line": 4841,
+      "dependency": "JacobiConcrete.HalfTurn.radius_strictMono",
+      "path": "value/arg/arg/body/body/arg/body/body/arg/body/body/body/body/arg/arg/arg/body/body/fn/arg/fn/arg/fn/fn/fn/fn/arg",
+      "scope": "The selected modulus tends to zero as its normalized radius approaches zero from above."
+    },
+    "JacobiConcrete.HalfTurn.gap_limit_radius": {
+      "module": "SE2Conjugate.HalfTurnOffset",
+      "article": "inversion_counts_se2",
+      "claim": "prop:pi-times",
+      "line": 4824,
+      "dependency": "JacobiConcrete.HalfTurn.modulus_at_infinity",
+      "path": "value/body/body/body/value/body/body/value/fn/arg",
+      "scope": "At fixed positive pair parameter the consecutive time gap tends to four as radius increases without bound."
+    },
+    "JacobiConcrete.HalfTurn.gap_limit_index": {
+      "module": "SE2Conjugate.HalfTurnOffset",
+      "article": "inversion_counts_se2",
+      "claim": "prop:pi-times",
+      "line": 4823,
+      "dependency": "JacobiConcrete.HalfTurn.modulus_at_origin",
+      "path": "value/body/body/body/body/value/body/body/body/body/value/arg/arg/fn/arg",
+      "scope": "At fixed positive radius the consecutive time gap tends to 2π as the real pair parameter increases without bound."
     }
   },
   "modules": {
@@ -7411,6 +7539,7 @@
     "SE2Conjugate.RotationSpatialVariation": "df65a259e6c85b0ecce689ed7bdbc2695643dc7c06e204affb25d1f4d8d91e82",
     "SE2Conjugate.RotationChartDet": "e677fdda3a5a50159afa5953477c26bce05466e481521287bf04ac3ac93c3ec9",
     "SE2Conjugate.RotationFlow": "1b35de37a1469cc004b259fb8a1f759abcb88f68dfe66e1b603713cfb243d990",
-    "SE2Conjugate.HalfTurnSpectrum": "ae78006b4b0d48168f50f5b4f1f8e96293f382e9a35bc0e7d42c3472a92d4e01"
+    "SE2Conjugate.HalfTurnSpectrum": "ae78006b4b0d48168f50f5b4f1f8e96293f382e9a35bc0e7d42c3472a92d4e01",
+    "SE2Conjugate.HalfTurnOffset": "936add7cc7e6acec20f71500c9eb205468a4a8b5b686ca024943a343aca58022"
   }
 }
