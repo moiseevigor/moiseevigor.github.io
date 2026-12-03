@@ -178,6 +178,14 @@ $$
 $$
 The first three terms count seam sources. The final term counts the two sources away from the seam in each eligible period. At $R=C_n$ the meeting phase lies on the seam and contributes nothing to the final term. The proof counts initial phases in one full period and uses positive physical time. The spatial projection forces the positive rotation sign for this ray. [Partition](/projects/proof-atlas/se2-articles/#physical_ray_partition) · [Finite period count](/projects/proof-atlas/se2-articles/#finite_maxwell_periods) · [Rotation sign](/projects/proof-atlas/se2-articles/#ray_rotation_sign) · [Full count](/projects/proof-atlas/se2-articles/#signed_ray_count).
 
+<span id="ordered-ray-thresholds"></span>Increasing the period by one raises the long-branch radius by the positive drift $L(m)$ at every fixed $m$. Its intersection with the decreasing critical-radius curve therefore moves to a smaller squared modulus. The critical radius there is larger. Thus $\mu_{n+1}<\mu_n$ and $C_{n+1}>C_n$. [Modulus ordering](/projects/proof-atlas/se2-articles/#transition_modulus_strictAnti) · [Radius ordering](/projects/proof-atlas/se2-articles/#transition_radius_strictMono).
+
+<span id="ray-center-level"></span>For $R>2s$, the same comparison counts periods directly. Set $h=2s\cos\alpha/R$, $m_c=s^2+h^2$, and $q_c=F(\arctan(s/h)\mid m_c)-E(\arctan(s/h)\mid m_c)$. Then
+$$
+M_0=\frac{R+2q_c}{L(m_c)}-1,\qquad C_n<R\quad\Longleftrightarrow\quad n<M_0 .
+$$
+Each eligible nonnegative integer contributes two sources away from the seam. Their count is $2\max(0,\lceil M_0\rceil)$. When $M_0$ is an integer, the strict inequality excludes that period. [Elliptic expression](/projects/proof-atlas/se2-articles/#ray_center_integral) · [Integer criterion](/projects/proof-atlas/se2-articles/#ray_eligible_iff_level) · [Ceiling count](/projects/proof-atlas/se2-articles/#ray_ceiling_count).
+
 ## Large distance, fixed angles
 
 The far-field theorem fixes $a_0,b_0\in(-\pi/2,\pi/2)$ with $\theta=a_0-b_0\ne0$. Put

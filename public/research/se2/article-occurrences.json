@@ -901,7 +901,11 @@
           "id": "prop:offseam",
           "kind": "proposition",
           "line": 884,
-          "statement_sha256": "4361e9f71f7486dfdf58a1b0ea256acb4f87af88d3d7ee275eb4f6f440f39628"
+          "statement_sha256": "4361e9f71f7486dfdf58a1b0ea256acb4f87af88d3d7ee275eb4f6f440f39628",
+          "coverage": "The selected level in the exact ceiling count agrees with the stated incomplete elliptic integral expression. The scalar extension, its critical points and its large-radius asymptotics are separate claims.",
+          "evidence": [
+            "JacobiConcrete.ray_center_integral"
+          ]
         },
         {
           "id": "prop:seam",
@@ -1013,7 +1017,7 @@
           "line": 1249,
           "statement_sha256": "564e050c025f11591aadaa8bfecc9b1b8505f4da7cb435353d469bbeac950e97",
           "previous_id": "source-line-1249",
-          "coverage": "The exact all-radius count holds for both rotating signs in canonical physical source coordinates. Each contributing Maxwell period gives two regular sources above threshold. The threshold is the unique long-branch scalar solution, and only finitely many periods contribute. Strict ordering between periods and the alternative ceiling formula are separate clauses.",
+          "coverage": "The exact all-radius count holds for both rotating signs in canonical physical source coordinates. Each contributing Maxwell period gives two regular sources above threshold. The threshold is the unique long-branch scalar solution, and only finitely many periods contribute. The squared transition moduli strictly decrease and their radii strictly increase. Above twice the sine of the half-heading, the nonzero-transverse fiber has cardinality twice the nonnegative ceiling of the explicit center level.",
           "evidence": [
             "JacobiData.hasDerivAt_f1_div_c",
             "JacobiPeriodic.exists_unique_f1_zero",
@@ -1053,7 +1057,11 @@
             "JacobiConcrete.off_ray_total_count",
             "JacobiConcrete.physical_ray_count",
             "JacobiConcrete.ray_rotation_sign",
-            "JacobiConcrete.signed_ray_count"
+            "JacobiConcrete.signed_ray_count",
+            "JacobiConcrete.transition_modulus_strictAnti",
+            "JacobiConcrete.transition_radius_strictMono",
+            "JacobiConcrete.ray_eligible_iff_level",
+            "JacobiConcrete.ray_ceiling_count"
           ]
         },
         {
@@ -1666,6 +1674,25 @@
             "JacobiConcrete.physical_ray_count",
             "JacobiConcrete.ray_rotation_sign",
             "JacobiConcrete.signed_ray_count"
+          ]
+        },
+        {
+          "id": "prop:offseam",
+          "line": 890,
+          "scope": "The selected level in the exact ceiling count agrees with the stated incomplete elliptic integral expression. The scalar extension, its critical points and its large-radius asymptotics are separate claims.",
+          "terms": [
+            "JacobiConcrete.ray_center_integral"
+          ]
+        },
+        {
+          "id": "thm:ray-all-radii",
+          "line": 1268,
+          "scope": "The exact all-radius count holds for both rotating signs in canonical physical source coordinates. Each contributing Maxwell period gives two regular sources above threshold. The threshold is the unique long-branch scalar solution, and only finitely many periods contribute. The squared transition moduli strictly decrease and their radii strictly increase. Above twice the sine of the half-heading, the nonzero-transverse fiber has cardinality twice the nonnegative ceiling of the explicit center level.",
+          "terms": [
+            "JacobiConcrete.transition_modulus_strictAnti",
+            "JacobiConcrete.transition_radius_strictMono",
+            "JacobiConcrete.ray_eligible_iff_level",
+            "JacobiConcrete.ray_ceiling_count"
           ]
         }
       ]
@@ -3993,6 +4020,51 @@
       "dependency": "JacobiConcrete.physical_ray_count",
       "path": "value/body/body/body/body/body/arg/arg/fn/fn/fn/fn",
       "scope": "The all-radius cardinality formula holds for the full fiber allowing both rotation signs, canonical initial phase and positive physical time."
+    },
+    "JacobiConcrete.transition_modulus_strictAnti": {
+      "module": "SE2Conjugate.MaxwellOrder",
+      "article": "inversion_counts_se2",
+      "claim": "thm:ray-all-radii",
+      "line": 1336,
+      "dependency": "JacobiConcrete.maxwell_long_equation",
+      "path": "value/body/body/body/body/body/body/body/body/body/fn/arg/fn/fn/fn",
+      "scope": "The squared transition modulus strictly decreases as the period increases, at every interior half-heading."
+    },
+    "JacobiConcrete.transition_radius_strictMono": {
+      "module": "SE2Conjugate.MaxwellOrder",
+      "article": "inversion_counts_se2",
+      "claim": "thm:ray-all-radii",
+      "line": 1268,
+      "dependency": "JacobiConcrete.transition_modulus_strictAnti",
+      "path": "value/body/body/body/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/body/body/arg/arg/arg/arg/arg/fn/arg/fn/fn/fn/fn/fn",
+      "scope": "The transition radius strictly increases with period."
+    },
+    "JacobiConcrete.ray_eligible_iff_level": {
+      "module": "SE2Conjugate.MaxwellOrder",
+      "article": "inversion_counts_se2",
+      "claim": "thm:ray-all-radii",
+      "line": 1348,
+      "dependency": "JacobiConcrete.maxwell_long_equation",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/fn/arg/body/fn/arg/body/body/body/body/fn/arg/body/body/fn/arg/body/fn/arg/fn/fn/fn",
+      "scope": "For R above twice the sine of the half-heading, period n contributes exactly when n is strictly below the selected real level."
+    },
+    "JacobiConcrete.ray_ceiling_count": {
+      "module": "SE2Conjugate.MaxwellOrder",
+      "article": "inversion_counts_se2",
+      "claim": "thm:ray-all-radii",
+      "line": 1271,
+      "dependency": "JacobiConcrete.ray_eligible_iff_level",
+      "path": "value/body/body/body/body/body/arg/value/arg/body/fn/arg/fn/fn/fn/fn/fn",
+      "scope": "The cardinality of the nonzero-transverse physical fiber is twice the nonnegative ceiling of the selected level, including integer and nonpositive levels."
+    },
+    "JacobiConcrete.ray_center_integral": {
+      "module": "SE2Conjugate.MaxwellOrder",
+      "article": "inversion_counts_se2",
+      "claim": "prop:offseam",
+      "line": 890,
+      "dependency": "JacobiConcrete.Seam.short_eq_difference",
+      "path": "value/body/body/body/body/body/body/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/fn/arg/body/fn/arg/body/fn/arg/body/fn/arg/body/fn/arg/body/body/body/body/body/value/fn/fn/fn/fn",
+      "scope": "The level used in the ceiling count has the explicit first-minus-second incomplete elliptic integral expression in the manuscript. This checks the center value formula; differential properties and asymptotics of the scalar remain separate."
     }
   },
   "modules": {
@@ -4046,6 +4118,7 @@
     "SE2Conjugate.MaxwellRay": "b6551955370144a26b6b3caefc102cc4378fab5690399968e4b7491ea22ead82",
     "SE2Conjugate.MaxwellRayCount": "f6d5976f817f45942c3fc34b7b53dc1b8404de79078fc22f71e77db6a7e27e2c",
     "SE2Conjugate.MaxwellCanonical": "499a49afbcd381e499c72cfdd3d6b07e2a58c4f56a37d31a068a8d463b95b529",
-    "SE2Conjugate.MaxwellJoin": "00b0d54bde7712a6c2e58c1ce054f49547c4940b80bfe7821dcd6ae444731d8b"
+    "SE2Conjugate.MaxwellJoin": "00b0d54bde7712a6c2e58c1ce054f49547c4940b80bfe7821dcd6ae444731d8b",
+    "SE2Conjugate.MaxwellOrder": "8df23e6d852fbe08865936c79ada7be669ab61b73d6aa4543194ee4a1eea1f13"
   }
 }
