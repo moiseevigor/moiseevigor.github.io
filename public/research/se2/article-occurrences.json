@@ -256,7 +256,7 @@
           "kind": "lemma",
           "line": 762,
           "statement_sha256": "c43f396988969ff441bd6b0194e064c942ba78d69549104016d36cb42cac8a87",
-          "coverage": "Lean verifies equality with k/k′ exactly through the critical modulus, strict increase on that subinterval, and both endpoint limits. A uniform lower bound follows from the unit-circle identity. Strict increase above the critical modulus remains to be connected to a Lean proof.",
+          "coverage": "The upper slope equals k/k′ through the critical modulus and satisfies the two endpoint limits. At the actual supercritical alpha edge, Lean proves the three normalized ratios, strict positivity of −F₋G, and strict negativity of the amplitude derivative of X. The identification of the moving upper-slope derivative with the signed factor remains open in Lean.",
           "evidence": [
             "JacobiFull.upper_slope_factor",
             "JacobiFull.upper_slope_sharp",
@@ -265,7 +265,15 @@
             "JacobiConcrete.upper_slope_subcritical",
             "JacobiConcrete.upper_slope_zero",
             "JacobiConcrete.upper_slope_lower",
-            "JacobiConcrete.upper_slope_infty"
+            "JacobiConcrete.upper_slope_infty",
+            "JacobiFull.upper_edge_constraint",
+            "SE2UpperEdge.minusF_pos",
+            "SE2UpperEdge.scalar_margin",
+            "SE2UpperEdge.G_pos",
+            "JacobiConcrete.upper_edge_sign",
+            "JacobiFull.upper_edge_ratios",
+            "JacobiConcrete.upperEdgeX_eq",
+            "JacobiConcrete.upper_edge_transverse"
           ]
         },
         {
@@ -428,7 +436,18 @@
           "id": "lem:app-bounds",
           "kind": "lemma",
           "line": 3093,
-          "statement_sha256": "10badd5fdc75e059844219f8b29945e5a12820d2bb0a57e26b9838341e429d51"
+          "statement_sha256": "10badd5fdc75e059844219f8b29945e5a12820d2bb0a57e26b9838341e429d51",
+          "coverage": "Lean proves all three appendix bounds on the concrete supercritical alpha edge, including the reflected-energy identity, the squared critical modulus bound, and the complementary drift bound.",
+          "evidence": [
+            "JacobiConcrete.paired_complete_bound",
+            "JacobiConcrete.critical_above_three_quarters",
+            "JacobiConcrete.complete_second_margin",
+            "JacobiConcrete.drift_complement_bound",
+            "JacobiFull.energy_sine_monotone",
+            "JacobiConcrete.supercritical_energy_bound",
+            "JacobiConcrete.supercritical_three_bounds",
+            "JacobiConcrete.appendix_edge_bounds"
+          ]
         },
         {
           "id": "prop:app-right",
@@ -507,6 +526,36 @@
             "JacobiConcrete.upper_slope_zero",
             "JacobiConcrete.upper_slope_lower",
             "JacobiConcrete.upper_slope_infty"
+          ]
+        },
+        {
+          "id": "lem:app-bounds",
+          "line": 3093,
+          "scope": "Lean proves all three appendix bounds on the concrete supercritical alpha edge, including the reflected-energy identity, the squared critical modulus bound, and the complementary drift bound.",
+          "terms": [
+            "JacobiConcrete.paired_complete_bound",
+            "JacobiConcrete.critical_above_three_quarters",
+            "JacobiConcrete.complete_second_margin",
+            "JacobiConcrete.drift_complement_bound",
+            "JacobiFull.energy_sine_monotone",
+            "JacobiConcrete.supercritical_energy_bound",
+            "JacobiConcrete.supercritical_three_bounds",
+            "JacobiConcrete.appendix_edge_bounds"
+          ]
+        },
+        {
+          "id": "lem:upper-slope",
+          "line": 762,
+          "scope": "The upper slope equals k/k′ through the critical modulus and satisfies the two endpoint limits. At the actual supercritical alpha edge, Lean proves the three normalized ratios, strict positivity of −F₋G, and strict negativity of the amplitude derivative of X. The identification of the moving upper-slope derivative with the signed factor remains open in Lean.",
+          "terms": [
+            "JacobiFull.upper_edge_constraint",
+            "SE2UpperEdge.minusF_pos",
+            "SE2UpperEdge.scalar_margin",
+            "SE2UpperEdge.G_pos",
+            "JacobiConcrete.upper_edge_sign",
+            "JacobiFull.upper_edge_ratios",
+            "JacobiConcrete.upperEdgeX_eq",
+            "JacobiConcrete.upper_edge_transverse"
           ]
         }
       ]
@@ -2420,6 +2469,150 @@
       "dependency": "JacobiConcrete.upper_slope_lower",
       "path": "value/body/body/fn/arg/arg/arg/arg/arg/body/body/body/fn/arg/body/body/arg/fn/fn",
       "scope": "The lower bound forces the upper slope to diverge as the modulus increases to one."
+    },
+    "JacobiConcrete.paired_complete_bound": {
+      "module": "SE2Conjugate.UpperEdgeBounds",
+      "article": "first_caustic_se2",
+      "claim": "lem:app-bounds",
+      "line": 3104,
+      "dependency": "intervalIntegral.integral_comp_sub_left",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/fn/arg/body/arg/arg/body/arg/arg/arg/arg/arg/arg/arg/fn/arg/arg/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "Reflection about the midpoint of the integration interval proves the strict complete-integral inequality √(1−k²)K<E for all admissible moduli."
+    },
+    "JacobiConcrete.critical_above_three_quarters": {
+      "module": "SE2Conjugate.UpperEdgeBounds",
+      "article": "first_caustic_se2",
+      "claim": "lem:app-bounds",
+      "line": 3098,
+      "dependency": "JacobiConcrete.paired_complete_bound",
+      "path": "value/body/body/body/value/fn/fn",
+      "scope": "Substitution of K=2E gives k₀²>3/4."
+    },
+    "JacobiConcrete.complete_second_margin": {
+      "module": "SE2Conjugate.UpperEdgeBounds",
+      "article": "first_caustic_se2",
+      "claim": "lem:app-bounds",
+      "line": 3125,
+      "dependency": "integral_sin_sq",
+      "path": "value/body/body/body/body/body/body/arg/arg/body/arg/arg/arg/arg/fn/arg/arg/arg/arg/fn/arg/arg/fn/fn",
+      "scope": "An alternative lower estimate retains the integral of (1−k²)sin²θ/2, giving E≥1+π(1−k²)/8."
+    },
+    "JacobiConcrete.drift_complement_bound": {
+      "module": "SE2Conjugate.UpperEdgeBounds",
+      "article": "first_caustic_se2",
+      "claim": "lem:app-bounds",
+      "line": 3100,
+      "dependency": "integral_sin_sq",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/arg/arg/fn/arg/arg/fn/fn",
+      "scope": "When k²>3/4 the complementary drift satisfies 2(1−k²)(K−E)<3/4."
+    },
+    "JacobiFull.energy_sine_monotone": {
+      "module": "SE2Conjugate.UpperEdgeBounds",
+      "article": "first_caustic_se2",
+      "claim": "lem:app-bounds",
+      "line": 3099,
+      "dependency": "monotone_of_deriv_nonneg",
+      "path": "value/body/body/fn/fn/fn",
+      "scope": "In scaled time, epsilon+sn is nondecreasing. Its derivative is dn(dn+cn), and dn≥|cn|."
+    },
+    "JacobiFull.upper_edge_constraint": {
+      "module": "SE2Conjugate.UpperEdgeBounds",
+      "article": "first_caustic_se2",
+      "claim": "lem:upper-slope",
+      "line": 774,
+      "dependency": "JacobiFull.X_eL",
+      "path": "value/body/body/arg/body/fn/arg/body/body/body/body/body/body/arg/arg/arg/arg/value/fn/fn",
+      "scope": "At the actual supercritical first upper edge, the zero of alpha yields q(gd−es)=d(ge+sd) with s,g,q,e positive."
+    },
+    "JacobiConcrete.supercritical_energy_bound": {
+      "module": "SE2Conjugate.UpperEdgeBounds",
+      "article": "first_caustic_se2",
+      "claim": "lem:app-bounds",
+      "line": 3099,
+      "dependency": "JacobiFull.energy_sine_monotone",
+      "path": "value/body/body/body/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/body/body/body/body/fn/arg/body/value/fn/fn/fn/fn",
+      "scope": "A direct estimate at p₁ gives epsilon(p₁)>3/2. It avoids the auxiliary amplitude threshold of the manuscript proof."
+    },
+    "SE2UpperEdge.minusF_pos": {
+      "module": "SE2Conjugate.UpperEdgeBounds",
+      "article": "first_caustic_se2",
+      "claim": "lem:upper-slope",
+      "line": 785,
+      "dependency": "sub_pos",
+      "path": "value/body/body/body/body/body/body/body/arg/body/body/value/fn/arg/fn/fn/fn/fn/fn/fn",
+      "scope": "The displayed sum defining −F₋ is strictly positive in the open unit parameter box."
+    },
+    "SE2UpperEdge.scalar_margin": {
+      "module": "SE2Conjugate.UpperEdgeBounds",
+      "article": "first_caustic_se2",
+      "claim": "lem:upper-slope",
+      "line": 798,
+      "dependency": "mul_lt_mul_of_pos_left",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/arg/body/arg/arg/fn/arg/fn/arg/arg/fn/arg/arg/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "The endpoint bounds imply the strict scalar inequality e q(e²−d²)>(1−m)d²(q+e)²."
+    },
+    "SE2UpperEdge.G_pos": {
+      "module": "SE2Conjugate.UpperEdgeBounds",
+      "article": "first_caustic_se2",
+      "claim": "lem:upper-slope",
+      "line": 792,
+      "dependency": "SE2UpperEdge.scalar_margin",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/value/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "Using the exact edge relation transfers the lower bound on the scalar expression to G>0."
+    },
+    "JacobiConcrete.supercritical_three_bounds": {
+      "module": "SE2Conjugate.UpperEdgeBounds",
+      "article": "first_caustic_se2",
+      "claim": "lem:app-bounds",
+      "line": 3096,
+      "dependency": "JacobiConcrete.supercritical_energy_bound",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/arg/fn/arg/fn/fn/fn",
+      "scope": "The critical-modulus, energy and drift bounds hold together at the constructed upper endpoint for every k>k₀."
+    },
+    "JacobiConcrete.upper_edge_sign": {
+      "module": "SE2Conjugate.UpperEdgeBounds",
+      "article": "first_caustic_se2",
+      "claim": "lem:upper-slope",
+      "line": 783,
+      "dependency": "SE2UpperEdge.G_pos",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/arg/body/body/arg/body/body/body/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/fn/arg/body/body/arg/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "Both factors of the proposed derivative sign are positive at the actual supercritical endpoint. Identifying that sign with the modulus derivative is a further obligation."
+    },
+    "JacobiFull.upper_edge_ratios": {
+      "module": "SE2Conjugate.UpperEdgeBounds",
+      "article": "first_caustic_se2",
+      "claim": "lem:upper-slope",
+      "line": 778,
+      "dependency": "JacobiFull.upper_edge_constraint",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/fn/arg/fn/fn",
+      "scope": "The three normalized ratios for f₁/q, q/e and p/e follow from the endpoint constraint and the unit-circle identity."
+    },
+    "JacobiConcrete.upperEdgeX_eq": {
+      "module": "SE2Conjugate.UpperEdgeBounds",
+      "article": "first_caustic_se2",
+      "claim": "lem:upper-slope",
+      "line": 782,
+      "dependency": "JacobiConcrete.amplitude_integral",
+      "path": "value/body/body/body/arg/arg/arg/fn/arg/arg/arg/fn/fn/fn/fn",
+      "scope": "The edge constraint in amplitude coordinates agrees with X=sn·alpha₁ in scaled time."
+    },
+    "JacobiConcrete.upper_edge_transverse": {
+      "module": "SE2Conjugate.UpperEdgeBounds",
+      "article": "first_caustic_se2",
+      "claim": "lem:upper-slope",
+      "line": 782,
+      "dependency": "JacobiData.hasDerivAt_α1_div_d",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/value/arg/fn/arg/fn/fn/fn",
+      "scope": "The amplitude derivative of the constraint is −sn·epsilon·f₁/dn² and strictly negative on its supercritical zero."
+    },
+    "JacobiConcrete.appendix_edge_bounds": {
+      "module": "SE2Conjugate.UpperEdgeBounds",
+      "article": "first_caustic_se2",
+      "claim": "lem:app-bounds",
+      "line": 3095,
+      "dependency": "JacobiCore.Addition.epsilon_neg",
+      "path": "value/body/body/body/body/body/body/body/body/arg/body/body/arg/body/body/body/body/body/body/body/fn/arg/body/body/value/arg/fn/arg/arg/arg/fn/arg/arg/fn/fn",
+      "scope": "Reflection identifies the manuscript’s energy 2E−epsilon(2K−p₁) with epsilon(p₁); all three appendix inequalities hold in its stated variables."
     }
   },
   "modules": {
@@ -2444,6 +2637,7 @@
     "SE2Conjugate.OpenCell": "c93d99f5a50736c9ab4dc9b185f1183189e2cbb30663fedeb87075482df861fa",
     "SE2Conjugate.RightBracket": "e2a54bda145c53260c29cd3d780b5326c6bb06199b8a4f3171aa977edc31985b",
     "SE2Conjugate.TangencyCount": "dda4fd761f1466366733fe78eb0864b543674a805cbd233b136c2fcc188ed54a",
-    "SE2Conjugate.CausticSlope": "0f9843460ac1b500ceb3cf75f1504afdea717ba25dd2f66eba7cb9ccd64aef07"
+    "SE2Conjugate.CausticSlope": "0f9843460ac1b500ceb3cf75f1504afdea717ba25dd2f66eba7cb9ccd64aef07",
+    "SE2Conjugate.UpperEdgeBounds": "a27da1c2c56611235f3493c230d3db664b1fef50a3e819ec63aacecd7d246c93"
   }
 }

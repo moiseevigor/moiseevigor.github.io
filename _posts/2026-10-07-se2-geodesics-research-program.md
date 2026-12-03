@@ -143,6 +143,8 @@ Two further proofs connect the first-time and first-caustic articles. [Each inte
 
 In the first-caustic article, the slope increases strictly between the two seams at fixed modulus. A unit-vector estimate at the upper seam puts its slope between $k/(\sqrt2\,k^{\prime})$ and $k/k^{\prime}$, yielding both endpoint limits. [Read the proof and its remaining modulus-monotonicity condition](/articles/se2-conjugate-locus/#slope-between-seams).
 
+The three supercritical endpoint bounds in the first-caustic appendix now have Lean proofs. The energy estimate follows from monotonicity of epsilon plus the Jacobi sine and a single inequality at the endpoint. [Read the shorter proof and the remaining derivative step](/articles/se2-conjugate-locus/#supercritical-energy).
+
 </div>
 
 {% include se2-figure.html mode="ray" kicker="A count with explicit thresholds" title="How the rotating fiber grows along a ray" caption="The ray is q(R) = (R(sin α, −cos α), 2α), with α = 0.35. The diagram evaluates the manuscript's threshold formula using tabulated numerical thresholds. It shows values away from equality cases; purple guides identify Sₙ. The formula in Article C states the exact threshold values." %}
