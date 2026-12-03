@@ -283,7 +283,16 @@
           "id": "thm:fold-identity",
           "kind": "theorem",
           "line": 378,
-          "statement_sha256": "f4efa4188d706c49f61831f3b845fbd18652f545aa65820fb184375e8d7d3ed5"
+          "statement_sha256": "f4efa4188d706c49f61831f3b845fbd18652f545aa65820fb184375e8d7d3ed5",
+          "coverage": "Lean verifies the phase derivatives of the reduced Jacobian and physical endpoint heading, the two endpoint gamma identities, and the denominator identity on the zero sheet. The reduction of the full kernel derivative to the fold polynomial Q still uses external symbolic algebra.",
+          "evidence": [
+            "JacobiCore.FoldMidpoint.phase_J2",
+            "JacobiCore.FoldMidpoint.sheet_delta",
+            "JacobiCore.FoldMidpoint.gamma_increment",
+            "JacobiCore.FoldMidpoint.gamma_initial",
+            "JacobiCore.FoldMidpoint.midpoint_heading_rate",
+            "JacobiCore.FoldMidpoint.physical_heading_phase"
+          ]
         },
         {
           "id": "thm:fold",
@@ -950,6 +959,19 @@
             "JacobiConcrete.Umbilic.physicalU_stationary",
             "JacobiConcrete.Umbilic.physicalU_hessian_frame",
             "JacobiConcrete.Umbilic.straightened_singular_quadratics"
+          ]
+        },
+        {
+          "id": "thm:fold-identity",
+          "line": 401,
+          "scope": "Lean verifies the phase derivatives of the reduced Jacobian and physical endpoint heading, the two endpoint gamma identities, and the denominator identity on the zero sheet. The reduction of the full kernel derivative to the fold polynomial Q still uses external symbolic algebra.",
+          "terms": [
+            "JacobiCore.FoldMidpoint.phase_J2",
+            "JacobiCore.FoldMidpoint.sheet_delta",
+            "JacobiCore.FoldMidpoint.gamma_increment",
+            "JacobiCore.FoldMidpoint.gamma_initial",
+            "JacobiCore.FoldMidpoint.midpoint_heading_rate",
+            "JacobiCore.FoldMidpoint.physical_heading_phase"
           ]
         }
       ]
@@ -5847,6 +5869,60 @@
       "dependency": "SE2Inverse.TargetFamily.signed_positive_slope_count",
       "path": "value/body/body/body/body/fn/arg/fn/fn/fn/fn",
       "scope": "A common natural number bounds the cardinality of the actual signed positive-period source fiber over every target in the compact family."
+    },
+    "JacobiCore.FoldMidpoint.phase_J2": {
+      "module": "SE2Conjugate.FoldMidpoint",
+      "article": "first_caustic_se2",
+      "claim": "thm:fold-identity",
+      "line": 401,
+      "dependency": "JacobiCore.hs",
+      "path": "value/body/body/body/fn/arg/fn/arg/arg/fn/arg/fn/fn",
+      "scope": "At fixed half-time and modulus the derivative of the actual reduced Jacobian in midpoint phase is twice S C D times the coefficient difference."
+    },
+    "JacobiCore.FoldMidpoint.sheet_delta": {
+      "module": "SE2Conjugate.FoldMidpoint",
+      "article": "first_caustic_se2",
+      "claim": "thm:fold-identity",
+      "line": 430,
+      "dependency": "JacobiCore.sd",
+      "path": "value/body/body/body/body/fn/arg/body/arg/fn/arg/arg/arg/fn/fn",
+      "scope": "On the reduced-Jacobian zero sheet the addition denominator times alpha minus beta equals alpha minus dn squared times beta, without dividing by the coefficient difference."
+    },
+    "JacobiCore.FoldMidpoint.gamma_increment": {
+      "module": "SE2Conjugate.FoldMidpoint",
+      "article": "first_caustic_se2",
+      "claim": "thm:fold-identity",
+      "line": 419,
+      "dependency": "JacobiCore.Addition.epsilon_midpoint",
+      "path": "value/body/body/body/arg/fn/arg/arg/body/arg/arg/arg/arg/arg/arg/fn/fn/fn",
+      "scope": "The difference of the two endpoint gamma values equals twice the half-time gamma minus the explicit addition correction."
+    },
+    "JacobiCore.FoldMidpoint.gamma_initial": {
+      "module": "SE2Conjugate.FoldMidpoint",
+      "article": "first_caustic_se2",
+      "claim": "thm:fold-identity",
+      "line": 420,
+      "dependency": "JacobiCore.Addition.epsilon_addition",
+      "path": "value/body/body/body/arg/value/fn/fn/fn",
+      "scope": "The initial gamma is expressed using midpoint and half-time gamma and the three Jacobi sines."
+    },
+    "JacobiCore.FoldMidpoint.midpoint_heading_rate": {
+      "module": "SE2Conjugate.FoldMidpoint",
+      "article": "first_caustic_se2",
+      "claim": "thm:fold-identity",
+      "line": 417,
+      "dependency": "JacobiCore.Addition.addition",
+      "path": "value/body/body/body/body/arg/arg/arg/fn/arg/arg/arg/arg/arg/fn/fn/fn",
+      "scope": "The phase derivative of the difference of the two endpoint rotation angles has the signed addition quotient in the midpoint coordinates."
+    },
+    "JacobiCore.FoldMidpoint.physical_heading_phase": {
+      "module": "SE2Conjugate.FoldMidpoint",
+      "article": "first_caustic_se2",
+      "claim": "thm:fold-identity",
+      "line": 414,
+      "dependency": "JacobiCore.FoldMidpoint.midpoint_heading_rate",
+      "path": "value/body/body/body/body/value/fn/arg/fn/fn/fn",
+      "scope": "The signed midpoint quotient gives the initial-phase derivative of the physical endpoint heading at fixed flight time and modulus."
     }
   },
   "modules": {
@@ -5919,6 +5995,7 @@
     "SE2Conjugate.AmplitudeResidual": "e26edda33a5d60569a78e688309b4a1bd14e11a61fcf3308e648be188212db9f",
     "SE2Conjugate.CompactTargetFamily": "378bd5f9d46e9a0b8c6ce663fdf69cb5607440fe8912a8c8d951c01df6a8518c",
     "SE2Conjugate.AnalyticElliptic": "bf92418ec25d0ac0ac49c147703faecfa68dc586c0a7f1f8b4c518a2de117a70",
-    "SE2Conjugate.PhysicalMultiplicity": "5bdcc0ee7c658b518e4ad3ee83a72cc65f5de87507d02ab4e347d032342a9c55"
+    "SE2Conjugate.PhysicalMultiplicity": "5bdcc0ee7c658b518e4ad3ee83a72cc65f5de87507d02ab4e347d032342a9c55",
+    "SE2Conjugate.FoldMidpoint": "2a0beb730c8e4920d7d9a1cb5616728723fcc397e55bbc958072a71107f0f7a6"
   }
 }
