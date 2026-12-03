@@ -1038,7 +1038,7 @@
           "kind": "proposition",
           "line": 516,
           "statement_sha256": "10fc200b165b4cce0041906566f85fcf6f4b2e694172c13c548527c9ec0e5991",
-          "coverage": "Lean proves the physical period cutoff and modulus and displacement bounds. The physical level is continuous along every continuous admissible family, including at the amplitude cuts. Each positive superlevel at a fixed strict off-seam target is compact, globally and on each admissible component. Every such component contains slopes below every positive threshold. Componentwise real analyticity suffices for finite level sets and still needs verification for the physical function. The uniform counting argument also needs joint compactness and local derivative bounds.",
+          "coverage": "Lean proves the physical period cutoff and modulus and displacement bounds, continuity across the phase cuts, and componentwise compactness at each strict off-seam target. Over any compact family, the positive-integer root graph is jointly compact in angle, target, period and sign. Only finitely many labels occur. Product neighborhoods satisfying the Rolle derivative conditions suffice for a uniform bound per cell and, after finite summation, for all positive indices. Verifying the local derivative conditions and physical real analyticity remains open.",
           "evidence": [
             "JacobiConcrete.half_heading_modulus",
             "JacobiConcrete.actual_period_strict",
@@ -1066,7 +1066,21 @@
             "SE2Inverse.Trial.slopeDomain_open",
             "SE2Inverse.Trial.physical_component_compact",
             "SE2Inverse.Trial.component_not_constant_positive",
-            "SE2Inverse.Trial.finite_component_of_analytic"
+            "SE2Inverse.Trial.finite_component_of_analytic",
+            "SE2Inverse.TargetFamily.half_mem",
+            "SE2Inverse.TargetFamily.level_eq",
+            "SE2Inverse.TargetFamily.continuous_level",
+            "SE2Inverse.TargetFamily.compact_enclosure",
+            "SE2Inverse.TargetFamily.compact_superlevel",
+            "SE2Inverse.TargetFamily.compact_roots",
+            "SE2Inverse.TargetFamily.uniform_physical_bounds",
+            "SE2Inverse.TargetFamily.finite_period_labels",
+            "SE2Inverse.TargetFamily.uniform_roots_of_local_bounds",
+            "SE2Inverse.TargetFamily.uniform_cell_bound_of_rolle",
+            "SE2Inverse.TargetFamily.uniform_total_from_cells",
+            "SE2Inverse.TargetFamily.root_iff_source",
+            "SE2Inverse.TargetFamily.signed_total_from_cells",
+            "SE2Inverse.TargetFamily.signed_angle_roots_compact"
           ]
         },
         {
@@ -2064,6 +2078,27 @@
             "SE2Inverse.Trial.physical_component_compact",
             "SE2Inverse.Trial.component_not_constant_positive",
             "SE2Inverse.Trial.finite_component_of_analytic"
+          ]
+        },
+        {
+          "id": "prop:positive-finite",
+          "line": 604,
+          "scope": "Lean proves the physical period cutoff and modulus and displacement bounds, continuity across the phase cuts, and componentwise compactness at each strict off-seam target. Over any compact family, the positive-integer root graph is jointly compact in angle, target, period and sign. Only finitely many labels occur. Product neighborhoods satisfying the Rolle derivative conditions suffice for a uniform bound per cell and, after finite summation, for all positive indices. Verifying the local derivative conditions and physical real analyticity remains open.",
+          "terms": [
+            "SE2Inverse.TargetFamily.half_mem",
+            "SE2Inverse.TargetFamily.level_eq",
+            "SE2Inverse.TargetFamily.continuous_level",
+            "SE2Inverse.TargetFamily.compact_enclosure",
+            "SE2Inverse.TargetFamily.compact_superlevel",
+            "SE2Inverse.TargetFamily.compact_roots",
+            "SE2Inverse.TargetFamily.uniform_physical_bounds",
+            "SE2Inverse.TargetFamily.finite_period_labels",
+            "SE2Inverse.TargetFamily.uniform_roots_of_local_bounds",
+            "SE2Inverse.TargetFamily.uniform_cell_bound_of_rolle",
+            "SE2Inverse.TargetFamily.uniform_total_from_cells",
+            "SE2Inverse.TargetFamily.root_iff_source",
+            "SE2Inverse.TargetFamily.signed_total_from_cells",
+            "SE2Inverse.TargetFamily.signed_angle_roots_compact"
           ]
         }
       ]
@@ -5426,6 +5461,132 @@
       "dependency": "JacobiConcrete.finite_analytic_level",
       "path": "value/body/body/body/body/body/body/body/body/body/fn/fn/fn/fn/fn/fn/fn",
       "scope": "Real analyticity on the component suffices for finiteness of each positive physical level set. Compactness and the other isolation hypotheses have been discharged."
+    },
+    "SE2Inverse.TargetFamily.half_mem": {
+      "module": "SE2Conjugate.CompactTargetFamily",
+      "article": "inversion_counts_se2",
+      "claim": "prop:positive-finite",
+      "line": 596,
+      "dependency": "Real.sin_two_mul",
+      "path": "value/body/body/body/body/arg/body/body/body/body/fn/arg/fn/arg/arg/body/arg/arg/fn/arg/arg/arg/fn",
+      "scope": "Every strict nonzero heading in the target family has nonzero sine and absolute half-heading sine strictly between zero and one."
+    },
+    "SE2Inverse.TargetFamily.level_eq": {
+      "module": "SE2Conjugate.CompactTargetFamily",
+      "article": "inversion_counts_se2",
+      "claim": "prop:positive-finite",
+      "line": 597,
+      "dependency": "dif_pos",
+      "path": "value/body/body/body/body/body/arg/fn/fn/fn/fn/fn/fn",
+      "scope": "On admissible trial slopes the family level agrees with the canonical physical level."
+    },
+    "SE2Inverse.TargetFamily.continuous_level": {
+      "module": "SE2Conjugate.CompactTargetFamily",
+      "article": "inversion_counts_se2",
+      "claim": "prop:positive-finite",
+      "line": 602,
+      "dependency": "SE2Inverse.Trial.continuous_physical_family",
+      "path": "value/body/body/body/arg/body/value/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "The level is jointly continuous on admissible slope and target pairs for any continuous target parametrization."
+    },
+    "SE2Inverse.TargetFamily.compact_enclosure": {
+      "module": "SE2Conjugate.CompactTargetFamily",
+      "article": "inversion_counts_se2",
+      "claim": "prop:positive-finite",
+      "line": 602,
+      "dependency": "IsCompact.of_isClosed_subset",
+      "path": "value/body/body/body/body/body/body/body/body/body/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "The jointly closed slope inequalities with a continuous target-dependent displacement floor and common modulus cap give a compact enclosure over a compact parameter space."
+    },
+    "SE2Inverse.TargetFamily.compact_superlevel": {
+      "module": "SE2Conjugate.CompactTargetFamily",
+      "article": "inversion_counts_se2",
+      "claim": "prop:positive-finite",
+      "line": 603,
+      "dependency": "SE2Inverse.Trial.physical_modulus_cap",
+      "path": "value/body/body/body/body/body/body/body/body/arg/body/body/fn/arg/fn/fn/fn",
+      "scope": "Every positive superlevel of the physical function is jointly compact over a compact family of strict off-seam targets."
+    },
+    "SE2Inverse.TargetFamily.compact_roots": {
+      "module": "SE2Conjugate.CompactTargetFamily",
+      "article": "inversion_counts_se2",
+      "claim": "prop:positive-finite",
+      "line": 603,
+      "dependency": "SE2Inverse.TargetFamily.compact_superlevel",
+      "path": "value/body/body/body/body/body/value/fn/fn/fn/fn/fn/fn",
+      "scope": "The positive-integer intersection graph is compact with the slope, target and discrete period label retained."
+    },
+    "SE2Inverse.TargetFamily.uniform_physical_bounds": {
+      "module": "SE2Conjugate.CompactTargetFamily",
+      "article": "inversion_counts_se2",
+      "claim": "prop:positive-finite",
+      "line": 600,
+      "dependency": "SE2Inverse.Trial.physical_displacement_floor",
+      "path": "value/body/body/body/body/body/body/body/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/body/body/body/body/body/arg/body/body/arg/body/body/arg/arg/arg/arg/arg/body/arg/body/body/arg/body/body/body/arg/body/body/body/body/body/body/body/body/value/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "The extremal radius and minimum absolute half-heading sine yield the strict index cutoff, common positive displacement floor, squared-modulus lower bound and common cap below one."
+    },
+    "SE2Inverse.TargetFamily.finite_period_labels": {
+      "module": "SE2Conjugate.CompactTargetFamily",
+      "article": "inversion_counts_se2",
+      "claim": "prop:positive-finite",
+      "line": 599,
+      "dependency": "SE2Inverse.TargetFamily.compact_roots",
+      "path": "value/body/body/body/body/arg/fn/arg/fn/fn/fn/fn",
+      "scope": "Only finitely many distinct positive period labels occur anywhere over the compact family."
+    },
+    "SE2Inverse.TargetFamily.uniform_roots_of_local_bounds": {
+      "module": "SE2Conjugate.CompactTargetFamily",
+      "article": "inversion_counts_se2",
+      "claim": "prop:positive-finite",
+      "line": 609,
+      "dependency": "JacobiConcrete.uniform_fiber_of_local_bounds",
+      "path": "value/body/body/body/body/body/fn/fn/fn/fn/fn",
+      "scope": "Uniform finite counts of slopes follow from local cardinality bounds on the projected physical root set."
+    },
+    "SE2Inverse.TargetFamily.uniform_cell_bound_of_rolle": {
+      "module": "SE2Conjugate.CompactTargetFamily",
+      "article": "inversion_counts_se2",
+      "claim": "prop:positive-finite",
+      "line": 608,
+      "dependency": "JacobiConcrete.rolle_root_bound",
+      "path": "value/body/body/body/body/body/body/body/body/body/value/body/arg/body/body/arg/body/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/arg/arg/arg/body/arg/body/body/fn/arg/body/arg/body/body/fn/fn/fn/fn/fn/fn/arg/body/body/body/body/arg/body/body/arg/fn/fn/fn/fn/fn/fn",
+      "scope": "If each marked root has a product neighborhood and a derivative order satisfying the Rolle hypotheses, one finite bound works for every target and period."
+    },
+    "SE2Inverse.TargetFamily.uniform_total_from_cells": {
+      "module": "SE2Conjugate.CompactTargetFamily",
+      "article": "inversion_counts_se2",
+      "claim": "prop:positive-finite",
+      "line": 609,
+      "dependency": "SE2Inverse.TargetFamily.finite_period_labels",
+      "path": "value/body/body/body/body/body/body/value/arg/fn/fn/fn/fn",
+      "scope": "Summing a common per-cell slope bound over the finite set of attained labels gives a uniform total bound for the parametrized family."
+    },
+    "SE2Inverse.TargetFamily.root_iff_source": {
+      "module": "SE2Conjugate.CompactTargetFamily",
+      "article": "inversion_counts_se2",
+      "claim": "prop:positive-finite",
+      "line": 588,
+      "dependency": "SE2Inverse.Trial.intersection_iff_unique",
+      "path": "value/body/body/body/body/arg/body/fn/fn/fn/fn",
+      "scope": "At each marked slope a positive integer root is equivalent to exactly one canonical source at the target, with the specified actual period index."
+    },
+    "SE2Inverse.TargetFamily.signed_total_from_cells": {
+      "module": "SE2Conjugate.CompactTargetFamily",
+      "article": "inversion_counts_se2",
+      "claim": "prop:positive-finite",
+      "line": 609,
+      "dependency": "SE2Inverse.TargetFamily.uniform_total_from_cells",
+      "path": "value/body/body/body/body/body/body/fn/arg/fn/fn/fn/fn/fn/fn",
+      "scope": "A uniform cell bound gives a uniform total count across both signs and all positive periods, retaining both sign tags even for equal numerical slopes."
+    },
+    "SE2Inverse.TargetFamily.signed_angle_roots_compact": {
+      "module": "SE2Conjugate.CompactTargetFamily",
+      "article": "inversion_counts_se2",
+      "claim": "prop:positive-finite",
+      "line": 604,
+      "dependency": "SE2Inverse.TargetFamily.compact_roots",
+      "path": "value/body/body/body/body/fn/arg/fn/fn/fn/fn",
+      "scope": "The positive-integer graph in angle coordinates is compact with both rotation signs, the target parameter and the actual cell label retained."
     }
   },
   "modules": {
@@ -5495,6 +5656,7 @@
     "SE2Conjugate.AffineSlopeCuts": "d886da2ff6c8e84e33f8d3192488ccc36da64632670acb4b68818e006024b8b9",
     "SE2Conjugate.CompactSlope": "43769dd2e360c020670db8067b85936f999776a1b80ea8ab477e9a1a27887a54",
     "SE2Conjugate.PhysicalLevel": "4330cea9997f29bfd07de30e348335dd3d957ff91150cadd31a8ac3062889096",
-    "SE2Conjugate.AmplitudeResidual": "e26edda33a5d60569a78e688309b4a1bd14e11a61fcf3308e648be188212db9f"
+    "SE2Conjugate.AmplitudeResidual": "e26edda33a5d60569a78e688309b4a1bd14e11a61fcf3308e648be188212db9f",
+    "SE2Conjugate.CompactTargetFamily": "378bd5f9d46e9a0b8c6ce663fdf69cb5607440fe8912a8c8d951c01df6a8518c"
   }
 }
