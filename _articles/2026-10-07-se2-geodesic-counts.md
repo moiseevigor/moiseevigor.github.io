@@ -367,13 +367,13 @@ The constants depend on the fixed angles. The onset radius is not given effectiv
 
 For all fixed spatial directions at strict heading, the zero-winding fiber has three eventual regimes, depending on the direction: growth proportional to $R$, growth proportional to $R/\log R$, or a single source. These statements have explicit sign and boundary conditions in the manuscript. They should not be compressed into “the number grows linearly in every direction.”
 
-<span id="ray-profile"></span>**A quadratic for the limiting roots.** Write $u=\sin^2 a_0$, $v=\sin^2 b_0$, $d=\lvert v-u\rvert$ and $m_*=\max(u,v)$. On a generic ray $d>0$. At a nonzero transverse coordinate $B$, the limiting modulus has the exact deficit
+<span id="ray-profile"></span>**A quadratic for the limiting roots.** Write $u=\sin^2 a_0$, $v=\sin^2 b_0$, $d=\lvert v-u\rvert$ and $m_{\ast}=\max(u,v)$. On a generic ray $d>0$. At a nonzero transverse coordinate $B$, the limiting modulus has the exact deficit
 
 $$
-m_0(B)-m_* = \frac{(B^2-d)^2}{4B^2}.
+m_0(B)-m_{\ast} = \frac{(B^2-d)^2}{4B^2}.
 $$
 
-Thus the reciprocal-drift profile reaches its maximum at exactly two points, $B=\pm\sqrt d$. At either point the modulus has second derivative $2$, and the profile has curvature $-2L^{\prime}(m_*)/L(m_*)^2$. The full level equation has a short algebraic solution. At excess $e=m_0(B)-m_*\ge0$, the possible absolute coordinates are $\sqrt{d+e}-\sqrt e$ and $\sqrt{d+e}+\sqrt e$. They coincide at $e=0$. For $0<e<1-m_*$ the two radii yield four distinct signed coordinates in the limiting domain.
+Thus the reciprocal-drift profile reaches its maximum at exactly two points, $B=\pm\sqrt d$. At either point the modulus has second derivative $2$, and the profile has curvature $-2L^{\prime}(m_{\ast})/L(m_{\ast})^2$. The full level equation has a short algebraic solution. At excess $e=m_0(B)-m_{\ast}\ge0$, the possible absolute coordinates are $\sqrt{d+e}-\sqrt e$ and $\sqrt{d+e}+\sqrt e$. They coincide at $e=0$. For $0<e<1-m_{\ast}$ the two radii yield four distinct signed coordinates in the limiting domain.
 
 At finite radius the signed boundary equation retains the cosine signs at both endpoints. Its four solutions eventually delimit two nonempty open intervals, one on either side of zero. For the actual normalized level, the forward residual satisfies $0<Q_0<L(m_R)$. This gives the uniform error estimate
 
