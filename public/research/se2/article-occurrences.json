@@ -1527,7 +1527,12 @@
           "id": "lem:image-convexity",
           "kind": "lemma",
           "line": 2254,
-          "statement_sha256": "0433644fccb34de9fc3d0ad680d7b02918ceee0239f91e095f17730a1637a823"
+          "statement_sha256": "0433644fccb34de9fc3d0ad680d7b02918ceee0239f91e095f17730a1637a823",
+          "coverage": "Lean verifies strict positivity of the hyperbolic deficit by repeated differentiation, and the negative sign of the interior radial bracket. The full strict convexity statement, the behavior at zero, the minimum of the slope and its analytic dependence are further claims.",
+          "evidence": [
+            "SE2Inverse.Separatrix.hyperbolic_deficit_pos",
+            "SE2Inverse.Separatrix.radial_bracket_neg"
+          ]
         },
         {
           "id": "prop:radial-existence",
@@ -2264,6 +2269,15 @@
             "SE2Inverse.TargetFamily.physical_source_hits",
             "SE2Inverse.TargetFamily.signed_source_injection",
             "SE2Inverse.TargetFamily.uniform_positive_sources"
+          ]
+        },
+        {
+          "id": "lem:image-convexity",
+          "line": 2281,
+          "scope": "Lean verifies strict positivity of the hyperbolic deficit by repeated differentiation, and the negative sign of the interior radial bracket. The full strict convexity statement, the behavior at zero, the minimum of the slope and its analytic dependence are further claims.",
+          "terms": [
+            "SE2Inverse.Separatrix.hyperbolic_deficit_pos",
+            "SE2Inverse.Separatrix.radial_bracket_neg"
           ]
         }
       ]
@@ -6292,6 +6306,24 @@
       "dependency": "SE2Fold.Scalar.scaled_products",
       "path": "value/body/body/body/body/body/body/body/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
       "scope": "After substituting the five explicit rates, the two scaled coefficient expressions are polynomials in the half-time data. This is a scalar statement."
+    },
+    "SE2Inverse.Separatrix.hyperbolic_deficit_pos": {
+      "module": "SE2Conjugate.SeparatrixCurvature",
+      "article": "inversion_counts_se2",
+      "claim": "lem:image-convexity",
+      "line": 2285,
+      "dependency": "Real.hasDerivAt_cosh",
+      "path": "value/body/body/value/body/body/fn/fn/fn/arg/body/fn/arg/fn/arg/arg/fn",
+      "scope": "For x positive the hyperbolic deficit is positive. Three differentiations and strict increase from zero replace the Taylor series."
+    },
+    "SE2Inverse.Separatrix.radial_bracket_neg": {
+      "module": "SE2Conjugate.SeparatrixCurvature",
+      "article": "inversion_counts_se2",
+      "claim": "lem:image-convexity",
+      "line": 2281,
+      "dependency": "SE2Inverse.Separatrix.hyperbolic_deficit_pos",
+      "path": "value/body/body/body/value/fn/fn",
+      "scope": "The hyperbolic expression for H′−2H coth P is strictly negative for every P positive."
     }
   },
   "modules": {
@@ -6371,6 +6403,7 @@
     "SE2Conjugate.FoldPencil": "65b393178bd76697427854249182052faddcd41872edc591aa33d7a8f185f331",
     "SE2Conjugate.FoldRateAlgebra": "b1d3d19130ef2c622acc8c89785ad606f9c0ef7abe8e75e0028e3847a5e7db2b",
     "SE2Conjugate.FoldRateReduction": "b5ed618fc8d85e25d28f139cad8af153f7b1c8741a2859143ca71a220cd29ff0",
-    "SE2Conjugate.FoldScaleData": "c37afb704b54c527310213651b76c82ee718c3a2f5ce264f25dbd3a231eac7e4"
+    "SE2Conjugate.FoldScaleData": "c37afb704b54c527310213651b76c82ee718c3a2f5ce264f25dbd3a231eac7e4",
+    "SE2Conjugate.SeparatrixCurvature": "f7d456720056b69f99a58aae15fb73c82cf9c1c5f27f7717bbe8c183d728a160"
   }
 }

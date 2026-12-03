@@ -31,6 +31,28 @@ For a strict heading $0<\lvert\theta\rvert<\pi$, distinguish the finite **rotati
 
 These distinctions are part of the theorem statements. A browser drawing of nine rotating sources cannot establish that a target has only nine normal geodesics of every stratum and travel time.
 
+<span id="separatrix-curvature-sign"></span>**A shorter proof of the curvature sign.** In the fixed-heading convexity lemma, the sign of the second derivative of the radial coordinate uses the inequality
+
+$$
+G(x)=x\cosh x+2x-3\sinh x>0\qquad(x>0).
+$$
+
+It follows from three differentiations. The function and its first two derivatives vanish at zero, and
+
+$$
+G'(x)=x\sinh x-2\cosh x+2,\qquad
+G''(x)=x\cosh x-\sinh x,\qquad
+G^{(3)}(x)=x\sinh x>0.
+$$
+
+Applying strict increase from zero successively gives positivity of $G''$, $G'$ and $G$. Set $x=2P$ and $H=P\coth P-1$. The double-angle formulas give
+
+$$
+\sinh^2 P\,(H'-2H\coth P)=-\tfrac12G(2P)<0.
+$$
+
+This proves the interior bracket sign used in the curvature calculation. The treatment of the origin and the assertions about the minimum slope are separate parts of the manuscript lemma. [Hyperbolic inequality](/projects/proof-atlas/se2-articles/#hyperbolic_deficit_pos) · [Radial bracket sign](/projects/proof-atlas/se2-articles/#radial_bracket_neg).
+
 ## A three-variable inverse becomes a scalar equation
 
 Fix $X=(x,y)\ne0$ and a strict heading. For spatial sign $\varepsilon=1$, let $z=\tan a$ and put
