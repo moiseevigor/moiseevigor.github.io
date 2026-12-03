@@ -1480,7 +1480,7 @@
           "kind": "lemma",
           "line": 715,
           "statement_sha256": "8737e1c3af95371700e1faba0a5b0afe7ca617ed0facb0a03da609f3fcd81f98",
-          "coverage": "For the generic forward chart Lean derives the four signed endpoints and their eventual order, and proves that the scalar domain consists of exactly two nonempty open intervals. The limiting squared modulus satisfies a quadratic in the squared transverse coordinate. Its two minimizers give the two reciprocal-drift maxima and their curvature. The actual normalized levels converge uniformly in value on compact subsets of the regular limiting domain. Uniform convergence of the first and second derivatives remains open in this bridge.",
+          "coverage": "Lean verifies the two signed intervals, the four endpoint formulas, the limiting profile and its two nondegenerate maxima. A smooth extension in reciprocal radius proves uniform convergence in value and in each fixed order of transverse derivative on compact regular interior sets. This includes the stated C2 convergence.",
           "evidence": [
             "SE2Inverse.RayProfile.ray_level_quadratic",
             "SE2Inverse.RayProfile.ray_square_deficit",
@@ -1506,20 +1506,46 @@
             "SE2Inverse.RayProfile.ray_residual_error",
             "SE2Inverse.RayProfile.ray_normalized_limit",
             "SE2Inverse.RayProfile.ray_compact_profile",
-            "SE2Inverse.RayProfile.ray_peak_pair"
+            "SE2Inverse.RayProfile.ray_peak_pair",
+            "SE2Inverse.RayProfile.longitudinal_difference",
+            "SE2Inverse.RayProfile.bounded_coordinates",
+            "SE2Inverse.RayProfile.bounded_modulus",
+            "SE2Inverse.RayProfile.bounded_admissible",
+            "SE2Inverse.RayProfile.ray_extension_smooth",
+            "SE2Inverse.RayProfile.bounded_unit_increment",
+            "SE2Inverse.RayProfile.ray_extension_zero",
+            "SE2Inverse.RayProfile.ray_extension_slice",
+            "SE2Inverse.RayProfile.ray_jet_continuous",
+            "SE2Inverse.RayProfile.ray_derivative_limit",
+            "SE2Inverse.RayProfile.ray_compact_derivatives"
           ]
         },
         {
           "id": "lem:tails",
           "kind": "lemma",
           "line": 786,
-          "statement_sha256": "dfa75213ae76b090e684ed9055b9a3da6dea6ce5523f6a9d4bdca879c36034f8"
+          "statement_sha256": "dfa75213ae76b090e684ed9055b9a3da6dea6ce5523f6a9d4bdca879c36034f8",
+          "coverage": "Lean constructs fixed-width neighborhoods of all four moving endpoints with uniform sine and modulus separation and a uniform lower bound on the absolute modulus derivative. A direct integral bound gives 0 < L/L_m <= pi sqrt(1-m), hence a zero one-sided limit. The quotient rule proves the claimed sign conditional on the numerator comparison. The physical signed short-integral representation, its uniform numerator estimates and the endpoint-level limits remain open in this bridge.",
+          "evidence": [
+            "SE2Inverse.RayProfile.ray_drift_ratio_bound",
+            "SE2Inverse.RayProfile.ray_drift_ratio_limit",
+            "SE2Inverse.RayProfile.ray_tail_slope",
+            "SE2Inverse.RayProfile.ray_tail_neighborhood",
+            "SE2Inverse.RayProfile.ray_four_tail_neighborhoods"
+          ]
         },
         {
           "id": "thm:generic",
           "kind": "theorem",
           "line": 811,
-          "statement_sha256": "1b2199fa0dfe1d120f6e37b02a7f9dcc285c25ca766d21cc58510363f883b717"
+          "statement_sha256": "1b2199fa0dfe1d120f6e37b02a7f9dcc285c25ca766d21cc58510363f883b717",
+          "coverage": "The actual normalized levels have exactly one nondegenerate stationary peak in a fixed neighborhood of each limiting maximum for all sufficiently large radii. The unnormalized height of each branch differs from R times the limiting height by a bounded amount. Fixed compact interior sets away from the peaks eventually have no stationary points. Global exclusion on the moving tails, the full integer count and the geometric fold conclusion remain open in this bridge.",
+          "evidence": [
+            "SE2Inverse.RayProfile.ray_stationary_test",
+            "SE2Inverse.RayProfile.ray_interior_exclusion",
+            "SE2Inverse.RayProfile.ray_peak_branch",
+            "SE2Inverse.RayProfile.ray_finite_peak"
+          ]
         },
         {
           "id": "prop:offseam",
@@ -2792,7 +2818,7 @@
         {
           "id": "lem:domain",
           "line": 715,
-          "scope": "For the generic forward chart Lean derives the four signed endpoints and their eventual order, and proves that the scalar domain consists of exactly two nonempty open intervals. The limiting squared modulus satisfies a quadratic in the squared transverse coordinate. Its two minimizers give the two reciprocal-drift maxima and their curvature. The actual normalized levels converge uniformly in value on compact subsets of the regular limiting domain. Uniform convergence of the first and second derivatives remains open in this bridge.",
+          "scope": "Lean verifies the two signed intervals, the four endpoint formulas, the limiting profile and its two nondegenerate maxima. A smooth extension in reciprocal radius proves uniform convergence in value and in each fixed order of transverse derivative on compact regular interior sets. This includes the stated C2 convergence.",
           "terms": [
             "SE2Inverse.RayProfile.ray_level_quadratic",
             "SE2Inverse.RayProfile.ray_square_deficit",
@@ -2818,7 +2844,41 @@
             "SE2Inverse.RayProfile.ray_residual_error",
             "SE2Inverse.RayProfile.ray_normalized_limit",
             "SE2Inverse.RayProfile.ray_compact_profile",
-            "SE2Inverse.RayProfile.ray_peak_pair"
+            "SE2Inverse.RayProfile.ray_peak_pair",
+            "SE2Inverse.RayProfile.longitudinal_difference",
+            "SE2Inverse.RayProfile.bounded_coordinates",
+            "SE2Inverse.RayProfile.bounded_modulus",
+            "SE2Inverse.RayProfile.bounded_admissible",
+            "SE2Inverse.RayProfile.ray_extension_smooth",
+            "SE2Inverse.RayProfile.bounded_unit_increment",
+            "SE2Inverse.RayProfile.ray_extension_zero",
+            "SE2Inverse.RayProfile.ray_extension_slice",
+            "SE2Inverse.RayProfile.ray_jet_continuous",
+            "SE2Inverse.RayProfile.ray_derivative_limit",
+            "SE2Inverse.RayProfile.ray_compact_derivatives"
+          ]
+        },
+        {
+          "id": "thm:generic",
+          "line": 811,
+          "scope": "The actual normalized levels have exactly one nondegenerate stationary peak in a fixed neighborhood of each limiting maximum for all sufficiently large radii. The unnormalized height of each branch differs from R times the limiting height by a bounded amount. Fixed compact interior sets away from the peaks eventually have no stationary points. Global exclusion on the moving tails, the full integer count and the geometric fold conclusion remain open in this bridge.",
+          "terms": [
+            "SE2Inverse.RayProfile.ray_stationary_test",
+            "SE2Inverse.RayProfile.ray_interior_exclusion",
+            "SE2Inverse.RayProfile.ray_peak_branch",
+            "SE2Inverse.RayProfile.ray_finite_peak"
+          ]
+        },
+        {
+          "id": "lem:tails",
+          "line": 786,
+          "scope": "Lean constructs fixed-width neighborhoods of all four moving endpoints with uniform sine and modulus separation and a uniform lower bound on the absolute modulus derivative. A direct integral bound gives 0 < L/L_m <= pi sqrt(1-m), hence a zero one-sided limit. The quotient rule proves the claimed sign conditional on the numerator comparison. The physical signed short-integral representation, its uniform numerator estimates and the endpoint-level limits remain open in this bridge.",
+          "terms": [
+            "SE2Inverse.RayProfile.ray_drift_ratio_bound",
+            "SE2Inverse.RayProfile.ray_drift_ratio_limit",
+            "SE2Inverse.RayProfile.ray_tail_slope",
+            "SE2Inverse.RayProfile.ray_tail_neighborhood",
+            "SE2Inverse.RayProfile.ray_four_tail_neighborhoods"
           ]
         }
       ]
@@ -8467,6 +8527,186 @@
       "dependency": "SE2Inverse.RayProfile.ray_height_maximum",
       "path": "value/body/body/body/body/body/body/body/arg/body/arg/arg/fn/arg/body/arg/body/body/arg/body/body/value/fn/arg/arg/fn/fn/fn/fn/fn/fn",
       "scope": "For a generic ray the full set of regular maximizing coordinates is exactly the negative and positive square root of the absolute sine-square difference."
+    },
+    "SE2Inverse.RayProfile.longitudinal_difference": {
+      "module": "SE2Conjugate.RayDerivatives",
+      "article": "inversion_counts_se2",
+      "claim": "lem:domain",
+      "line": 759,
+      "dependency": "SE2Inverse.Trial.residual_of_lifts",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/value/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "At fixed slope, heading and transverse data, the two trials have exactly the same residual; their physical levels differ by the longitudinal difference divided by the common drift."
+    },
+    "SE2Inverse.RayProfile.bounded_coordinates": {
+      "module": "SE2Conjugate.RayDerivatives",
+      "article": "inversion_counts_se2",
+      "claim": "lem:domain",
+      "line": 757,
+      "dependency": "Real.sq_sqrt",
+      "path": "value/body/body/body/body/body/value/fn/fn",
+      "scope": "An explicit auxiliary trial recovers its prescribed longitudinal and transverse coordinates. This is a construction in the proof of compact convergence."
+    },
+    "SE2Inverse.RayProfile.bounded_modulus": {
+      "module": "SE2Conjugate.RayDerivatives",
+      "article": "inversion_counts_se2",
+      "claim": "lem:domain",
+      "line": 757,
+      "dependency": "SE2Inverse.Trial.Chart.curve_at_slope",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/value/arg/fn/fn",
+      "scope": "The auxiliary trial has the moving squared modulus in the paper, even when reciprocal radius is zero."
+    },
+    "SE2Inverse.RayProfile.bounded_admissible": {
+      "module": "SE2Conjugate.RayDerivatives",
+      "article": "inversion_counts_se2",
+      "claim": "lem:domain",
+      "line": 757,
+      "dependency": "SE2Inverse.RayProfile.bounded_modulus",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/arg/body/body/fn/arg/body/fn/arg/body/arg/arg/arg/arg/arg/arg/fn/fn/fn/fn/fn/fn",
+      "scope": "An auxiliary trial with positive longitudinal coordinate stays admissible under the regular local angle, transverse-coordinate and modulus hypotheses."
+    },
+    "SE2Inverse.RayProfile.ray_extension_smooth": {
+      "module": "SE2Conjugate.RayDerivatives",
+      "article": "inversion_counts_se2",
+      "claim": "lem:domain",
+      "line": 757,
+      "dependency": "SE2Inverse.Trial.level_chart_regularity",
+      "path": "value/body/body/body/body/body/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/value/body/body/body/body/body/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "The two bounded physical levels give a jointly smooth extension near every regular limiting interior point."
+    },
+    "SE2Inverse.RayProfile.bounded_unit_increment": {
+      "module": "SE2Conjugate.RayDerivatives",
+      "article": "inversion_counts_se2",
+      "claim": "lem:domain",
+      "line": 759,
+      "dependency": "SE2Inverse.RayProfile.bounded_coordinates",
+      "path": "value/body/body/body/body/body/body/body/body/body/fn/arg/fn/fn/fn/fn",
+      "scope": "Increasing the auxiliary longitudinal coordinate from one to two gives exactly the reciprocal drift of the moving modulus."
+    },
+    "SE2Inverse.RayProfile.ray_extension_zero": {
+      "module": "SE2Conjugate.RayDerivatives",
+      "article": "inversion_counts_se2",
+      "claim": "lem:domain",
+      "line": 726,
+      "dependency": "SE2Inverse.RayProfile.bounded_unit_increment",
+      "path": "value/body/body/body/body/body/body/body/value/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "At reciprocal radius zero the smooth extension equals the limiting reciprocal-drift profile."
+    },
+    "SE2Inverse.RayProfile.ray_extension_slice": {
+      "module": "SE2Conjugate.RayDerivatives",
+      "article": "inversion_counts_se2",
+      "claim": "lem:domain",
+      "line": 726,
+      "dependency": "SE2Inverse.RayProfile.bounded_unit_increment",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/arg/body/body/arg/body/body/fn/arg/body/fn/arg/body/arg/body/body/fn/arg/body/fn/arg/body/body/body/body/value/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "At positive reciprocal radius the extension equals the actual normalized level in the regular chart."
+    },
+    "SE2Inverse.RayProfile.ray_jet_continuous": {
+      "module": "SE2Conjugate.RayDerivatives",
+      "article": "inversion_counts_se2",
+      "claim": "lem:domain",
+      "line": 759,
+      "dependency": "SE2Inverse.Trial.partial_jet_smooth",
+      "path": "value/body/body/body/body/body/body/body/body/arg/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "Every fixed-order transverse derivative of the extension is jointly continuous at reciprocal radius zero in the regular limiting interior."
+    },
+    "SE2Inverse.RayProfile.ray_derivative_limit": {
+      "module": "SE2Conjugate.RayDerivatives",
+      "article": "inversion_counts_se2",
+      "claim": "lem:domain",
+      "line": 727,
+      "dependency": "SE2Inverse.RayProfile.ray_jet_continuous",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/value/fn/arg/arg/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "The physical transverse derivatives converge to the limiting derivatives along joint approaches to an interior point and infinite radius, for every fixed order."
+    },
+    "SE2Inverse.RayProfile.ray_compact_derivatives": {
+      "module": "SE2Conjugate.RayDerivatives",
+      "article": "inversion_counts_se2",
+      "claim": "lem:domain",
+      "line": 727,
+      "dependency": "SE2Inverse.RayProfile.ray_derivative_limit",
+      "path": "value/body/body/body/body/body/body/body/body/arg/arg/body/body/arg/body/body/body/value/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "On each compact subset of the regular interior the physical normalized levels converge uniformly with every fixed-order transverse derivative, including orders one and two."
+    },
+    "SE2Inverse.RayProfile.ray_stationary_test": {
+      "module": "SE2Conjugate.RayDerivatives",
+      "article": "inversion_counts_se2",
+      "claim": "thm:generic",
+      "line": 824,
+      "dependency": "SE2Inverse.RayProfile.ray_first_derivative",
+      "path": "value/body/body/body/body/body/body/body/body/value/arg/fn/fn/fn/fn",
+      "scope": "At a regular limiting coordinate the profile derivative vanishes exactly at the squared-coordinate equality that defines the two explicit peaks."
+    },
+    "SE2Inverse.RayProfile.ray_interior_exclusion": {
+      "module": "SE2Conjugate.RayDerivatives",
+      "article": "inversion_counts_se2",
+      "claim": "thm:generic",
+      "line": 825,
+      "dependency": "SE2Inverse.RayProfile.ray_compact_derivatives",
+      "path": "value/body/body/body/body/body/body/body/body/arg/body/body/body/arg/body/body/arg/body/body/body/value/fn/fn/arg/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "On every fixed compact subset of the regular interior avoiding the two limiting peaks the actual normalized levels eventually have no critical point."
+    },
+    "SE2Inverse.RayProfile.ray_peak_branch": {
+      "module": "SE2Conjugate.RayDerivatives",
+      "article": "inversion_counts_se2",
+      "claim": "thm:generic",
+      "line": 823,
+      "dependency": "SE2Inverse.RayProfile.ray_profile_curvature",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/fn/arg/fn/fn/fn/fn/fn/fn",
+      "scope": "Each regular limiting peak continues to a differentiable stationary branch in reciprocal radius, locally unique, with strictly negative transverse second derivative nearby."
+    },
+    "SE2Inverse.RayProfile.ray_finite_peak": {
+      "module": "SE2Conjugate.RayDerivatives",
+      "article": "inversion_counts_se2",
+      "claim": "thm:generic",
+      "line": 828,
+      "dependency": "SE2Inverse.RayProfile.ray_peak_branch",
+      "path": "value/body/body/body/body/body/body/body/body/fn/arg/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "In a fixed open interval around either regular limiting peak, every sufficiently large actual ray has precisely one stationary point, with negative second derivative and a bounded unnormalized height error about R times the limiting height."
+    },
+    "SE2Inverse.RayProfile.ray_drift_ratio_bound": {
+      "module": "SE2Conjugate.RayDerivatives",
+      "article": "inversion_counts_se2",
+      "claim": "lem:tails",
+      "line": 800,
+      "dependency": "JacobiConcrete.completeSecond_ge_one",
+      "path": "value/body/body/body/body/body/body/body/value/fn/fn",
+      "scope": "The positive ratio of complete drift to its modulus derivative is at most pi times the square root of one minus the squared modulus."
+    },
+    "SE2Inverse.RayProfile.ray_drift_ratio_limit": {
+      "module": "SE2Conjugate.RayDerivatives",
+      "article": "inversion_counts_se2",
+      "claim": "lem:tails",
+      "line": 800,
+      "dependency": "SE2Inverse.RayProfile.ray_drift_ratio_bound",
+      "path": "value/body/body/fn/fn/arg/arg/body/body/arg/arg/fn/fn",
+      "scope": "The complete drift ratio tends to zero as squared modulus tends to one from below."
+    },
+    "SE2Inverse.RayProfile.ray_tail_slope": {
+      "module": "SE2Conjugate.RayDerivatives",
+      "article": "inversion_counts_se2",
+      "claim": "lem:tails",
+      "line": 806,
+      "dependency": "JacobiConcrete.Seam.drift_derivative",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/value/arg/fn/arg/fn/arg/arg/arg/fn/fn",
+      "scope": "For a differentiable tail quotient the manuscript numerator-derivative comparison implies that the level derivative has sign opposite the modulus derivative. The comparison and representation are inputs."
+    },
+    "SE2Inverse.RayProfile.ray_tail_neighborhood": {
+      "module": "SE2Conjugate.RayDerivatives",
+      "article": "inversion_counts_se2",
+      "claim": "lem:tails",
+      "line": 795,
+      "dependency": "SE2Inverse.RayProfile.ray_floor",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/value/arg/body/body/value/fn/arg/arg/fn/fn/fn/fn",
+      "scope": "A moving unit-modulus endpoint approaching a nonzero limiting root has a fixed-width neighborhood with uniform strict sine bounds, modulus separation and a transverse derivative bounded away from zero."
+    },
+    "SE2Inverse.RayProfile.ray_four_tail_neighborhoods": {
+      "module": "SE2Conjugate.RayDerivatives",
+      "article": "inversion_counts_se2",
+      "claim": "lem:tails",
+      "line": 795,
+      "dependency": "SE2Inverse.RayProfile.ray_tail_neighborhood",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "All four actual signed cutoff functions on a generic principal-angle ray satisfy the moving endpoint neighborhood estimates."
     }
   },
   "modules": {
@@ -8569,6 +8809,7 @@
     "SE2Conjugate.SheetLevels": "f1beffa11a6689e389b0261989689a19a2839956d5af570bcf831bacd96f52b5",
     "SE2Conjugate.LevelCount": "6a6c9712cd380fe918476d08aa27569019187bbf03ed95bb4864ac86e79fe2b3",
     "SE2Conjugate.ChartModulus": "4f9d9ecf5f18a4de767ee1d628f31e9a128a0306cc8accea5def55b8221d7688",
-    "SE2Conjugate.RayProfile": "58ad28813b62428306c70bec52c41fec5c27af971b38da2ffd506246324b7296"
+    "SE2Conjugate.RayProfile": "58ad28813b62428306c70bec52c41fec5c27af971b38da2ffd506246324b7296",
+    "SE2Conjugate.RayDerivatives": "a08fe0ec62b768f1d5ab5811bba6241271ffde735d28ef52db705db6ef4e09fb"
   }
 }
