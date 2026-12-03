@@ -35,6 +35,8 @@ The manuscript studies the first caustic, the later sheets and the target-incide
 
 On Hamiltonian energy $H=1/2$, the first variation pairs the terminal covector with the two parameter variations to zero, while its pairing with the time velocity is one. Hence a null vector of the full differential has zero time component.
 
+Lean verifies the full first-variation lemma for both rotation signs. In the physical coordinates of this paper, the terminal covector evaluates every endpoint variation to its time component. This gives both zero angular pairings, the unit velocity pairing and the rank formula in one calculation. [Inspect the compiled proof and manuscript passage](/projects/proof-atlas/se2-articles/#paper_first_variation).
+
 On the open first sheet the heading derivative $\theta_\psi$ is nonzero. Therefore the map has corank one there, and a kernel generator is
 
 $$v=(\theta_k,-\theta_\psi,0).$$

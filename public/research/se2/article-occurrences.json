@@ -82,7 +82,13 @@
           "id": "lem:first-variation",
           "kind": "lemma",
           "line": 308,
-          "statement_sha256": "571ec6f70b097b15da1d0ab548551a75583df0b7dec111e4e27dc9fb7898f9ab"
+          "statement_sha256": "571ec6f70b097b15da1d0ab548551a75583df0b7dec111e4e27dc9fb7898f9ab",
+          "coverage": "full stated conclusion on the rotating chart",
+          "evidence": [
+            "JacobiConcrete.AmplitudeChart.rotating_terminal_momenta",
+            "JacobiConcrete.AmplitudeChart.paper_first_variation",
+            "JacobiConcrete.AmplitudeChart.paper_rank"
+          ]
         },
         {
           "id": "prop:kernel",
@@ -304,11 +310,33 @@
       "mapped_step": {
         "id": "prop:kernel",
         "line": 345,
-        "scope": "A vector in the endpoint kernel has zero time component once the terminal covector annihilates both angular variations and evaluates to one on the velocity. The Hamiltonian first-variation identities are inputs.",
+        "scope": "The abstract kernel deduction uses the two angular annihilations and unit time pairing. The first-variation lemma below establishes these inputs for the rotating endpoint.",
         "terms": [
-          "SE2Article.kernel_time"
+          "SE2Article.kernel_time",
+          "JacobiConcrete.AmplitudeChart.paper_kernel_time"
         ]
-      }
+      },
+      "mapped_steps": [
+        {
+          "id": "prop:kernel",
+          "line": 345,
+          "scope": "The abstract kernel deduction uses the two angular annihilations and unit time pairing. The first-variation lemma below establishes these inputs for the rotating endpoint.",
+          "terms": [
+            "SE2Article.kernel_time",
+            "JacobiConcrete.AmplitudeChart.paper_kernel_time"
+          ]
+        },
+        {
+          "id": "lem:first-variation",
+          "line": 309,
+          "status": "verified for normalized rotating sources of either sign with 0 < k < 1",
+          "terms": [
+            "JacobiConcrete.AmplitudeChart.rotating_terminal_momenta",
+            "JacobiConcrete.AmplitudeChart.paper_first_variation",
+            "JacobiConcrete.AmplitudeChart.paper_rank"
+          ]
+        }
+      ]
     },
     {
       "source": "inversion_counts_se2.tex",
@@ -804,10 +832,47 @@
       "dependency": "SE2Article.circle_crossing",
       "path": "value/body/body/fn/arg/fn/fn",
       "scope": "The folded crossing gives exactly one determinant root on the closed bracket."
+    },
+    "JacobiConcrete.AmplitudeChart.rotating_terminal_momenta": {
+      "module": "SE2Conjugate.FirstVariation",
+      "article": "first_caustic_se2",
+      "claim": "lem:first-variation",
+      "line": 309,
+      "dependency": "JacobiConcrete.AmplitudeChart.terminal_momenta",
+      "path": "value/body/body/body/body/body/body/body/body/value/fn/fn/fn/fn",
+      "scope": "The terminal covector has the three momenta of the concrete rotating Hamiltonian trajectory."
+    },
+    "JacobiConcrete.AmplitudeChart.paper_first_variation": {
+      "module": "SE2Conjugate.FirstVariation",
+      "article": "first_caustic_se2",
+      "claim": "lem:first-variation",
+      "line": 309,
+      "dependency": "JacobiConcrete.AmplitudeChart.rectified_first_variation",
+      "path": "value/body/body/body/body/body/body/body/body/arg/arg/arg/arg/fn/arg/arg/arg/fn/fn/fn/fn/fn/fn",
+      "scope": "On a normalized rotating source, evaluating the terminal covector on any endpoint variation gives its physical-time component."
+    },
+    "JacobiConcrete.AmplitudeChart.paper_rank": {
+      "module": "SE2Conjugate.FirstVariation",
+      "article": "first_caustic_se2",
+      "claim": "lem:first-variation",
+      "line": 312,
+      "dependency": "Submodule.finrank_sup_span_singleton",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/arg/fn/arg/arg/arg/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "The rank of the full endpoint differential exceeds the rank on the fixed-time tangent plane by one."
+    },
+    "JacobiConcrete.AmplitudeChart.paper_kernel_time": {
+      "module": "SE2Conjugate.FirstVariation",
+      "article": "first_caustic_se2",
+      "claim": "prop:kernel",
+      "line": 345,
+      "dependency": "JacobiConcrete.AmplitudeChart.paper_first_variation",
+      "path": "value/body/body/body/body/body/body/body/arg/arg/fn/fn/fn/fn/fn/fn",
+      "scope": "A null vector of the concrete endpoint differential has zero physical-time component."
     }
   },
   "modules": {
     "SE2Conjugate.ArticleBridges": "7430f3d27a86ceaf169b2a81b9f707693642fe5b8c69f163fba3196bdbb98ffe",
-    "SE2Conjugate.FoldedDeterminant": "d46742e69b264b8e1fa46852e1c9a0ea4b7c3340c30b0c1277d1e57fbc045e2f"
+    "SE2Conjugate.FoldedDeterminant": "d46742e69b264b8e1fa46852e1c9a0ea4b7c3340c30b0c1277d1e57fbc045e2f",
+    "SE2Conjugate.FirstVariation": "c55ee0283bf7c0f02732707582cc6f500e1891d40f133eaa72d6fc4924213702"
   }
 }
