@@ -322,7 +322,7 @@
           "kind": "proposition",
           "line": 589,
           "statement_sha256": "51655b2508d01026a8c0be68742488c800f1aa907907c082880eb427f1fd3eac",
-          "coverage": "At the critical modulus the image of the physical differential in the article’s half-angle target coordinates is exactly the V-axis. This establishes the first-order image assertion in the proof. For the printed jet, Lean checks the pairing constraints, negative discriminant, the four-dimensional polynomial Jacobi algebra, the independent parameter class and the homogeneous quartic basis. In the physical amplitude chart, the V partials select the stated frame, the six U partials give a,b,c up to the pure regular square, and the W quadratic variation gives d,f. A full formal proof still needs the smooth coordinate and generating-family equivalences that classify the germ.",
+          "coverage": "At the critical modulus the image of the physical differential in the article’s half-angle target coordinates is exactly the V-axis. This establishes the first-order image assertion in the proof. For the printed jet, Lean checks the pairing constraints, negative discriminant, the four-dimensional polynomial Jacobi algebra, the independent parameter class and the homogeneous quartic basis. In the physical amplitude chart, the V partials select the stated frame, the six U partials give a,b,c up to the pure regular square, and the W quadratic variation gives d,f. The physical V coordinate now gives a locally invertible source change with a smooth inverse at the critical base image. Transport of the singular jets and smooth generating-family recognition remain open.",
           "evidence": [
             "JacobiConcrete.AmplitudeChart.edge_half_coordinates_eq",
             "JacobiConcrete.AmplitudeChart.critical_half_differential",
@@ -348,7 +348,11 @@
             "JacobiConcrete.Umbilic.critical_U_partials",
             "JacobiConcrete.Umbilic.geometric_U_quadratic",
             "JacobiConcrete.Umbilic.geometric_heading_quadratic",
-            "JacobiConcrete.Umbilic.geometric_heading_jet"
+            "JacobiConcrete.Umbilic.geometric_heading_jet",
+            "JacobiConcrete.incomplete_integrals_smooth",
+            "JacobiConcrete.Umbilic.physicalV_smooth",
+            "JacobiConcrete.Umbilic.regular_coordinates_smooth",
+            "JacobiConcrete.Umbilic.critical_regular_chart"
           ]
         },
         {
@@ -903,6 +907,17 @@
             "JacobiConcrete.Umbilic.geometric_U_quadratic",
             "JacobiConcrete.Umbilic.geometric_heading_quadratic",
             "JacobiConcrete.Umbilic.geometric_heading_jet"
+          ]
+        },
+        {
+          "id": "prop:d4",
+          "line": 604,
+          "scope": "At the critical modulus the image of the physical differential in the article’s half-angle target coordinates is exactly the V-axis. This establishes the first-order image assertion in the proof. For the printed jet, Lean checks the pairing constraints, negative discriminant, the four-dimensional polynomial Jacobi algebra, the independent parameter class and the homogeneous quartic basis. In the physical amplitude chart, the V partials select the stated frame, the six U partials give a,b,c up to the pure regular square, and the W quadratic variation gives d,f. The physical V coordinate now gives a locally invertible source change with a smooth inverse at the critical base image. Transport of the singular jets and smooth generating-family recognition remain open.",
+          "terms": [
+            "JacobiConcrete.incomplete_integrals_smooth",
+            "JacobiConcrete.Umbilic.physicalV_smooth",
+            "JacobiConcrete.Umbilic.regular_coordinates_smooth",
+            "JacobiConcrete.Umbilic.critical_regular_chart"
           ]
         }
       ]
@@ -4462,6 +4477,42 @@
       "dependency": "JacobiConcrete.Umbilic.geometric_heading_quadratic",
       "path": "value/body/body/body/body/body/body/body/fn/arg/fn/fn/fn/fn/fn",
       "scope": "In the manuscript frame the W quadratic term is ek times the product of the kernel variables minus the product of regular parameter and first kernel variable."
+    },
+    "JacobiConcrete.incomplete_integrals_smooth": {
+      "module": "SE2Conjugate.UmbilicCoordinates",
+      "article": "first_caustic_se2",
+      "claim": "prop:d4",
+      "line": 603,
+      "dependency": "JacobiConcrete.hasStrictFDerivAt_firstIntegral",
+      "path": "value/body/body/body/value/body/fn/fn/arg/fn/arg/arg/arg/arg/body/body/arg/arg/fn/fn/fn/fn",
+      "scope": "Supporting result. Both incomplete elliptic integrals are jointly smooth in modulus and amplitude for 0 < k < 1."
+    },
+    "JacobiConcrete.Umbilic.physicalV_smooth": {
+      "module": "SE2Conjugate.UmbilicCoordinates",
+      "article": "first_caustic_se2",
+      "claim": "prop:d4",
+      "line": 604,
+      "dependency": "JacobiConcrete.incomplete_integrals_smooth",
+      "path": "value/body/body/body/body/fn/arg/fn/fn",
+      "scope": "The physical half-angle target coordinate V is smooth in A, B and k throughout the rotating interval."
+    },
+    "JacobiConcrete.Umbilic.regular_coordinates_smooth": {
+      "module": "SE2Conjugate.UmbilicCoordinates",
+      "article": "first_caustic_se2",
+      "claim": "prop:d4",
+      "line": 604,
+      "dependency": "JacobiConcrete.Umbilic.physicalV_smooth",
+      "path": "value/body/body/body/arg/body/fn/fn/fn/arg/body/body/arg/body/fn/fn/fn/arg/body/body/fn/fn/arg/body/fn/arg/fn/fn",
+      "scope": "The source change (A,B,k) ↦ (V−V₀,B,k) is smooth throughout the rotating interval."
+    },
+    "JacobiConcrete.Umbilic.critical_regular_chart": {
+      "module": "SE2Conjugate.UmbilicCoordinates",
+      "article": "first_caustic_se2",
+      "claim": "prop:d4",
+      "line": 604,
+      "dependency": "JacobiConcrete.Umbilic.critical_regular_coordinate",
+      "path": "value/body/body/body/body/body/body/body/body/value/arg/arg/fn/fn/fn",
+      "scope": "At the critical source the change is locally invertible and its inverse is smooth at the base image. On the entire open target of the chart the inverse satisfies V=V₀+σ and preserves B and k."
     }
   },
   "modules": {
@@ -4521,6 +4572,7 @@
     "SE2Conjugate.EdgePhase": "9511ad9831e6842cf4217d082d53c2e24a3157634f53b2335b71d2073734eac5",
     "SE2Conjugate.UmbilicAlgebra": "06f3dadd9659caef2211a47b06990f29d26ff130b2f151ac0894abd8ec94cdbc",
     "SE2Conjugate.UmbilicCubic": "90ffc50fb1e6accf91206bda71613588e7b0b512edd9c6404c7f5b342f453425",
-    "SE2Conjugate.UmbilicGeometry": "fca0347e3d2174e7c48bb8945811c967c5304122249d84ee1c35503acf91ed17"
+    "SE2Conjugate.UmbilicGeometry": "fca0347e3d2174e7c48bb8945811c967c5304122249d84ee1c35503acf91ed17",
+    "SE2Conjugate.UmbilicCoordinates": "dc874865cd633c27e2d8f8eddc91c53634ac06a90e894a48dfde78b8ca8c5143"
   }
 }

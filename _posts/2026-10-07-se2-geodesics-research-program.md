@@ -167,6 +167,8 @@ The critical cubic printed in the manuscript now has a checked discriminant, pol
 
 At the critical caustic source the physical endpoint now gives all five printed quadratic coefficients in the manuscript frame. The regular direction and kernel directions are checked by differentiating the target coordinates. [Physical critical derivatives](/articles/se2-conjugate-locus/#physical-critical-jet).
 
+The critical caustic proof now has an exact local coordinate $\sigma=V-V_0$. Its inverse preserves the other amplitude and the modulus. The smooth singularity classification remains open in Lean. [Regular-coordinate proof](/articles/se2-conjugate-locus/#critical-regular-chart).
+
 For the open-patch embedding theorem, Lean now gives the exact interval of moduli with a prescribed positive slope and a unique interior source time at each such modulus. [Read the level-set argument](/articles/se2-conjugate-locus/#slope-levels).
 
 Lean verifies the first-caustic fold polynomial is positive throughout the open first sheet and at the supercritical upper edge. The same polynomial gives a strict sign for the spatial projection determinant. Each signed open patch is embedded. Lean also identifies the signed parametric map with the actual SE(2) endpoint at each on-sheet phase. [Read the half-angle calculation](/articles/se2-conjugate-locus/#physical-half-angle-endpoint). [Read the determinant proof](/articles/se2-conjugate-locus/#open-patch-determinant) and [the embedding argument](/articles/se2-conjugate-locus/#open-patch-embedding). [Read the certificate proof](/articles/se2-conjugate-locus/#fold-polynomial-certificate) and [the Rolle argument](/articles/se2-conjugate-locus/#projection-level-derivative).
