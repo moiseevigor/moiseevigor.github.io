@@ -175,6 +175,8 @@ Both singular quadratic components are now proved on the same smooth curve in th
 
 For the counts paper, Lean now proves finiteness on the entire nonzero target seam by two source symmetries. It also proves the strict finite-radius error bound for the full rotating ray count, including equality at a fold. [Seam finiteness](/articles/se2-geodesic-counts/#signed-seam-finiteness) · [Count error](/articles/se2-geodesic-counts/#ray-count-error).
 
+The small-heading inverse-square law for the rotating count is also verified, with an explicit error estimate uniform across a compact interval of positive radii. [Proof and coefficient](/articles/se2-geodesic-counts/#uniform-heading-asymptotic).
+
 For the open-patch embedding theorem, Lean now gives the exact interval of moduli with a prescribed positive slope and a unique interior source time at each such modulus. [Read the level-set argument](/articles/se2-conjugate-locus/#slope-levels).
 
 Lean verifies the first-caustic fold polynomial is positive throughout the open first sheet and at the supercritical upper edge. The same polynomial gives a strict sign for the spatial projection determinant. Each signed open patch is embedded. Lean also identifies the signed parametric map with the actual SE(2) endpoint at each on-sheet phase. [Read the half-angle calculation](/articles/se2-conjugate-locus/#physical-half-angle-endpoint). [Read the determinant proof](/articles/se2-conjugate-locus/#open-patch-determinant) and [the embedding argument](/articles/se2-conjugate-locus/#open-patch-embedding). [Read the certificate proof](/articles/se2-conjugate-locus/#fold-polynomial-certificate) and [the Rolle argument](/articles/se2-conjugate-locus/#projection-level-derivative).
