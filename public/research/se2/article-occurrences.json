@@ -438,7 +438,7 @@
           "kind": "proposition",
           "line": 927,
           "statement_sha256": "891a85d26b58c6f1b64d6e80f4e462d71e72803862e60e50bdafd05099d3f6ca",
-          "coverage": "partial: phase-time classification, boundary collision, exact integral branch radii, negative modulus derivative and strict long-branch growth on the interior; strict convexity in m, uniqueness of any interior minimum, at most two interior short roots and upper-end slope divergence for positive index",
+          "coverage": "partial: phase-time classification, boundary collision, exact integral branch radii, negative modulus derivative and strict long-branch growth on the interior; strict convexity in m, uniqueness of any interior minimum, at most two interior short roots and upper-end slope divergence for positive index; attained unique interior minimum and both monotone sides for positive index, shared lower-end radius limits and strict upper bound on the minimum",
           "evidence": [
             "JacobiCore.seam_half_heading",
             "JacobiConcrete.Seam.phase_cases",
@@ -462,7 +462,16 @@
             "JacobiConcrete.Seam.shortRadius_strictConvex",
             "JacobiConcrete.Seam.minimum_unique",
             "JacobiConcrete.Seam.no_three_roots",
-            "JacobiConcrete.Seam.slope_upper_limit"
+            "JacobiConcrete.Seam.slope_upper_limit",
+            "JacobiConcrete.Seam.short_slope_bound",
+            "JacobiConcrete.Seam.short_slope_lower_limit",
+            "JacobiConcrete.Seam.slope_lower_limit",
+            "JacobiConcrete.Seam.exists_unique_minimum",
+            "JacobiConcrete.Seam.minimum_branches",
+            "JacobiConcrete.Seam.short_lower_value",
+            "JacobiConcrete.Seam.shortRadius_lower_value",
+            "JacobiConcrete.Seam.longRadius_lower_value",
+            "JacobiConcrete.Seam.minimum_below_join"
           ]
         },
         {
@@ -901,7 +910,7 @@
         {
           "id": "prop:seam",
           "line": 948,
-          "scope": "On the interior, Lean proves both branch formulas using the manuscript quadrature, its exact negative modulus derivative, and strict increase of every long branch. Strict convexity and the upper-end slope limit are verified below. The endpoint radius values and existence of an interior minimum remain open here.",
+          "scope": "On the interior, Lean proves both branch formulas using the manuscript quadrature, its exact negative modulus derivative, and strict increase of every long branch. Strict convexity and the upper-end slope limit are verified below. The minimum and the lower endpoint radius limits are verified below.",
           "terms": [
             "JacobiConcrete.Seam.radii_via_integral",
             "JacobiConcrete.Seam.short_strictAnti",
@@ -921,7 +930,7 @@
         {
           "id": "prop:seam",
           "line": 981,
-          "scope": "As a function of m=k², every interior short branch is strictly convex. It has at most one minimizer and at most two roots at a fixed radius. For positive cell index its slope tends to positive infinity at the upper endpoint. The lower-end slope and both endpoint radius limits are outstanding for the full fiber count.",
+          "scope": "As a function of m=k², every interior short branch is strictly convex. It has at most one minimizer and at most two roots at a fixed radius. For positive cell index its slope tends to positive infinity at the upper endpoint. The lower-end slope, minimum and both lower-end radius limits are verified below. The upper-end radius values remain open here.",
           "terms": [
             "JacobiConcrete.Seam.short_slope_increasing",
             "JacobiConcrete.Seam.radius_slope_increasing",
@@ -929,6 +938,22 @@
             "JacobiConcrete.Seam.minimum_unique",
             "JacobiConcrete.Seam.no_three_roots",
             "JacobiConcrete.Seam.slope_upper_limit"
+          ]
+        },
+        {
+          "id": "prop:seam",
+          "line": 929,
+          "scope": "For 0<s<1 and each positive period index, the short branch attains its minimum at exactly one interior squared modulus. It strictly decreases and then strictly increases. Both lower endpoint radius limits equal the shared collision value, which is strictly greater than the minimum. The radius limits at m=1 and the exact fiber count remain open in this formalization.",
+          "terms": [
+            "JacobiConcrete.Seam.short_slope_bound",
+            "JacobiConcrete.Seam.short_slope_lower_limit",
+            "JacobiConcrete.Seam.slope_lower_limit",
+            "JacobiConcrete.Seam.exists_unique_minimum",
+            "JacobiConcrete.Seam.minimum_branches",
+            "JacobiConcrete.Seam.short_lower_value",
+            "JacobiConcrete.Seam.shortRadius_lower_value",
+            "JacobiConcrete.Seam.longRadius_lower_value",
+            "JacobiConcrete.Seam.minimum_below_join"
           ]
         }
       ]
@@ -1406,6 +1431,87 @@
       "dependency": "JacobiConcrete.completeSecond_ge_one",
       "path": "value/body/body/body/body/body/body/body/arg/body/body/body/body/arg/arg/arg/arg/body/body/body/body/body/value/fn/fn",
       "scope": "For every positive period index, the short-radius derivative tends to positive infinity as m approaches one from below. This derivative limit alone does not give the limit of the radius."
+    },
+    "JacobiConcrete.Seam.short_slope_bound": {
+      "module": "SE2Conjugate.SeamMinimum",
+      "article": "inversion_counts_se2",
+      "claim": "prop:seam",
+      "line": 979,
+      "dependency": "intervalIntegral.integral_add_adjacent_intervals",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/arg/fn/arg/arg/arg/arg/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "The last interval of width m−s² gives an explicit upper bound −s²/(64√(m−s²)) on the quadrature derivative near the lower endpoint."
+    },
+    "JacobiConcrete.Seam.short_slope_lower_limit": {
+      "module": "SE2Conjugate.SeamMinimum",
+      "article": "inversion_counts_se2",
+      "claim": "prop:seam",
+      "line": 979,
+      "dependency": "JacobiConcrete.Seam.short_slope_bound",
+      "path": "value/body/body/body/body/body/fn/arg/arg/arg/arg/body/body/value/fn/fn/fn/fn/fn/fn",
+      "scope": "The derivative of the short integral tends to negative infinity as m decreases to s²."
+    },
+    "JacobiConcrete.Seam.slope_lower_limit": {
+      "module": "SE2Conjugate.SeamMinimum",
+      "article": "inversion_counts_se2",
+      "claim": "prop:seam",
+      "line": 981,
+      "dependency": "JacobiConcrete.Seam.short_slope_lower_limit",
+      "path": "value/body/body/body/body/body/value/arg/fn/fn/fn",
+      "scope": "The regular drift derivative stays finite at s², so each short radius has slope tending to negative infinity there."
+    },
+    "JacobiConcrete.Seam.exists_unique_minimum": {
+      "module": "SE2Conjugate.SeamMinimum",
+      "article": "inversion_counts_se2",
+      "claim": "prop:seam",
+      "line": 929,
+      "dependency": "exists_hasDerivWithinAt_eq_of_gt_of_lt",
+      "path": "value/body/body/body/body/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/body/fn/arg/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "In each positive cell there exists exactly one interior modulus minimizing the short radius. Darboux’s theorem gives a zero of the slope and convexity makes it a minimizer."
+    },
+    "JacobiConcrete.Seam.minimum_branches": {
+      "module": "SE2Conjugate.SeamMinimum",
+      "article": "inversion_counts_se2",
+      "claim": "prop:seam",
+      "line": 984,
+      "dependency": "JacobiConcrete.Seam.exists_unique_minimum",
+      "path": "value/body/body/body/body/body/fn/arg/fn/fn/fn/fn/fn",
+      "scope": "The short radius strictly decreases up to its stationary minimum and strictly increases thereafter."
+    },
+    "JacobiConcrete.Seam.short_lower_value": {
+      "module": "SE2Conjugate.SeamMinimum",
+      "article": "inversion_counts_se2",
+      "claim": "prop:seam",
+      "line": 951,
+      "dependency": "JacobiConcrete.Seam.short_eq_difference",
+      "path": "value/body/body/body/body/body/body/body/body/body/fn/arg/body/fn/arg/body/arg/arg/arg/arg/body/body/body/body/body/value/fn/fn/fn/fn",
+      "scope": "Using the continuous elliptic amplitude coordinates at positive modulus s, the interior quadrature tends to K(s)−E(s) at the branch join."
+    },
+    "JacobiConcrete.Seam.shortRadius_lower_value": {
+      "module": "SE2Conjugate.SeamMinimum",
+      "article": "inversion_counts_se2",
+      "claim": "prop:seam",
+      "line": 952,
+      "dependency": "JacobiConcrete.Seam.short_lower_value",
+      "path": "value/body/body/body/body/body/value/arg/arg/fn/fn/fn",
+      "scope": "The short branch tends to the collision radius (n+1/2)L(s²) at the lower endpoint."
+    },
+    "JacobiConcrete.Seam.longRadius_lower_value": {
+      "module": "SE2Conjugate.SeamMinimum",
+      "article": "inversion_counts_se2",
+      "claim": "prop:seam",
+      "line": 959,
+      "dependency": "JacobiConcrete.Seam.short_lower_value",
+      "path": "value/body/body/body/body/value/arg/arg/fn/fn/fn",
+      "scope": "The long branch has the same one-sided radius limit at the collision modulus."
+    },
+    "JacobiConcrete.Seam.minimum_below_join": {
+      "module": "SE2Conjugate.SeamMinimum",
+      "article": "inversion_counts_se2",
+      "claim": "prop:seam",
+      "line": 991,
+      "dependency": "JacobiConcrete.Seam.minimum_branches",
+      "path": "value/body/body/body/body/body/body/body/body/fn/arg/fn/fn/fn/fn/fn",
+      "scope": "For every positive cell, the attained minimum lies strictly below the shared join radius."
     }
   },
   "modules": {
@@ -1416,6 +1522,7 @@
     "SE2Conjugate.ScalarInverse": "d76fb0f9124d5fc5176850cc6024fc2cb44c244a96aac65f1b0abddad10936d7",
     "SE2Conjugate.SeamPhases": "5eb91b2b769c6bd37e2c20028e870510a3b1a76ab7452d0c5513e89a1309d185",
     "SE2Conjugate.ShortIntegral": "91f793676af6c4aaa22cf0b2d0e266ff93a2ceb6b8c2915269ffc389a28fd9a9",
-    "SE2Conjugate.SeamConvexity": "87804798987aecb06dbf9334bbe889c87b7ad895d4dc56e63a3fbdf992070259"
+    "SE2Conjugate.SeamConvexity": "87804798987aecb06dbf9334bbe889c87b7ad895d4dc56e63a3fbdf992070259",
+    "SE2Conjugate.SeamMinimum": "aaffe1a02cbcd9dfe2770860b0972f6e5f2b7ee2c2ed4f3962fddbd156b9e06f"
   }
 }
