@@ -1683,7 +1683,7 @@
           "line": 1249,
           "statement_sha256": "564e050c025f11591aadaa8bfecc9b1b8505f4da7cb435353d469bbeac950e97",
           "previous_id": "source-line-1249",
-          "coverage": "The exact all-radius count holds for both rotating signs in canonical physical source coordinates. Each contributing Maxwell period gives two regular sources above threshold. The threshold is the unique long-branch scalar solution, and only finitely many periods contribute. The squared transition moduli strictly decrease and their radii strictly increase. Above twice the sine of the half-heading, the nonzero-transverse fiber has cardinality twice the nonnegative ceiling of the explicit center level. Lean checks the finite weighted period-label bound for any positive integer cutoff. Instantiating its lists and cutoff from the physical threshold sets and bounding the full fiber across the seam remain open.",
+          "coverage": "The exact all-radius count holds for both rotating signs in canonical physical source coordinates. Each contributing Maxwell period gives two regular sources above threshold. The threshold is the unique long-branch scalar solution, and only finitely many periods contribute. The squared transition moduli strictly decrease and their radii strictly increase. Above twice the sine of the half-heading, the nonzero-transverse fiber has cardinality twice the nonnegative ceiling of the explicit center level. Lean now verifies the physical ceiling bound on the signed seam and uniform finiteness for compact families contained in it. The full compact-family statement crossing the seam is open.",
           "evidence": [
             "JacobiData.hasDerivAt_f1_div_c",
             "JacobiPeriodic.exists_unique_f1_zero",
@@ -1729,7 +1729,10 @@
             "JacobiConcrete.ray_eligible_iff_level",
             "JacobiConcrete.ray_ceiling_count",
             "SE2Inverse.SeamLabels.period_label_capacity",
-            "SE2Inverse.SeamLabels.weighted_seam_bound"
+            "SE2Inverse.SeamLabels.weighted_seam_bound",
+            "JacobiConcrete.period_set_bound",
+            "JacobiConcrete.threshold_seam_ceiling",
+            "JacobiConcrete.physical_seam_ceiling"
           ]
         },
         {
@@ -1782,7 +1785,7 @@
           "kind": "proposition",
           "line": 1556,
           "statement_sha256": "a303fbfdb03edce8bbc85e774bfe1328ba91b550b3e5c8f2ffd31c5085d612ec",
-          "coverage": "Lean supplies a uniform bound for positive actual periods on compact off-seam families. On the seam, the exact signed ray count, the two strict lower bounds on contributing radii and reflection give inputs for the ceiling estimate in the article. Lean checks the finite weighted period-label bound for any positive integer cutoff. Instantiating its lists and cutoff from the physical threshold sets and bounding the full fiber across the seam remain open.",
+          "coverage": "Lean supplies a uniform bound for positive actual periods on compact off-seam families. On the seam, the exact signed ray count, the two strict lower bounds on contributing radii and reflection give inputs for the ceiling estimate in the article. Lean now verifies the physical ceiling bound on the signed seam and uniform finiteness for compact families contained in it. The full compact-family statement crossing the seam is open.",
           "evidence": [
             "SE2Inverse.TargetFamily.uniform_positive_sources",
             "JacobiConcrete.signed_ray_count",
@@ -1792,7 +1795,12 @@
             "JacobiConcrete.ray_reflection_image",
             "JacobiConcrete.ray_negation_image",
             "SE2Inverse.SeamLabels.period_label_capacity",
-            "SE2Inverse.SeamLabels.weighted_seam_bound"
+            "SE2Inverse.SeamLabels.weighted_seam_bound",
+            "JacobiConcrete.period_set_bound",
+            "JacobiConcrete.threshold_seam_ceiling",
+            "JacobiConcrete.physical_seam_ceiling",
+            "JacobiConcrete.signed_seam_ceiling",
+            "JacobiConcrete.compact_seam_ceiling"
           ]
         },
         {
@@ -2376,7 +2384,7 @@
         {
           "id": "thm:ray-all-radii",
           "line": 1249,
-          "scope": "The exact all-radius count holds for both rotating signs in canonical physical source coordinates. Each contributing Maxwell period gives two regular sources above threshold. The threshold is the unique long-branch scalar solution, and only finitely many periods contribute. The squared transition moduli strictly decrease and their radii strictly increase. Above twice the sine of the half-heading, the nonzero-transverse fiber has cardinality twice the nonnegative ceiling of the explicit center level. Lean checks the finite weighted period-label bound for any positive integer cutoff. Instantiating its lists and cutoff from the physical threshold sets and bounding the full fiber across the seam remain open.",
+          "scope": "The exact all-radius count holds for both rotating signs in canonical physical source coordinates. Each contributing Maxwell period gives two regular sources above threshold. The threshold is the unique long-branch scalar solution, and only finitely many periods contribute. The squared transition moduli strictly decrease and their radii strictly increase. Above twice the sine of the half-heading, the nonzero-transverse fiber has cardinality twice the nonnegative ceiling of the explicit center level. Lean now verifies the physical ceiling bound on the signed seam and uniform finiteness for compact families contained in it. The full compact-family statement crossing the seam is open.",
           "terms": [
             "JacobiData.hasDerivAt_f1_div_c",
             "JacobiPeriodic.exists_unique_f1_zero",
@@ -2422,7 +2430,10 @@
             "JacobiConcrete.ray_eligible_iff_level",
             "JacobiConcrete.ray_ceiling_count",
             "SE2Inverse.SeamLabels.period_label_capacity",
-            "SE2Inverse.SeamLabels.weighted_seam_bound"
+            "SE2Inverse.SeamLabels.weighted_seam_bound",
+            "JacobiConcrete.period_set_bound",
+            "JacobiConcrete.threshold_seam_ceiling",
+            "JacobiConcrete.physical_seam_ceiling"
           ]
         },
         {
@@ -2958,7 +2969,7 @@
         {
           "id": "prop:uniform-finite",
           "line": 1556,
-          "scope": "Lean supplies a uniform bound for positive actual periods on compact off-seam families. On the seam, the exact signed ray count, the two strict lower bounds on contributing radii and reflection give inputs for the ceiling estimate in the article. Lean checks the finite weighted period-label bound for any positive integer cutoff. Instantiating its lists and cutoff from the physical threshold sets and bounding the full fiber across the seam remain open.",
+          "scope": "Lean supplies a uniform bound for positive actual periods on compact off-seam families. On the seam, the exact signed ray count, the two strict lower bounds on contributing radii and reflection give inputs for the ceiling estimate in the article. Lean now verifies the physical ceiling bound on the signed seam and uniform finiteness for compact families contained in it. The full compact-family statement crossing the seam is open.",
           "terms": [
             "SE2Inverse.TargetFamily.uniform_positive_sources",
             "JacobiConcrete.signed_ray_count",
@@ -2968,7 +2979,12 @@
             "JacobiConcrete.ray_reflection_image",
             "JacobiConcrete.ray_negation_image",
             "SE2Inverse.SeamLabels.period_label_capacity",
-            "SE2Inverse.SeamLabels.weighted_seam_bound"
+            "SE2Inverse.SeamLabels.weighted_seam_bound",
+            "JacobiConcrete.period_set_bound",
+            "JacobiConcrete.threshold_seam_ceiling",
+            "JacobiConcrete.physical_seam_ceiling",
+            "JacobiConcrete.signed_seam_ceiling",
+            "JacobiConcrete.compact_seam_ceiling"
           ]
         },
         {
@@ -8823,6 +8839,51 @@
       "dependency": "SE2Inverse.SeamLabels.period_label_capacity",
       "path": "value/body/body/body/body/body/body/body/body/body/body/body/value/fn/fn/fn/fn/fn/fn/fn/fn",
       "scope": "With the base contribution at most one, seam minima at equality weighted once, and the two strict lists weighted twice, the total is at most twice the positive integer cutoff minus one. The finite index lists and label inequalities are inputs."
+    },
+    "JacobiConcrete.period_set_bound": {
+      "module": "SE2Conjugate.SeamPeriodSets",
+      "article": "inversion_counts_se2",
+      "claim": "thm:ray-all-radii",
+      "line": 1264,
+      "dependency": "SE2Inverse.SeamLabels.weighted_seam_bound",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/value/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "The weighted label estimate applies directly to the cardinalities of three sets of natural periods. The strict-cutoff hypotheses imply their finiteness."
+    },
+    "JacobiConcrete.threshold_seam_ceiling": {
+      "module": "SE2Conjugate.SeamPeriodSets",
+      "article": "inversion_counts_se2",
+      "claim": "thm:ray-all-radii",
+      "line": 1265,
+      "dependency": "JacobiConcrete.period_set_bound",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "For two real threshold sequences satisfying the seam and Maxwell lower bounds, the signed-count expression is at most twice the natural ceiling of 2R/L minus one. Equality with a seam minimum contributes once."
+    },
+    "JacobiConcrete.physical_seam_ceiling": {
+      "module": "SE2Conjugate.PhysicalSeamBound",
+      "article": "inversion_counts_se2",
+      "claim": "thm:ray-all-radii",
+      "line": 1262,
+      "dependency": "JacobiConcrete.signed_ray_count",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/value/fn/arg/arg/arg/fn/fn/fn/fn",
+      "scope": "The physical signed rotating-source fiber on a positive half-heading ray satisfies the ceiling bound at every positive radius, including exact threshold radii."
+    },
+    "JacobiConcrete.signed_seam_ceiling": {
+      "module": "SE2Conjugate.PhysicalSeamBound",
+      "article": "inversion_counts_se2",
+      "claim": "prop:uniform-finite",
+      "line": 1557,
+      "dependency": "JacobiConcrete.ray_card_symmetries",
+      "path": "value/body/body/body/body/body/value/arg/body/arg/arg/fn/fn",
+      "scope": "The same cardinality bound holds at either signed radius and either strict half-heading, with absolute values in the drift and cutoff."
+    },
+    "JacobiConcrete.compact_seam_ceiling": {
+      "module": "SE2Conjugate.PhysicalSeamBound",
+      "article": "inversion_counts_se2",
+      "claim": "prop:uniform-finite",
+      "line": 1558,
+      "dependency": "JacobiConcrete.signed_seam_ceiling",
+      "path": "value/body/body/body/body/body/body/body/body/body/fn/arg/body/body/body/body/arg/body/body/arg/body/body/arg/body/fn/arg/fn/fn/fn/fn",
+      "scope": "Every continuous family of nonzero signed radii and strict nonzero half-headings parametrized by a compact space admits one finite rotating-source bound on the target seam. The bound also covers the empty family."
     }
   },
   "modules": {
@@ -8927,6 +8988,8 @@
     "SE2Conjugate.ChartModulus": "4f9d9ecf5f18a4de767ee1d628f31e9a128a0306cc8accea5def55b8221d7688",
     "SE2Conjugate.RayProfile": "58ad28813b62428306c70bec52c41fec5c27af971b38da2ffd506246324b7296",
     "SE2Conjugate.RayDerivatives": "a08fe0ec62b768f1d5ab5811bba6241271ffde735d28ef52db705db6ef4e09fb",
-    "SE2Conjugate.SeamPeriodLabels": "29a86a971828a66af189677f9a34159aacddfe2551ac81f27ddb16fa54c0de8f"
+    "SE2Conjugate.SeamPeriodLabels": "29a86a971828a66af189677f9a34159aacddfe2551ac81f27ddb16fa54c0de8f",
+    "SE2Conjugate.SeamPeriodSets": "b98654f8d069059f129a6f5ca114f2eb279759a6a4fa318171f0d643cc992320",
+    "SE2Conjugate.PhysicalSeamBound": "28f5f4d8e4cc1e9cd2836f5854555e97184c7af30fd6762e0bde4f4a7876ce16"
   }
 }
