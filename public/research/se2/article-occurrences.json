@@ -635,7 +635,26 @@
           "id": "lem:modulus",
           "kind": "lemma",
           "line": 1191,
-          "statement_sha256": "f24051bedce6699cd3356b3eba7fca1075d3c6e1808a5589e0b7f731ec384735"
+          "statement_sha256": "f24051bedce6699cd3356b3eba7fca1075d3c6e1808a5589e0b7f731ec384735",
+          "coverage": "The trial coordinates give the closed modulus formula and the necessary strict admissibility window. In doubled-axis angle Lean differentiates both moving circles and proves the first derivative identity, the denominator-free stationary curvature identity and strict local minimality. It proves the endpoint bound on every admissible slope component. The paper uses a fixed-target angle differing by a constant shift.",
+          "evidence": [
+            "SE2Inverse.Trial.Chart.angle_circles",
+            "SE2Inverse.Trial.Chart.transverse_sum",
+            "SE2Inverse.Trial.Chart.modulus_closed_form",
+            "SE2Inverse.Trial.Chart.modulus_unit_factor",
+            "SE2Inverse.Trial.Chart.modulus_admissible_window",
+            "SE2Inverse.Trial.Chart.circle_acceleration",
+            "SE2Inverse.Trial.Chart.stationary_curvature_identity",
+            "SE2Inverse.Trial.Chart.stationary_curvature_positive",
+            "SE2Inverse.Trial.Chart.transverse_at_slope",
+            "SE2Inverse.Trial.Chart.curve_at_slope",
+            "SE2Inverse.Trial.Chart.curve_stationary_identity",
+            "SE2Inverse.Trial.Chart.curve_stationary_positive",
+            "SE2Inverse.Trial.Chart.curve_first_identity",
+            "SE2Inverse.Trial.Chart.curve_strict_minimum",
+            "SE2Inverse.Trial.Chart.curve_excludes_maximum",
+            "SE2Inverse.Trial.Chart.component_modulus_bound"
+          ]
         },
         {
           "id": "prop:N-prime",
@@ -729,7 +748,7 @@
           "kind": "corollary",
           "line": 2543,
           "statement_sha256": "8f34b4a001e118818b47ac2eedc3bc0faab61b48adbcff4de2a7e239239a9e59",
-          "coverage": "Positive superlevels yield an attained maximum and two boundary roots below it. Given the component modulus bound and the local-minimum predicate, Lean proves interval superlevels and the exact two, one or zero distinct slope count at every real level at least one. Discharging the component modulus bound from the chart and certifying the predicate on the excluded sets remain open in this bridge. Classification of all high stationary points is a separate clause.",
+          "coverage": "Compact superlevels and the proved chart modulus bound give the exact two, one or zero distinct root count at every real level at least one, given the local-minimum predicate. The predicate on the excluded sets and classification of high stationary points of the level function remain separate obligations.",
           "evidence": [
             "SE2Inverse.Trial.Sheet.attained_maximum",
             "SE2Inverse.Trial.Sheet.two_boundary_roots",
@@ -741,7 +760,8 @@
             "SE2Inverse.Trial.Count.interval_superlevel",
             "SE2Inverse.Trial.Count.between_component_roots",
             "SE2Inverse.Trial.Count.exact_pair",
-            "SE2Inverse.Trial.Count.threshold_count"
+            "SE2Inverse.Trial.Count.threshold_count",
+            "SE2Inverse.Trial.Chart.chart_threshold_count"
           ]
         },
         {
@@ -1250,7 +1270,7 @@
         {
           "id": "cor:verified-counts",
           "line": 2543,
-          "scope": "Positive superlevels yield an attained maximum and two boundary roots below it. Given the component modulus bound and the local-minimum predicate, Lean proves interval superlevels and the exact two, one or zero distinct slope count at every real level at least one. Discharging the component modulus bound from the chart and certifying the predicate on the excluded sets remain open in this bridge. Classification of all high stationary points is a separate clause.",
+          "scope": "Compact superlevels and the proved chart modulus bound give the exact two, one or zero distinct root count at every real level at least one, given the local-minimum predicate. The predicate on the excluded sets and classification of high stationary points of the level function remain separate obligations.",
           "terms": [
             "SE2Inverse.Trial.Sheet.attained_maximum",
             "SE2Inverse.Trial.Sheet.two_boundary_roots",
@@ -1262,7 +1282,31 @@
             "SE2Inverse.Trial.Count.interval_superlevel",
             "SE2Inverse.Trial.Count.between_component_roots",
             "SE2Inverse.Trial.Count.exact_pair",
-            "SE2Inverse.Trial.Count.threshold_count"
+            "SE2Inverse.Trial.Count.threshold_count",
+            "SE2Inverse.Trial.Chart.chart_threshold_count"
+          ]
+        },
+        {
+          "id": "lem:modulus",
+          "line": 1191,
+          "scope": "The trial coordinates give the closed modulus formula and the necessary strict admissibility window. In doubled-axis angle Lean differentiates both moving circles and proves the first derivative identity, the denominator-free stationary curvature identity and strict local minimality. It proves the endpoint bound on every admissible slope component. The paper uses a fixed-target angle differing by a constant shift.",
+          "terms": [
+            "SE2Inverse.Trial.Chart.angle_circles",
+            "SE2Inverse.Trial.Chart.transverse_sum",
+            "SE2Inverse.Trial.Chart.modulus_closed_form",
+            "SE2Inverse.Trial.Chart.modulus_unit_factor",
+            "SE2Inverse.Trial.Chart.modulus_admissible_window",
+            "SE2Inverse.Trial.Chart.circle_acceleration",
+            "SE2Inverse.Trial.Chart.stationary_curvature_identity",
+            "SE2Inverse.Trial.Chart.stationary_curvature_positive",
+            "SE2Inverse.Trial.Chart.transverse_at_slope",
+            "SE2Inverse.Trial.Chart.curve_at_slope",
+            "SE2Inverse.Trial.Chart.curve_stationary_identity",
+            "SE2Inverse.Trial.Chart.curve_stationary_positive",
+            "SE2Inverse.Trial.Chart.curve_first_identity",
+            "SE2Inverse.Trial.Chart.curve_strict_minimum",
+            "SE2Inverse.Trial.Chart.curve_excludes_maximum",
+            "SE2Inverse.Trial.Chart.component_modulus_bound"
           ]
         }
       ]
@@ -7985,6 +8029,159 @@
       "dependency": "SE2Inverse.Trial.Count.exact_pair",
       "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/fn/arg/body/arg/arg/body/body/arg/body/body/fn/arg/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
       "scope": "The cardinality of the set of distinct slopes is two below the component supremum, one at equality and zero above, for real levels at least one under the stated hypotheses."
+    },
+    "SE2Inverse.Trial.Chart.angle_circles": {
+      "module": "SE2Conjugate.ChartModulus",
+      "article": "first_caustic_se2",
+      "claim": "lem:modulus",
+      "line": 1212,
+      "dependency": "SE2Inverse.Trial.data_spec",
+      "path": "value/body/body/body/body/arg/fn/fn",
+      "scope": "The recovered endpoints lie on the two stated circles with the same squared modulus, and their transverse coordinates differ by B."
+    },
+    "SE2Inverse.Trial.Chart.transverse_sum": {
+      "module": "SE2Conjugate.ChartModulus",
+      "article": "first_caustic_se2",
+      "claim": "lem:modulus",
+      "line": 1213,
+      "dependency": "SE2Inverse.Trial.Chart.angle_circles",
+      "path": "value/body/body/fn/arg/fn/fn",
+      "scope": "Multiplying the sum of the two transverse coordinates by B gives the negative product of the heading and doubled-axis sines."
+    },
+    "SE2Inverse.Trial.Chart.modulus_closed_form": {
+      "module": "SE2Conjugate.ChartModulus",
+      "article": "first_caustic_se2",
+      "claim": "lem:modulus",
+      "line": 1194,
+      "dependency": "SE2Inverse.Trial.Chart.transverse_sum",
+      "path": "value/body/body/arg/body/body/arg/body/body/body/fn/arg/body/body/value/fn/fn",
+      "scope": "The exact closed formula for four times the trial modulus holds whenever the transverse coordinate is nonzero."
+    },
+    "SE2Inverse.Trial.Chart.modulus_unit_factor": {
+      "module": "SE2Conjugate.ChartModulus",
+      "article": "first_caustic_se2",
+      "claim": "lem:modulus",
+      "line": 1198,
+      "dependency": "SE2Inverse.Trial.Chart.modulus_closed_form",
+      "path": "value/body/body/body/value/fn/fn",
+      "scope": "The signed deficit from unit squared modulus factors as a product of the two manuscript boundary factors after multiplication by four times B squared."
+    },
+    "SE2Inverse.Trial.Chart.modulus_admissible_window": {
+      "module": "SE2Conjugate.ChartModulus",
+      "article": "first_caustic_se2",
+      "claim": "lem:modulus",
+      "line": 1197,
+      "dependency": "SE2Inverse.Trial.Chart.modulus_unit_factor",
+      "path": "value/body/body/body/body/body/body/body/body/body/value/fn/fn",
+      "scope": "Admissibility puts the squared transverse coordinate strictly between the two ordered angle-dependent bounds."
+    },
+    "SE2Inverse.Trial.Chart.circle_acceleration": {
+      "module": "SE2Conjugate.ChartModulus",
+      "article": "first_caustic_se2",
+      "claim": "lem:modulus",
+      "line": 1224,
+      "dependency": "Mathlib.Tactic.LinearCombination.mul_const_eq",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/fn/fn/arg/fn/arg/fn/arg/fn/arg/fn/fn/fn/fn/fn/fn",
+      "scope": "Twice differentiating a moving endpoint circle at a stationary modulus eliminates its first velocity and gives the stated endpoint acceleration relation."
+    },
+    "SE2Inverse.Trial.Chart.stationary_curvature_identity": {
+      "module": "SE2Conjugate.ChartModulus",
+      "article": "first_caustic_se2",
+      "claim": "lem:modulus",
+      "line": 1225,
+      "dependency": "mul_left_cancel₀",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "The difference of the two endpoint acceleration identities cancels the cubic terms and yields the curvature identity without dividing by either endpoint coordinate."
+    },
+    "SE2Inverse.Trial.Chart.stationary_curvature_positive": {
+      "module": "SE2Conjugate.ChartModulus",
+      "article": "first_caustic_se2",
+      "claim": "lem:modulus",
+      "line": 1226,
+      "dependency": "sq_pos_of_ne_zero",
+      "path": "value/body/body/body/body/body/body/body/value/arg/body/arg/arg/arg/arg/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "The remaining quadratic form is positive at distinct transverse coordinates, forcing positive curvature when the modulus is strictly between zero and one."
+    },
+    "SE2Inverse.Trial.Chart.transverse_at_slope": {
+      "module": "SE2Conjugate.ChartModulus",
+      "article": "first_caustic_se2",
+      "claim": "lem:modulus",
+      "line": 1211,
+      "dependency": "Real.cos_arctan",
+      "path": "value/body/arg/fn/arg/arg/arg/value/fn",
+      "scope": "In doubled principal-axis angle coordinates the trigonometric transverse coordinate equals the actual trial coordinate at every finite slope."
+    },
+    "SE2Inverse.Trial.Chart.curve_at_slope": {
+      "module": "SE2Conjugate.ChartModulus",
+      "article": "first_caustic_se2",
+      "claim": "lem:modulus",
+      "line": 1192,
+      "dependency": "SE2Inverse.Trial.Chart.angle_circles",
+      "path": "value/body/body/body/body/body/fn/arg/fn/fn",
+      "scope": "The trigonometric squared modulus at twice the principal axis angle equals the squared modulus recovered by the scalar inverse."
+    },
+    "SE2Inverse.Trial.Chart.curve_stationary_identity": {
+      "module": "SE2Conjugate.ChartModulus",
+      "article": "first_caustic_se2",
+      "claim": "lem:modulus",
+      "line": 1203,
+      "dependency": "SE2Inverse.Trial.Chart.circle_acceleration",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/value/body/body/body/body/body/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "At a stationary chart modulus the actual second derivative satisfies the manuscript curvature identity in denominator-free form."
+    },
+    "SE2Inverse.Trial.Chart.curve_stationary_positive": {
+      "module": "SE2Conjugate.ChartModulus",
+      "article": "first_caustic_se2",
+      "claim": "lem:modulus",
+      "line": 1207,
+      "dependency": "SE2Inverse.Trial.Chart.curve_stationary_identity",
+      "path": "value/body/body/body/body/body/arg/fn/fn/fn/fn",
+      "scope": "Every stationary point with nonzero transverse coordinate and squared modulus strictly between zero and one has strictly positive second derivative."
+    },
+    "SE2Inverse.Trial.Chart.curve_first_identity": {
+      "module": "SE2Conjugate.ChartModulus",
+      "article": "first_caustic_se2",
+      "claim": "lem:modulus",
+      "line": 1202,
+      "dependency": "SE2Inverse.Trial.Chart.transverse",
+      "path": "value/body/body/domain/fn/arg/fn/fn",
+      "scope": "The actual first derivative in doubled-axis angle satisfies the two-endpoint formula throughout the regular chart."
+    },
+    "SE2Inverse.Trial.Chart.curve_strict_minimum": {
+      "module": "SE2Conjugate.ChartModulus",
+      "article": "first_caustic_se2",
+      "claim": "lem:modulus",
+      "line": 1207,
+      "dependency": "SE2Inverse.Trial.Chart.curve_stationary_positive",
+      "path": "value/body/body/body/body/body/value/fn/fn/fn/fn/fn",
+      "scope": "Every stationary point of the admissible squared modulus is a strict local minimum in the angle coordinate."
+    },
+    "SE2Inverse.Trial.Chart.curve_excludes_maximum": {
+      "module": "SE2Conjugate.ChartModulus",
+      "article": "first_caustic_se2",
+      "claim": "lem:modulus",
+      "line": 1228,
+      "dependency": "SE2Inverse.Trial.Chart.curve_stationary_positive",
+      "path": "value/body/body/body/body/body/value/fn/fn/fn/fn/fn",
+      "scope": "An interior local maximum is impossible in the regular chart while the squared modulus is in the open unit interval."
+    },
+    "SE2Inverse.Trial.Chart.component_modulus_bound": {
+      "module": "SE2Conjugate.ChartModulus",
+      "article": "first_caustic_se2",
+      "claim": "lem:modulus",
+      "line": 1208,
+      "dependency": "SE2Inverse.Trial.Chart.curve_excludes_maximum",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/arg/body/body/arg/body/body/value/arg/body/fn/fn/fn/fn/fn",
+      "scope": "At every slope between two points on a single admissible component the squared modulus is at most the larger endpoint value."
+    },
+    "SE2Inverse.Trial.Chart.chart_threshold_count": {
+      "module": "SE2Conjugate.ChartModulus",
+      "article": "first_caustic_se2",
+      "claim": "cor:verified-counts",
+      "line": 2567,
+      "dependency": "SE2Inverse.Trial.Chart.component_modulus_bound",
+      "path": "value/body/body/body/body/body/body/body/body/body/fn/fn/fn/fn/fn/arg/fn/fn",
+      "scope": "The two, one or zero distinct root count on an admissible off-seam component now takes the local-minimum predicate as its only extra analytic input."
     }
   },
   "modules": {
@@ -8085,6 +8282,7 @@
     "SE2Conjugate.WindingReconstruction": "871696540908382f05fb7bfce6fd46a37823ffd3cd14ce8cef263e67cef5ca9d",
     "SE2Conjugate.LateFoldExpansion": "68667c3327cc798c719da3870b8e4d33b3a06b846ae5be3d2c73a76bf732cfb6",
     "SE2Conjugate.SheetLevels": "f1beffa11a6689e389b0261989689a19a2839956d5af570bcf831bacd96f52b5",
-    "SE2Conjugate.LevelCount": "6a6c9712cd380fe918476d08aa27569019187bbf03ed95bb4864ac86e79fe2b3"
+    "SE2Conjugate.LevelCount": "6a6c9712cd380fe918476d08aa27569019187bbf03ed95bb4864ac86e79fe2b3",
+    "SE2Conjugate.ChartModulus": "4f9d9ecf5f18a4de767ee1d628f31e9a128a0306cc8accea5def55b8221d7688"
   }
 }
