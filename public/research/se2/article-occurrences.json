@@ -304,13 +304,30 @@
           "id": "thm:edges",
           "kind": "theorem",
           "line": 525,
-          "statement_sha256": "8dc2cf0a286c7318fc49a0f2e114b441a103d1ab3cc215f513eced6eea05a8ae"
+          "statement_sha256": "8dc2cf0a286c7318fc49a0f2e114b441a103d1ab3cc215f513eced6eea05a8ae",
+          "coverage": "At the Maxwell edge the physical phase column vanishes. At the half-period edge the full physical differential is explicit: the phase column and heading row vanish, and the kernel dimension is one except at the unique critical modulus, where it is two. The Maxwell kernel dimension and the cusp and fold recognition clauses require further proof.",
+          "evidence": [
+            "JacobiCore.edge_phase_derivatives",
+            "JacobiCore.maxwell_edge_stationary_phase",
+            "JacobiConcrete.AmplitudeChart.maxwell_phase_kernel",
+            "JacobiCore.period_edge_endpoint",
+            "JacobiCore.period_edge_stationary_phase",
+            "JacobiConcrete.AmplitudeChart.period_edge_differential",
+            "JacobiConcrete.AmplitudeChart.period_edge_kernel_dimension",
+            "JacobiConcrete.AmplitudeChart.unique_corank_two_period_edge"
+          ]
         },
         {
           "id": "prop:d4",
           "kind": "proposition",
           "line": 589,
-          "statement_sha256": "51655b2508d01026a8c0be68742488c800f1aa907907c082880eb427f1fd3eac"
+          "statement_sha256": "51655b2508d01026a8c0be68742488c800f1aa907907c082880eb427f1fd3eac",
+          "coverage": "At the critical modulus the image of the physical differential in the article’s half-angle target coordinates is exactly the V-axis. This establishes the first-order image assertion in the proof. The quadratic and cubic calculations and the versality criterion remain separate.",
+          "evidence": [
+            "JacobiConcrete.AmplitudeChart.edge_half_coordinates_eq",
+            "JacobiConcrete.AmplitudeChart.critical_half_differential",
+            "JacobiConcrete.AmplitudeChart.critical_half_range"
+          ]
         },
         {
           "id": "prop:atlas",
@@ -803,6 +820,31 @@
           "terms": [
             "JacobiCore.half_angle_atlas",
             "JacobiConcrete.signed_endpoint_eq"
+          ]
+        },
+        {
+          "id": "prop:d4",
+          "line": 600,
+          "scope": "At the critical modulus the image of the physical differential in the article’s half-angle target coordinates is exactly the V-axis. This establishes the first-order image assertion in the proof. The quadratic and cubic calculations and the versality criterion remain separate.",
+          "terms": [
+            "JacobiConcrete.AmplitudeChart.edge_half_coordinates_eq",
+            "JacobiConcrete.AmplitudeChart.critical_half_differential",
+            "JacobiConcrete.AmplitudeChart.critical_half_range"
+          ]
+        },
+        {
+          "id": "thm:edges",
+          "line": 530,
+          "scope": "At the Maxwell edge the physical phase column vanishes. At the half-period edge the full physical differential is explicit: the phase column and heading row vanish, and the kernel dimension is one except at the unique critical modulus, where it is two. The Maxwell kernel dimension and the cusp and fold recognition clauses require further proof.",
+          "terms": [
+            "JacobiCore.edge_phase_derivatives",
+            "JacobiCore.maxwell_edge_stationary_phase",
+            "JacobiConcrete.AmplitudeChart.maxwell_phase_kernel",
+            "JacobiCore.period_edge_endpoint",
+            "JacobiCore.period_edge_stationary_phase",
+            "JacobiConcrete.AmplitudeChart.period_edge_differential",
+            "JacobiConcrete.AmplitudeChart.period_edge_kernel_dimension",
+            "JacobiConcrete.AmplitudeChart.unique_corank_two_period_edge"
           ]
         }
       ]
@@ -4065,6 +4107,105 @@
       "dependency": "JacobiConcrete.Seam.short_eq_difference",
       "path": "value/body/body/body/body/body/body/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/fn/arg/body/fn/arg/body/fn/arg/body/fn/arg/body/fn/arg/body/body/body/body/body/value/fn/fn/fn/fn",
       "scope": "The level used in the ceiling count has the explicit first-minus-second incomplete elliptic integral expression in the manuscript. This checks the center value formula; differential properties and asymptotics of the scalar remain separate."
+    },
+    "JacobiCore.edge_phase_derivatives": {
+      "module": "SE2Conjugate.EdgePhase",
+      "article": "first_caustic_se2",
+      "claim": "thm:edges",
+      "line": 545,
+      "dependency": "JacobiCore.Addition.epsilon_midpoint",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/body/body/value/fn/fn/fn",
+      "scope": "At vanishing midpoint sine, both spatial phase derivatives have the Maxwell factor; the heading phase derivative vanishes. The physical time and modulus are held fixed."
+    },
+    "JacobiCore.maxwell_edge_stationary_phase": {
+      "module": "SE2Conjugate.EdgePhase",
+      "article": "first_caustic_se2",
+      "claim": "thm:edges",
+      "line": 528,
+      "dependency": "JacobiCore.edge_phase_derivatives",
+      "path": "value/body/body/body/body/body/body/arg/arg/fn/fn/fn/fn/fn",
+      "scope": "At a Maxwell root with zero midpoint sine, the initial-phase derivative of all three physical endpoint coordinates is zero."
+    },
+    "JacobiConcrete.AmplitudeChart.maxwell_phase_kernel": {
+      "module": "SE2Conjugate.EdgeDifferential",
+      "article": "first_caustic_se2",
+      "claim": "thm:edges",
+      "line": 548,
+      "dependency": "JacobiCore.maxwell_edge_stationary_phase",
+      "path": "value/body/body/body/body/body/body/body/arg/fn/fn/fn/fn/fn/fn",
+      "scope": "The phase vector lies in the kernel of the full physical endpoint differential at these Maxwell sources."
+    },
+    "JacobiCore.period_edge_endpoint": {
+      "module": "SE2Conjugate.EdgePhase",
+      "article": "first_caustic_se2",
+      "claim": "thm:edges",
+      "line": 565,
+      "dependency": "JacobiCore.epsilon_periods",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/value/fn/fn/fn",
+      "scope": "At one full physical period, the spatial endpoint is the drift in its initial direction and the heading has returned to zero."
+    },
+    "JacobiCore.period_edge_stationary_phase": {
+      "module": "SE2Conjugate.EdgePhase",
+      "article": "first_caustic_se2",
+      "claim": "thm:edges",
+      "line": 530,
+      "dependency": "JacobiCore.period_edge_endpoint",
+      "path": "value/body/body/body/body/body/body/value/arg/body/arg/fn/fn/fn",
+      "scope": "At the half-period edge, the phase derivatives of all three physical endpoint coordinates vanish."
+    },
+    "JacobiConcrete.AmplitudeChart.period_edge_differential": {
+      "module": "SE2Conjugate.EdgeDifferential",
+      "article": "first_caustic_se2",
+      "claim": "thm:edges",
+      "line": 532,
+      "dependency": "JacobiCore.period_edge_stationary_phase",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/value/arg/fn/fn",
+      "scope": "In physical time, initial phase and modulus coordinates the complete differential has zero heading row. Its fixed-time modulus column has the factor 4(2E−K)."
+    },
+    "JacobiConcrete.AmplitudeChart.period_edge_kernel_dimension": {
+      "module": "SE2Conjugate.EdgeDifferential",
+      "article": "first_caustic_se2",
+      "claim": "thm:edges",
+      "line": 534,
+      "dependency": "JacobiConcrete.AmplitudeChart.period_edge_differential",
+      "path": "value/body/body/body/body/body/body/fn/arg/body/arg/value/arg/body/arg/fn/arg/arg/arg/fn/fn/fn/fn",
+      "scope": "For either rotating sign the kernel dimension is two when K=2E and one everywhere else on the half-period edge."
+    },
+    "JacobiConcrete.AmplitudeChart.unique_corank_two_period_edge": {
+      "module": "SE2Conjugate.EdgeDifferential",
+      "article": "first_caustic_se2",
+      "claim": "thm:edges",
+      "line": 570,
+      "dependency": "JacobiConcrete.unique_critical_modulus",
+      "path": "value/body/body/fn/arg",
+      "scope": "On the half-period edge precisely one modulus in (0,1) has a two-dimensional kernel."
+    },
+    "JacobiConcrete.AmplitudeChart.edge_half_coordinates_eq": {
+      "module": "SE2Conjugate.EdgeDifferential",
+      "article": "first_caustic_se2",
+      "claim": "prop:d4",
+      "line": 597,
+      "dependency": "JacobiConcrete.AmplitudeChart.paperEndpoint_eq",
+      "path": "value/body/body/body/fn/arg/arg/arg/fn/fn/fn/fn",
+      "scope": "The vector-valued half-angle coordinates of the physical endpoint agree with the manuscript target chart."
+    },
+    "JacobiConcrete.AmplitudeChart.critical_half_differential": {
+      "module": "SE2Conjugate.EdgeDifferential",
+      "article": "first_caustic_se2",
+      "claim": "prop:d4",
+      "line": 600,
+      "dependency": "JacobiConcrete.AmplitudeChart.period_edge_differential",
+      "path": "value/body/body/body/body/body/body/fn/arg/body/arg/arg/fn/arg/arg/arg/fn/fn/fn/fn",
+      "scope": "At the critical point the U and W differentials vanish and dV is one half the signed physical time variation."
+    },
+    "JacobiConcrete.AmplitudeChart.critical_half_range": {
+      "module": "SE2Conjugate.EdgeDifferential",
+      "article": "first_caustic_se2",
+      "claim": "prop:d4",
+      "line": 600,
+      "dependency": "JacobiConcrete.AmplitudeChart.critical_half_differential",
+      "path": "value/body/body/body/body/body/body/arg/body/fn/arg/body/arg/body/body/fn/fn/arg/arg/arg/arg/fn/arg/arg/arg/fn/fn/fn/fn/fn",
+      "scope": "The image of the critical differential is exactly the V-axis, establishing the first-order input to the umbilic analysis. The higher jets and versality require separate proofs."
     }
   },
   "modules": {
@@ -4119,6 +4260,8 @@
     "SE2Conjugate.MaxwellRayCount": "f6d5976f817f45942c3fc34b7b53dc1b8404de79078fc22f71e77db6a7e27e2c",
     "SE2Conjugate.MaxwellCanonical": "499a49afbcd381e499c72cfdd3d6b07e2a58c4f56a37d31a068a8d463b95b529",
     "SE2Conjugate.MaxwellJoin": "00b0d54bde7712a6c2e58c1ce054f49547c4940b80bfe7821dcd6ae444731d8b",
-    "SE2Conjugate.MaxwellOrder": "8df23e6d852fbe08865936c79ada7be669ab61b73d6aa4543194ee4a1eea1f13"
+    "SE2Conjugate.MaxwellOrder": "8df23e6d852fbe08865936c79ada7be669ab61b73d6aa4543194ee4a1eea1f13",
+    "SE2Conjugate.EdgeDifferential": "1d969e464e6f81389bd6280e72084250522ef6ef096c989ebc211c3fd2a73d54",
+    "SE2Conjugate.EdgePhase": "9511ad9831e6842cf4217d082d53c2e24a3157634f53b2335b71d2073734eac5"
   }
 }

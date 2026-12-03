@@ -74,6 +74,18 @@ The manuscript distinguishes the open sheets from their seams:
 - Above the critical modulus, the first-sheet edge at the zero of $\alpha_1$ is a fold.
 - At $k=k_0$ the relevant seams meet in a corank-two point, classified through a generating-family calculation as $D_4^+$.
 
+<span id="edge-differential"></span>At the Maxwell edge the two spatial phase derivatives are multiples of the same root function $f_1(p)$, and the heading phase derivative vanishes. Thus the initial-phase vector belongs to the kernel wherever $f_1(p)=0$ on this edge. [Phase derivatives](/projects/proof-atlas/se2-articles/#edge_phase_derivatives) · [Physical kernel vector](/projects/proof-atlas/se2-articles/#maxwell_phase_kernel).
+
+At $(p,\tau)=(2K,K)$, put $A=4(2E-K)$ and $k^{\prime}=\sqrt{1-k^2}$. For rotation sign $\sigma$, in the source coordinates $(t,\psi,k)$ the full differential sends a variation to
+$$
+ (\delta x,\delta y,\delta\theta)=
+ \left(-\sigma\,\delta t+\sigma A\,\delta k,
+       -\frac{\sigma k A}{k^{\prime}}\,\delta k,0\right).
+$$
+One way to obtain the modulus column is to differentiate the endpoint along the curve with return time $t=4kK$ and initial phase $\psi=-K$. The phase column vanishes there. Subtracting the time variation gives the derivative at fixed time. For $A\ne0$ the kernel is the phase line. At $A=0$ it is the entire plane $\delta t=0$. [Return endpoint](/projects/proof-atlas/se2-articles/#period_edge_endpoint) · [Complete differential](/projects/proof-atlas/se2-articles/#period_edge_differential) · [Kernel dimension](/projects/proof-atlas/se2-articles/#period_edge_kernel_dimension) · [Uniqueness of the critical modulus](/projects/proof-atlas/se2-articles/#unique_corank_two_period_edge).
+
+<span id="critical-image-axis"></span>At the critical modulus, in the article’s half-angle coordinates the same variation gives $\delta U=\delta W=0$ and $\delta V=\sigma\,\delta t/2$. Consequently the image is the full $V$-axis and $U,W$ supply the two transverse target coordinates used in the umbilic calculation. The higher derivatives and versality condition are further steps in that classification. [Target chart](/projects/proof-atlas/se2-articles/#edge_half_coordinates_eq) · [Critical differential](/projects/proof-atlas/se2-articles/#critical_half_differential) · [Exact image](/projects/proof-atlas/se2-articles/#critical_half_range).
+
 The later-cell seam statements require their own labels and conditions; they are given in the PDF. The $D_4^+$ argument uses the intrinsic cubic sign **and** the parameter classes needed for versality. These are separate requirements. A quartic zero of the scalar determinant along one curve is not enough to infer that classification.
 
 The reviewed source statements for Morin and generating-family recognition are explicitly located in the manuscript. The literature record still contains full-text and edition gaps; the existence of an Obsidian note is not a substitute for a checked source theorem.
