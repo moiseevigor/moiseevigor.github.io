@@ -337,7 +337,7 @@
           "kind": "theorem",
           "line": 378,
           "statement_sha256": "f4efa4188d706c49f61831f3b845fbd18652f545aa65820fb184375e8d7d3ed5",
-          "coverage": "Lean verifies the phase and modulus derivatives, the affine phase formula, its value on the open first zero sheet, the cleared prefactor, and the scaled coefficient polynomial formulas. The new physical specialization identifies both polynomials with the actual fixed-flight-time modulus derivatives. The final scalar comparison with Q remains an independent exact symbolic check.",
+          "coverage": "For every interior modulus on the open first zero sheet, Lean proves the fixed-time physical kernel derivative formula with the manuscript polynomial Q and its strict sign opposite to the midpoint sine. The proof uses the polynomial normal form under the two half-time Jacobi relations, the actual coefficient derivatives, positivity of Q and the nonzero sheet factors. The local Whitney fold normal form for the exponential map is a further geometric clause.",
           "evidence": [
             "JacobiCore.FoldMidpoint.phase_J2",
             "JacobiCore.FoldMidpoint.sheet_delta",
@@ -376,7 +376,12 @@
             "SE2Fold.Scalar.scaled_rates",
             "SE2Fold.Scalar.scaled_products",
             "SE2Fold.Scalar.scaled_coefficient_pair",
-            "JacobiConcrete.PhysicalFold.physical_coefficient_rates"
+            "JacobiConcrete.PhysicalFold.physical_coefficient_rates",
+            "SE2Fold.Scalar.residual_zero",
+            "SE2Fold.Scalar.homogeneous_eq",
+            "JacobiConcrete.PhysicalFold.half_time_identity",
+            "JacobiConcrete.PhysicalFold.physical_fold_identity",
+            "JacobiConcrete.PhysicalFold.signed_first_sheet"
           ]
         },
         {
@@ -1049,7 +1054,7 @@
         {
           "id": "thm:fold-identity",
           "line": 401,
-          "scope": "Lean verifies the phase derivatives of the reduced Jacobian and physical endpoint heading, the two endpoint gamma identities, and the denominator identity on the zero sheet. The reduction of the full kernel derivative to the fold polynomial Q still uses external symbolic algebra.",
+          "scope": "Lean verifies the phase derivatives of the reduced Jacobian and physical endpoint heading, the two endpoint gamma identities, and the denominator identity on the zero sheet. The complete physical reduction is now linked separately.",
           "terms": [
             "JacobiCore.FoldMidpoint.phase_J2",
             "JacobiCore.FoldMidpoint.sheet_delta",
@@ -1062,7 +1067,7 @@
         {
           "id": "thm:fold-identity",
           "line": 405,
-          "scope": "Lean verifies the phase derivatives of the reduced Jacobian and physical endpoint heading, the two endpoint gamma identities, and the denominator identity on the zero sheet. It also proves all four fixed-argument Jacobi modulus derivatives and the physical heading derivative at fixed initial phase and flight time. The reduction of the full kernel derivative to the fold polynomial Q still uses external symbolic algebra.",
+          "scope": "Lean verifies the phase derivatives of the reduced Jacobian and physical endpoint heading, the two endpoint gamma identities, and the denominator identity on the zero sheet. It also proves all four fixed-argument Jacobi modulus derivatives and the physical heading derivative at fixed initial phase and flight time. The complete physical reduction is now linked separately.",
           "terms": [
             "JacobiConcrete.FixedArgument.jacobi_values",
             "JacobiConcrete.FixedArgument.amp_rate",
@@ -1080,7 +1085,7 @@
         {
           "id": "thm:fold-identity",
           "line": 422,
-          "scope": "Lean verifies the phase derivatives of the reduced Jacobian and physical endpoint heading, the two endpoint gamma identities, and the denominator identity on the zero sheet. It also proves all four fixed-argument Jacobi modulus derivatives and the physical heading derivative at fixed initial phase and flight time. Lean proves cancellation of midpoint gamma in the physical kernel derivative and gives its explicit rational form before restriction to the zero sheet. The final identification with the fold polynomial Q still uses external symbolic algebra.",
+          "scope": "Lean verifies the phase derivatives of the reduced Jacobian and physical endpoint heading, the two endpoint gamma identities, and the denominator identity on the zero sheet. It also proves all four fixed-argument Jacobi modulus derivatives and the physical heading derivative at fixed initial phase and flight time. Lean proves cancellation of midpoint gamma in the physical kernel derivative and gives its explicit rational form before restriction to the zero sheet. The signed physical fold identity supplies the subsequent comparison with Q.",
           "terms": [
             "JacobiConcrete.FoldShear.half_rate",
             "JacobiConcrete.FoldShear.amplitude_along",
@@ -1110,7 +1115,7 @@
         {
           "id": "thm:fold-identity",
           "line": 426,
-          "scope": "Lean verifies the phase derivatives of the reduced Jacobian and physical endpoint heading, the two endpoint gamma identities, and the denominator identity on the zero sheet. It also proves all four fixed-argument Jacobi modulus derivatives and the physical heading derivative at fixed initial phase and flight time. Lean proves cancellation of midpoint gamma in the physical kernel derivative and gives its explicit rational form before restriction to the zero sheet. After extracting the signed Jacobi factor, the remaining function is affine in midpoint sine squared. Lean evaluates it on the open first zero sheet and reduces the last comparison with Q to a half-time scalar identity. Four further declarations verify cancellation of the half-time term in the amplitude rate and the algebraic reduction of both scaled coefficient rates to polynomials. The identification with Q is still checked separately by symbolic algebra.",
+          "scope": "Lean verifies the phase derivatives of the reduced Jacobian and physical endpoint heading, the two endpoint gamma identities, and the denominator identity on the zero sheet. It also proves all four fixed-argument Jacobi modulus derivatives and the physical heading derivative at fixed initial phase and flight time. Lean proves cancellation of midpoint gamma in the physical kernel derivative and gives its explicit rational form before restriction to the zero sheet. After extracting the signed Jacobi factor, the remaining function is affine in midpoint sine squared. Lean evaluates it on the open first zero sheet and reduces the last comparison with Q to a half-time scalar identity. Four further declarations verify cancellation of the half-time term in the amplitude rate and the algebraic reduction of both scaled coefficient rates to polynomials. The signed physical fold identity supplies the subsequent comparison with Q.",
           "terms": [
             "SE2Fold.scaled_amplitude_algebra",
             "SE2Fold.Scalar.scaled_rates",
@@ -1121,9 +1126,21 @@
         {
           "id": "thm:fold-identity",
           "line": 426,
-          "scope": "Lean verifies the phase and modulus derivatives, the affine phase formula, its value on the open first zero sheet, the cleared prefactor, and the scaled coefficient polynomial formulas. The new physical specialization identifies both polynomials with the actual fixed-flight-time modulus derivatives. The final scalar comparison with Q remains an independent exact symbolic check.",
+          "scope": "Lean verifies the phase and modulus derivatives, the affine phase formula, its value on the open first zero sheet, the cleared prefactor, and the scaled coefficient polynomial formulas. The new physical specialization identifies both polynomials with the actual fixed-flight-time modulus derivatives. The subsequent scalar comparison is now kernel-checked.",
           "terms": [
             "JacobiConcrete.PhysicalFold.physical_coefficient_rates"
+          ]
+        },
+        {
+          "id": "thm:fold-identity",
+          "line": 383,
+          "scope": "For every interior modulus on the open first zero sheet, Lean proves the fixed-time physical kernel derivative formula with the manuscript polynomial Q and its strict sign opposite to the midpoint sine. The proof uses the polynomial normal form under the two half-time Jacobi relations, the actual coefficient derivatives, positivity of Q and the nonzero sheet factors. The local Whitney fold normal form for the exponential map is a further geometric clause.",
+          "terms": [
+            "SE2Fold.Scalar.residual_zero",
+            "SE2Fold.Scalar.homogeneous_eq",
+            "JacobiConcrete.PhysicalFold.half_time_identity",
+            "JacobiConcrete.PhysicalFold.physical_fold_identity",
+            "JacobiConcrete.PhysicalFold.signed_first_sheet"
           ]
         }
       ]
@@ -6331,7 +6348,7 @@
       "line": 433,
       "dependency": "JacobiConcrete.FoldPencil.physical_sheet_value",
       "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/fn/arg/body/body/value/fn/fn/fn/fn/fn/fn",
-      "scope": "Clearing the manuscript prefactor leaves a half-time expression to compare with the fold polynomial Q. The coefficient comparison itself is a further obligation."
+      "scope": "Clearing the manuscript prefactor leaves a half-time expression to compare with the fold polynomial Q. The coefficient comparison is proved separately by the scalar normal-form certificate."
     },
     "SE2Fold.scaled_amplitude_algebra": {
       "module": "SE2Conjugate.FoldRateAlgebra",
@@ -6566,6 +6583,51 @@
       "dependency": "SE2Fold.Scalar.scaled_coefficient_pair",
       "path": "value/body/body/body/body/body/body/body/fn/arg/fn/fn/fn/fn/fn/fn/fn/fn/fn",
       "scope": "At every fixed flight time and interior modulus, scaling the actual modulus derivatives of alpha and beta gives exactly the two half-time polynomials."
+    },
+    "SE2Fold.Scalar.residual_zero": {
+      "module": "SE2Conjugate.FoldScalar",
+      "article": "first_caustic_se2",
+      "claim": "thm:fold-identity",
+      "line": 435,
+      "dependency": "SE2Fold.CheckedCoefficient.left_normal_form",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/value/fn/arg/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "The cleared scalar residual is zero for all real inputs satisfying the two Jacobi square relations. Its left and right sides reduce to the same twelve polynomial coefficients in e and q."
+    },
+    "SE2Fold.Scalar.homogeneous_eq": {
+      "module": "SE2Conjugate.PhysicalFold",
+      "article": "first_caustic_se2",
+      "claim": "thm:fold-identity",
+      "line": 371,
+      "dependency": "SE2Fold.Scalar.homogeneous",
+      "path": "value/body/body/body/body/body/body/body/body/body/fn/arg/fn/arg/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "For nonzero e and q the cleared polynomial equals q⁴e⁴ times the manuscript polynomial Q at its two Riccati arguments."
+    },
+    "JacobiConcrete.PhysicalFold.half_time_identity": {
+      "module": "SE2Conjugate.PhysicalFold",
+      "article": "first_caustic_se2",
+      "claim": "thm:fold-identity",
+      "line": 433,
+      "dependency": "SE2Fold.Scalar.residual_zero",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/value/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "At positive half-time the two Jacobi relations and the physical coefficient derivatives give the exact signed scalar identity with Q."
+    },
+    "JacobiConcrete.PhysicalFold.physical_fold_identity": {
+      "module": "SE2Conjugate.PhysicalFold",
+      "article": "first_caustic_se2",
+      "claim": "thm:fold-identity",
+      "line": 383,
+      "dependency": "JacobiConcrete.PhysicalFold.half_time_identity",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/body/body/body/value/fn/fn/fn/fn",
+      "scope": "For fixed flight time, interior modulus, and a point of the open first zero sheet, the physical kernel derivative of the reduced Jacobian equals the displayed signed multiple of Q."
+    },
+    "JacobiConcrete.PhysicalFold.signed_first_sheet": {
+      "module": "SE2Conjugate.PhysicalFold",
+      "article": "first_caustic_se2",
+      "claim": "thm:fold-identity",
+      "line": 385,
+      "dependency": "JacobiConcrete.PhysicalFold.physical_fold_identity",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/body/body/body/body/body/body/fn/arg/arg/arg/fn/fn/fn/fn/fn/fn",
+      "scope": "On the open first zero sheet, minus the signed midpoint sine times the reduced kernel derivative is strictly positive. In particular this derivative never vanishes there."
     }
   },
   "modules": {
@@ -6650,6 +6712,8 @@
     "SE2Conjugate.FloquetProfile": "f830c866f18d68fd1b04a375018ada374adb60409b10ca5d058b7348d7091ed2",
     "SE2Conjugate.EndpointExpansion": "2a23717ea9d01a4f7db3b6aa7011ceba575e2d0b902223c2bbe7cbdb7e3ad26d",
     "SE2Conjugate.ExceptionalPhase": "5c24f94442bc9d2fd76f040963a0fa6a983c134beb4d7a346c1018b0b67f1274",
-    "SE2Conjugate.FoldPhysicalRates": "fbdb1bfc0d99cdadf97d670bca69999d62bb2243bc59636793e3acec192faccb"
+    "SE2Conjugate.FoldPhysicalRates": "fbdb1bfc0d99cdadf97d670bca69999d62bb2243bc59636793e3acec192faccb",
+    "SE2Conjugate.FoldScalar": "dab4d455197757d9f03559a04d0633f6fcee3620cf5487737ad87a9cf3559761",
+    "SE2Conjugate.PhysicalFold": "e81b0f7666d8c1d07573de749bee810eb0eb314f8b4d1a78ffa336ca8f7a71df"
   }
 }
