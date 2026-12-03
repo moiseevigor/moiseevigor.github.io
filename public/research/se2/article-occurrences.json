@@ -322,7 +322,7 @@
           "kind": "proposition",
           "line": 589,
           "statement_sha256": "51655b2508d01026a8c0be68742488c800f1aa907907c082880eb427f1fd3eac",
-          "coverage": "At the critical modulus the image of the physical differential in the article’s half-angle target coordinates is exactly the V-axis. This establishes the first-order image assertion in the proof. For the printed jet, Lean checks the pairing constraints, negative discriminant, the four-dimensional polynomial Jacobi algebra, the independent parameter class and the homogeneous quartic basis. In the physical amplitude chart, the V partials select the stated frame, the six U partials give a,b,c up to the pure regular square, and the W quadratic variation gives d,f. The physical V coordinate now gives a locally invertible source change with a smooth inverse at the critical base image. Transport of the singular jets and smooth generating-family recognition remain open.",
+          "coverage": "At the critical modulus the image of the physical differential in the article’s half-angle target coordinates is exactly the V-axis. This establishes the first-order image assertion in the proof. For the printed jet, Lean checks the pairing constraints, negative discriminant, the four-dimensional polynomial Jacobi algebra, the independent parameter class and the homogeneous quartic basis. In the physical amplitude chart, the V partials select the stated frame, the six U partials give a,b,c up to the pure regular square, and the W quadratic variation gives d,f. The physical V coordinate now gives a locally invertible source change with a smooth inverse at the critical base image. In the exact regular chart Lean proves the heading quadratic along every straight direction and validates the invertible target shear for the regular square. The U quadratic in the new source coordinates and the smooth generating-family recognition still need proofs.",
           "evidence": [
             "JacobiConcrete.AmplitudeChart.edge_half_coordinates_eq",
             "JacobiConcrete.AmplitudeChart.critical_half_differential",
@@ -352,7 +352,11 @@
             "JacobiConcrete.incomplete_integrals_smooth",
             "JacobiConcrete.Umbilic.physicalV_smooth",
             "JacobiConcrete.Umbilic.regular_coordinates_smooth",
-            "JacobiConcrete.Umbilic.critical_regular_chart"
+            "JacobiConcrete.Umbilic.critical_regular_chart",
+            "JacobiConcrete.Umbilic.heading_along_curve",
+            "JacobiConcrete.Umbilic.regular_square_shear",
+            "JacobiConcrete.Umbilic.regular_frame",
+            "JacobiConcrete.Umbilic.straightened_heading"
           ]
         },
         {
@@ -918,6 +922,17 @@
             "JacobiConcrete.Umbilic.physicalV_smooth",
             "JacobiConcrete.Umbilic.regular_coordinates_smooth",
             "JacobiConcrete.Umbilic.critical_regular_chart"
+          ]
+        },
+        {
+          "id": "prop:d4",
+          "line": 609,
+          "scope": "At the critical modulus the image of the physical differential in the article’s half-angle target coordinates is exactly the V-axis. This establishes the first-order image assertion in the proof. For the printed jet, Lean checks the pairing constraints, negative discriminant, the four-dimensional polynomial Jacobi algebra, the independent parameter class and the homogeneous quartic basis. In the physical amplitude chart, the V partials select the stated frame, the six U partials give a,b,c up to the pure regular square, and the W quadratic variation gives d,f. The physical V coordinate now gives a locally invertible source change with a smooth inverse at the critical base image. In the exact regular chart Lean proves the heading quadratic along every straight direction and validates the invertible target shear for the regular square. The U quadratic in the new source coordinates and the smooth generating-family recognition still need proofs.",
+          "terms": [
+            "JacobiConcrete.Umbilic.heading_along_curve",
+            "JacobiConcrete.Umbilic.regular_square_shear",
+            "JacobiConcrete.Umbilic.regular_frame",
+            "JacobiConcrete.Umbilic.straightened_heading"
           ]
         }
       ]
@@ -4513,6 +4528,42 @@
       "dependency": "JacobiConcrete.Umbilic.critical_regular_coordinate",
       "path": "value/body/body/body/body/body/body/body/body/value/arg/arg/fn/fn/fn",
       "scope": "At the critical source the change is locally invertible and its inverse is smooth at the base image. On the entire open target of the chart the inverse satisfies V=V₀+σ and preserves B and k."
+    },
+    "JacobiConcrete.Umbilic.heading_along_curve": {
+      "module": "SE2Conjugate.UmbilicTransport",
+      "article": "first_caustic_se2",
+      "claim": "prop:d4",
+      "line": 609,
+      "dependency": "JacobiConcrete.Umbilic.geometric_target_components",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/body/body/arg/arg/arg/arg/arg/arg/body/body/fn/arg/arg/arg/fn/fn/fn/fn",
+      "scope": "On any differentiable amplitude path through the critical phase, W is the square of the path parameter times a continuous factor with value −k A′B′ at zero. Continuity of the modulus path suffices."
+    },
+    "JacobiConcrete.Umbilic.regular_square_shear": {
+      "module": "SE2Conjugate.UmbilicTransport",
+      "article": "first_caustic_se2",
+      "claim": "prop:d4",
+      "line": 604,
+      "dependency": "JacobiConcrete.Umbilic.shear",
+      "path": "value/body/body/type/body/body/fn/arg/fn/fn/fn",
+      "scope": "The polynomial target change subtracting c(V−V₀)² from U is smooth and globally invertible. Changing the sign of c gives its inverse."
+    },
+    "JacobiConcrete.Umbilic.regular_frame": {
+      "module": "SE2Conjugate.UmbilicTransport",
+      "article": "first_caustic_se2",
+      "claim": "prop:d4",
+      "line": 599,
+      "dependency": "JacobiConcrete.Umbilic.critical_regular_coordinate",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/fn/arg/fn/fn/fn",
+      "scope": "The derivative of the exact source change sends each manuscript frame vector combination to the stated straightened tangent."
+    },
+    "JacobiConcrete.Umbilic.straightened_heading": {
+      "module": "SE2Conjugate.UmbilicTransport",
+      "article": "first_caustic_se2",
+      "claim": "prop:d4",
+      "line": 609,
+      "dependency": "JacobiConcrete.Umbilic.heading_along_curve",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/fn/arg/body/fn/arg/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/arg/arg/arg/arg/fn/arg/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "A line in the exact regular chart lifts to a source curve with the manuscript tangent. Its physical W coordinate has quadratic coefficient Kkxy−σx in every direction."
     }
   },
   "modules": {
@@ -4573,6 +4624,7 @@
     "SE2Conjugate.UmbilicAlgebra": "06f3dadd9659caef2211a47b06990f29d26ff130b2f151ac0894abd8ec94cdbc",
     "SE2Conjugate.UmbilicCubic": "90ffc50fb1e6accf91206bda71613588e7b0b512edd9c6404c7f5b342f453425",
     "SE2Conjugate.UmbilicGeometry": "fca0347e3d2174e7c48bb8945811c967c5304122249d84ee1c35503acf91ed17",
-    "SE2Conjugate.UmbilicCoordinates": "dc874865cd633c27e2d8f8eddc91c53634ac06a90e894a48dfde78b8ca8c5143"
+    "SE2Conjugate.UmbilicCoordinates": "dc874865cd633c27e2d8f8eddc91c53634ac06a90e894a48dfde78b8ca8c5143",
+    "SE2Conjugate.UmbilicTransport": "ee2776f92972d37d634fa2a988d3f179325ff635acb61efae1af8b5e63f5d7ea"
   }
 }
