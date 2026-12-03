@@ -1846,9 +1846,15 @@
             "SE2Inverse.PureOrientation.spatial_momentum_determinant",
             "SE2Inverse.PureOrientation.spatial_momentum_regular",
             "SE2Inverse.PureOrientation.angular_speed_quadratic",
-            "SE2Inverse.PureOrientation.heading_quadratic_remainder"
+            "SE2Inverse.PureOrientation.heading_quadratic_remainder",
+            "SE2Inverse.PureOrientation.chart_spatial_differentiable",
+            "SE2Inverse.PureOrientation.rotation_chart_determinant",
+            "SE2Inverse.PureOrientation.chart_heading_differentiable",
+            "SE2Inverse.PureOrientation.unit_energy_chart_det",
+            "SE2Inverse.PureOrientation.rotation_speed_sign",
+            "SE2Inverse.PureOrientation.hamiltonian_family_chart_det"
           ],
-          "coverage": "For a unit-speed trajectory satisfying the stated SE(2) Hamilton equations, spatial return forces zero translational control and zero spatial momenta. The lift then has constant unit angular speed, and each nonzero displacement fixes the positive time and rotation sign. Lean also verifies positivity of the displayed determinant expression. Identifying that expression with the endpoint determinant remains a separate obligation. Across all integrable horizontal controls returning to the same spatial point, the least length is the absolute principal heading. A positive-time unit-speed rotation attains it precisely in winding zero or, at π, also in winding minus one. The identity has no positive-time minimizing source. For a jointly continuous heading family with unperturbed angle σt, the spatial endpoint defined by the canonical momentum equations has a two-by-two Fréchet derivative in spatial momentum. Its determinant is (T²−sin² T)/4 and is positive for T>0. Separate unit-energy bounds control changes of angular speed and heading on the same sign branch. The full determinant in (γ,c,T) still needs the actual flow and chart identification."
+          "coverage": "For a unit-speed trajectory satisfying the stated SE(2) Hamilton equations, spatial return forces zero translational control and zero spatial momenta. The lift then has constant unit angular speed, and each nonzero displacement fixes the positive time and rotation sign. Lean also verifies positivity of the displayed determinant expression. The pendulum-chart calculation is linked below. Across all integrable horizontal controls returning to the same spatial point, the least length is the absolute principal heading. A positive-time unit-speed rotation attains it precisely in winding zero or, at π, also in winding minus one. The identity has no positive-time minimizing source. For a jointly continuous heading family with unperturbed angle σt, the spatial endpoint defined by the canonical momentum equations has a two-by-two Fréchet derivative in spatial momentum. Its determinant is (T²−sin² T)/4 and is positive for T>0. Separate unit-energy bounds control changes of angular speed and heading on the same sign branch. The pendulum-chart calculation supplies the subsequent change of variables. For a jointly continuous momentum-dependent heading with the base pure rotation and the local unit-energy heading equations and initial angular speed of the pendulum chart, Lean proves differentiability of the integrated endpoint and computes its full determinant (T²−sin² T)/16>0 for every T>0. Constructing the actual Hamiltonian flow family and discharging these inputs remains separate."
         },
         {
           "id": "thm:pi",
@@ -2407,7 +2413,7 @@
         {
           "id": "lem:orientation",
           "line": 4739,
-          "scope": "For a unit-speed trajectory satisfying the stated SE(2) Hamilton equations, spatial return forces zero translational control and zero spatial momenta. The lift then has constant unit angular speed, and each nonzero displacement fixes the positive time and rotation sign. Lean also verifies positivity of the displayed determinant expression. Identifying that expression with the endpoint determinant remains a separate obligation.",
+          "scope": "For a unit-speed trajectory satisfying the stated SE(2) Hamilton equations, spatial return forces zero translational control and zero spatial momenta. The lift then has constant unit angular speed, and each nonzero displacement fixes the positive time and rotation sign. Lean also verifies positivity of the displayed determinant expression. The pendulum-chart calculation is linked below.",
           "terms": [
             "SE2Inverse.PureOrientation.projection_rate",
             "SE2Inverse.PureOrientation.return_control_zero",
@@ -2433,7 +2439,7 @@
         {
           "id": "lem:orientation",
           "line": 4739,
-          "scope": "For a jointly continuous heading family with unperturbed angle σt, the spatial endpoint defined by the canonical momentum equations has a two-by-two Fréchet derivative in spatial momentum. Its determinant is (T²−sin² T)/4 and is positive for T>0. Separate unit-energy bounds control changes of angular speed and heading on the same sign branch. The full determinant in (γ,c,T) still needs the actual flow and chart identification.",
+          "scope": "For a jointly continuous heading family with unperturbed angle σt, the spatial endpoint defined by the canonical momentum equations has a two-by-two Fréchet derivative in spatial momentum. Its determinant is (T²−sin² T)/4 and is positive for T>0. Separate unit-energy bounds control changes of angular speed and heading on the same sign branch. The pendulum-chart calculation supplies the subsequent change of variables.",
           "terms": [
             "SE2Inverse.PureOrientation.linear_times_continuous",
             "SE2Inverse.PureOrientation.spatial_projection_derivative",
@@ -2441,6 +2447,19 @@
             "SE2Inverse.PureOrientation.spatial_momentum_regular",
             "SE2Inverse.PureOrientation.angular_speed_quadratic",
             "SE2Inverse.PureOrientation.heading_quadratic_remainder"
+          ]
+        },
+        {
+          "id": "lem:orientation",
+          "line": 4739,
+          "scope": "For a jointly continuous momentum-dependent heading with the base pure rotation and the local unit-energy heading equations and initial angular speed of the pendulum chart, Lean proves differentiability of the integrated endpoint and computes its full determinant (T²−sin² T)/16>0 for every T>0. Constructing the actual Hamiltonian flow family and discharging these inputs remains separate.",
+          "terms": [
+            "SE2Inverse.PureOrientation.chart_spatial_differentiable",
+            "SE2Inverse.PureOrientation.rotation_chart_determinant",
+            "SE2Inverse.PureOrientation.chart_heading_differentiable",
+            "SE2Inverse.PureOrientation.unit_energy_chart_det",
+            "SE2Inverse.PureOrientation.rotation_speed_sign",
+            "SE2Inverse.PureOrientation.hamiltonian_family_chart_det"
           ]
         }
       ]
@@ -6919,6 +6938,60 @@
       "dependency": "SE2Inverse.PureOrientation.angular_speed_quadratic",
       "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/value/body/body/fn/fn/fn/fn/fn/fn/fn/fn",
       "scope": "Starting at zero heading, the deviation in lifted angle at each time is at most that time times the squared sum of the absolute spatial momenta."
+    },
+    "SE2Inverse.PureOrientation.chart_spatial_differentiable": {
+      "module": "SE2Conjugate.RotationChartDet",
+      "article": "inversion_counts_se2",
+      "claim": "lem:orientation",
+      "line": 4753,
+      "dependency": "intervalIntegral.continuous_parametric_intervalIntegral_of_continuous",
+      "path": "value/body/body/body/body/body/body/body/body/body/value/body/body/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "The two spatial endpoint components are differentiable at zero momentum even with variable flight time. Joint continuity of the heading family suffices."
+    },
+    "SE2Inverse.PureOrientation.rotation_chart_determinant": {
+      "module": "SE2Conjugate.RotationChartDet",
+      "article": "inversion_counts_se2",
+      "claim": "lem:orientation",
+      "line": 4766,
+      "dependency": "SE2Inverse.PureOrientation.spatial_momentum_determinant",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/body/value/fn/fn/fn/fn/fn/fn",
+      "scope": "For a differentiable chart endpoint, combining the spatial Gram matrix with the pendulum Jacobian and the time column gives the signed factor 1/16."
+    },
+    "SE2Inverse.PureOrientation.chart_heading_differentiable": {
+      "module": "SE2Conjugate.RotationChartDet",
+      "article": "inversion_counts_se2",
+      "claim": "lem:orientation",
+      "line": 4754,
+      "dependency": "DifferentiableAt.isBigO_sub",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/value/value/arg/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "A second-order terminal heading remainder gives differentiability in all three chart variables, including flight time."
+    },
+    "SE2Inverse.PureOrientation.unit_energy_chart_det": {
+      "module": "SE2Conjugate.RotationChartDet",
+      "article": "inversion_counts_se2",
+      "claim": "lem:orientation",
+      "line": 4766,
+      "dependency": "SE2Inverse.PureOrientation.heading_quadratic_remainder",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/value/arg/arg/arg/arg/arg/body/body/body/body/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "The fixed-sign unit-energy equations imply differentiability and the strictly positive full endpoint determinant for the stated chart family."
+    },
+    "SE2Inverse.PureOrientation.rotation_speed_sign": {
+      "module": "SE2Conjugate.RotationChartDet",
+      "article": "inversion_counts_se2",
+      "claim": "lem:orientation",
+      "line": 4752,
+      "dependency": "intermediate_value_Icc'",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/arg/body/body/fn/arg/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "Small spatial momentum prevents a continuous angular velocity from changing sign along a unit-energy trajectory."
+    },
+    "SE2Inverse.PureOrientation.hamiltonian_family_chart_det": {
+      "module": "SE2Conjugate.RotationChartDet",
+      "article": "inversion_counts_se2",
+      "claim": "lem:orientation",
+      "line": 4765,
+      "dependency": "SE2Inverse.PureOrientation.unit_energy_chart_det",
+      "path": "value/body/body/body/body/body/body/body/body/body/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "The prescribed initial angular velocity selects the branch, yielding the full determinant and its positivity under the local family hypotheses."
     }
   },
   "modules": {
@@ -7011,6 +7084,7 @@
     "SE2Conjugate.FirstSheetKernel": "54d063f4f5df63972192d9bb1d44c40c822ad9e6a0ffc70e48cf1d8f77ac9d77",
     "SE2Conjugate.PureOrientation": "0317d430cf43aac22f596cc8ac77a1e856c52948feaf9043ac59186ca1c30f48",
     "SE2Conjugate.RotationLength": "31f2721e1e00f105fd290544a030f9344bde8c77ebe6b38745ec2c14866ef646",
-    "SE2Conjugate.RotationSpatialVariation": "df65a259e6c85b0ecce689ed7bdbc2695643dc7c06e204affb25d1f4d8d91e82"
+    "SE2Conjugate.RotationSpatialVariation": "df65a259e6c85b0ecce689ed7bdbc2695643dc7c06e204affb25d1f4d8d91e82",
+    "SE2Conjugate.RotationChartDet": "e677fdda3a5a50159afa5953477c26bce05466e481521287bf04ac3ac93c3ec9"
   }
 }
