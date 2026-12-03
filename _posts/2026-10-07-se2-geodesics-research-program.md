@@ -141,6 +141,8 @@ The [rotation length comparison](/articles/se2-geodesic-counts/#pure-orientation
 
 The [spatial variation of a pure rotation](/articles/se2-geodesic-counts/#rotation-spatial-variation) now has a Lean derivation. The [full pendulum-chart determinant](/articles/se2-geodesic-counts/#rotation-chart-determinant) now follows from the local unit-energy heading equations, including the flight-time variation. The [inverse elapsed-time construction](/articles/se2-geodesic-counts/#pure-rotation-flow) now supplies the jointly continuous Hamiltonian flow and its uniqueness, completing the regularity clause for either pure rotation at every positive flight time.
 
+The [half-turn time comparison](/articles/se2-geodesic-counts/#half-turn-time-spectrum) now has Lean proofs of the unique radius modulus, the bounds on consecutive time gaps, and their strict increase with winding index. Both gap claims follow from the strict concavity of the complete second integral.
+
 Lean verifies the zero-transverse contribution on the positive half-heading ray, including the shared branch endpoint. Each positive period cell contributes zero, one or two sources according to the target radius relative to its minimum. The sum differs from twice the radius divided by the limiting cell drift by at most four. [Read the exact seam count and its hypotheses](/articles/se2-geodesic-counts/#physical-seam-fiber).
 
 Two further proofs connect the first-time and first-caustic articles. [Each interior first time has two determinant phase classes](/articles/se2-conjugate-times/#first-time-phase-fiber), merging at each extremal value. [The first determinant sheet has nonzero differential outside its critical corner](/articles/se2-conjugate-locus/#regular-determinant-sheet).
