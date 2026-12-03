@@ -153,4 +153,6 @@ The web figures use a tested floating-point module derived from the research exp
 
 Return to [the unified SE(2) program](/mathematics/2026/10/07/se2-geodesics-research-program/) for the question connecting times, caustics and counts. The published Maxwell and optimal-synthesis sources remain the basis for minimizing conclusions; this article's post-cut source counts use the broader declared object.
 
+[Inspect the Lean proof step and its manuscript passage in Proof Atlas](/projects/proof-atlas/se2-articles/#se2-geodesic-counts).
+
 </div>

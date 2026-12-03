@@ -215,4 +215,6 @@ Foundational sources are Moiseev–Sachkov's [Maxwell-strata paper](https://doi.
 
 Continue to [the conjugate locus](/articles/se2-conjugate-locus/): apply the endpoint map to the singular sources identified here. The [snapshot manifest](/public/research/se2/se2-provenance.json) records the exact source and PDF hashes used for this web edition.
 
+[Inspect the Lean proof step and its manuscript passage in Proof Atlas](/projects/proof-atlas/se2-articles/#se2-conjugate-times).
+
 </div>

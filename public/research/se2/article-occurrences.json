@@ -1,0 +1,776 @@
+{
+  "format": 1,
+  "lean": "leanprover/lean4:v4.33.1",
+  "module_sha256": "7430f3d27a86ceaf169b2a81b9f707693642fe5b8c69f163fba3196bdbb98ffe",
+  "articles": [
+    {
+      "source": "conjugate_times_se2.tex",
+      "sha256": "69d016b9c5f96c98ac0fc534838f99af7d8c05095c53c8a3a1a5dfbd0b2f694d",
+      "inventory": [
+        {
+          "id": "lem:identities",
+          "kind": "lemma",
+          "line": 253,
+          "statement_sha256": "895215e47c845118e041f490bbe1a8b879ae63cae7b2739e402cf7a0a262b8b9"
+        },
+        {
+          "id": "lem:riccati",
+          "kind": "lemma",
+          "line": 357,
+          "statement_sha256": "c642f11f672fefd2f858917ea7ef15c58b06db54fed14006823f8c3448824b1f"
+        },
+        {
+          "id": "lem:crossing",
+          "kind": "lemma",
+          "line": 422,
+          "statement_sha256": "d0cb91ddef0b50d7ff26e77ed56ff5d8de67ac6c36da0d368d48de8f6976decf"
+        },
+        {
+          "id": "thm:first",
+          "kind": "theorem",
+          "line": 482,
+          "statement_sha256": "62cf5aa3beaf801f5646acdf49ffb759f5fc926918834e4975f57f2c5f4053af"
+        },
+        {
+          "id": "thm:cells",
+          "kind": "theorem",
+          "line": 561,
+          "statement_sha256": "70e284dd6324a42a89cd40d7347d36d87d7ff574142baada19f8f99d5799bf5e"
+        },
+        {
+          "id": "prop:tangency-count",
+          "kind": "proposition",
+          "line": 716,
+          "statement_sha256": "5feb3a3bba5f6ddd5ddbfcda3b9b8a717a7d368cd813508cb297ef957c146219"
+        },
+        {
+          "id": "thm:floquet",
+          "kind": "theorem",
+          "line": 796,
+          "statement_sha256": "c3fb4b654ba0cccd3e359a0d689ea54abebf2d0079a943fabd88dfdf16e0215c"
+        },
+        {
+          "id": "prop:late-folds",
+          "kind": "proposition",
+          "line": 1006,
+          "statement_sha256": "07eb0617ec1652d856df87051278bd96088ca9d65c79ad677ff55b42a675c993"
+        }
+      ],
+      "mapped_step": {
+        "id": "lem:crossing",
+        "line": 443,
+        "scope": "The folded phase meets the increasing graph exactly once. The endpoint and strict expansion hypotheses come from CrossingData. The two orientations, signed congruence and determinant orders require additional identifications.",
+        "terms": [
+          "SE2Article.circle_crossing",
+          "SE2Article.folded_crossing"
+        ]
+      }
+    },
+    {
+      "source": "first_caustic_se2.tex",
+      "sha256": "e9065a352b303960117241373817571653b7a00011860aa3004d1e1c8b164405",
+      "inventory": [
+        {
+          "id": "lem:sheet-smooth",
+          "kind": "lemma",
+          "line": 291,
+          "statement_sha256": "85d40049a013912680c57784df357dbd085d50b54d53f7fd8378f36d35400333"
+        },
+        {
+          "id": "lem:first-variation",
+          "kind": "lemma",
+          "line": 308,
+          "statement_sha256": "571ec6f70b097b15da1d0ab548551a75583df0b7dec111e4e27dc9fb7898f9ab"
+        },
+        {
+          "id": "prop:kernel",
+          "kind": "proposition",
+          "line": 330,
+          "statement_sha256": "f9180f8415eb83d81d8eec292c8bf3024dbe27182489dcd07bbf114a23454623"
+        },
+        {
+          "id": "thm:fold-identity",
+          "kind": "theorem",
+          "line": 378,
+          "statement_sha256": "f4efa4188d706c49f61831f3b845fbd18652f545aa65820fb184375e8d7d3ed5"
+        },
+        {
+          "id": "thm:fold",
+          "kind": "theorem",
+          "line": 452,
+          "statement_sha256": "4cdbbc2e2b0c7ab70560169475f55ea84c4d6a634a3a9ac281723991f8353f29"
+        },
+        {
+          "id": "thm:edges",
+          "kind": "theorem",
+          "line": 525,
+          "statement_sha256": "8dc2cf0a286c7318fc49a0f2e114b441a103d1ab3cc215f513eced6eea05a8ae"
+        },
+        {
+          "id": "prop:d4",
+          "kind": "proposition",
+          "line": 589,
+          "statement_sha256": "51655b2508d01026a8c0be68742488c800f1aa907907c082880eb427f1fd3eac"
+        },
+        {
+          "id": "prop:atlas",
+          "kind": "proposition",
+          "line": 689,
+          "statement_sha256": "4e486a002aa758e10bd0456fe8dd11dae63eb66780d981f8993c33896f2d02b9"
+        },
+        {
+          "id": "lem:slope",
+          "kind": "lemma",
+          "line": 743,
+          "statement_sha256": "7b1df9db1e81fe8e29a94b5f492ba5276653efe44917e34bb0d77bfb3d958e02"
+        },
+        {
+          "id": "lem:upper-slope",
+          "kind": "lemma",
+          "line": 762,
+          "statement_sha256": "c43f396988969ff441bd6b0194e064c942ba78d69549104016d36cb42cac8a87"
+        },
+        {
+          "id": "thm:univalence",
+          "kind": "theorem",
+          "line": 804,
+          "statement_sha256": "8c3e281ad3a9d86ca895a4b9a816df2aa27f3ca781b07df26ab6493fe61476d6"
+        },
+        {
+          "id": "thm:closed",
+          "kind": "theorem",
+          "line": 822,
+          "statement_sha256": "3145980cc618905eb6543388430aaaecdc74c933627b3d489a3b155eadc356b6"
+        },
+        {
+          "id": "thm:every-sheet",
+          "kind": "theorem",
+          "line": 894,
+          "statement_sha256": "7f23401610948b2baadc5032d3e3821697079d2b483aceb15ea74989c54f5236"
+        },
+        {
+          "id": "prop:leading",
+          "kind": "proposition",
+          "line": 990,
+          "statement_sha256": "6dbec26851577fa619cd4a6b5cfabe5e85b9677c0124dd5128965f07621e2f47"
+        },
+        {
+          "id": "cor:late-folds",
+          "kind": "corollary",
+          "line": 1014,
+          "statement_sha256": "feafdbd4304a304c33e87f458c8f96183f832e2a2e295bb252dc46418e2d343f"
+        },
+        {
+          "id": "lem:octants",
+          "kind": "lemma",
+          "line": 1077,
+          "statement_sha256": "0fe83fa23cd0aeb70dfc25bc90c5c929d6113f01a3792fd0b71d8b1b63a3e930"
+        },
+        {
+          "id": "prop:level",
+          "kind": "proposition",
+          "line": 1096,
+          "statement_sha256": "9d4f44608130d78e79ca3b127ceabda705401b5f6858a6b65a1a2b3b97a567ab"
+        },
+        {
+          "id": "lem:modulus",
+          "kind": "lemma",
+          "line": 1191,
+          "statement_sha256": "f24051bedce6699cd3356b3eba7fca1075d3c6e1808a5589e0b7f731ec384735"
+        },
+        {
+          "id": "prop:N-prime",
+          "kind": "proposition",
+          "line": 1231,
+          "statement_sha256": "df3f74d97ea00de4fca927bca68ef29b88181effbdf0c3aa690ddde96988c6fe"
+        },
+        {
+          "id": "prop:small-modulus-critical",
+          "kind": "proposition",
+          "line": 1272,
+          "statement_sha256": "296276ecab3b2f058f96afb6139d69bf8b57cd6e68d3ba6f21c90a90180672e6"
+        },
+        {
+          "id": "prop:finite-small-branch",
+          "kind": "proposition",
+          "line": 1382,
+          "statement_sha256": "f4f2c44aff8a9412c25d6ee283669113f8fd1cf394c1ba4b3efb4d55a58ea0a0"
+        },
+        {
+          "id": "prop:large-small-modulus",
+          "kind": "proposition",
+          "line": 1467,
+          "statement_sha256": "5bc58c2a3cb96e09ac4f0d7647369ff2ddf4538ad19ae6dfa90d7bac78660adc"
+        },
+        {
+          "id": "source-line-1530",
+          "kind": "proposition",
+          "line": 1530,
+          "statement_sha256": "77ae449f91167e4cf2ef81ed5ae4e4e2076d1f6079daa1094307b135d8ae1f85"
+        },
+        {
+          "id": "lem:short-arc-critical",
+          "kind": "lemma",
+          "line": 1584,
+          "statement_sha256": "90ee3c3221b4c6c07f46a5e3609b5492ae169af9c8ea9e716b58778aa6511f06"
+        },
+        {
+          "id": "source-line-1676",
+          "kind": "proposition",
+          "line": 1676,
+          "statement_sha256": "920bf572f4ef8233707f23cd72340fcdaaf9898c51027d7217931c871b303950"
+        },
+        {
+          "id": "prop:bisector-branches",
+          "kind": "proposition",
+          "line": 1725,
+          "statement_sha256": "2eb41abfb0b94130dcdd5876f119109c01903da9006756913eb2e00794617b18"
+        },
+        {
+          "id": "prop:corner-bounds",
+          "kind": "proposition",
+          "line": 1898,
+          "statement_sha256": "3c6481fc0efa39e75ac96b7b64b72208f917f2e4dfbc59b0b343307dabd8bec9"
+        },
+        {
+          "id": "prop:complementary-corner",
+          "kind": "proposition",
+          "line": 1980,
+          "statement_sha256": "95ba21ec60095e6decfcd5c30134f965a7179343536ff8e5526bfa3cfd0f0427"
+        },
+        {
+          "id": "source-line-2068",
+          "kind": "proposition",
+          "line": 2068,
+          "statement_sha256": "424d9d9e6382eb506b58683cd73e83d94afdb14e02e3b6ac16dfeb71fd2d2f7e"
+        },
+        {
+          "id": "source-line-2226",
+          "kind": "proposition",
+          "line": 2226,
+          "statement_sha256": "41a86037f201aa1bcde6602e5300bedf8d3a1edb245aa69bc06a7abe0934ac11"
+        },
+        {
+          "id": "lem:positive-superlevels",
+          "kind": "lemma",
+          "line": 2502,
+          "statement_sha256": "3fa7d3da385973f9bc6a3b5e84949488ce7c39febe24fb7501d435dfdd2c7579"
+        },
+        {
+          "id": "cor:verified-counts",
+          "kind": "corollary",
+          "line": 2543,
+          "statement_sha256": "8f34b4a001e118818b47ac2eedc3bc0faab61b48adbcff4de2a7e239239a9e59"
+        },
+        {
+          "id": "conj:two-maxima",
+          "kind": "conjecture",
+          "line": 2768,
+          "statement_sha256": "45a90bb1efa828ba6949f15c4f2b46e12a0ae2426e2130b978fa6ab6fc5d01f0"
+        },
+        {
+          "id": "cor:incidence",
+          "kind": "corollary",
+          "line": 2834,
+          "statement_sha256": "5a4c686c25e30bf93a84ff7ae7681ded05a1738eba8593559c3972f78822cecf"
+        },
+        {
+          "id": "prop:far-incidence",
+          "kind": "proposition",
+          "line": 2864,
+          "statement_sha256": "d475078a6d2f8773879a6f91845476e9abf915283fb02b8561bc166b8fc8fcda"
+        },
+        {
+          "id": "prop:app-projection",
+          "kind": "proposition",
+          "line": 3043,
+          "statement_sha256": "54ecf8a61fbd284afabfe52b74a11baabe5bfb530c4eb7add23217acfcc74d52"
+        },
+        {
+          "id": "lem:app-bounds",
+          "kind": "lemma",
+          "line": 3093,
+          "statement_sha256": "10badd5fdc75e059844219f8b29945e5a12820d2bb0a57e26b9838341e429d51"
+        },
+        {
+          "id": "prop:app-right",
+          "kind": "proposition",
+          "line": 3150,
+          "statement_sha256": "df34d2fe799d7afb83146204b99121e523aca0202104f68045a02c46c87d0bce"
+        }
+      ],
+      "mapped_step": {
+        "id": "prop:kernel",
+        "line": 345,
+        "scope": "A vector in the endpoint kernel has zero time component once the terminal covector annihilates both angular variations and evaluates to one on the velocity. The Hamiltonian first-variation identities are inputs.",
+        "terms": [
+          "SE2Article.kernel_time"
+        ]
+      }
+    },
+    {
+      "source": "inversion_counts_se2.tex",
+      "sha256": "a0024f75503afecda69ac4287fd079f62bf2a2289237240174026bff6269c4e3",
+      "inventory": [
+        {
+          "id": "thm:main",
+          "kind": "theorem",
+          "line": 96,
+          "statement_sha256": "968d7dd9e4b45a6f8444dc67407ecdffb8469b4ed498f08627ad983151b73d63"
+        },
+        {
+          "id": "thm:winding",
+          "kind": "theorem",
+          "line": 120,
+          "statement_sha256": "15b792ed6abd50d422dbe536b7c344b7025957ccdd886b131c324d5eb046b936"
+        },
+        {
+          "id": "thm:directions",
+          "kind": "theorem",
+          "line": 147,
+          "statement_sha256": "f33376cb3e355b486940dced64fab3f8ed4eca93169c48b7021f7f014020e43c"
+        },
+        {
+          "id": "prop:inverse",
+          "kind": "proposition",
+          "line": 398,
+          "statement_sha256": "1e76535795976a45a99544dc690d943695f760ca8d7042ff16d5ff33aef1382e"
+        },
+        {
+          "id": "prop:fold",
+          "kind": "proposition",
+          "line": 461,
+          "statement_sha256": "9fc9daa18fb470d79092efec1aeac4caf6ec14263b0b58efe822004f701ebbc0"
+        },
+        {
+          "id": "prop:cellbounds",
+          "kind": "proposition",
+          "line": 489,
+          "statement_sha256": "a365c5ea41f7ebe5dc5f9c14d8ac5c2ccd64f1a1c148925056631b751af6dce8"
+        },
+        {
+          "id": "prop:positive-finite",
+          "kind": "proposition",
+          "line": 516,
+          "statement_sha256": "10fc200b165b4cce0041906566f85fcf6f4b2e694172c13c548527c9ec0e5991"
+        },
+        {
+          "id": "cor:full-finite",
+          "kind": "corollary",
+          "line": 615,
+          "statement_sha256": "e44405744532bf39e38e1a327c36421a8df9e74b2921186380a344e1f4c2106c"
+        },
+        {
+          "id": "lem:domain",
+          "kind": "lemma",
+          "line": 715,
+          "statement_sha256": "8737e1c3af95371700e1faba0a5b0afe7ca617ed0facb0a03da609f3fcd81f98"
+        },
+        {
+          "id": "lem:tails",
+          "kind": "lemma",
+          "line": 786,
+          "statement_sha256": "dfa75213ae76b090e684ed9055b9a3da6dea6ce5523f6a9d4bdca879c36034f8"
+        },
+        {
+          "id": "thm:generic",
+          "kind": "theorem",
+          "line": 811,
+          "statement_sha256": "1b2199fa0dfe1d120f6e37b02a7f9dcc285c25ca766d21cc58510363f883b717"
+        },
+        {
+          "id": "prop:offseam",
+          "kind": "proposition",
+          "line": 884,
+          "statement_sha256": "4361e9f71f7486dfdf58a1b0ea256acb4f87af88d3d7ee275eb4f6f440f39628"
+        },
+        {
+          "id": "prop:seam",
+          "kind": "proposition",
+          "line": 927,
+          "statement_sha256": "891a85d26b58c6f1b64d6e80f4e462d71e72803862e60e50bdafd05099d3f6ca"
+        },
+        {
+          "id": "source-line-997",
+          "kind": "proposition",
+          "line": 997,
+          "statement_sha256": "5b7e910e679676e416770777886ed66c2badce8d9dd8cbac906a705686fb20a1"
+        },
+        {
+          "id": "cor:seam-cusps",
+          "kind": "corollary",
+          "line": 1066,
+          "statement_sha256": "673d5c3680c464cb865cb265af0523a64fdb0bfb7112a31fac07463e85c80178"
+        },
+        {
+          "id": "source-line-1124",
+          "kind": "proposition",
+          "line": 1124,
+          "statement_sha256": "6cabeb6bc1228bacd0b7b09480875be7109640aaabf302b8a35cb832087dcbee"
+        },
+        {
+          "id": "source-line-1202",
+          "kind": "lemma",
+          "line": 1202,
+          "statement_sha256": "dce7e2056fb19701f20a2c8e162da6898643df5eaf6c92bf8e8a54a5bb249c15"
+        },
+        {
+          "id": "source-line-1249",
+          "kind": "theorem",
+          "line": 1249,
+          "statement_sha256": "564e050c025f11591aadaa8bfecc9b1b8505f4da7cb435353d469bbeac950e97"
+        },
+        {
+          "id": "cor:ray-cut-status",
+          "kind": "corollary",
+          "line": 1353,
+          "statement_sha256": "0061d5bd67112b67df9414e4c3e039017d367a38910d89030cca19630ea1e620"
+        },
+        {
+          "id": "prop:ray-cusp-scale",
+          "kind": "proposition",
+          "line": 1403,
+          "statement_sha256": "e8f2c989904db8a7b225158f3629f7ff697f058f7e6aa04bcbd67fa6478ec54a"
+        },
+        {
+          "id": "thm:ray-small-heading-count",
+          "kind": "theorem",
+          "line": 1457,
+          "statement_sha256": "7942bef45e08b4d83c23e3236e3d11d57803d712cb57c6c4e10117793bdffa5e"
+        },
+        {
+          "id": "cor:seam-finite",
+          "kind": "corollary",
+          "line": 1537,
+          "statement_sha256": "2c9df20381d5ac94f444246aaeecae2f9bebb62d01612209a6fa1d8643f57ab6"
+        },
+        {
+          "id": "prop:uniform-finite",
+          "kind": "proposition",
+          "line": 1556,
+          "statement_sha256": "a303fbfdb03edce8bbc85e774bfe1328ba91b550b3e5c8f2ffd31c5085d612ec"
+        },
+        {
+          "id": "prop:scale",
+          "kind": "proposition",
+          "line": 1649,
+          "statement_sha256": "292b80d28a70cabf04f5255ff1c7e0ed82706b9016ceb5f9bbc02336b28738cf"
+        },
+        {
+          "id": "lem:c1cells",
+          "kind": "lemma",
+          "line": 1707,
+          "statement_sha256": "1e8584ccc35320999eebb9337cae50e00877d5d8b70b9543f7dd3fbd0a8f288d"
+        },
+        {
+          "id": "prop:global-winding",
+          "kind": "proposition",
+          "line": 1868,
+          "statement_sha256": "dd27addcf5020f4485a7a27ef1ea1f84b7a2a797796369f51c90deb2a576ce2f"
+        },
+        {
+          "id": "lem:c3exclude",
+          "kind": "lemma",
+          "line": 1889,
+          "statement_sha256": "a0aa7ed6b7961cbb309726d547f8d8c9d9b03a5c94edd6fd2c503316da4f795a"
+        },
+        {
+          "id": "lem:separatrix-graph",
+          "kind": "lemma",
+          "line": 1995,
+          "statement_sha256": "73cd877f1f55b0a65ad8b352f2aa5f04ff1c19c5feed928affacec05997a3206"
+        },
+        {
+          "id": "lem:rotating-barrier",
+          "kind": "lemma",
+          "line": 2034,
+          "statement_sha256": "9a6969cb1b6922a7cd3eea26eb955e5e389a10fc2f9d61fe09d5fb8368c85885"
+        },
+        {
+          "id": "source-line-2101",
+          "kind": "theorem",
+          "line": 2101,
+          "statement_sha256": "cf6e37a9fc979dfb975b79527ba7536e6d704fe49b694ec4e7dce0329b75756f"
+        },
+        {
+          "id": "source-line-2154",
+          "kind": "corollary",
+          "line": 2154,
+          "statement_sha256": "8ec71323aa8c7644f0adaaa0c45abe05e5eea29b44ee4fa75da2983bb846f609"
+        },
+        {
+          "id": "source-line-2177",
+          "kind": "corollary",
+          "line": 2177,
+          "statement_sha256": "cb9beae4d13778bde73415b5ef4e84b870483c7a734c191bb3b882569fe0a7bc"
+        },
+        {
+          "id": "lem:image-convexity",
+          "kind": "lemma",
+          "line": 2254,
+          "statement_sha256": "0433644fccb34de9fc3d0ad680d7b02918ceee0239f91e095f17730a1637a823"
+        },
+        {
+          "id": "source-line-2314",
+          "kind": "proposition",
+          "line": 2314,
+          "statement_sha256": "cbbeb2051c534f6611a4882df40ef3af6de05c212aec571d25d7368b8f526014"
+        },
+        {
+          "id": "lem:exterior-periods",
+          "kind": "lemma",
+          "line": 2413,
+          "statement_sha256": "f220dd4dfbe0a26c5bf4138e595f767091d44ac861620f692a158902c020d956"
+        },
+        {
+          "id": "cor:exterior-sector-count",
+          "kind": "corollary",
+          "line": 2484,
+          "statement_sha256": "3b07684b44f97ab4be91839e13ecff20d92597b501b48c88f60e8187cdbf3dc4"
+        },
+        {
+          "id": "source-line-2562",
+          "kind": "proposition",
+          "line": 2562,
+          "statement_sha256": "eab50c35599474064f76fae3f423bd73c29e0269301362298b6523e7973c460e"
+        },
+        {
+          "id": "source-line-2680",
+          "kind": "theorem",
+          "line": 2680,
+          "statement_sha256": "1021a1df8f304b2906aec8b2407bd8ce06fc201c77429ec7626c2a9a1adca904"
+        },
+        {
+          "id": "source-line-2807",
+          "kind": "corollary",
+          "line": 2807,
+          "statement_sha256": "45c2b785b89a7d3f7720c9a1508c25ad3c0255c8ad559bff289736966b5ea49f"
+        },
+        {
+          "id": "source-line-2890",
+          "kind": "theorem",
+          "line": 2890,
+          "statement_sha256": "0186cfda4c8f055fb0b2d45628ee35833b03245f23366e25d972b7ed11ecce28"
+        },
+        {
+          "id": "source-line-3034",
+          "kind": "corollary",
+          "line": 3034,
+          "statement_sha256": "960ca87b046d11eae783a66bf2f68a86302f1c81dc3945714b5449ce2112dcae"
+        },
+        {
+          "id": "source-line-3167",
+          "kind": "theorem",
+          "line": 3167,
+          "statement_sha256": "45afa834d58bf7ff1af8965ae0aa2ba98aff08ea70f75299dfe8e6c8aa537220"
+        },
+        {
+          "id": "source-line-3317",
+          "kind": "proposition",
+          "line": 3317,
+          "statement_sha256": "4b9e39343d635b47f1e2f45b0f88c99d0155df26902714d312889c164c56ab68"
+        },
+        {
+          "id": "source-line-3374",
+          "kind": "proposition",
+          "line": 3374,
+          "statement_sha256": "8db27c78b6ce5c3dd2751a0e77c8dec7df56022cbd4e3488625c31f90fa5cd78"
+        },
+        {
+          "id": "source-line-3565",
+          "kind": "proposition",
+          "line": 3565,
+          "statement_sha256": "b37f5e8ba293271161afdcf627b6343de94086b1017f4208520fdd3f0e9a91b0"
+        },
+        {
+          "id": "source-line-3715",
+          "kind": "theorem",
+          "line": 3715,
+          "statement_sha256": "a730fc6c1f7005476e0a4ced98a89bd4c3940f1a801311135d064df49679c09f"
+        },
+        {
+          "id": "source-line-3871",
+          "kind": "corollary",
+          "line": 3871,
+          "statement_sha256": "040f98529717eb88d0c2d693604c12f4985fd0c6a98c059224d457b05216d3bd"
+        },
+        {
+          "id": "source-line-3970",
+          "kind": "lemma",
+          "line": 3970,
+          "statement_sha256": "710e21ffc506d39e3a60ccb63924c090af16c4980c8c1b33590a68c2806ca450"
+        },
+        {
+          "id": "source-line-4034",
+          "kind": "lemma",
+          "line": 4034,
+          "statement_sha256": "46c4b4ec2f8f83c40e5867f752e6e3fe45e53f5d88bd146ac2a21f8818b7c0ee"
+        },
+        {
+          "id": "source-line-4071",
+          "kind": "theorem",
+          "line": 4071,
+          "statement_sha256": "12f6e3069e4716e0c8e59d72c51d4c714c884f8261cfff67c50f482693a2e787"
+        },
+        {
+          "id": "source-line-4157",
+          "kind": "theorem",
+          "line": 4157,
+          "statement_sha256": "a1a04a35b3cc8712cf96247e35512c8cb856da8696789cb97f57d25b79986d03"
+        },
+        {
+          "id": "source-line-4226",
+          "kind": "proposition",
+          "line": 4226,
+          "statement_sha256": "9bbe18f6a6616a28622e92753cdca0bf6eb7fc3d8ba4693c009311a09032cd19"
+        },
+        {
+          "id": "source-line-4266",
+          "kind": "proposition",
+          "line": 4266,
+          "statement_sha256": "cd9008fec8c5125207b599d94e3d9a9916ab6f79501015572b89a9c5fe8b2fd0"
+        },
+        {
+          "id": "lem:boundary-chart",
+          "kind": "lemma",
+          "line": 4342,
+          "statement_sha256": "228803c1a8783206b4b951bafd9f68af8d9af50171b9a76b49be8219b8818020"
+        },
+        {
+          "id": "lem:boundary-uniform",
+          "kind": "lemma",
+          "line": 4415,
+          "statement_sha256": "122d5014480cc816daf3e560aa223a05fdf85fd4232afaebdbfc8389f9ab3fa2"
+        },
+        {
+          "id": "thm:boundary-count",
+          "kind": "theorem",
+          "line": 4481,
+          "statement_sha256": "1aa56ce49a35c16bee1a3c007e11e38abcf4bc636404ddbc0235115499125eb6"
+        },
+        {
+          "id": "prop:boundary-full",
+          "kind": "proposition",
+          "line": 4530,
+          "statement_sha256": "127b3e994421ef8ad14af7b9eefd823b8791f6c645b353ff50f45922fe85d24b"
+        },
+        {
+          "id": "prop:Useam-full",
+          "kind": "proposition",
+          "line": 4575,
+          "statement_sha256": "f9ab28d8860256bc26f943409766bc7cc6e936abb65816f35240720387b927ba"
+        },
+        {
+          "id": "thm:exterior",
+          "kind": "theorem",
+          "line": 4604,
+          "statement_sha256": "1fc3f124d16c308d706cd75fbbcb5206808af606d3cf2ae14444dff33995b5a3"
+        },
+        {
+          "id": "prop:reversal",
+          "kind": "proposition",
+          "line": 4670,
+          "statement_sha256": "3dd142a1b4d64f9740823c64275673a6b4c2ebcc9624d347f688a8a1a94259d9"
+        },
+        {
+          "id": "prop:horizontal",
+          "kind": "proposition",
+          "line": 4705,
+          "statement_sha256": "b52692c753f94569eda351c793292b72dbb0b4c70fd810a24d26f5c1a35fb72a"
+        },
+        {
+          "id": "lem:orientation",
+          "kind": "lemma",
+          "line": 4739,
+          "statement_sha256": "1b027735b2f31368dc133bc96661103c3520a4ccce92063ec6b90ccd67a7be2d"
+        },
+        {
+          "id": "thm:pi",
+          "kind": "theorem",
+          "line": 4772,
+          "statement_sha256": "f5fd8ffad5a77918ddced271a81cf4727dfbae909663793de50eaf4bba5c9b15"
+        },
+        {
+          "id": "prop:pi-times",
+          "kind": "proposition",
+          "line": 4817,
+          "statement_sha256": "11058800b5b374d01734c634d47cc0dd4e47300e759dfa8977972620e8c92048"
+        },
+        {
+          "id": "thm:zero-axes",
+          "kind": "theorem",
+          "line": 4855,
+          "statement_sha256": "4b0feb117f4eb103d766c854d1a2149bbb67ee40fd4c7517835abec11e27a7db"
+        },
+        {
+          "id": "thm:zero-count",
+          "kind": "theorem",
+          "line": 4963,
+          "statement_sha256": "416eaa881acca6f4d36b8387dd656fcff25e05be5a3fed425a35deffea2a1411"
+        },
+        {
+          "id": "lem:zero-scalar",
+          "kind": "lemma",
+          "line": 4993,
+          "statement_sha256": "dcbd09b1f5306c91b3ad199248a35dd8f5c7f682acad935666371119356ee9cd"
+        },
+        {
+          "id": "lem:zero-order",
+          "kind": "lemma",
+          "line": 5036,
+          "statement_sha256": "0c4f9863696af997b9013fa3d88265a3699d4a91cae8d4a5f8b007c91dc7ca06"
+        },
+        {
+          "id": "prop:zero-rank",
+          "kind": "proposition",
+          "line": 5265,
+          "statement_sha256": "aa115ebeb4e809c5845d9fc3f32674848153e8255784ee75bec64a55be4409d5"
+        },
+        {
+          "id": "prop:zero-farfield",
+          "kind": "proposition",
+          "line": 5314,
+          "statement_sha256": "e0c1936ac6d955e4caac1d575b3ac23dc5687fbf64920227af8f99d7828f88af"
+        }
+      ],
+      "mapped_step": {
+        "id": "prop:cellbounds",
+        "line": 505,
+        "scope": "The radial cell band follows from the displacement decomposition and component bounds. The angular bound and the geometric derivation of the component inequalities remain separate steps.",
+        "terms": [
+          "SE2Article.cell_band"
+        ]
+      }
+    }
+  ],
+  "reverse": {
+    "SE2Article.circle_crossing": {
+      "article": "conjugate_times_se2",
+      "claim": "lem:crossing",
+      "line": 443,
+      "dependency": "SE2Article.folded_crossing",
+      "path": "value/body/body/body/fn/fn/fn/fn/fn/fn"
+    },
+    "SE2Article.folded_crossing": {
+      "article": "conjugate_times_se2",
+      "claim": "lem:crossing",
+      "line": 443,
+      "dependency": "intermediate_value_Icc",
+      "path": "value/body/body/body/body/body/body/body/body/body/fn/arg/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn"
+    },
+    "SE2Article.kernel_time": {
+      "article": "first_caustic_se2",
+      "claim": "prop:kernel",
+      "line": 345,
+      "dependency": "congrArg",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/fn/arg/fn/arg/fn/fn/fn/fn/fn/fn"
+    },
+    "SE2Article.cell_band": {
+      "article": "inversion_counts_se2",
+      "claim": "prop:cellbounds",
+      "line": 505,
+      "dependency": "Real.sqrt_le_iff",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/value/fn/arg/fn/fn"
+    }
+  }
+}

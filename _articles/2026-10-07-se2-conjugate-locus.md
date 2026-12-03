@@ -111,4 +111,6 @@ The [snapshot manifest](/public/research/se2/se2-provenance.json) records the Oc
 
 Read the complete 31-page manuscript above for all charts, seam hypotheses and proof details. Continue to [Article C](/articles/se2-geodesic-counts/) for the exact inverse map and its count statements, or return to [the unified program](/mathematics/2026/10/07/se2-geodesics-research-program/).
 
+[Inspect the Lean proof step and its manuscript passage in Proof Atlas](/projects/proof-atlas/se2-articles/#se2-conjugate-locus).
+
 </div>
