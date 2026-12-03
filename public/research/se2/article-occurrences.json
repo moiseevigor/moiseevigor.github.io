@@ -729,11 +729,19 @@
           "kind": "corollary",
           "line": 2543,
           "statement_sha256": "8f34b4a001e118818b47ac2eedc3bc0faab61b48adbcff4de2a7e239239a9e59",
-          "coverage": "Lean proves attainment of any positive component maximum once a positive superlevel is nonempty. Every point strictly above a positive level has a level root on either side. The upper bound of two and uniqueness at the maximum still need the manuscript predicate argument.",
+          "coverage": "Positive superlevels yield an attained maximum and two boundary roots below it. Given the component modulus bound and the local-minimum predicate, Lean proves interval superlevels and the exact two, one or zero distinct slope count at every real level at least one. Discharging the component modulus bound from the chart and certifying the predicate on the excluded sets remain open in this bridge. Classification of all high stationary points is a separate clause.",
           "evidence": [
             "SE2Inverse.Trial.Sheet.attained_maximum",
             "SE2Inverse.Trial.Sheet.two_boundary_roots",
-            "SE2Inverse.Trial.Sheet.two_rotating_sources"
+            "SE2Inverse.Trial.Sheet.two_rotating_sources",
+            "SE2Inverse.Trial.Count.drift_increasing",
+            "SE2Inverse.Trial.Count.level_drift_cap",
+            "SE2Inverse.Trial.Count.no_min_between",
+            "SE2Inverse.Trial.Count.strict_between",
+            "SE2Inverse.Trial.Count.interval_superlevel",
+            "SE2Inverse.Trial.Count.between_component_roots",
+            "SE2Inverse.Trial.Count.exact_pair",
+            "SE2Inverse.Trial.Count.threshold_count"
           ]
         },
         {
@@ -1242,11 +1250,19 @@
         {
           "id": "cor:verified-counts",
           "line": 2543,
-          "scope": "Lean proves attainment of any positive component maximum once a positive superlevel is nonempty. Every point strictly above a positive level has a level root on either side. The upper bound of two and uniqueness at the maximum still need the manuscript predicate argument.",
+          "scope": "Positive superlevels yield an attained maximum and two boundary roots below it. Given the component modulus bound and the local-minimum predicate, Lean proves interval superlevels and the exact two, one or zero distinct slope count at every real level at least one. Discharging the component modulus bound from the chart and certifying the predicate on the excluded sets remain open in this bridge. Classification of all high stationary points is a separate clause.",
           "terms": [
             "SE2Inverse.Trial.Sheet.attained_maximum",
             "SE2Inverse.Trial.Sheet.two_boundary_roots",
-            "SE2Inverse.Trial.Sheet.two_rotating_sources"
+            "SE2Inverse.Trial.Sheet.two_rotating_sources",
+            "SE2Inverse.Trial.Count.drift_increasing",
+            "SE2Inverse.Trial.Count.level_drift_cap",
+            "SE2Inverse.Trial.Count.no_min_between",
+            "SE2Inverse.Trial.Count.strict_between",
+            "SE2Inverse.Trial.Count.interval_superlevel",
+            "SE2Inverse.Trial.Count.between_component_roots",
+            "SE2Inverse.Trial.Count.exact_pair",
+            "SE2Inverse.Trial.Count.threshold_count"
           ]
         }
       ]
@@ -7897,6 +7913,78 @@
       "dependency": "SE2Inverse.Trial.Sheet.two_boundary_roots",
       "path": "value/body/body/body/body/body/body/body/body/body/body/body/fn/arg/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
       "scope": "Above a positive integer level there are at least two distinct canonical positive-sign rotating sources at the same target with that period count, one on either side in the slope variable."
+    },
+    "SE2Inverse.Trial.Count.drift_increasing": {
+      "module": "SE2Conjugate.LevelCount",
+      "article": "first_caustic_se2",
+      "claim": "cor:verified-counts",
+      "line": 2570,
+      "dependency": "JacobiConcrete.Seam.drift_derivative",
+      "path": "value/fn/arg/body/body/arg/arg/fn/fn",
+      "scope": "The period drift is strictly increasing in the squared modulus on the open unit interval."
+    },
+    "SE2Inverse.Trial.Count.level_drift_cap": {
+      "module": "SE2Conjugate.LevelCount",
+      "article": "first_caustic_se2",
+      "claim": "cor:verified-counts",
+      "line": 2569,
+      "dependency": "SE2Inverse.Trial.physical_level_bounds",
+      "path": "value/body/body/body/body/body/body/fn/arg/fn/fn/fn/fn",
+      "scope": "At an admissible slope of level at least one, the period drift is strictly smaller than the target radius."
+    },
+    "SE2Inverse.Trial.Count.no_min_between": {
+      "module": "SE2Conjugate.LevelCount",
+      "article": "first_caustic_se2",
+      "claim": "cor:verified-counts",
+      "line": 2570,
+      "dependency": "SE2Inverse.Trial.Count.level_drift_cap",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/fn/arg/body/fn/arg/fn/fn/fn/fn",
+      "scope": "The component modulus bound and the local-minimum predicate exclude every local minimum between two endpoints of level at least one."
+    },
+    "SE2Inverse.Trial.Count.strict_between": {
+      "module": "SE2Conjugate.LevelCount",
+      "article": "first_caustic_se2",
+      "claim": "cor:verified-counts",
+      "line": 2566,
+      "dependency": "SE2Inverse.Trial.Count.no_min_between",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/arg/body/body/arg/body/body/value/arg/body/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "Every interior slope has value strictly above the smaller endpoint value when both endpoints have level at least one, under the two hypotheses."
+    },
+    "SE2Inverse.Trial.Count.interval_superlevel": {
+      "module": "SE2Conjugate.LevelCount",
+      "article": "first_caustic_se2",
+      "claim": "cor:verified-counts",
+      "line": 2555,
+      "dependency": "SE2Inverse.Trial.Count.strict_between",
+      "path": "value/body/body/body/body/body/body/arg/body/body/body/body/body/body/body/arg/arg/body/arg/body/arg/arg/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "Under the two hypotheses each component superlevel at height at least one is order-connected in slope."
+    },
+    "SE2Inverse.Trial.Count.between_component_roots": {
+      "module": "SE2Conjugate.LevelCount",
+      "article": "first_caustic_se2",
+      "claim": "cor:verified-counts",
+      "line": 2577,
+      "dependency": "SE2Inverse.Trial.Count.strict_between",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/value/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "Between two roots of the same level at least one, the value strictly exceeds that level under the two hypotheses."
+    },
+    "SE2Inverse.Trial.Count.exact_pair": {
+      "module": "SE2Conjugate.LevelCount",
+      "article": "first_caustic_se2",
+      "claim": "cor:verified-counts",
+      "line": 2583,
+      "dependency": "SE2Inverse.Trial.Sheet.two_boundary_roots",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/fn/arg/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "Any point above a level of at least one has exactly one root on each side under the stated component, heading, seam and minimum hypotheses."
+    },
+    "SE2Inverse.Trial.Count.threshold_count": {
+      "module": "SE2Conjugate.LevelCount",
+      "article": "first_caustic_se2",
+      "claim": "cor:verified-counts",
+      "line": 2557,
+      "dependency": "SE2Inverse.Trial.Count.exact_pair",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/fn/arg/body/arg/arg/body/body/arg/body/body/fn/arg/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "The cardinality of the set of distinct slopes is two below the component supremum, one at equality and zero above, for real levels at least one under the stated hypotheses."
     }
   },
   "modules": {
@@ -7996,6 +8084,7 @@
     "SE2Conjugate.HalfTurnOffset": "936add7cc7e6acec20f71500c9eb205468a4a8b5b686ca024943a343aca58022",
     "SE2Conjugate.WindingReconstruction": "871696540908382f05fb7bfce6fd46a37823ffd3cd14ce8cef263e67cef5ca9d",
     "SE2Conjugate.LateFoldExpansion": "68667c3327cc798c719da3870b8e4d33b3a06b846ae5be3d2c73a76bf732cfb6",
-    "SE2Conjugate.SheetLevels": "f1beffa11a6689e389b0261989689a19a2839956d5af570bcf831bacd96f52b5"
+    "SE2Conjugate.SheetLevels": "f1beffa11a6689e389b0261989689a19a2839956d5af570bcf831bacd96f52b5",
+    "SE2Conjugate.LevelCount": "6a6c9712cd380fe918476d08aa27569019187bbf03ed95bb4864ac86e79fe2b3"
   }
 }
