@@ -1033,14 +1033,19 @@
           "kind": "proposition",
           "line": 516,
           "statement_sha256": "10fc200b165b4cce0041906566f85fcf6f4b2e694172c13c548527c9ec0e5991",
-          "coverage": "The physical strict index cutoff, the half-heading modulus bound and the exclusion of positive indices below the drift are proved. The analytic isolation, repeated Rolle and finite-cover steps are checked with their hypotheses explicit. Their application to the specific elliptic level function still requires joint analyticity and compactness of the relevant superlevels and joint root sets.",
+          "coverage": "The physical strict index cutoff, the half-heading modulus bound and the exclusion of positive indices below the drift are proved. The analytic isolation, repeated Rolle and finite-cover steps are checked with their hypotheses explicit. Their application to the specific elliptic level function still requires joint analyticity and compactness of the relevant superlevels and joint root sets. For fixed off-seam targets, Lean now constructs a compact enclosure inside the admissible domain and proves compactness of any continuous inverse superlevel satisfying the displacement floor and modulus cap. The hypotheses on the physical elliptic level and the joint compactness over target families remain to be verified.",
           "evidence": [
             "JacobiConcrete.half_heading_modulus",
             "JacobiConcrete.actual_period_strict",
             "JacobiConcrete.no_positive_period_below_drift",
             "JacobiConcrete.finite_analytic_level",
             "JacobiConcrete.rolle_root_bound",
-            "JacobiConcrete.uniform_fiber_of_local_bounds"
+            "JacobiConcrete.uniform_fiber_of_local_bounds",
+            "SE2Inverse.Trial.collision_on_seam",
+            "SE2Inverse.Trial.boundedSlope_of_admissible",
+            "SE2Inverse.Trial.admissible_of_boundedSlope",
+            "SE2Inverse.Trial.compact_boundedSlopes",
+            "SE2Inverse.Trial.compact_slope_superlevel"
           ]
         },
         {
@@ -1977,6 +1982,18 @@
             "SE2Inverse.Trial.finite_sign_tests",
             "SE2Inverse.Trial.right_angle_domain",
             "SE2Inverse.Trial.admissible_test_iff"
+          ]
+        },
+        {
+          "id": "prop:positive-finite",
+          "line": 564,
+          "scope": "The physical strict index cutoff, the half-heading modulus bound and the exclusion of positive indices below the drift are proved. The analytic isolation, repeated Rolle and finite-cover steps are checked with their hypotheses explicit. Their application to the specific elliptic level function still requires joint analyticity and compactness of the relevant superlevels and joint root sets. For fixed off-seam targets, Lean now constructs a compact enclosure inside the admissible domain and proves compactness of any continuous inverse superlevel satisfying the displacement floor and modulus cap. The hypotheses on the physical elliptic level and the joint compactness over target families remain to be verified.",
+          "terms": [
+            "SE2Inverse.Trial.collision_on_seam",
+            "SE2Inverse.Trial.boundedSlope_of_admissible",
+            "SE2Inverse.Trial.admissible_of_boundedSlope",
+            "SE2Inverse.Trial.compact_boundedSlopes",
+            "SE2Inverse.Trial.compact_slope_superlevel"
           ]
         }
       ]
@@ -5105,6 +5122,51 @@
       "dependency": "SE2Inverse.Trial.finite_sign_tests",
       "path": "value/body/fn/arg/body/arg/body/body/body/body/fn/arg/fn/fn/fn",
       "scope": "An admissible slope exists if and only if one of the explicit finite set of at most eight tests is admissible."
+    },
+    "SE2Inverse.Trial.collision_on_seam": {
+      "module": "SE2Conjugate.CompactSlope",
+      "article": "inversion_counts_se2",
+      "claim": "prop:positive-finite",
+      "line": 563,
+      "dependency": "Real.sin_two_mul",
+      "path": "value/body/body/body/body/body/body/body/body/body/value/fn/fn/arg/fn",
+      "scope": "For a heading with nonzero sine, a zero transverse coordinate and equal squared endpoint coordinates in the closed forward half-plane force the target onto the excluded seam."
+    },
+    "SE2Inverse.Trial.boundedSlope_of_admissible": {
+      "module": "SE2Conjugate.CompactSlope",
+      "article": "inversion_counts_se2",
+      "claim": "prop:positive-finite",
+      "line": 554,
+      "dependency": "SE2Inverse.Trial.data_spec",
+      "path": "value/body/body/body/body/body/body/body/body/value/fn/fn",
+      "scope": "The two physical bounds on displacement and squared modulus imply five closed inequalities on the slope."
+    },
+    "SE2Inverse.Trial.admissible_of_boundedSlope": {
+      "module": "SE2Conjugate.CompactSlope",
+      "article": "inversion_counts_se2",
+      "claim": "prop:positive-finite",
+      "line": 564,
+      "dependency": "SE2Inverse.Trial.collision_on_seam",
+      "path": "value/body/body/body/body/body/body/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/value/body/arg/fn/fn/fn/fn/fn",
+      "scope": "Under the strict modulus cap, positive displacement floor and off-seam heading hypotheses, every slope satisfying those closed inequalities is admissible."
+    },
+    "SE2Inverse.Trial.compact_boundedSlopes": {
+      "module": "SE2Conjugate.CompactSlope",
+      "article": "inversion_counts_se2",
+      "claim": "prop:positive-finite",
+      "line": 553,
+      "dependency": "IsCompact.of_isClosed_subset",
+      "path": "value/body/body/body/body/body/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "The closed enclosure lies in the interval of radius √(M/(1−M)) and is compact for every cap M<1."
+    },
+    "SE2Inverse.Trial.compact_slope_superlevel": {
+      "module": "SE2Conjugate.CompactSlope",
+      "article": "inversion_counts_se2",
+      "claim": "prop:positive-finite",
+      "line": 564,
+      "dependency": "SE2Inverse.Trial.compact_boundedSlopes",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/value/fn/fn/fn/fn",
+      "scope": "For a fixed off-seam target, continuity on admissible slopes and the two physical estimates suffice for compactness of the entire slope superlevel. The elliptic level must still be shown to meet these hypotheses."
     }
   },
   "modules": {
@@ -5171,6 +5233,7 @@
     "SE2Conjugate.SeamReflection": "8f8818ead20a20d774dd453b56a662436f39cd3839022a5e8d1b7c63a6c9d3f9",
     "SE2Conjugate.RaySmallHeading": "15aef85332d75edef5a66c1ddef11d3304b011345b5d7f98e8d9e1360d9ecec8",
     "SE2Conjugate.OffSeamBounds": "f8ce805e174b48ffe0f37b47c83b6cfa7efa45e797b566820d35c5fb4a75d07c",
-    "SE2Conjugate.AffineSlopeCuts": "d886da2ff6c8e84e33f8d3192488ccc36da64632670acb4b68818e006024b8b9"
+    "SE2Conjugate.AffineSlopeCuts": "d886da2ff6c8e84e33f8d3192488ccc36da64632670acb4b68818e006024b8b9",
+    "SE2Conjugate.CompactSlope": "43769dd2e360c020670db8067b85936f999776a1b80ea8ab477e9a1a27887a54"
   }
 }
