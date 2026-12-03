@@ -971,7 +971,15 @@
           "kind": "lemma",
           "line": 1202,
           "statement_sha256": "dce7e2056fb19701f20a2c8e162da6898643df5eaf6c92bf8e8a54a5bb249c15",
-          "previous_id": "source-line-1202"
+          "previous_id": "source-line-1202",
+          "coverage": "The actual target equations force the positive rotation sign and a Maxwell root. The reduced Jacobian is positive at each nonzero-transverse source, giving regularity of the physical normalized endpoint.",
+          "evidence": [
+            "JacobiCore.midpoint_transverse",
+            "JacobiCore.ray_components",
+            "JacobiCore.ray_target_iff",
+            "JacobiCore.maxwell_J2_positive",
+            "JacobiConcrete.AmplitudeChart.ray_source_regular"
+          ]
         },
         {
           "id": "thm:ray-all-radii",
@@ -979,7 +987,7 @@
           "line": 1249,
           "statement_sha256": "564e050c025f11591aadaa8bfecc9b1b8505f4da7cb435353d469bbeac950e97",
           "previous_id": "source-line-1249",
-          "coverage": "The Maxwell-root step in the ray-count proof is verified for each modulus: uniqueness, simplicity, absence of other positive roots, and recovery of the actual period index. The subsequent nonzero-transverse source count requires additional arguments. Lean also counts all midpoint phases at the prescribed heading for each fixed Maxwell time. Lean verifies the common radius and strict lower bound at positive Maxwell roots. The moving Maxwell root is differentiable. Its radius and heading weight increase strictly; above the heading threshold each larger radius selects one modulus. The full physical fiber and cusp identification require separate checks.",
+          "coverage": "The Maxwell-root step in the ray-count proof is verified for each modulus: uniqueness, simplicity, absence of other positive roots, and recovery of the actual period index. The subsequent nonzero-transverse source count requires additional arguments. Lean also counts all midpoint phases at the prescribed heading for each fixed Maxwell time. Lean verifies the common radius and strict lower bound at positive Maxwell roots. The moving Maxwell root is differentiable. Its radius and heading weight increase strictly; above the heading threshold each larger radius selects one modulus. The nonzero-transverse physical fiber has exactly two sources per period above its threshold and zero at or below it. The threshold is defined by the heading weight. Its identification with the long-branch singularity and the combined all-period count are separate obligations.",
           "evidence": [
             "JacobiData.hasDerivAt_f1_div_c",
             "JacobiPeriodic.exists_unique_f1_zero",
@@ -1005,7 +1013,13 @@
             "JacobiConcrete.maxwell_weight_strictMono",
             "JacobiConcrete.maxwell_weight_threshold",
             "JacobiConcrete.maxwell_radius_unbounded",
-            "JacobiConcrete.maxwell_radius_range"
+            "JacobiConcrete.maxwell_radius_range",
+            "JacobiCore.transverse_iff_weight",
+            "JacobiConcrete.maxwell_source_iff",
+            "JacobiConcrete.ray_source_exhaustion",
+            "JacobiConcrete.maxwell_ray_cell_count",
+            "JacobiConcrete.maxwell_threshold_radius",
+            "JacobiConcrete.maxwell_ray_count_all_radii"
           ]
         },
         {
@@ -1569,6 +1583,31 @@
             "JacobiConcrete.maxwell_weight_threshold",
             "JacobiConcrete.maxwell_radius_unbounded",
             "JacobiConcrete.maxwell_radius_range"
+          ]
+        },
+        {
+          "id": "lem:ray-maxwell-regular",
+          "line": 1202,
+          "scope": "The actual target equations force the positive rotation sign and a Maxwell root. The reduced Jacobian is positive at each nonzero-transverse source, giving regularity of the physical normalized endpoint.",
+          "terms": [
+            "JacobiCore.midpoint_transverse",
+            "JacobiCore.ray_components",
+            "JacobiCore.ray_target_iff",
+            "JacobiCore.maxwell_J2_positive",
+            "JacobiConcrete.AmplitudeChart.ray_source_regular"
+          ]
+        },
+        {
+          "id": "thm:ray-all-radii",
+          "line": 1249,
+          "scope": "The Maxwell-root step in the ray-count proof is verified for each modulus: uniqueness, simplicity, absence of other positive roots, and recovery of the actual period index. The subsequent nonzero-transverse source count requires additional arguments. Lean also counts all midpoint phases at the prescribed heading for each fixed Maxwell time. Lean verifies the common radius and strict lower bound at positive Maxwell roots. The moving Maxwell root is differentiable. Its radius and heading weight increase strictly; above the heading threshold each larger radius selects one modulus. The nonzero-transverse physical fiber has exactly two sources per period above its threshold and zero at or below it. The threshold is defined by the heading weight. Its identification with the long-branch singularity and the combined all-period count are separate obligations.",
+          "terms": [
+            "JacobiCore.transverse_iff_weight",
+            "JacobiConcrete.maxwell_source_iff",
+            "JacobiConcrete.ray_source_exhaustion",
+            "JacobiConcrete.maxwell_ray_cell_count",
+            "JacobiConcrete.maxwell_threshold_radius",
+            "JacobiConcrete.maxwell_ray_count_all_radii"
           ]
         }
       ]
@@ -3707,6 +3746,105 @@
       "dependency": "JacobiConcrete.maxwell_radius_unbounded",
       "path": "value/body/body/body/body/body/body/body/body/arg/arg/arg/fn/fn",
       "scope": "Above an interior threshold modulus the radius profile is a bijection onto all radii strictly above its threshold value."
+    },
+    "JacobiCore.midpoint_transverse": {
+      "module": "SE2Conjugate.MaxwellRay",
+      "article": "inversion_counts_se2",
+      "claim": "lem:ray-maxwell-regular",
+      "line": 1224,
+      "dependency": "JacobiCore.Addition.addition",
+      "path": "value/body/body/body/body/body/arg/arg/arg/fn/arg/arg/arg/arg/arg/fn/fn/fn",
+      "scope": "Jacobi addition factors the transverse component into the two midpoint sine factors and a nonzero multiplier."
+    },
+    "JacobiCore.ray_components": {
+      "module": "SE2Conjugate.MaxwellRay",
+      "article": "inversion_counts_se2",
+      "claim": "lem:ray-maxwell-regular",
+      "line": 1223,
+      "dependency": "JacobiCore.half_angle_atlas",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/value/fn/fn/fn/fn",
+      "scope": "The two spatial projections along and normal to the half-heading ray follow from the physical half-angle endpoint."
+    },
+    "JacobiCore.ray_target_iff": {
+      "module": "SE2Conjugate.MaxwellRay",
+      "article": "inversion_counts_se2",
+      "claim": "lem:ray-maxwell-regular",
+      "line": 1237,
+      "dependency": "JacobiCore.ray_components",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/fn/arg/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "For a positive radius and nonzero transverse component, the ray is reached exactly by positive rotation sign, a Maxwell time and the prescribed norm, at the prescribed heading."
+    },
+    "JacobiCore.maxwell_J2_positive": {
+      "module": "SE2Conjugate.MaxwellRay",
+      "article": "inversion_counts_se2",
+      "claim": "lem:ray-maxwell-regular",
+      "line": 1242,
+      "dependency": "JacobiData.collapse_beta",
+      "path": "value/body/body/body/body/body/body/body/body/body/value/fn/fn",
+      "scope": "The reduced Jacobian at such a Maxwell phase is exactly (1−k²)qε sn²(τ)>0."
+    },
+    "JacobiConcrete.AmplitudeChart.ray_source_regular": {
+      "module": "SE2Conjugate.MaxwellRay",
+      "article": "inversion_counts_se2",
+      "claim": "lem:ray-maxwell-regular",
+      "line": 1205,
+      "dependency": "JacobiConcrete.AmplitudeChart.stationaryVariation_iff_J2",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/fn/arg/body/body/body/body/arg/fn/arg/fn/fn/fn/fn/fn",
+      "scope": "Every nonzero-transverse rotating ray source in the normalized source chart has no nonzero stationary endpoint variation."
+    },
+    "JacobiCore.transverse_iff_weight": {
+      "module": "SE2Conjugate.MaxwellRay",
+      "article": "inversion_counts_se2",
+      "claim": "thm:ray-all-radii",
+      "line": 1339,
+      "dependency": "JacobiCore.half_angle_atlas",
+      "path": "value/body/body/body/body/body/body/body/body/body/value/arg/fn/fn/fn/fn",
+      "scope": "At the prescribed heading the transverse component is nonzero exactly when sin²(α)<k² sn²(p)."
+    },
+    "JacobiConcrete.maxwell_source_iff": {
+      "module": "SE2Conjugate.MaxwellRayCount",
+      "article": "inversion_counts_se2",
+      "claim": "thm:ray-all-radii",
+      "line": 1256,
+      "dependency": "JacobiCore.ray_target_iff",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/fn/arg/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/value/fn/arg/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "Canonical midpoint representatives for nonzero-transverse sources satisfy precisely the heading, strict weight and radius conditions."
+    },
+    "JacobiConcrete.ray_source_exhaustion": {
+      "module": "SE2Conjugate.MaxwellRayCount",
+      "article": "inversion_counts_se2",
+      "claim": "thm:ray-all-radii",
+      "line": 1332,
+      "dependency": "JacobiConcrete.maxwell_period_iff",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/value/fn/arg/fn/fn/fn/fn/fn",
+      "scope": "Every nonzero-transverse ray source with canonical midpoint phase has positive rotation sign and the selected Maxwell time for its actual period."
+    },
+    "JacobiConcrete.maxwell_ray_cell_count": {
+      "module": "SE2Conjugate.MaxwellRayCount",
+      "article": "inversion_counts_se2",
+      "claim": "thm:ray-all-radii",
+      "line": 1257,
+      "dependency": "JacobiConcrete.maxwell_radius_range",
+      "path": "value/body/body/body/body/body/body/body/body/fn/arg/body/fn/arg/fn/fn/arg/fn/fn/fn/fn",
+      "scope": "Cardinality of the actual nonzero-transverse ray fiber in one period is two above the threshold radius and zero below or at it, counting canonical midpoint phases."
+    },
+    "JacobiConcrete.maxwell_threshold_radius": {
+      "module": "SE2Conjugate.MaxwellRayCount",
+      "article": "inversion_counts_se2",
+      "claim": "thm:ray-all-radii",
+      "line": 1254,
+      "dependency": "JacobiConcrete.maxwell_weight_formula",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/value/fn/arg/arg/fn/fn/fn",
+      "scope": "At the unique heading threshold κ, the physical radius is 2 sin(α) cos(α)/√(κ²−sin²(α)), with positive denominator."
+    },
+    "JacobiConcrete.maxwell_ray_count_all_radii": {
+      "module": "SE2Conjugate.MaxwellRayCount",
+      "article": "inversion_counts_se2",
+      "claim": "thm:ray-all-radii",
+      "line": 1258,
+      "dependency": "JacobiConcrete.maxwell_ray_cell_count",
+      "path": "value/body/body/body/body/body/body/arg/body/body/arg/body/body/arg/body/body/arg/fn/arg/arg/arg/arg/body/body/arg/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "For each period and half-heading a unique threshold modulus yields the strict two-or-zero count for every positive radius. The named singularity classification at the threshold is a separate statement."
     }
   },
   "modules": {
@@ -3756,6 +3894,8 @@
     "SE2Conjugate.MaxwellBranch": "ccd3428af0faf5e0ee43221162e8d8e60f841c699c105e8597b4fa432d386856",
     "SE2Conjugate.MaxwellRange": "0d3ac5e31fec75fc512f5bdfd78b67a6010509abe6ef5ab14faaed24dab3ea77",
     "SE2Conjugate.MaxwellThreshold": "d9242956c41a75e210c6d645638da26466de19fd82dedb9a7f6ba4d2abe131b8",
-    "SE2Conjugate.MaxwellVariation": "cb1b8d506e721e80093e2fe1278613bc88b49b4868d42c2d954ae4b1f376bae2"
+    "SE2Conjugate.MaxwellVariation": "cb1b8d506e721e80093e2fe1278613bc88b49b4868d42c2d954ae4b1f376bae2",
+    "SE2Conjugate.MaxwellRay": "b6551955370144a26b6b3caefc102cc4378fab5690399968e4b7491ea22ead82",
+    "SE2Conjugate.MaxwellRayCount": "f6d5976f817f45942c3fc34b7b53dc1b8404de79078fc22f71e77db6a7e27e2c"
   }
 }

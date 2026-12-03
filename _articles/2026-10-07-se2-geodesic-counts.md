@@ -154,6 +154,18 @@ $$
 $$
 Thus the radius increases strictly. The heading weight $w=k^2/(1+(1-k^2)/\lambda^2)$ also increases strictly, from zero to one. There is a unique $\kappa$ with $w(\kappa)=\sin^2\alpha$. As $k$ approaches one, the drift $q$ is bounded below by $K-E$, which diverges. Since $\lambda^2=q^2-w$, the radius tends to infinity. Every $R>R(\kappa)$ therefore selects exactly one modulus above $\kappa$. [Root derivative](/projects/proof-atlas/se2-articles/#maxwell_amplitude_derivative) · [Positive scale derivative](/projects/proof-atlas/se2-articles/#maxwell_branch_scale_rate) · [Physical radius](/projects/proof-atlas/se2-articles/#maxwell_physical_radius) · [Heading threshold](/projects/proof-atlas/se2-articles/#maxwell_weight_threshold) · [Exact range](/projects/proof-atlas/se2-articles/#maxwell_radius_range).
 
+<span id="nonzero-ray-regularity"></span>Which Maxwell phases are regular? On the positive ray, the spatial component perpendicular to the ray vanishes. For a nonzero transverse source component $B$, the midpoint sine is nonzero, so the perpendicular equation forces $f_1(p)=0$. The parallel equation fixes the positive rotation sign. At such a source the reduced Jacobian is
+$$
+ J_2=(1-k^2)q_p\epsilon_p\,\mathrm{sn}^2(\tau)>0 .
+$$
+The verified relation between this Jacobian and the differential of the physical endpoint gives regularity. [Target equations](/projects/proof-atlas/se2-articles/#ray_target_iff) · [Reduced Jacobian](/projects/proof-atlas/se2-articles/#maxwell_J2_positive) · [Physical regularity theorem](/projects/proof-atlas/se2-articles/#ray_source_regular).
+
+<span id="nonzero-ray-count"></span>For each period, let $\kappa$ be the unique modulus at which $w=\sin^2\alpha$. The transition radius is
+$$
+ C_n=\frac{2\sin\alpha\cos\alpha}{\sqrt{\kappa^2-\sin^2\alpha}} .
+$$
+For $R>C_n$ the radius selects one modulus, with exactly two midpoint phases in a full period. Both have $B\ne0$. At equality the single phase has $B=0$ and belongs to the seam count. Below the threshold there are no nonzero-transverse sources. Lean proves this for every period, every positive radius and every half-heading strictly between zero and $\pi/2$. [Exhaustion of ray sources](/projects/proof-atlas/se2-articles/#ray_source_exhaustion) · [Threshold radius](/projects/proof-atlas/se2-articles/#maxwell_threshold_radius) · [Exact count](/projects/proof-atlas/se2-articles/#maxwell_ray_count_all_radii).
+
 ## Large distance, fixed angles
 
 The far-field theorem fixes $a_0,b_0\in(-\pi/2,\pi/2)$ with $\theta=a_0-b_0\ne0$. Put
