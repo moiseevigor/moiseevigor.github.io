@@ -76,6 +76,8 @@ Fold the phase into $[0,K]$ by taking its distance to the nearest multiple of $2
 
 Equivalently, composing the fold with the inverse height gives a strictly distance-decreasing self-map of the bracket. Its unique fixed point is the conjugate-time parameter. The [proof comparison and statement review](/public/research/se2/conjugate-times-review.zip) explain the degree-one circle interpretation and why the determinant orders still require local analysis.
 
+Lean now derives the unique determinant root directly from the folded-phase proof on both bracket orientations, including their endpoints. [Inspect the determinant equivalence and compiled counting proof](/projects/proof-atlas/se2-articles/#J2_zero_iff_fold).
+
 The lift can have unit slope at a tangency. The concrete counting theorem handles these contacts and proves uniqueness for every admissible modulus and phase. Its statement requires no separate finiteness assumption on tangencies.
 
 </div>

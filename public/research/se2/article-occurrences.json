@@ -1,7 +1,6 @@
 {
-  "format": 1,
+  "format": 2,
   "lean": "leanprover/lean4:v4.33.1",
-  "module_sha256": "7430f3d27a86ceaf169b2a81b9f707693642fe5b8c69f163fba3196bdbb98ffe",
   "articles": [
     {
       "source": "conjugate_times_se2.tex",
@@ -59,10 +58,13 @@
       "mapped_step": {
         "id": "lem:crossing",
         "line": 443,
-        "scope": "The folded phase meets the increasing graph exactly once. The endpoint and strict expansion hypotheses come from CrossingData. The two orientations, signed congruence and determinant orders require additional identifications.",
+        "scope": "On either signed bracket, the shifted folded-phase equation is equivalent to the vanishing determinant at every point of the closed interval. Strict expansion of the oriented height and continuity then give precisely one root. The order of vanishing is a separate local result.",
         "terms": [
           "SE2Article.circle_crossing",
-          "SE2Article.folded_crossing"
+          "SE2Article.folded_crossing",
+          "SE2Article.fold_iff_lifts",
+          "SBracket.J2_zero_iff_fold",
+          "SBracket.exact_time_via_fold"
         ]
       }
     },
@@ -749,28 +751,63 @@
       "claim": "lem:crossing",
       "line": 443,
       "dependency": "SE2Article.folded_crossing",
-      "path": "value/body/body/body/fn/fn/fn/fn/fn/fn"
+      "path": "value/body/body/body/fn/fn/fn/fn/fn/fn",
+      "module": "SE2Conjugate.ArticleBridges"
     },
     "SE2Article.folded_crossing": {
       "article": "conjugate_times_se2",
       "claim": "lem:crossing",
       "line": 443,
       "dependency": "intermediate_value_Icc",
-      "path": "value/body/body/body/body/body/body/body/body/body/fn/arg/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn"
+      "path": "value/body/body/body/body/body/body/body/body/body/fn/arg/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "module": "SE2Conjugate.ArticleBridges"
     },
     "SE2Article.kernel_time": {
       "article": "first_caustic_se2",
       "claim": "prop:kernel",
       "line": 345,
       "dependency": "congrArg",
-      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/fn/arg/fn/arg/fn/fn/fn/fn/fn/fn"
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/fn/arg/fn/arg/fn/fn/fn/fn/fn/fn",
+      "module": "SE2Conjugate.ArticleBridges"
     },
     "SE2Article.cell_band": {
       "article": "inversion_counts_se2",
       "claim": "prop:cellbounds",
       "line": 505,
       "dependency": "Real.sqrt_le_iff",
-      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/value/fn/arg/fn/fn"
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/value/fn/arg/fn/fn",
+      "module": "SE2Conjugate.ArticleBridges"
+    },
+    "SE2Article.fold_iff_lifts": {
+      "module": "SE2Conjugate.FoldedDeterminant",
+      "article": "conjugate_times_se2",
+      "claim": "lem:crossing",
+      "line": 444,
+      "dependency": "AddCircle.norm_eq",
+      "path": "value/body/body/body/body/body/fn/arg/fn/arg/arg/arg/fn/fn",
+      "scope": "For a height between zero and K, the folded value equals that height exactly on the two signed lifts modulo the period."
+    },
+    "SBracket.J2_zero_iff_fold": {
+      "module": "SE2Conjugate.FoldedDeterminant",
+      "article": "conjugate_times_se2",
+      "claim": "eq:zero-set",
+      "line": 353,
+      "dependency": "SE2Article.fold_iff_lifts",
+      "path": "value/body/body/body/body/body/body/body/body/fn/arg/arg/arg/arg/fn/fn/fn/fn/fn",
+      "scope": "Both bracket orientations give the same criterion after shifting the phase origin by zero or K."
+    },
+    "SBracket.exact_time_via_fold": {
+      "module": "SE2Conjugate.FoldedDeterminant",
+      "article": "conjugate_times_se2",
+      "claim": "lem:crossing",
+      "line": 453,
+      "dependency": "SE2Article.circle_crossing",
+      "path": "value/body/body/fn/arg/fn/fn",
+      "scope": "The folded crossing gives exactly one determinant root on the closed bracket."
     }
+  },
+  "modules": {
+    "SE2Conjugate.ArticleBridges": "7430f3d27a86ceaf169b2a81b9f707693642fe5b8c69f163fba3196bdbb98ffe",
+    "SE2Conjugate.FoldedDeterminant": "d46742e69b264b8e1fa46852e1c9a0ea4b7c3340c30b0c1277d1e57fbc045e2f"
   }
 }
