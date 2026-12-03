@@ -860,7 +860,7 @@
         {
           "id": "prop:d4",
           "line": 600,
-          "scope": "At the critical modulus the image of the physical differential in the article’s half-angle target coordinates is exactly the V-axis. This establishes the first-order image assertion in the proof. The quadratic and cubic calculations and the versality criterion remain separate.",
+          "scope": "The differential of the physical endpoint has image exactly the V-axis. U and W give the two transverse target coordinates.",
           "terms": [
             "JacobiConcrete.AmplitudeChart.edge_half_coordinates_eq",
             "JacobiConcrete.AmplitudeChart.critical_half_differential",
@@ -885,7 +885,7 @@
         {
           "id": "prop:d4",
           "line": 629,
-          "scope": "At the critical modulus the image of the physical differential in the article’s half-angle target coordinates is exactly the V-axis. This establishes the first-order image assertion in the proof. For the printed jet, Lean checks the pairing constraints, negative discriminant, the four-dimensional polynomial Jacobi algebra, the independent parameter class and the homogeneous quartic basis. The identification of the jet with the physical higher derivatives and the passage to a smooth generating-family germ remain open Lean obligations.",
+          "scope": "For the printed jet, Lean checks the pairing constraints, the negative discriminant, the four-dimensional polynomial Jacobi algebra, the independent parameter class and the homogeneous quartic basis.",
           "terms": [
             "JacobiConcrete.Umbilic.critical_coefficient_signs",
             "JacobiConcrete.Umbilic.pairing_constraints",
@@ -903,7 +903,7 @@
         {
           "id": "prop:d4",
           "line": 602,
-          "scope": "At the critical modulus the image of the physical differential in the article’s half-angle target coordinates is exactly the V-axis. This establishes the first-order image assertion in the proof. For the printed jet, Lean checks the pairing constraints, negative discriminant, the four-dimensional polynomial Jacobi algebra, the independent parameter class and the homogeneous quartic basis. In the physical amplitude chart, the V partials select the stated frame, the six U partials give a,b,c up to the pure regular square, and the W quadratic variation gives d,f. A full formal proof still needs the smooth coordinate and generating-family equivalences that classify the germ.",
+          "scope": "The physical amplitude chart gives the three V partials, the six second U partials, and the W quadratic variation along straight source lines.",
           "terms": [
             "JacobiConcrete.Umbilic.geometric_target_components",
             "JacobiConcrete.Umbilic.critical_regular_coordinate",
@@ -921,7 +921,7 @@
         {
           "id": "prop:d4",
           "line": 604,
-          "scope": "At the critical modulus the image of the physical differential in the article’s half-angle target coordinates is exactly the V-axis. This establishes the first-order image assertion in the proof. For the printed jet, Lean checks the pairing constraints, negative discriminant, the four-dimensional polynomial Jacobi algebra, the independent parameter class and the homogeneous quartic basis. In the physical amplitude chart, the V partials select the stated frame, the six U partials give a,b,c up to the pure regular square, and the W quadratic variation gives d,f. The physical V coordinate now gives a locally invertible source change with a smooth inverse at the critical base image. Transport of the singular jets and smooth generating-family recognition remain open.",
+          "scope": "The incomplete elliptic integrals and physical V coordinate are jointly smooth. The inverse function theorem supplies the local chart with exact regular coordinate V−V₀.",
           "terms": [
             "JacobiConcrete.incomplete_integrals_smooth",
             "JacobiConcrete.Umbilic.physicalV_smooth",
@@ -932,7 +932,7 @@
         {
           "id": "prop:d4",
           "line": 609,
-          "scope": "At the critical modulus the image of the physical differential in the article’s half-angle target coordinates is exactly the V-axis. This establishes the first-order image assertion in the proof. For the printed jet, Lean checks the pairing constraints, negative discriminant, the four-dimensional polynomial Jacobi algebra, the independent parameter class and the homogeneous quartic basis. In the physical amplitude chart, the V partials select the stated frame, the six U partials give a,b,c up to the pure regular square, and the W quadratic variation gives d,f. The physical V coordinate now gives a locally invertible source change with a smooth inverse at the critical base image. In the exact regular chart Lean proves the heading quadratic along every straight direction and validates the invertible target shear for the regular square. The U quadratic in the new source coordinates and the smooth generating-family recognition still need proofs.",
+          "scope": "The derivative of the regular chart identifies the tangent of each lifted line. The two vanishing factors in W give its quadratic coefficient on this line. Subtracting a pure regular square from U is a smooth invertible target change.",
           "terms": [
             "JacobiConcrete.Umbilic.heading_along_curve",
             "JacobiConcrete.Umbilic.regular_square_shear",
