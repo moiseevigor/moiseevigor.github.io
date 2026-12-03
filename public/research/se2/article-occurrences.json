@@ -589,7 +589,21 @@
           "id": "prop:leading",
           "kind": "proposition",
           "line": 990,
-          "statement_sha256": "6dbec26851577fa619cd4a6b5cfabe5e85b9677c0124dd5128965f07621e2f47"
+          "statement_sha256": "6dbec26851577fa619cd4a6b5cfabe5e85b9677c0124dd5128965f07621e2f47",
+          "coverage": "For the original Q on the actual Jacobi and Riccati data, Lean verifies the twelve-term expansion, the printed leading coefficient and a fixed-modulus C/n² remainder on the closed interval [−K,K]. It verifies eventual signs uniformly on compact sets avoiding the center and the endpoints. Fold recognition at conjugate roots needs the separate geometric bridge and localization of the roots.",
+          "evidence": [
+            "SE2Fold.Late.scaled_polynomial",
+            "SE2Fold.Late.cell_drifts",
+            "SE2Fold.Late.residual_bounds",
+            "SE2Fold.Late.physical_reduction",
+            "SE2Fold.Late.error_continuous",
+            "SE2Fold.Late.error_identity",
+            "SE2Fold.Late.leading_identity",
+            "SE2Fold.Late.uniform_remainder",
+            "SE2Fold.Late.leading_period",
+            "SE2Fold.Late.leading_sides",
+            "SE2Fold.Late.uniform_sign"
+          ]
         },
         {
           "id": "cor:late-folds",
@@ -1165,6 +1179,24 @@
           "scope": "Every nonzero fixed-time variation preserving heading crosses the reduced Jacobian level on the open first sheet.",
           "terms": [
             "JacobiConcrete.PhysicalFold.fixed_time_transverse"
+          ]
+        },
+        {
+          "id": "prop:leading",
+          "line": 990,
+          "scope": "For the original Q on the actual Jacobi and Riccati data, Lean verifies the twelve-term expansion, the printed leading coefficient and a fixed-modulus C/n² remainder on the closed interval [−K,K]. It verifies eventual signs uniformly on compact sets avoiding the center and the endpoints. Fold recognition at conjugate roots needs the separate geometric bridge and localization of the roots.",
+          "terms": [
+            "SE2Fold.Late.scaled_polynomial",
+            "SE2Fold.Late.cell_drifts",
+            "SE2Fold.Late.residual_bounds",
+            "SE2Fold.Late.physical_reduction",
+            "SE2Fold.Late.error_continuous",
+            "SE2Fold.Late.error_identity",
+            "SE2Fold.Late.leading_identity",
+            "SE2Fold.Late.uniform_remainder",
+            "SE2Fold.Late.leading_period",
+            "SE2Fold.Late.leading_sides",
+            "SE2Fold.Late.uniform_sign"
           ]
         }
       ]
@@ -7626,6 +7658,105 @@
       "dependency": "JacobiConcrete.Winding.signed_source_iff",
       "path": "value/body/body/body/body/body/body/arg/body/body/arg/body/body/arg/fn/arg/fn/arg/fn/fn/fn/fn/fn/fn",
       "scope": "Every nonzero integer winding has exactly one sign, modulus, canonical phase and positive flight time in the specified C₁ endpoint chart."
+    },
+    "SE2Fold.Late.scaled_polynomial": {
+      "module": "SE2Conjugate.LateFoldExpansion",
+      "article": "first_caustic_se2",
+      "claim": "prop:leading",
+      "line": 1008,
+      "dependency": "SE2Fold.Q",
+      "path": "value/body/body/body/body/body/body/body/fn/arg/fn/arg/fn/fn/fn/fn/fn",
+      "scope": "The original fold polynomial equals one linear term and eleven higher monomials after the unit-circle substitution. The scale enters every higher term at least quadratically."
+    },
+    "SE2Fold.Late.cell_drifts": {
+      "module": "SE2Conjugate.LateFoldExpansion",
+      "article": "first_caustic_se2",
+      "claim": "prop:leading",
+      "line": 998,
+      "dependency": "JacobiCore.eps_shift",
+      "path": "value/body/body/body/value/fn/arg/body/body/arg/arg/fn/arg/arg/arg/fn/fn",
+      "scope": "Translation by 2nK adds exactly 2nE to epsilon and 2n(K−E) to p−epsilon."
+    },
+    "SE2Fold.Late.residual_bounds": {
+      "module": "SE2Conjugate.LateFoldExpansion",
+      "article": "first_caustic_se2",
+      "claim": "prop:leading",
+      "line": 1011,
+      "dependency": "JacobiInit.q_monotone",
+      "path": "value/body/body/body/body/value/fn",
+      "scope": "Throughout the closed offset interval the two residual drifts have absolute value at most E and K−E respectively."
+    },
+    "SE2Fold.Late.physical_reduction": {
+      "module": "SE2Conjugate.LateFoldExpansion",
+      "article": "first_caustic_se2",
+      "claim": "prop:leading",
+      "line": 992,
+      "dependency": "JacobiData.a",
+      "path": "value/body/body/body/body/type/fn/arg/fn/fn",
+      "scope": "The original Riccati variables in Q are expressed as −cn plus signed rational corrections in sn and dn."
+    },
+    "SE2Fold.Late.error_continuous": {
+      "module": "SE2Conjugate.LateFoldExpansion",
+      "article": "first_caustic_se2",
+      "claim": "prop:leading",
+      "line": 1002,
+      "dependency": "SE2Fold.Late.remainder",
+      "path": "value/body/body/body/body/body/type/arg/body/fn/fn/fn/fn/fn",
+      "scope": "Extending the two scaled positive denominators by a maximum yields a continuous error function of five bounded arguments."
+    },
+    "SE2Fold.Late.error_identity": {
+      "module": "SE2Conjugate.LateFoldExpansion",
+      "article": "first_caustic_se2",
+      "claim": "prop:leading",
+      "line": 1011,
+      "dependency": "SE2Fold.Late.scaled_polynomial",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/fn/arg/arg/arg/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "Subtracting the leading term leaves the square of the inverse cell index times the exact scaled error."
+    },
+    "SE2Fold.Late.leading_identity": {
+      "module": "SE2Conjugate.LateFoldExpansion",
+      "article": "first_caustic_se2",
+      "claim": "prop:leading",
+      "line": 1000,
+      "dependency": "JacobiCore.sc",
+      "path": "value/body/body/arg/arg/arg/fn/arg/arg/arg/value/fn/arg/arg/body/arg/arg/arg/arg/fn/fn",
+      "scope": "The linear coefficient times the Jacobi numerator gives the printed leading coefficient with its sign and factor of two."
+    },
+    "SE2Fold.Late.uniform_remainder": {
+      "module": "SE2Conjugate.LateFoldExpansion",
+      "article": "first_caustic_se2",
+      "claim": "prop:leading",
+      "line": 1002,
+      "dependency": "SE2Fold.Late.error_identity",
+      "path": "value/body/body/body/body/body/body/body/arg/body/body/arg/arg/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/arg/body/body/body/body/body/body/body/body/body/arg/body/body/body/body/body/body/value/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "For fixed Jacobi data there is a positive C such that the absolute error is at most C/n² for every positive integer n and every offset in the closed interval [−K,K]."
+    },
+    "SE2Fold.Late.leading_period": {
+      "module": "SE2Conjugate.LateFoldExpansion",
+      "article": "first_caustic_se2",
+      "claim": "prop:leading",
+      "line": 1003,
+      "dependency": "JacobiCore.s_shift_n",
+      "path": "value/body/body/body/body/body/arg/fn/arg/arg/arg/fn/fn/fn",
+      "scope": "The leading coefficient at the translated point equals its value at the offset for both parities of the cell index."
+    },
+    "SE2Fold.Late.leading_sides": {
+      "module": "SE2Conjugate.LateFoldExpansion",
+      "article": "first_caustic_se2",
+      "claim": "prop:leading",
+      "line": 1004,
+      "dependency": "JacobiCore.s_pos_of_mem_Ioc",
+      "path": "value/body/body/body/body/body/body/body/fn/arg/body/body/value/fn/fn/fn",
+      "scope": "The leading coefficient is strictly positive on (−K,0) and strictly negative on (0,K)."
+    },
+    "SE2Fold.Late.uniform_sign": {
+      "module": "SE2Conjugate.LateFoldExpansion",
+      "article": "first_caustic_se2",
+      "claim": "prop:leading",
+      "line": 1003,
+      "dependency": "SE2Fold.Late.uniform_remainder",
+      "path": "value/body/body/body/body/fn/arg/body/body/arg/body/body/arg/body/body/body/fn/arg/fn",
+      "scope": "On each compact set of interior offsets avoiding zero, the original physical Q eventually has the stated sign uniformly in the offset."
     }
   },
   "modules": {
@@ -7723,6 +7854,7 @@
     "SE2Conjugate.RotationFlow": "1b35de37a1469cc004b259fb8a1f759abcb88f68dfe66e1b603713cfb243d990",
     "SE2Conjugate.HalfTurnSpectrum": "ae78006b4b0d48168f50f5b4f1f8e96293f382e9a35bc0e7d42c3472a92d4e01",
     "SE2Conjugate.HalfTurnOffset": "936add7cc7e6acec20f71500c9eb205468a4a8b5b686ca024943a343aca58022",
-    "SE2Conjugate.WindingReconstruction": "871696540908382f05fb7bfce6fd46a37823ffd3cd14ce8cef263e67cef5ca9d"
+    "SE2Conjugate.WindingReconstruction": "871696540908382f05fb7bfce6fd46a37823ffd3cd14ce8cef263e67cef5ca9d",
+    "SE2Conjugate.LateFoldExpansion": "68667c3327cc798c719da3870b8e4d33b3a06b846ae5be3d2c73a76bf732cfb6"
   }
 }

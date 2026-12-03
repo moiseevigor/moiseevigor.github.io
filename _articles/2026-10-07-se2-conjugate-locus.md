@@ -258,6 +258,18 @@ The bracket bounds give $b>g>a>0$, so both terms in parentheses are positive. Po
 
 The small-modulus limit tends to the identity, while the separatrix limit leaves compact sets. Properness must therefore be stated into **SE(2) with the identity removed**. Into the whole group, a sequence approaching the omitted small-modulus endpoint disproves that properness claim. The corrected statement and seam identifications are in the manuscript; the plane projection above does not prove them.
 
+<span id="late-fold-expansion"></span>**Why the late cells have opposite signs.** Fix the modulus and write $p=2nK+\sigma$. The two denominators in the Riccati variables are $q=2n(K-E)+\sigma-\mathcal E(\sigma)$ and $e=2nE+\mathcal E(\sigma)$. On the whole interval $[-K,K]$ the residuals have magnitudes at most $K-E$ and $E$, respectively. Both denominators therefore grow at least linearly with the cell index.
+
+The exact polynomial in the two signed corrections has twelve monomials. Only one is linear. Writing $s=\operatorname{sn}p$, $c=\operatorname{cn}p$, $d=\operatorname{dn}p$ and $m=k^2$, its contribution gives
+
+$$
+A(p)=\frac{2s^3d(-c)(1-m+mc^2)}{K-E}.
+$$
+
+After extracting $1/n^2$ from the remaining error, the resulting function is continuous on a compact box of scaled variables. Thus one constant $C(k)$ bounds $\lvert Q(p)-A(p)/n\rvert$ by $C(k)/n^2$ for every $n\geq1$ and every offset in the closed interval. The simultaneous sign changes of $s$ and $c$ cancel, giving $A(p)=A(\sigma)$. On a compact set avoiding $-K,0,K$, the magnitude of this coefficient has a positive minimum. For all sufficiently large cells, $Q$ is therefore positive on the left and negative on the right, uniformly on that set. The remainder bound also holds at the three zeros of the leading term.
+
+Lean proofs: [scaled polynomial](/projects/proof-atlas/se2-articles/#scaled_polynomial) · [cell drifts](/projects/proof-atlas/se2-articles/#cell_drifts) · [residual bounds](/projects/proof-atlas/se2-articles/#residual_bounds) · [physical reduction](/projects/proof-atlas/se2-articles/#physical_reduction) · [error continuous](/projects/proof-atlas/se2-articles/#error_continuous) · [error identity](/projects/proof-atlas/se2-articles/#error_identity) · [leading identity](/projects/proof-atlas/se2-articles/#leading_identity) · [uniform remainder](/projects/proof-atlas/se2-articles/#uniform_remainder) · [leading period](/projects/proof-atlas/se2-articles/#leading_period) · [leading sides](/projects/proof-atlas/se2-articles/#leading_sides) · [uniform sign](/projects/proof-atlas/se2-articles/#uniform_sign).
+
 ## The incidence bridge to the scalar inverse
 
 Article C reconstructs rotating sources from integer intersections of a target-dependent function $N$. A critical integer intersection is a singular source. This turns questions about incidences of conjugate sheets into questions about critical points and integer levels of $N$.
