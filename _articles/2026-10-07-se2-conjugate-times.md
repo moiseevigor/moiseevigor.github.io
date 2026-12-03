@@ -147,6 +147,25 @@ The [revised manuscript](/public/research/se2/conjugate-times-folded-phase.pdf) 
 
 The 23 November proofread covers all eleven numbered results. The Floquet determinant has degree at most two in the period index, and the late scaled times approach an arithmetic progression. The [whole-paper statement review and Lean coverage ledger](/public/research/se2/conjugate-times-review.zip) lists all eleven numbered results and the evidence for 34 claim groups. Of 33 mathematical groups, 27 have full Lean coverage, two have partial coverage and four retain analytic or external steps. The numerical group is reported separately.
 
+<span id="ranked-floquet-law"></span>**From period drift to the ranked time law.** Every period adds a translation of length $L=4(K-E)$. Its length increases with the modulus, while the initial phase changes its direction at rate $k\operatorname{cn}\psi$. These two variations give the signed area in the quadratic coefficient of the Jacobian. The coefficient vanishes precisely when the terminal Jacobi cosine vanishes or the initial phase is $K$ modulo $2K$.
+
+In cell $n$, the Maxwell, beta and alpha bracket endpoints have the three expansions in the manuscript, with a common error bound $C/n^2$ on each compact interior modulus set. To pass from cells to ordered roots, a root has rank $j$ when exactly $j-1$ distinct positive determinant zeros precede it. On compact interior modulus sets and for $\lvert\psi\rvert/K\leq 1-\eta$ with fixed $0<\eta\leq1$, the ordered half-times obey
+
+$$
+\left\lvert p_{(j)}-\left[(j+\tfrac12)K-\tfrac12\psi\right]\right\rvert\leq C/j .
+$$
+
+At the critical modulus $K=2E$ the linear error term cancels, giving order $j^{-2}$ at these ordinary phases. [Period translation](/projects/proof-atlas/se2-articles/#period_translation) · [Translation length](/projects/proof-atlas/se2-articles/#drift_length) · [Length derivative](/projects/proof-atlas/se2-articles/#length_derivative) · [Angular derivative](/projects/proof-atlas/se2-articles/#direction_deriv) · [Signed drift area](/projects/proof-atlas/se2-articles/#drift_area) · [Leading zero criterion](/projects/proof-atlas/se2-articles/#leading_zero_iff) · [Alpha endpoint](/projects/proof-atlas/se2-articles/#alpha_endpoint_spec) · [Three endpoint bounds](/projects/proof-atlas/se2-articles/#compact_three_endpoints) · [Uniform ranked law](/projects/proof-atlas/se2-articles/#compact_indexed_law) · [Critical rate](/projects/proof-atlas/se2-articles/#critical_ranked_law).
+
+<span id="exceptional-offset-ranks"></span>**Ordering the exceptional integral root.** At initial phase $K$ modulo $2K$, one root is the center $2nK$. The other is $2nK+h_n$, where
+
+$$
+\int_0^{h_n}\frac{\operatorname{sn}^2 u\,\operatorname{dn}^2 u}{\operatorname{cn}^2 u}\,du
+=2n(2E-K),\qquad -K<h_n<K .
+$$
+
+The integral vanishes at zero and increases strictly across the entire open window. Thus the sign of $2E-K$ determines which root comes first. When $2E>K$, the center has rank $2n-1$. When $2E<K$, it has rank $2n$. At equality the two root locations coincide, and the center has rank $n$ among distinct positive zeros. [Integral primitive](/projects/proof-atlas/se2-articles/#integral_eq) · [Strict increase](/projects/proof-atlas/se2-articles/#integral_strict) · [Unique offset](/projects/proof-atlas/se2-articles/#unique_offset) · [Complete root set](/projects/proof-atlas/se2-articles/#exceptional_roots) · [Root order](/projects/proof-atlas/se2-articles/#root_order) · [Distinct ranks](/projects/proof-atlas/se2-articles/#exceptional_ranks).
+
 <span id="uniform-floquet-profiles"></span>**Uniform limits of the two cell profiles.** The offset $s$ in cell $n$ corresponds to half-time $p=2nK+s$. With normalized offset $s/K$ and reciprocal index $1/n$, the periodic Jacobi factors depend only on the modulus and offset. The two secular factors grow linearly in $n$. Expanding their quotient gives the first correction to the squared sine profile,
 
 $$

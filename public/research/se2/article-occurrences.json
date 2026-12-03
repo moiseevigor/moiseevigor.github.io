@@ -102,12 +102,22 @@
           "kind": "theorem",
           "line": 796,
           "statement_sha256": "c3fb4b654ba0cccd3e359a0d689ea54abebf2d0079a943fabd88dfdf16e0215c",
-          "coverage": "For part (i) the exact physical determinant polynomial is linked. For part (ii) three further compiled declarations verify the uniform two-term y profile, one-term r profile and convergence of both real branches, with an explicit order bound on compact regular offsets. These links do not certify every endpoint expansion or the ordered physical conjugate-time law.",
+          "coverage": "For part (i) the period translation, its length and angular derivative, the drift area, the determinant polynomial and its leading zero criterion are linked. For part (ii) the profile estimates, all three bracket endpoint expansions, the uniform ordinary ranked error and the improved critical-modulus error are linked. Ranks count distinct positive zeros of the reduced Jacobian in half-time.",
           "evidence": [
             "JacobiConcrete.Floquet.geometric_polynomial",
             "JacobiConcrete.FloquetProfile.compact_profiles",
             "JacobiConcrete.FloquetProfile.compact_zero_curves",
-            "JacobiConcrete.FloquetProfile.compact_regular_curves"
+            "JacobiConcrete.FloquetProfile.compact_regular_curves",
+            "JacobiConcrete.Floquet.period_translation",
+            "JacobiConcrete.Floquet.drift_length",
+            "JacobiConcrete.Floquet.length_derivative",
+            "JacobiConcrete.Floquet.direction_deriv",
+            "JacobiConcrete.Floquet.drift_area",
+            "JacobiConcrete.Floquet.leading_zero_iff",
+            "JacobiCore.EndpointExpansion.alpha_endpoint_spec",
+            "JacobiCore.EndpointExpansion.compact_three_endpoints",
+            "JacobiConcrete.LargeIndex.compact_indexed_law",
+            "JacobiCore.LargeIndex.critical_ranked_law"
           ]
         },
         {
@@ -245,6 +255,36 @@
             "JacobiConcrete.FloquetProfile.compact_profiles",
             "JacobiConcrete.FloquetProfile.compact_zero_curves",
             "JacobiConcrete.FloquetProfile.compact_regular_curves"
+          ]
+        },
+        {
+          "id": "thm:floquet",
+          "line": 830,
+          "scope": "For part (i) the period translation, its length and angular derivative, the drift area, the determinant polynomial and its leading zero criterion are linked. For part (ii) the profile estimates, all three bracket endpoint expansions, the uniform ordinary ranked error and the improved critical-modulus error are linked. Ranks count distinct positive zeros of the reduced Jacobian in half-time.",
+          "terms": [
+            "JacobiConcrete.Floquet.period_translation",
+            "JacobiConcrete.Floquet.drift_length",
+            "JacobiConcrete.Floquet.length_derivative",
+            "JacobiConcrete.Floquet.direction_deriv",
+            "JacobiConcrete.Floquet.drift_area",
+            "JacobiConcrete.Floquet.leading_zero_iff",
+            "JacobiCore.EndpointExpansion.alpha_endpoint_spec",
+            "JacobiCore.EndpointExpansion.compact_three_endpoints",
+            "JacobiConcrete.LargeIndex.compact_indexed_law",
+            "JacobiCore.LargeIndex.critical_ranked_law"
+          ]
+        },
+        {
+          "id": "rem:exceptional-phase",
+          "line": 970,
+          "scope": "The exceptional integral equals its primitive and increases strictly. The complete root set consists of the center and its translate by the unique integral offset. The sign of 2E−K gives their order and the critical equality collapses them to a single distinct rank. The pole asymptotics are a further clause.",
+          "terms": [
+            "JacobiCore.Exceptional.integral_eq",
+            "JacobiCore.Exceptional.integral_strict",
+            "JacobiCore.Exceptional.unique_offset",
+            "JacobiCore.Exceptional.exceptional_roots",
+            "JacobiCore.Exceptional.root_order",
+            "JacobiCore.Exceptional.exceptional_ranks"
           ]
         }
       ]
@@ -6364,6 +6404,150 @@
       "dependency": "JacobiConcrete.FloquetProfile.cellR",
       "path": "value/body/body/body/body/fn/fn/arg/body/arg/body/arg/fn/arg/body/body/body/body/value/fn/fn/fn",
       "scope": "On compact sets away from normalized offsets zero and ±1 both branches eventually exist and converge at rate O(1/n)."
+    },
+    "JacobiConcrete.Floquet.period_translation": {
+      "module": "SE2Conjugate.FloquetGeometry",
+      "article": "conjugate_times_se2",
+      "claim": "thm:floquet",
+      "line": 800,
+      "dependency": "JacobiCore.epsilon_periods",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/value/arg/arg/fn/arg/arg/arg/value/fn/fn/fn",
+      "scope": "Each complete period adds the same spatial translation to the endpoint and leaves its lifted heading unchanged."
+    },
+    "JacobiConcrete.Floquet.drift_length": {
+      "module": "SE2Conjugate.FloquetGeometry",
+      "article": "conjugate_times_se2",
+      "claim": "thm:floquet",
+      "line": 799,
+      "dependency": "Real.sin_sq_add_cos_sq",
+      "path": "value/body/body/body/body/body/value/arg/fn/arg/fn/arg/arg/arg/fn/arg/arg/fn/body/fn/body/fn",
+      "scope": "For either rotating sign the translation length is 4(K−E)."
+    },
+    "JacobiConcrete.Floquet.length_derivative": {
+      "module": "SE2Conjugate.FloquetGeometry",
+      "article": "conjugate_times_se2",
+      "claim": "thm:floquet",
+      "line": 806,
+      "dependency": "JacobiConcrete.hasDerivAt_completeSecond",
+      "path": "value/body/body/value/arg/arg/fn/fn/fn",
+      "scope": "The derivative of the period translation length is 4kE/(1−k²), strictly positive for 0<k<1."
+    },
+    "JacobiConcrete.Floquet.direction_deriv": {
+      "module": "SE2Conjugate.FloquetGeometry",
+      "article": "conjugate_times_se2",
+      "claim": "thm:floquet",
+      "line": 800,
+      "dependency": "JacobiFull.hasDerivAt_rotationAngle",
+      "path": "value/body/body/body/body/arg/arg/fn/fn/arg/fn/fn",
+      "scope": "The phase derivative of the initial angle is k cn ψ."
+    },
+    "JacobiConcrete.Floquet.drift_area": {
+      "module": "SE2Conjugate.FloquetGeometry",
+      "article": "conjugate_times_se2",
+      "claim": "thm:floquet",
+      "line": 804,
+      "dependency": "JacobiConcrete.Floquet.direction_deriv",
+      "path": "value/body/body/body/body/arg/arg/arg/fn/arg/arg/arg/fn/fn",
+      "scope": "The signed area of the two parameter variation vectors of the drift equals −kLL′ cn ψ."
+    },
+    "JacobiConcrete.Floquet.leading_zero_iff": {
+      "module": "SE2Conjugate.FloquetGeometry",
+      "article": "conjugate_times_se2",
+      "claim": "thm:floquet",
+      "line": 809,
+      "dependency": "JacobiConcrete.Floquet.length_derivative",
+      "path": "value/body/body/body/body/fn/arg/arg/fn/arg/arg/arg/arg/arg/fn/arg/fn/arg/arg/arg/fn/arg/arg/arg/arg/arg/fn/fn",
+      "scope": "The quadratic coefficient vanishes exactly when the terminal cosine vanishes or the initial phase is K modulo 2K."
+    },
+    "JacobiCore.EndpointExpansion.alpha_endpoint_spec": {
+      "module": "SE2Conjugate.EndpointExpansion",
+      "article": "conjugate_times_se2",
+      "claim": "thm:floquet",
+      "line": 824,
+      "dependency": "JacobiFull.α1_zero_unique",
+      "path": "value/body/body/body/body/body/body/body/body/body/arg/arg/body/body/body/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "The middle endpoint is the unique alpha-factor zero in the closed interval between the two outer endpoints."
+    },
+    "JacobiCore.EndpointExpansion.compact_three_endpoints": {
+      "module": "SE2Conjugate.EndpointExpansion",
+      "article": "conjugate_times_se2",
+      "claim": "thm:floquet",
+      "line": 822,
+      "dependency": "JacobiCore.E_lt_K",
+      "path": "value/body/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/arg/body/body/body/body/body/body/body/value/arg/arg/fn",
+      "scope": "The three displayed endpoint approximations each have error bounded by one constant times n⁻² on compact interior modulus sets."
+    },
+    "JacobiConcrete.LargeIndex.compact_indexed_law": {
+      "module": "SE2Conjugate.LargeIndex",
+      "article": "conjugate_times_se2",
+      "claim": "thm:floquet",
+      "line": 830,
+      "dependency": "JacobiConcrete.LargeIndex.indexed_law",
+      "path": "value/body/body/body/body/body/body/body/arg/body/body/arg/arg/body/body/body/body/body/body/fn/arg/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "Distinct positive reduced determinant zeros have the stated rank-by-rank O(1/j) error, uniformly on compact interior modulus sets and normalized phases separated from the exceptional phase."
+    },
+    "JacobiCore.LargeIndex.critical_ranked_law": {
+      "module": "SE2Conjugate.LargeIndex",
+      "article": "conjugate_times_se2",
+      "claim": "thm:floquet",
+      "line": 833,
+      "dependency": "JacobiCore.LargeIndex.ranked_cell_estimate",
+      "path": "value/body/body/body/body/body/body/body/body/arg/arg/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "At K=2E the two ordinary ranked errors are bounded by C/n² in cell n, giving O(1/j²) for ranks 2n−1 and 2n."
+    },
+    "JacobiCore.Exceptional.integral_eq": {
+      "module": "SE2Conjugate.ExceptionalPhase",
+      "article": "conjugate_times_se2",
+      "claim": "rem:exceptional-phase",
+      "line": 975,
+      "dependency": "JacobiCore.primitive_deriv",
+      "path": "value/body/body/body/body/body/arg/arg/fn/arg/body/body/fn/fn/fn",
+      "scope": "Throughout the open offset window the definite integral equals the exceptional primitive."
+    },
+    "JacobiCore.Exceptional.integral_strict": {
+      "module": "SE2Conjugate.ExceptionalPhase",
+      "article": "conjugate_times_se2",
+      "claim": "rem:exceptional-phase",
+      "line": 976,
+      "dependency": "JacobiCore.Exceptional.integral_derivative",
+      "path": "value/body/value/fn/arg/body/body/arg/arg/fn/fn/fn",
+      "scope": "The integral is strictly increasing on the entire window, including across zero."
+    },
+    "JacobiCore.Exceptional.unique_offset": {
+      "module": "SE2Conjugate.ExceptionalPhase",
+      "article": "conjugate_times_se2",
+      "claim": "rem:exceptional-phase",
+      "line": 971,
+      "dependency": "JacobiCore.Exceptional.integral_strict",
+      "path": "value/body/body/arg/body/body/arg/body/body/arg/body/body/arg/arg/body/body/fn/fn/fn/fn/fn/arg/fn",
+      "scope": "The integral equation has exactly one solution in the offset window for each positive cell."
+    },
+    "JacobiCore.Exceptional.exceptional_roots": {
+      "module": "SE2Conjugate.ExceptionalPhase",
+      "article": "conjugate_times_se2",
+      "claim": "rem:exceptional-phase",
+      "line": 970,
+      "dependency": "JacobiCore.Exceptional.unique_offset",
+      "path": "value/body/body/body/body/arg/body/body/arg/body/body/arg/body/body/fn/arg/arg/arg/arg/fn/fn/fn/fn/arg/fn/fn",
+      "scope": "The entire exceptional cell root set consists of the center and the center shifted by that unique offset."
+    },
+    "JacobiCore.Exceptional.root_order": {
+      "module": "SE2Conjugate.ExceptionalPhase",
+      "article": "conjugate_times_se2",
+      "claim": "rem:exceptional-phase",
+      "line": 975,
+      "dependency": "JacobiCore.Exceptional.integral_strict",
+      "path": "value/body/body/arg/body/body/body/value/fn/fn/fn/fn/arg/fn",
+      "scope": "The sign of 2E−K decides which root comes first and equality gives their coincidence."
+    },
+    "JacobiCore.Exceptional.exceptional_ranks": {
+      "module": "SE2Conjugate.ExceptionalPhase",
+      "article": "conjugate_times_se2",
+      "claim": "rem:exceptional-phase",
+      "line": 982,
+      "dependency": "JacobiCore.Exceptional.exceptional_roots",
+      "path": "value/body/body/body/body/value/fn/fn/fn/fn",
+      "scope": "In each noncritical cell the ordered pair has ranks 2n−1 and 2n. At the critical modulus the coincident center is a single distinct root of rank n."
     }
   },
   "modules": {
@@ -6445,6 +6629,8 @@
     "SE2Conjugate.FoldRateReduction": "b5ed618fc8d85e25d28f139cad8af153f7b1c8741a2859143ca71a220cd29ff0",
     "SE2Conjugate.FoldScaleData": "c37afb704b54c527310213651b76c82ee718c3a2f5ce264f25dbd3a231eac7e4",
     "SE2Conjugate.SeparatrixCurvature": "f7d456720056b69f99a58aae15fb73c82cf9c1c5f27f7717bbe8c183d728a160",
-    "SE2Conjugate.FloquetProfile": "f830c866f18d68fd1b04a375018ada374adb60409b10ca5d058b7348d7091ed2"
+    "SE2Conjugate.FloquetProfile": "f830c866f18d68fd1b04a375018ada374adb60409b10ca5d058b7348d7091ed2",
+    "SE2Conjugate.EndpointExpansion": "2a23717ea9d01a4f7db3b6aa7011ceba575e2d0b902223c2bbe7cbdb7e3ad26d",
+    "SE2Conjugate.ExceptionalPhase": "5c24f94442bc9d2fd76f040963a0fa6a983c134beb4d7a346c1018b0b67f1274"
   }
 }
