@@ -364,7 +364,20 @@
           "id": "prop:inverse",
           "kind": "proposition",
           "line": 398,
-          "statement_sha256": "1e76535795976a45a99544dc690d943695f760ca8d7042ff16d5ff33aef1382e"
+          "statement_sha256": "1e76535795976a45a99544dc690d943695f760ca8d7042ff16d5ff33aef1382e",
+          "coverage": "full stated conclusion on the off-seam rotating chart",
+          "evidence": [
+            "SE2Inverse.Trial.data_spec",
+            "JacobiConcrete.signed_phase",
+            "SE2Inverse.Trial.phases",
+            "JacobiCore.inverse_terminal",
+            "SE2Inverse.Trial.reconstruct",
+            "SE2Inverse.Trial.exhaust",
+            "SE2Inverse.Trial.unique_source",
+            "SE2Inverse.Trial.intersection_iff_unique",
+            "JacobiCore.inverse_sign",
+            "JacobiCore.inverse_endpoint_periodic"
+          ]
         },
         {
           "id": "prop:fold",
@@ -816,6 +829,23 @@
             "JacobiCore.longitudinal_cell",
             "JacobiCore.residual_pos_of_heading_ne_zero"
           ]
+        },
+        {
+          "id": "prop:inverse",
+          "line": 427,
+          "scope": "For a nonzero strict heading and a trial off the seam, the scalar equation in cell n is equivalent to exactly one rotating source with that trial slope and actual period count. Canonical phases lie in a half-open 4K interval; a negative rotation sign uses the negated spatial target.",
+          "terms": [
+            "SE2Inverse.Trial.data_spec",
+            "JacobiConcrete.signed_phase",
+            "SE2Inverse.Trial.phases",
+            "JacobiCore.inverse_terminal",
+            "SE2Inverse.Trial.reconstruct",
+            "SE2Inverse.Trial.exhaust",
+            "SE2Inverse.Trial.unique_source",
+            "SE2Inverse.Trial.intersection_iff_unique",
+            "JacobiCore.inverse_sign",
+            "JacobiCore.inverse_endpoint_periodic"
+          ]
         }
       ]
     }
@@ -995,12 +1025,103 @@
       "dependency": "JacobiConcrete.Floquet.length_derivative",
       "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/value/fn/arg/body/body/arg/arg/arg/fn/fn",
       "scope": "Monotonicity of the drift in the modulus gives the explicit upper bound on the integer period count, for both rotation signs."
+    },
+    "SE2Inverse.Trial.data_spec": {
+      "module": "SE2Conjugate.ScalarInverse",
+      "article": "inversion_counts_se2",
+      "claim": "prop:inverse",
+      "line": 407,
+      "dependency": "SE2Inverse.inverse_coordinates",
+      "path": "value/body/body/fn/arg/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "The computed cosine coordinates solve the two norm equations and give the observed transverse displacement."
+    },
+    "JacobiConcrete.signed_phase": {
+      "module": "SE2Conjugate.ScalarInverse",
+      "article": "inversion_counts_se2",
+      "claim": "prop:inverse",
+      "line": 419,
+      "dependency": "Real.Angle.cos_sin_inj",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/arg/arg/body/body/arg/body/body/arg/body/body/body/body/body/body/value/fn/fn/fn/fn",
+      "scope": "Each signed sine and cosine pair determines one Jacobi phase in the half-open interval of length 4K. Either cosine may vanish."
+    },
+    "SE2Inverse.Trial.phases": {
+      "module": "SE2Conjugate.ScalarInverse",
+      "article": "inversion_counts_se2",
+      "claim": "prop:inverse",
+      "line": 417,
+      "dependency": "JacobiConcrete.signed_phase",
+      "path": "value/body/body/body/body/arg/body/body/arg/body/body/body/fn/arg/fn/fn/fn/fn/fn",
+      "scope": "The target and trial slope determine a unique ordered pair of distinct canonical phases at the recovered modulus."
+    },
+    "JacobiCore.inverse_terminal": {
+      "module": "SE2Conjugate.ScalarInverse",
+      "article": "inversion_counts_se2",
+      "claim": "prop:inverse",
+      "line": 423,
+      "dependency": "JacobiCore.epsilon_periods",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/arg/arg/arg/arg/arg/fn/arg/arg/arg/fn/fn/fn",
+      "scope": "Crossing the phase cut adds exactly one period to the forward arc and the matching complete second integral to the residual."
+    },
+    "SE2Inverse.Trial.reconstruct": {
+      "module": "SE2Conjugate.ScalarInverse",
+      "article": "inversion_counts_se2",
+      "claim": "prop:inverse",
+      "line": 429,
+      "dependency": "JacobiCore.inverse_clock",
+      "path": "value/body/body/body/body/body/body/body/arg/body/body/fn/arg/body/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/fn/arg/body/fn/arg/body/fn/arg/body/fn/arg/body/body/body/body/body/body/body/arg/arg/arg/arg/arg/arg/arg/arg/arg/body/body/body/body/body/arg/body/body/arg/body/body/fn/arg/body/fn/arg/body/fn/arg/body/body/fn/arg/fn/fn/fn/fn/fn/fn",
+      "scope": "An integer intersection reconstructs the spatial target, heading and a positive time with exactly that period count."
+    },
+    "SE2Inverse.Trial.exhaust": {
+      "module": "SE2Conjugate.ScalarInverse",
+      "article": "inversion_counts_se2",
+      "claim": "prop:inverse",
+      "line": 431,
+      "dependency": "JacobiCore.recover_arc",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/arg/body/body/body/body/body/body/arg/body/body/arg/body/body/fn/arg/body/fn/arg/body/fn/arg/body/body/fn/arg/body/body/arg/arg/fn/arg/fn/fn/fn/fn/fn/fn",
+      "scope": "Each actual canonical off-seam source returns an admissible trial with its original modulus, phases, travel time and integer count."
+    },
+    "SE2Inverse.Trial.unique_source": {
+      "module": "SE2Conjugate.ScalarInverse",
+      "article": "inversion_counts_se2",
+      "claim": "prop:inverse",
+      "line": 427,
+      "dependency": "JacobiConcrete.signed_phase",
+      "path": "value/body/body/body/body/body/body/fn/arg/body/body/body/body/body/body/body/fn/arg/body/body/body/body/body/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/arg/body/body/body/body/body/body/body/body/body/body/body/body/value/fn/fn/fn/fn/fn",
+      "scope": "Two canonical sources with the same target and off-seam trial slope agree in modulus, initial phase and time."
+    },
+    "SE2Inverse.Trial.intersection_iff_unique": {
+      "module": "SE2Conjugate.ScalarInverse",
+      "article": "inversion_counts_se2",
+      "claim": "prop:inverse",
+      "line": 427,
+      "dependency": "SE2Inverse.Trial.unique_source",
+      "path": "value/body/body/body/body/fn/arg/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/body/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/body/body/fn/fn/fn/fn/fn/fn/fn/arg/body/body/body/body/body/fn/fn/fn/fn/fn/fn/arg/body/body/body/body/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/body/body/arg/arg/body/body/fn/fn/fn/fn/fn/fn",
+      "scope": "For fixed target, trial slope and nonnegative cell index, the scalar intersection is equivalent to exactly one canonical positive-sign source in that cell."
+    },
+    "JacobiCore.inverse_sign": {
+      "module": "SE2Conjugate.ScalarInverse",
+      "article": "inversion_counts_se2",
+      "claim": "prop:inverse",
+      "line": 432,
+      "dependency": "neg_eq_iff_eq_neg",
+      "path": "value/body/body/body/body/body/body/body/body/body/arg/arg/fn/arg/arg/arg/arg/fn/fn/fn/fn",
+      "scope": "Negating the rotation sign negates both spatial coordinates and preserves the heading."
+    },
+    "JacobiCore.inverse_endpoint_periodic": {
+      "module": "SE2Conjugate.ScalarInverse",
+      "article": "inversion_counts_se2",
+      "claim": "prop:inverse",
+      "line": 419,
+      "dependency": "JacobiCore.endpoint_components",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/fn/arg/fn/fn/fn/fn",
+      "scope": "The endpoint is periodic in the initial phase with period 4K, allowing a half-open choice of representative."
     }
   },
   "modules": {
     "SE2Conjugate.ArticleBridges": "7430f3d27a86ceaf169b2a81b9f707693642fe5b8c69f163fba3196bdbb98ffe",
     "SE2Conjugate.FoldedDeterminant": "d46742e69b264b8e1fa46852e1c9a0ea4b7c3340c30b0c1277d1e57fbc045e2f",
     "SE2Conjugate.FirstVariation": "c55ee0283bf7c0f02732707582cc6f500e1891d40f133eaa72d6fc4924213702",
-    "SE2Conjugate.DisplacementBounds": "41626d3ffa1a60cb8dc3f5454caf7ab0b78a7e55e9561b71fbe4230795514c5b"
+    "SE2Conjugate.DisplacementBounds": "41626d3ffa1a60cb8dc3f5454caf7ab0b78a7e55e9561b71fbe4230795514c5b",
+    "SE2Conjugate.ScalarInverse": "d76fb0f9124d5fc5176850cc6024fc2cb44c244a96aac65f1b0abddad10936d7"
   }
 }
