@@ -108,7 +108,15 @@ Lean proves this formula on the supercritical branch and continuity of the upper
 $$
 \frac{dU}{dk}=\frac{U_k V_p-U_p V_k}{U H_p}.
 $$
-Both factors in the denominator are positive. If two moduli on the same level gave the same $U$, Rolle’s theorem would force the numerator to vanish between them. Lean proves this implication for the actual parametric coordinates and identifies the implicit branch with the unique first-sheet source. The projection determinant still needs a nonvanishing proof in Lean. [Inspect the coordinate identification](/projects/proof-atlas/se2-articles/#patchUV_eq), [the derivative formula](/projects/proof-atlas/se2-articles/#levelU_projection_derivative) and [the conditional injectivity theorem](/projects/proof-atlas/se2-articles/#patch_injective_of_det_ne).
+Both factors in the denominator are positive. If two moduli on the same level gave the same $U$, Rolle’s theorem would force the numerator to vanish between them. Lean proves this implication for the actual parametric coordinates and identifies the implicit branch with the unique first-sheet source. [Inspect the coordinate identification](/projects/proof-atlas/se2-articles/#patchUV_eq), [the derivative formula](/projects/proof-atlas/se2-articles/#levelU_projection_derivative) and [the conditional injectivity theorem](/projects/proof-atlas/se2-articles/#patch_injective_of_det_ne).
+
+<span id="open-patch-determinant"></span>The polynomial $Q$ used in the fold proof also controls injectivity. Differentiate $U^2$ and $H^2$ using modulus and amplitude as coordinates. Write $m=k^2$, $s=\sin A$ and $g=-\cos A$. Clearing denominators factors the determinant of the scaled derivatives as
+$$
+-2md^2 Q\big((b-a)(1-m)s^2+bg(g-a)\big).
+$$
+The bracket bounds give $b>g>a>0$, so both terms in parentheses are positive. Positivity of $Q$ gives a strict sign throughout the patch. Restoring the scale factors and changing back to $(k,p)$ gives $U_kV_p-U_pV_k>0$. [Inspect the factorization](/projects/proof-atlas/se2-articles/#projection_factorization) and [the determinant in physical coordinates](/projects/proof-atlas/se2-articles/#patch_projection_positive).
+
+<span id="open-patch-embedding"></span>It follows that $U$ increases along each positive slope level. Two sources with the same projected coordinates would have the same slope and the same $U$, so they coincide. The nonzero determinant also gives a local inverse. Together these facts make the projection an open embedding. Passing to $(z,k)$, reflecting the coordinates, and adjoining the continuous third coordinate gives a topological embedding for each signed parametric patch. [Inspect global injectivity](/projects/proof-atlas/se2-articles/#fundamental_patch_injective) and [the signed embedding](/projects/proof-atlas/se2-articles/#signed_atlas_embedding).
 
 The small-modulus limit tends to the identity, while the separatrix limit leaves compact sets. Properness must therefore be stated into **SE(2) with the identity removed**. Into the whole group, a sequence approaching the omitted small-modulus endpoint disproves that properness claim. The corrected statement and seam identifications are in the manuscript; the plane projection above does not prove them.
 

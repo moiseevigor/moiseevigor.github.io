@@ -242,7 +242,19 @@
           "id": "prop:atlas",
           "kind": "proposition",
           "line": 689,
-          "statement_sha256": "4e486a002aa758e10bd0456fe8dd11dae63eb66780d981f8993c33896f2d02b9"
+          "statement_sha256": "4e486a002aa758e10bd0456fe8dd11dae63eb66780d981f8993c33896f2d02b9",
+          "coverage": "The Jacobian of the actual projected formulas is positive in (k,p) coordinates throughout the open fundamental patch. Its proof uses the same positive polynomial Q as the fold criterion.",
+          "evidence": [
+            "JacobiConcrete.patch_chart_strict",
+            "SE2Fold.projection_factorization",
+            "SE2Fold.projection_factor_pos",
+            "SE2Fold.square_projection_rates",
+            "JacobiConcrete.projection_modulus_rates",
+            "JacobiConcrete.projection_amplitude_rates",
+            "JacobiConcrete.patch_squares_eq",
+            "JacobiConcrete.amplitude_projection_positive",
+            "JacobiConcrete.patch_projection_positive"
+          ]
         },
         {
           "id": "lem:slope",
@@ -307,7 +319,7 @@
           "kind": "theorem",
           "line": 804,
           "statement_sha256": "8c3e281ad3a9d86ca895a4b9a816df2aa27f3ca781b07df26ab6493fe61476d6",
-          "coverage": "On the fundamental open patch, each positive slope has a unique threshold modulus and a unique interior source per admissible modulus. The derivative of the first projected coordinate along its level is the actual projection determinant in (k,p) order divided by U times the positive time derivative of the slope. Nonvanishing of that determinant implies global injectivity by Rolle’s theorem. The geometric nonvanishing hypothesis remains to be discharged.",
+          "coverage": "On the open fundamental patch the projected map is an open embedding. The signed parametric formulas on the open (z,k) rectangle have injective planar projection and define topological embeddings in three coordinates.",
           "evidence": [
             "JacobiConcrete.unique_slope_threshold",
             "JacobiConcrete.open_slope_fiber",
@@ -321,7 +333,12 @@
             "JacobiConcrete.levelU_projection_derivative",
             "JacobiConcrete.level_coordinate_injOn",
             "JacobiConcrete.patch_injective_of_level_regular",
-            "JacobiConcrete.patch_injective_of_det_ne"
+            "JacobiConcrete.patch_injective_of_det_ne",
+            "JacobiConcrete.patch_projection_nonsingular",
+            "JacobiConcrete.fundamental_patch_injective",
+            "JacobiConcrete.fundamental_projection_openEmbedding",
+            "JacobiConcrete.atlas_source_embedding",
+            "JacobiConcrete.signed_atlas_embedding"
           ]
         },
         {
@@ -644,7 +661,7 @@
         {
           "id": "thm:univalence",
           "line": 804,
-          "scope": "On the fundamental open patch, each positive slope has a unique threshold modulus and a unique interior source per admissible modulus. The derivative of the first projected coordinate along its level is the actual projection determinant in (k,p) order divided by U times the positive time derivative of the slope. Nonvanishing of that determinant implies global injectivity by Rolle’s theorem. The geometric nonvanishing hypothesis remains to be discharged.",
+          "scope": "On the fundamental open patch, each positive slope has a unique threshold modulus and a unique interior source per admissible modulus. The derivative of the first projected coordinate along its level is the actual projection determinant in (k,p) order divided by U times the positive time derivative of the slope. Nonvanishing of that determinant implies global injectivity by Rolle’s theorem. The separate determinant theorem discharges this hypothesis.",
           "terms": [
             "JacobiConcrete.patchUV_eq",
             "JacobiConcrete.continuous_lower_time",
@@ -669,6 +686,34 @@
             "SE2Fold.Q_pos_of_sheet_bounds",
             "JacobiConcrete.first_sheet_Q_pos",
             "JacobiConcrete.open_and_edge_Q_positive"
+          ]
+        },
+        {
+          "id": "thm:univalence",
+          "line": 804,
+          "scope": "On the open fundamental patch the projected map is an open embedding. The signed parametric formulas on the open (z,k) rectangle have injective planar projection and define topological embeddings in three coordinates.",
+          "terms": [
+            "JacobiConcrete.patch_projection_nonsingular",
+            "JacobiConcrete.fundamental_patch_injective",
+            "JacobiConcrete.fundamental_projection_openEmbedding",
+            "JacobiConcrete.atlas_source_embedding",
+            "JacobiConcrete.signed_atlas_embedding"
+          ]
+        },
+        {
+          "id": "prop:atlas",
+          "line": 689,
+          "scope": "The Jacobian of the actual projected formulas is positive in (k,p) coordinates throughout the open fundamental patch. Its proof uses the same positive polynomial Q as the fold criterion.",
+          "terms": [
+            "JacobiConcrete.patch_chart_strict",
+            "SE2Fold.projection_factorization",
+            "SE2Fold.projection_factor_pos",
+            "SE2Fold.square_projection_rates",
+            "JacobiConcrete.projection_modulus_rates",
+            "JacobiConcrete.projection_amplitude_rates",
+            "JacobiConcrete.patch_squares_eq",
+            "JacobiConcrete.amplitude_projection_positive",
+            "JacobiConcrete.patch_projection_positive"
           ]
         }
       ]
@@ -3050,6 +3095,132 @@
       "dependency": "JacobiConcrete.first_sheet_Q_pos",
       "path": "value/body/body/body/body/fn/arg/body/body/fn/fn/fn/fn/fn",
       "scope": "Strict positivity of Q holds on the entire open first sheet and on its supercritical alpha edge. The kernel-derivative identity for the geometric fold classification is a separate claim."
+    },
+    "JacobiConcrete.patch_chart_strict": {
+      "module": "SE2Conjugate.ProjectionRolle",
+      "article": "first_caustic_se2",
+      "claim": "prop:atlas",
+      "line": 697,
+      "dependency": "JacobiConcrete.patchR",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/type/body/body/arg/fn",
+      "scope": "The physical U and squared phase coordinates have strict joint derivatives. The third signed coordinate W is continuous in the open patch."
+    },
+    "SE2Fold.projection_factorization": {
+      "module": "SE2Conjugate.ProjectionSign",
+      "article": "first_caustic_se2",
+      "claim": "prop:atlas",
+      "line": 720,
+      "dependency": "SE2Fold.Q",
+      "path": "value/body/body/body/body/body/body/body/body/fn/arg/body/body/arg/arg/fn/fn/fn/fn/fn",
+      "scope": "After clearing the logarithmic derivatives of U² and H² in amplitude coordinates, their determinant equals −2md² times Q times an explicit two-term factor."
+    },
+    "SE2Fold.projection_factor_pos": {
+      "module": "SE2Conjugate.ProjectionSign",
+      "article": "first_caustic_se2",
+      "claim": "prop:atlas",
+      "line": 721,
+      "dependency": "sub_pos",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/arg/value/fn/arg/fn/fn/fn/fn/fn/fn",
+      "scope": "The extra factor is positive because b>−c>a>0 and the sine is positive on the fundamental patch."
+    },
+    "SE2Fold.square_projection_rates": {
+      "module": "SE2Conjugate.ProjectionSign",
+      "article": "first_caustic_se2",
+      "claim": "prop:atlas",
+      "line": 720,
+      "dependency": "HasDerivAt.mul",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/value/fn/arg/arg/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "Product and quotient rules identify both scaled derivative columns of the squared observables in an arbitrary direction."
+    },
+    "JacobiConcrete.projection_modulus_rates": {
+      "module": "SE2Conjugate.ProjectionColumns",
+      "article": "first_caustic_se2",
+      "claim": "prop:atlas",
+      "line": 720,
+      "dependency": "SE2Fold.square_projection_rates",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/value/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "The normalized modulus column is the actual fixed-amplitude derivative, using the modulus derivatives of both elliptic integrals."
+    },
+    "JacobiConcrete.projection_amplitude_rates": {
+      "module": "SE2Conjugate.ProjectionColumns",
+      "article": "first_caustic_se2",
+      "claim": "prop:atlas",
+      "line": 720,
+      "dependency": "SE2Fold.square_projection_rates",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/value/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "The normalized amplitude column is the actual derivative at fixed modulus."
+    },
+    "JacobiConcrete.patch_squares_eq": {
+      "module": "SE2Conjugate.ProjectionInjectivity",
+      "article": "first_caustic_se2",
+      "claim": "prop:atlas",
+      "line": 693,
+      "dependency": "Real.sq_sqrt",
+      "path": "value/body/body/body/body/body/body/body/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/body/body/body/body/body/arg/arg/arg/arg/arg/arg/arg/arg/body/body/arg/arg/fn/arg/arg/fn/arg/arg/arg/arg/fn/arg/arg/arg/arg/fn/fn",
+      "scope": "The squared amplitude observables agree exactly with U² and H² on the fundamental physical patch."
+    },
+    "JacobiConcrete.amplitude_projection_positive": {
+      "module": "SE2Conjugate.ProjectionInjectivity",
+      "article": "first_caustic_se2",
+      "claim": "prop:atlas",
+      "line": 721,
+      "dependency": "JacobiConcrete.open_and_edge_Q_positive",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/body/fn/arg/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/value/arg/arg/arg/arg/arg/fn/fn/arg/fn/fn",
+      "scope": "The positive polynomial on the physical sheet gives strict positivity of the actual squared-observable determinant in (k,A) order."
+    },
+    "JacobiConcrete.patch_projection_positive": {
+      "module": "SE2Conjugate.ProjectionInjectivity",
+      "article": "first_caustic_se2",
+      "claim": "prop:atlas",
+      "line": 700,
+      "dependency": "JacobiConcrete.amplitude_projection_positive",
+      "path": "value/body/body/body/body/body/body/body/body/value/fn/fn/fn/fn",
+      "scope": "The determinant of the actual (U,V) formulas in (k,p) order is positive. Increasing phase coordinate and reversing the input order give the negative orientation in (z,k)."
+    },
+    "JacobiConcrete.patch_projection_nonsingular": {
+      "module": "SE2Conjugate.ProjectionInjectivity",
+      "article": "first_caustic_se2",
+      "claim": "thm:univalence",
+      "line": 813,
+      "dependency": "JacobiConcrete.patch_projection_positive",
+      "path": "value/body/arg/fn",
+      "scope": "The two-variable projection determinant is nonzero at every point of the physical fundamental patch."
+    },
+    "JacobiConcrete.fundamental_patch_injective": {
+      "module": "SE2Conjugate.ProjectionInjectivity",
+      "article": "first_caustic_se2",
+      "claim": "thm:univalence",
+      "line": 819,
+      "dependency": "JacobiConcrete.patch_injective_of_det_ne",
+      "path": "value/fn",
+      "scope": "The actual projected map is globally injective on the open fundamental patch, with no remaining determinant hypothesis."
+    },
+    "JacobiConcrete.fundamental_projection_openEmbedding": {
+      "module": "SE2Conjugate.PatchEmbedding",
+      "article": "first_caustic_se2",
+      "claim": "thm:univalence",
+      "line": 805,
+      "dependency": "JacobiConcrete.fundamental_patch_injective",
+      "path": "value/arg/fn/arg/body/body/body/fn/fn/fn",
+      "scope": "The projected map on the fundamental patch is an open embedding: it is injective, has continuous inverse on its image and has open planar image."
+    },
+    "JacobiConcrete.atlas_source_embedding": {
+      "module": "SE2Conjugate.PatchEmbedding",
+      "article": "first_caustic_se2",
+      "claim": "thm:univalence",
+      "line": 811,
+      "dependency": "Topology.IsEmbedding.prodMap",
+      "path": "value/body/value/fn/fn/arg/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "The inverse source map from (z,k) to modulus and scaled time is an embedding of the full open parameter rectangle."
+    },
+    "JacobiConcrete.signed_atlas_embedding": {
+      "module": "SE2Conjugate.PatchEmbedding",
+      "article": "first_caustic_se2",
+      "claim": "thm:univalence",
+      "line": 806,
+      "dependency": "JacobiConcrete.fundamental_projection_openEmbedding",
+      "path": "value/body/body/body/body/body/body/value/fn/arg/arg",
+      "scope": "For the manuscript’s parametric formulas, each reflected open patch has an injective (U,V) projection and the full three-coordinate map is a topological embedding."
     }
   },
   "modules": {
@@ -3082,6 +3253,10 @@
     "SE2Conjugate.SlopeLevels": "58600a6144eaf7af7815132a987a70ebe26bf460833d0dc4170e477687a75ce5",
     "SE2Conjugate.FoldCertificate": "c0ad4894fc01f7c28c8448cad1e85dd2075ac870c5c2d673749b6c617f3ad578",
     "SE2Conjugate.FoldPositive": "e1589614e3e3dda1274feb79175dd75c4e1b84358558c395205178058585b585",
-    "SE2Conjugate.ProjectionRolle": "2311b001513d0d8f5966222c423f176197c31b013664140fc089a32576182279"
+    "SE2Conjugate.ProjectionRolle": "41e4ec9e56921437c4cb7350003a6a2dc090f9ab9ecebe8840a01cc0b207c210",
+    "SE2Conjugate.PatchEmbedding": "20cff326e24280b642f2481cf72450e6f0fdd5d0fa37a2def587867019004d00",
+    "SE2Conjugate.ProjectionColumns": "15c8c4c23fa32e60a32382ce1563d6823a2a072fa4b2bbb63bfbecfd3377ba31",
+    "SE2Conjugate.ProjectionInjectivity": "c09661fdd408051edb833b9a7ffe1fe53c96b0e7a329373167fb29f083e2282c",
+    "SE2Conjugate.ProjectionSign": "50ac1c4771defb9c509223f9672a2d6ef20b802dcc980f21e243705b8435f121"
   }
 }
