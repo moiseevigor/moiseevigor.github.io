@@ -1479,7 +1479,35 @@
           "id": "lem:domain",
           "kind": "lemma",
           "line": 715,
-          "statement_sha256": "8737e1c3af95371700e1faba0a5b0afe7ca617ed0facb0a03da609f3fcd81f98"
+          "statement_sha256": "8737e1c3af95371700e1faba0a5b0afe7ca617ed0facb0a03da609f3fcd81f98",
+          "coverage": "For the generic forward chart Lean derives the four signed endpoints and their eventual order, and proves that the scalar domain consists of exactly two nonempty open intervals. The limiting squared modulus satisfies a quadratic in the squared transverse coordinate. Its two minimizers give the two reciprocal-drift maxima and their curvature. The actual normalized levels converge uniformly in value on compact subsets of the regular limiting domain. Uniform convergence of the first and second derivatives remains open in this bridge.",
+          "evidence": [
+            "SE2Inverse.RayProfile.ray_level_quadratic",
+            "SE2Inverse.RayProfile.ray_square_deficit",
+            "SE2Inverse.RayProfile.ray_floor",
+            "SE2Inverse.RayProfile.ray_radii",
+            "SE2Inverse.RayProfile.ray_first_derivative",
+            "SE2Inverse.RayProfile.ray_second_derivative",
+            "SE2Inverse.RayProfile.ray_peak_derivatives",
+            "SE2Inverse.RayProfile.ray_height_maximum",
+            "SE2Inverse.RayProfile.ray_profile_curvature",
+            "SE2Inverse.RayProfile.ray_boundary_equation",
+            "SE2Inverse.RayProfile.ray_boundary_unique",
+            "SE2Inverse.RayProfile.ray_unit_factor",
+            "SE2Inverse.RayProfile.ray_limiting_intervals",
+            "SE2Inverse.RayProfile.ray_signed_endpoint",
+            "SE2Inverse.RayProfile.ray_moving_unit_roots",
+            "SE2Inverse.RayProfile.ray_endpoint_sides",
+            "SE2Inverse.RayProfile.ray_two_interval_test",
+            "SE2Inverse.RayProfile.ray_endpoint_limit",
+            "SE2Inverse.RayProfile.ray_cut_order",
+            "SE2Inverse.RayProfile.ray_eventual_domain",
+            "SE2Inverse.RayProfile.ray_trial_coordinates",
+            "SE2Inverse.RayProfile.ray_residual_error",
+            "SE2Inverse.RayProfile.ray_normalized_limit",
+            "SE2Inverse.RayProfile.ray_compact_profile",
+            "SE2Inverse.RayProfile.ray_peak_pair"
+          ]
         },
         {
           "id": "lem:tails",
@@ -2759,6 +2787,38 @@
             "JacobiConcrete.Winding.unique_winding_source",
             "JacobiConcrete.Winding.signed_source_iff",
             "JacobiConcrete.Winding.unique_integer_winding_source"
+          ]
+        },
+        {
+          "id": "lem:domain",
+          "line": 715,
+          "scope": "For the generic forward chart Lean derives the four signed endpoints and their eventual order, and proves that the scalar domain consists of exactly two nonempty open intervals. The limiting squared modulus satisfies a quadratic in the squared transverse coordinate. Its two minimizers give the two reciprocal-drift maxima and their curvature. The actual normalized levels converge uniformly in value on compact subsets of the regular limiting domain. Uniform convergence of the first and second derivatives remains open in this bridge.",
+          "terms": [
+            "SE2Inverse.RayProfile.ray_level_quadratic",
+            "SE2Inverse.RayProfile.ray_square_deficit",
+            "SE2Inverse.RayProfile.ray_floor",
+            "SE2Inverse.RayProfile.ray_radii",
+            "SE2Inverse.RayProfile.ray_first_derivative",
+            "SE2Inverse.RayProfile.ray_second_derivative",
+            "SE2Inverse.RayProfile.ray_peak_derivatives",
+            "SE2Inverse.RayProfile.ray_height_maximum",
+            "SE2Inverse.RayProfile.ray_profile_curvature",
+            "SE2Inverse.RayProfile.ray_boundary_equation",
+            "SE2Inverse.RayProfile.ray_boundary_unique",
+            "SE2Inverse.RayProfile.ray_unit_factor",
+            "SE2Inverse.RayProfile.ray_limiting_intervals",
+            "SE2Inverse.RayProfile.ray_signed_endpoint",
+            "SE2Inverse.RayProfile.ray_moving_unit_roots",
+            "SE2Inverse.RayProfile.ray_endpoint_sides",
+            "SE2Inverse.RayProfile.ray_two_interval_test",
+            "SE2Inverse.RayProfile.ray_endpoint_limit",
+            "SE2Inverse.RayProfile.ray_cut_order",
+            "SE2Inverse.RayProfile.ray_eventual_domain",
+            "SE2Inverse.RayProfile.ray_trial_coordinates",
+            "SE2Inverse.RayProfile.ray_residual_error",
+            "SE2Inverse.RayProfile.ray_normalized_limit",
+            "SE2Inverse.RayProfile.ray_compact_profile",
+            "SE2Inverse.RayProfile.ray_peak_pair"
           ]
         }
       ]
@@ -8182,6 +8242,231 @@
       "dependency": "SE2Inverse.Trial.Chart.component_modulus_bound",
       "path": "value/body/body/body/body/body/body/body/body/body/fn/fn/fn/fn/fn/arg/fn/fn",
       "scope": "The two, one or zero distinct root count on an admissible off-seam component now takes the local-minimum predicate as its only extra analytic input."
+    },
+    "SE2Inverse.RayProfile.ray_level_quadratic": {
+      "module": "SE2Conjugate.RayProfile",
+      "article": "inversion_counts_se2",
+      "claim": "lem:domain",
+      "line": 728,
+      "dependency": "SE2Inverse.RayProfile.modulus",
+      "path": "value/body/body/body/body/body/fn/arg/fn/arg/fn/arg/fn/fn/fn",
+      "scope": "At nonzero transverse coordinate, fixing the limiting squared modulus is equivalent to a monic quadratic equation in the squared transverse coordinate."
+    },
+    "SE2Inverse.RayProfile.ray_square_deficit": {
+      "module": "SE2Conjugate.RayProfile",
+      "article": "inversion_counts_se2",
+      "claim": "lem:domain",
+      "line": 751,
+      "dependency": "SE2Inverse.RayProfile.modulus",
+      "path": "value/body/body/body/body/fn/arg/fn/arg/fn/arg/fn/fn/fn",
+      "scope": "The excess of the limiting squared modulus above the larger squared endpoint sine is a single square divided by four times the squared transverse coordinate."
+    },
+    "SE2Inverse.RayProfile.ray_floor": {
+      "module": "SE2Conjugate.RayProfile",
+      "article": "inversion_counts_se2",
+      "claim": "lem:domain",
+      "line": 751,
+      "dependency": "SE2Inverse.RayProfile.ray_square_deficit",
+      "path": "value/body/body/body/body/value/fn/fn/fn/fn",
+      "scope": "The exact lower bound is attained precisely when the squared transverse coordinate equals the absolute difference of the two squared endpoint sines."
+    },
+    "SE2Inverse.RayProfile.ray_radii": {
+      "module": "SE2Conjugate.RayProfile",
+      "article": "inversion_counts_se2",
+      "claim": "lem:domain",
+      "line": 730,
+      "dependency": "SE2Inverse.RayProfile.ray_square_deficit",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/value/fn/fn/fn/fn",
+      "scope": "At excess e above the minimum, the two nonnegative candidate radii are the sum and difference of the square roots of e and of e plus the absolute sine-square difference. This solves the limiting modulus equation."
+    },
+    "SE2Inverse.RayProfile.ray_first_derivative": {
+      "module": "SE2Conjugate.RayProfile",
+      "article": "inversion_counts_se2",
+      "claim": "lem:domain",
+      "line": 748,
+      "dependency": "SE2Inverse.RayProfile.modulusSlope",
+      "path": "value/body/body/body/body/body/fn/fn/fn/arg/fn/fn/fn",
+      "scope": "The first derivative of the limiting squared modulus has the stated rational formula away from zero."
+    },
+    "SE2Inverse.RayProfile.ray_second_derivative": {
+      "module": "SE2Conjugate.RayProfile",
+      "article": "inversion_counts_se2",
+      "claim": "lem:domain",
+      "line": 749,
+      "dependency": "SE2Inverse.RayProfile.ray_first_derivative",
+      "path": "value/body/body/body/body/value/arg/body/body/arg/fn/fn/fn/fn",
+      "scope": "The second derivative of the limiting squared modulus has the stated positive rational formula away from zero."
+    },
+    "SE2Inverse.RayProfile.ray_peak_derivatives": {
+      "module": "SE2Conjugate.RayProfile",
+      "article": "inversion_counts_se2",
+      "claim": "lem:domain",
+      "line": 751,
+      "dependency": "SE2Inverse.RayProfile.ray_second_derivative",
+      "path": "value/body/body/body/body/body/body/arg/fn/arg/arg/arg/arg/fn/fn/fn/fn",
+      "scope": "At each of the two nonzero minimizing radii the first modulus derivative vanishes and the second equals two."
+    },
+    "SE2Inverse.RayProfile.ray_height_maximum": {
+      "module": "SE2Conjugate.RayProfile",
+      "article": "inversion_counts_se2",
+      "claim": "lem:domain",
+      "line": 730,
+      "dependency": "SE2Inverse.Trial.Count.drift_increasing",
+      "path": "value/body/body/body/body/body/body/arg/body/body/arg/body/value/fn/fn/fn/fn/fn",
+      "scope": "On the regular limiting domain the reciprocal-drift profile is bounded by the reciprocal drift at the larger squared sine; equality is characterized exactly."
+    },
+    "SE2Inverse.RayProfile.ray_profile_curvature": {
+      "module": "SE2Conjugate.RayProfile",
+      "article": "inversion_counts_se2",
+      "claim": "lem:domain",
+      "line": 756,
+      "dependency": "SE2Inverse.RayProfile.ray_peak_derivatives",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/fn/arg/fn/fn/fn/fn/fn",
+      "scope": "At a nonzero minimizing coordinate, the first derivative of reciprocal drift vanishes and its second derivative is minus twice the drift derivative divided by the squared drift at the minimum."
+    },
+    "SE2Inverse.RayProfile.ray_boundary_equation": {
+      "module": "SE2Conjugate.RayProfile",
+      "article": "inversion_counts_se2",
+      "claim": "lem:domain",
+      "line": 736,
+      "dependency": "SE2Inverse.RayProfile.endpoint",
+      "path": "value/body/body/body/body/body/body/body/body/type/fn/arg/arg/arg/fn/arg/fn/fn/fn",
+      "scope": "The signed closed-form endpoint lies strictly inside the radius and solves the original equation with the positive square root."
+    },
+    "SE2Inverse.RayProfile.ray_boundary_unique": {
+      "module": "SE2Conjugate.RayProfile",
+      "article": "inversion_counts_se2",
+      "claim": "lem:domain",
+      "line": 737,
+      "dependency": "SE2Inverse.RayProfile.ray_boundary_equation",
+      "path": "value/body/body/body/body/body/body/body/fn/arg/fn/fn/fn/fn/fn",
+      "scope": "The sign of the unsquared boundary equation selects the unique solution in the radius interval."
+    },
+    "SE2Inverse.RayProfile.ray_unit_factor": {
+      "module": "SE2Conjugate.RayProfile",
+      "article": "inversion_counts_se2",
+      "claim": "lem:domain",
+      "line": 734,
+      "dependency": "SE2Inverse.RayProfile.modulus",
+      "path": "value/body/body/body/body/fn/arg/fn/arg/arg/fn/arg/fn/fn/fn",
+      "scope": "The deficit from unit squared modulus factors into two quadratics in the transverse coordinate, including both cosine sign choices."
+    },
+    "SE2Inverse.RayProfile.ray_limiting_intervals": {
+      "module": "SE2Conjugate.RayProfile",
+      "article": "inversion_counts_se2",
+      "claim": "lem:domain",
+      "line": 742,
+      "dependency": "SE2Inverse.RayProfile.ray_unit_factor",
+      "path": "value/body/body/body/body/body/body/value/fn/fn/fn/fn",
+      "scope": "For positive endpoint cosines the allowable absolute coordinate lies strictly between their absolute difference and their sum."
+    },
+    "SE2Inverse.RayProfile.ray_signed_endpoint": {
+      "module": "SE2Conjugate.RayProfile",
+      "article": "inversion_counts_se2",
+      "claim": "lem:domain",
+      "line": 720,
+      "dependency": "SE2Inverse.RayProfile.ray_boundary_unique",
+      "path": "value/body/body/body/body/body/body/body/body/body/fn/arg/arg/arg/arg/arg/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "Each prescribed cosine sign pair gives precisely its signed closed-form boundary coordinate in the moving angles."
+    },
+    "SE2Inverse.RayProfile.ray_moving_unit_roots": {
+      "module": "SE2Conjugate.RayProfile",
+      "article": "inversion_counts_se2",
+      "claim": "lem:domain",
+      "line": 741,
+      "dependency": "SE2Inverse.RayProfile.ray_signed_endpoint",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/value/body/body/body/body/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "For radius greater than two and nonzero transverse coordinate inside the radius, the four signed formulas exhaust every point at unit moving modulus."
+    },
+    "SE2Inverse.RayProfile.ray_endpoint_sides": {
+      "module": "SE2Conjugate.RayProfile",
+      "article": "inversion_counts_se2",
+      "claim": "lem:domain",
+      "line": 741,
+      "dependency": "SE2Inverse.RayProfile.ray_boundary_equation",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/fn/arg/fn/fn/fn/fn/fn",
+      "scope": "The sign on either side of each signed cut agrees with the sign of the original unsquared moving-angle test."
+    },
+    "SE2Inverse.RayProfile.ray_two_interval_test": {
+      "module": "SE2Conjugate.RayProfile",
+      "article": "inversion_counts_se2",
+      "claim": "lem:domain",
+      "line": 742,
+      "dependency": "SE2Inverse.RayProfile.ray_limiting_intervals",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/arg/fn/arg/arg/arg/arg/fn/fn/fn/fn/fn/fn",
+      "scope": "On the principal chart at radius greater than two, the moving modulus is below one precisely in the two explicitly bounded signed intervals."
+    },
+    "SE2Inverse.RayProfile.ray_endpoint_limit": {
+      "module": "SE2Conjugate.RayProfile",
+      "article": "inversion_counts_se2",
+      "claim": "lem:domain",
+      "line": 738,
+      "dependency": "SE2Inverse.RayProfile.endpoint",
+      "path": "value/body/body/body/body/body/fn/domain/arg/body/fn/fn/fn",
+      "scope": "The signed finite-radius endpoint tends to its signed difference of endpoint cosines as the radius tends to infinity."
+    },
+    "SE2Inverse.RayProfile.ray_cut_order": {
+      "module": "SE2Conjugate.RayProfile",
+      "article": "inversion_counts_se2",
+      "claim": "lem:domain",
+      "line": 740,
+      "dependency": "SE2Inverse.RayProfile.ray_endpoint_limit",
+      "path": "value/body/body/body/body/body/value/body/body/fn/fn",
+      "scope": "For distinct positive endpoint cosines the four signed cuts eventually form two nonempty open intervals on opposite sides of zero."
+    },
+    "SE2Inverse.RayProfile.ray_eventual_domain": {
+      "module": "SE2Conjugate.RayProfile",
+      "article": "inversion_counts_se2",
+      "claim": "lem:domain",
+      "line": 716,
+      "dependency": "SE2Inverse.RayProfile.ray_two_interval_test",
+      "path": "value/body/body/body/body/body/arg/arg/arg/arg/arg/arg/body/body/body/body/body/body/arg/body/fn/arg/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/fn/arg/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "The forward scalar domain, with both angle cosine signs and the strict modulus restrictions imposed, eventually equals the union of the two signed open intervals."
+    },
+    "SE2Inverse.RayProfile.ray_trial_coordinates": {
+      "module": "SE2Conjugate.RayProfile",
+      "article": "inversion_counts_se2",
+      "claim": "lem:domain",
+      "line": 707,
+      "dependency": "SE2Inverse.Trial.Chart.curve_at_slope",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/value/arg/fn/fn",
+      "scope": "The actual trial at the ray target recovers the transverse coordinate, the positive longitudinal square root, and the moving squared modulus."
+    },
+    "SE2Inverse.RayProfile.ray_residual_error": {
+      "module": "SE2Conjugate.RayProfile",
+      "article": "inversion_counts_se2",
+      "claim": "lem:domain",
+      "line": 713,
+      "dependency": "SE2Inverse.Trial.residual_range",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/arg/body/body/arg/body/body/fn/arg/body/fn/arg/body/fn/arg/body/body/body/body/body/body/value/fn/fn",
+      "scope": "For the actual normalized level, subtracting it from the finite-radius leading drift term leaves a positive error strictly below one divided by the radius."
+    },
+    "SE2Inverse.RayProfile.ray_normalized_limit": {
+      "module": "SE2Conjugate.RayProfile",
+      "article": "inversion_counts_se2",
+      "claim": "lem:domain",
+      "line": 726,
+      "dependency": "SE2Inverse.RayProfile.ray_residual_error",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/value/arg/arg/arg/arg/arg/arg/arg/arg/body/body/body/body/body/body/body/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "The normalized physical level tends to reciprocal limiting drift along every joint approach with radius tending to infinity and transverse coordinate tending to an interior regular value."
+    },
+    "SE2Inverse.RayProfile.ray_compact_profile": {
+      "module": "SE2Conjugate.RayProfile",
+      "article": "inversion_counts_se2",
+      "claim": "lem:domain",
+      "line": 726,
+      "dependency": "SE2Inverse.RayProfile.ray_normalized_limit",
+      "path": "value/body/body/body/body/body/body/body/arg/arg/body/body/body/arg/body/body/value/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "The actual normalized levels converge uniformly in value on every compact subset of the regular limiting domain. Convergence of derivatives is a separate clause."
+    },
+    "SE2Inverse.RayProfile.ray_peak_pair": {
+      "module": "SE2Conjugate.RayProfile",
+      "article": "inversion_counts_se2",
+      "claim": "lem:domain",
+      "line": 731,
+      "dependency": "SE2Inverse.RayProfile.ray_height_maximum",
+      "path": "value/body/body/body/body/body/body/body/arg/body/arg/arg/fn/arg/body/arg/body/body/arg/body/body/value/fn/arg/arg/fn/fn/fn/fn/fn/fn",
+      "scope": "For a generic ray the full set of regular maximizing coordinates is exactly the negative and positive square root of the absolute sine-square difference."
     }
   },
   "modules": {
@@ -8283,6 +8568,7 @@
     "SE2Conjugate.LateFoldExpansion": "68667c3327cc798c719da3870b8e4d33b3a06b846ae5be3d2c73a76bf732cfb6",
     "SE2Conjugate.SheetLevels": "f1beffa11a6689e389b0261989689a19a2839956d5af570bcf831bacd96f52b5",
     "SE2Conjugate.LevelCount": "6a6c9712cd380fe918476d08aa27569019187bbf03ed95bb4864ac86e79fe2b3",
-    "SE2Conjugate.ChartModulus": "4f9d9ecf5f18a4de767ee1d628f31e9a128a0306cc8accea5def55b8221d7688"
+    "SE2Conjugate.ChartModulus": "4f9d9ecf5f18a4de767ee1d628f31e9a128a0306cc8accea5def55b8221d7688",
+    "SE2Conjugate.RayProfile": "58ad28813b62428306c70bec52c41fec5c27af971b38da2ffd506246324b7296"
   }
 }

@@ -367,6 +367,24 @@ The constants depend on the fixed angles. The onset radius is not given effectiv
 
 For all fixed spatial directions at strict heading, the zero-winding fiber has three eventual regimes, depending on the direction: growth proportional to $R$, growth proportional to $R/\log R$, or a single source. These statements have explicit sign and boundary conditions in the manuscript. They should not be compressed into “the number grows linearly in every direction.”
 
+<span id="ray-profile"></span>**A quadratic for the limiting roots.** Write $u=\sin^2 a_0$, $v=\sin^2 b_0$, $d=\lvert v-u\rvert$ and $m_*=\max(u,v)$. On a generic ray $d>0$. At a nonzero transverse coordinate $B$, the limiting modulus has the exact deficit
+
+$$
+m_0(B)-m_* = \frac{(B^2-d)^2}{4B^2}.
+$$
+
+Thus the reciprocal-drift profile reaches its maximum at exactly two points, $B=\pm\sqrt d$. At either point the modulus has second derivative $2$, and the profile has curvature $-2L^{\prime}(m_*)/L(m_*)^2$. The full level equation has a short algebraic solution. At excess $e=m_0(B)-m_*\ge0$, the possible absolute coordinates are $\sqrt{d+e}-\sqrt e$ and $\sqrt{d+e}+\sqrt e$. They coincide at $e=0$. For $0<e<1-m_*$ the two radii yield four distinct signed coordinates in the limiting domain.
+
+At finite radius the signed boundary equation retains the cosine signs at both endpoints. Its four solutions eventually delimit two nonempty open intervals, one on either side of zero. For the actual normalized level, the forward residual satisfies $0<Q_0<L(m_R)$. This gives the uniform error estimate
+
+$$
+0<\frac{\sqrt{1-(B/R)^2}}{L(m_R(B))}-\frac{N_R(B)}{R}<\frac1R.
+$$
+
+Lean proves that the normalized physical levels converge uniformly in value to $1/L(m_0)$ on every compact subset of the regular limiting domain. The manuscript also asserts uniform convergence of the first two derivatives there; those derivative estimates remain open in the formalization.
+
+Lean proofs: [level quadratic](/projects/proof-atlas/se2-articles/#ray_level_quadratic) · [square deficit](/projects/proof-atlas/se2-articles/#ray_square_deficit) · [floor](/projects/proof-atlas/se2-articles/#ray_floor) · [radii](/projects/proof-atlas/se2-articles/#ray_radii) · [first derivative](/projects/proof-atlas/se2-articles/#ray_first_derivative) · [second derivative](/projects/proof-atlas/se2-articles/#ray_second_derivative) · [peak derivatives](/projects/proof-atlas/se2-articles/#ray_peak_derivatives) · [height maximum](/projects/proof-atlas/se2-articles/#ray_height_maximum) · [profile curvature](/projects/proof-atlas/se2-articles/#ray_profile_curvature) · [boundary equation](/projects/proof-atlas/se2-articles/#ray_boundary_equation) · [boundary unique](/projects/proof-atlas/se2-articles/#ray_boundary_unique) · [unit factor](/projects/proof-atlas/se2-articles/#ray_unit_factor) · [limiting intervals](/projects/proof-atlas/se2-articles/#ray_limiting_intervals) · [signed endpoint](/projects/proof-atlas/se2-articles/#ray_signed_endpoint) · [moving unit roots](/projects/proof-atlas/se2-articles/#ray_moving_unit_roots) · [endpoint sides](/projects/proof-atlas/se2-articles/#ray_endpoint_sides) · [two interval test](/projects/proof-atlas/se2-articles/#ray_two_interval_test) · [endpoint limit](/projects/proof-atlas/se2-articles/#ray_endpoint_limit) · [cut order](/projects/proof-atlas/se2-articles/#ray_cut_order) · [eventual domain](/projects/proof-atlas/se2-articles/#ray_eventual_domain) · [trial coordinates](/projects/proof-atlas/se2-articles/#ray_trial_coordinates) · [residual error](/projects/proof-atlas/se2-articles/#ray_residual_error) · [normalized limit](/projects/proof-atlas/se2-articles/#ray_normalized_limit) · [compact profile](/projects/proof-atlas/se2-articles/#ray_compact_profile) · [peak pair](/projects/proof-atlas/se2-articles/#ray_peak_pair).
+
 ## Winding explains the infinite full fiber
 
 Lift the heading continuously from zero and define $\ell\in\mathbb Z$ by
