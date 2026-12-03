@@ -139,7 +139,7 @@ The [pure-orientation proof](/articles/se2-geodesic-counts/#pure-orientation-ret
 
 The [rotation length comparison](/articles/se2-geodesic-counts/#pure-orientation-minimizers) now proves which lifted rotations minimize among all horizontal controls, including the two-way tie at a half-turn.
 
-The [spatial variation of a pure rotation](/articles/se2-geodesic-counts/#rotation-spatial-variation) now has a Lean derivation. The [full pendulum-chart determinant](/articles/se2-geodesic-counts/#rotation-chart-determinant) now follows from the local unit-energy heading equations, including the flight-time variation. Constructing the jointly continuous physical flow family remains a separate step.
+The [spatial variation of a pure rotation](/articles/se2-geodesic-counts/#rotation-spatial-variation) now has a Lean derivation. The [full pendulum-chart determinant](/articles/se2-geodesic-counts/#rotation-chart-determinant) now follows from the local unit-energy heading equations, including the flight-time variation. The [inverse elapsed-time construction](/articles/se2-geodesic-counts/#pure-rotation-flow) now supplies the jointly continuous Hamiltonian flow and its uniqueness, completing the regularity clause for either pure rotation at every positive flight time.
 
 Lean verifies the zero-transverse contribution on the positive half-heading ray, including the shared branch endpoint. Each positive period cell contributes zero, one or two sources according to the target radius relative to its minimum. The sum differs from twice the radius divided by the limiting cell drift by at most four. [Read the exact seam count and its hypotheses](/articles/se2-geodesic-counts/#physical-seam-fiber).
 

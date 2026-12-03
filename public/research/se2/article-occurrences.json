@@ -1852,9 +1852,21 @@
             "SE2Inverse.PureOrientation.chart_heading_differentiable",
             "SE2Inverse.PureOrientation.unit_energy_chart_det",
             "SE2Inverse.PureOrientation.rotation_speed_sign",
-            "SE2Inverse.PureOrientation.hamiltonian_family_chart_det"
+            "SE2Inverse.PureOrientation.hamiltonian_family_chart_det",
+            "SE2Inverse.PureOrientation.clock_derivative",
+            "SE2Inverse.PureOrientation.clock_expands",
+            "SE2Inverse.PureOrientation.clock_bijective",
+            "SE2Inverse.PureOrientation.inverse_joint_continuous",
+            "SE2Inverse.PureOrientation.inverse_rate",
+            "SE2Inverse.PureOrientation.flow_heading_rate",
+            "SE2Inverse.PureOrientation.flow_energy",
+            "SE2Inverse.PureOrientation.flow_angular_acceleration",
+            "SE2Inverse.PureOrientation.flow_spatial_rate",
+            "SE2Inverse.PureOrientation.flow_heading_unique",
+            "SE2Inverse.PureOrientation.flow_spatial_unique",
+            "SE2Inverse.PureOrientation.pure_rotation_endpoint_det"
           ],
-          "coverage": "For a unit-speed trajectory satisfying the stated SE(2) Hamilton equations, spatial return forces zero translational control and zero spatial momenta. The lift then has constant unit angular speed, and each nonzero displacement fixes the positive time and rotation sign. Lean also verifies positivity of the displayed determinant expression. The pendulum-chart calculation is linked below. Across all integrable horizontal controls returning to the same spatial point, the least length is the absolute principal heading. A positive-time unit-speed rotation attains it precisely in winding zero or, at π, also in winding minus one. The identity has no positive-time minimizing source. For a jointly continuous heading family with unperturbed angle σt, the spatial endpoint defined by the canonical momentum equations has a two-by-two Fréchet derivative in spatial momentum. Its determinant is (T²−sin² T)/4 and is positive for T>0. Separate unit-energy bounds control changes of angular speed and heading on the same sign branch. The pendulum-chart calculation supplies the subsequent change of variables. For a jointly continuous momentum-dependent heading with the base pure rotation and the local unit-energy heading equations and initial angular speed of the pendulum chart, Lean proves differentiability of the integrated endpoint and computes its full determinant (T²−sin² T)/16>0 for every T>0. Constructing the actual Hamiltonian flow family and discharging these inputs remains separate."
+          "coverage": "For a unit-speed trajectory satisfying the stated SE(2) Hamilton equations, spatial return forces zero translational control and zero spatial momenta. The lift then has constant unit angular speed, and each nonzero displacement fixes the positive time and rotation sign. Lean also verifies positivity of the displayed determinant expression. The pendulum-chart calculation is linked below. Across all integrable horizontal controls returning to the same spatial point, the least length is the absolute principal heading. A positive-time unit-speed rotation attains it precisely in winding zero or, at π, also in winding minus one. The identity has no positive-time minimizing source. For a jointly continuous heading family with unperturbed angle σt, the spatial endpoint defined by the canonical momentum equations has a two-by-two Fréchet derivative in spatial momentum. Its determinant is (T²−sin² T)/4 and is positive for T>0. Separate unit-energy bounds control changes of angular speed and heading on the same sign branch. The pendulum-chart calculation supplies the subsequent change of variables. For a jointly continuous momentum-dependent heading with the base pure rotation and the local unit-energy heading equations and initial angular speed of the pendulum chart, Lean proves differentiability of the integrated endpoint and computes its full determinant (T²−sin² T)/16>0 for every T>0. The inverse elapsed-time construction supplies these hypotheses for the physical flow. Lean constructs a jointly continuous local Hamiltonian flow near each sign of pure rotation by inverting elapsed time as a function of angle. The canonical equations and uniqueness are proved on the small-momentum neighborhood. In the actual constructed pendulum endpoint the signed determinant equals (T²−sin² T)/16>0 for all T>0, with no supplied trajectory-family hypothesis."
         },
         {
           "id": "thm:pi",
@@ -2452,7 +2464,7 @@
         {
           "id": "lem:orientation",
           "line": 4739,
-          "scope": "For a jointly continuous momentum-dependent heading with the base pure rotation and the local unit-energy heading equations and initial angular speed of the pendulum chart, Lean proves differentiability of the integrated endpoint and computes its full determinant (T²−sin² T)/16>0 for every T>0. Constructing the actual Hamiltonian flow family and discharging these inputs remains separate.",
+          "scope": "For a jointly continuous momentum-dependent heading with the base pure rotation and the local unit-energy heading equations and initial angular speed of the pendulum chart, Lean proves differentiability of the integrated endpoint and computes its full determinant (T²−sin² T)/16>0 for every T>0. The inverse elapsed-time construction supplies these hypotheses for the physical flow.",
           "terms": [
             "SE2Inverse.PureOrientation.chart_spatial_differentiable",
             "SE2Inverse.PureOrientation.rotation_chart_determinant",
@@ -2460,6 +2472,25 @@
             "SE2Inverse.PureOrientation.unit_energy_chart_det",
             "SE2Inverse.PureOrientation.rotation_speed_sign",
             "SE2Inverse.PureOrientation.hamiltonian_family_chart_det"
+          ]
+        },
+        {
+          "id": "lem:orientation",
+          "line": 4739,
+          "scope": "Lean constructs a jointly continuous local Hamiltonian flow near each sign of pure rotation by inverting elapsed time as a function of angle. The canonical equations and uniqueness are proved on the small-momentum neighborhood. In the actual constructed pendulum endpoint the signed determinant equals (T²−sin² T)/16>0 for all T>0, with no supplied trajectory-family hypothesis.",
+          "terms": [
+            "SE2Inverse.PureOrientation.clock_derivative",
+            "SE2Inverse.PureOrientation.clock_expands",
+            "SE2Inverse.PureOrientation.clock_bijective",
+            "SE2Inverse.PureOrientation.inverse_joint_continuous",
+            "SE2Inverse.PureOrientation.inverse_rate",
+            "SE2Inverse.PureOrientation.flow_heading_rate",
+            "SE2Inverse.PureOrientation.flow_energy",
+            "SE2Inverse.PureOrientation.flow_angular_acceleration",
+            "SE2Inverse.PureOrientation.flow_spatial_rate",
+            "SE2Inverse.PureOrientation.flow_heading_unique",
+            "SE2Inverse.PureOrientation.flow_spatial_unique",
+            "SE2Inverse.PureOrientation.pure_rotation_endpoint_det"
           ]
         }
       ]
@@ -6992,6 +7023,114 @@
       "dependency": "SE2Inverse.PureOrientation.unit_energy_chart_det",
       "path": "value/body/body/body/body/body/body/body/body/body/fn/fn/fn/fn/fn/fn/fn/fn/fn",
       "scope": "The prescribed initial angular velocity selects the branch, yielding the full determinant and its positivity under the local family hypotheses."
+    },
+    "SE2Inverse.PureOrientation.clock_derivative": {
+      "module": "SE2Conjugate.RotationFlow",
+      "article": "inversion_counts_se2",
+      "claim": "lem:orientation",
+      "line": 4754,
+      "dependency": "intervalIntegral.integral_hasDerivAt_right",
+      "path": "value/body/body/body/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "The elapsed-time integral differentiates to the reciprocal of the positive angular speed."
+    },
+    "SE2Inverse.PureOrientation.clock_expands": {
+      "module": "SE2Conjugate.RotationFlow",
+      "article": "inversion_counts_se2",
+      "claim": "lem:orientation",
+      "line": 4754,
+      "dependency": "SE2Inverse.PureOrientation.clock_derivative",
+      "path": "value/body/body/body/body/value/body/arg/fn/fn",
+      "scope": "Elapsed time expands angle differences by at least a factor of one."
+    },
+    "SE2Inverse.PureOrientation.clock_bijective": {
+      "module": "SE2Conjugate.RotationFlow",
+      "article": "inversion_counts_se2",
+      "claim": "lem:orientation",
+      "line": 4754,
+      "dependency": "SE2Inverse.PureOrientation.clock_expands",
+      "path": "value/body/value/body/body/body/arg/body/arg/arg/arg/arg/fn/fn/fn/fn",
+      "scope": "For each momentum the extended elapsed-time function is a strictly increasing bijection of the real line."
+    },
+    "SE2Inverse.PureOrientation.inverse_joint_continuous": {
+      "module": "SE2Conjugate.RotationFlow",
+      "article": "inversion_counts_se2",
+      "claim": "lem:orientation",
+      "line": 4754,
+      "dependency": "intervalIntegral.continuous_parametric_intervalIntegral_of_continuous'",
+      "path": "value/arg/body/body/value/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "The inverse elapsed time is jointly continuous in momentum and time."
+    },
+    "SE2Inverse.PureOrientation.inverse_rate": {
+      "module": "SE2Conjugate.RotationFlow",
+      "article": "inversion_counts_se2",
+      "claim": "lem:orientation",
+      "line": 4754,
+      "dependency": "SE2Inverse.PureOrientation.inverse_joint_continuous",
+      "path": "value/body/body/body/value/fn/arg",
+      "scope": "The time derivative of the inverse is the angular speed evaluated at the recovered angle."
+    },
+    "SE2Inverse.PureOrientation.flow_heading_rate": {
+      "module": "SE2Conjugate.RotationFlow",
+      "article": "inversion_counts_se2",
+      "claim": "lem:orientation",
+      "line": 4754,
+      "dependency": "SE2Inverse.PureOrientation.inverse_rate",
+      "path": "value/body/body/body/arg/arg/fn/arg/fn/fn",
+      "scope": "On either signed branch the constructed heading differentiates to its signed angular momentum."
+    },
+    "SE2Inverse.PureOrientation.flow_energy": {
+      "module": "SE2Conjugate.RotationFlow",
+      "article": "inversion_counts_se2",
+      "claim": "lem:orientation",
+      "line": 4752,
+      "dependency": "Real.sq_sqrt",
+      "path": "value/body/body/body/body/body/arg/arg/arg/arg/arg/fn/arg/arg/arg/fn/fn",
+      "scope": "In the small-momentum neighborhood the actual trajectory satisfies the unit-energy identity at every time."
+    },
+    "SE2Inverse.PureOrientation.flow_angular_acceleration": {
+      "module": "SE2Conjugate.RotationFlow",
+      "article": "inversion_counts_se2",
+      "claim": "lem:orientation",
+      "line": 4752,
+      "dependency": "SE2Inverse.PureOrientation.flow_heading_rate",
+      "path": "value/body/body/body/body/body/body/value/fn/fn/fn",
+      "scope": "Along this trajectory angular momentum satisfies the canonical Hamilton equation."
+    },
+    "SE2Inverse.PureOrientation.flow_spatial_rate": {
+      "module": "SE2Conjugate.RotationFlow",
+      "article": "inversion_counts_se2",
+      "claim": "lem:orientation",
+      "line": 4753,
+      "dependency": "SE2Inverse.PureOrientation.flow_heading_rate",
+      "path": "value/body/body/body/body/body/body/value/arg/body/arg/fn/fn/fn",
+      "scope": "The integrated Cartesian coordinates start at zero and satisfy the two spatial velocity equations."
+    },
+    "SE2Inverse.PureOrientation.flow_heading_unique": {
+      "module": "SE2Conjugate.RotationFlow",
+      "article": "inversion_counts_se2",
+      "claim": "lem:orientation",
+      "line": 4754,
+      "dependency": "SE2Inverse.PureOrientation.rotation_speed_sign",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/value/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "Every solution of the heading and energy equations with the same initial sign and momentum has the constructed heading throughout the flight."
+    },
+    "SE2Inverse.PureOrientation.flow_spatial_unique": {
+      "module": "SE2Conjugate.RotationFlow",
+      "article": "inversion_counts_se2",
+      "claim": "lem:orientation",
+      "line": 4753,
+      "dependency": "SE2Inverse.PureOrientation.flow_heading_unique",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/value/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "Every spatial solution starting at the origin agrees with the integrated coordinate for the same momentum and initial angular sign."
+    },
+    "SE2Inverse.PureOrientation.pure_rotation_endpoint_det": {
+      "module": "SE2Conjugate.RotationFlow",
+      "article": "inversion_counts_se2",
+      "claim": "lem:orientation",
+      "line": 4766,
+      "dependency": "SE2Inverse.PureOrientation.hamiltonian_family_chart_det",
+      "path": "value/body/body/body/body/body/body/body/body/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "At each pure rotation and every positive time the constructed Hamiltonian endpoint itself has determinant (T²−sin² T)/16 and is regular."
     }
   },
   "modules": {
@@ -7085,6 +7224,7 @@
     "SE2Conjugate.PureOrientation": "0317d430cf43aac22f596cc8ac77a1e856c52948feaf9043ac59186ca1c30f48",
     "SE2Conjugate.RotationLength": "31f2721e1e00f105fd290544a030f9344bde8c77ebe6b38745ec2c14866ef646",
     "SE2Conjugate.RotationSpatialVariation": "df65a259e6c85b0ecce689ed7bdbc2695643dc7c06e204affb25d1f4d8d91e82",
-    "SE2Conjugate.RotationChartDet": "e677fdda3a5a50159afa5953477c26bce05466e481521287bf04ac3ac93c3ec9"
+    "SE2Conjugate.RotationChartDet": "e677fdda3a5a50159afa5953477c26bce05466e481521287bf04ac3ac93c3ec9",
+    "SE2Conjugate.RotationFlow": "1b35de37a1469cc004b259fb8a1f759abcb88f68dfe66e1b603713cfb243d990"
   }
 }
