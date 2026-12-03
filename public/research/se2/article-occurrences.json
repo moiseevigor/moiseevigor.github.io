@@ -256,7 +256,7 @@
           "kind": "lemma",
           "line": 762,
           "statement_sha256": "c43f396988969ff441bd6b0194e064c942ba78d69549104016d36cb42cac8a87",
-          "coverage": "Lean proves continuity of the actual upper slope across the critical modulus and its supercritical derivative as a determinant quotient with strictly negative denominator. The subcritical formula, limits and positivity of the manuscript’s sign factors are proved. The algebra identifying the derivative sign with those factors remains open in Lean.",
+          "coverage": "Lean proves every clause of the upper-slope lemma for the rotating first caustic: equality with the elementary slope through the critical modulus, strict increase on the full open modulus interval and both endpoint limits. The positive derivative on the supercritical branch is evaluated on the constructed endpoint.",
           "evidence": [
             "JacobiFull.upper_slope_factor",
             "JacobiFull.upper_slope_sharp",
@@ -281,7 +281,16 @@
             "JacobiConcrete.upper_height_strict",
             "JacobiConcrete.upper_slope_continuous",
             "JacobiConcrete.moving_edge_differentiable",
-            "JacobiConcrete.moving_upper_derivative"
+            "JacobiConcrete.moving_upper_derivative",
+            "SE2UpperEdge.normalized_edge_determinant",
+            "SE2UpperEdge.eliminate_endpoint_velocity",
+            "JacobiConcrete.edge_factor_constraint",
+            "JacobiConcrete.edge_factors_amplitude",
+            "JacobiConcrete.edge_factors_modulus",
+            "JacobiConcrete.normalized_factor_rates",
+            "JacobiConcrete.actual_edge_factor_rates",
+            "JacobiConcrete.upper_slope_deriv_pos",
+            "JacobiConcrete.upper_slope_strictMono"
           ]
         },
         {
@@ -554,7 +563,7 @@
         {
           "id": "lem:upper-slope",
           "line": 762,
-          "scope": "The upper slope equals k/k′ through the critical modulus and satisfies the two endpoint limits. At the actual supercritical alpha edge, Lean proves the three normalized ratios, strict positivity of −F₋G, and strict negativity of the amplitude derivative of X. The identification of the moving upper-slope derivative with the signed factor remains open in Lean.",
+          "scope": "The upper slope equals k/k′ through the critical modulus and satisfies the two endpoint limits. At the actual supercritical alpha edge, Lean proves the three normalized ratios, strict positivity of −F₋G, and strict negativity of the amplitude derivative of X. The sign identification is supplied by JacobiConcrete.upper_slope_deriv_pos.",
           "terms": [
             "JacobiFull.upper_edge_constraint",
             "SE2UpperEdge.minusF_pos",
@@ -569,7 +578,7 @@
         {
           "id": "lem:upper-slope",
           "line": 762,
-          "scope": "Lean proves continuity of the actual upper slope across the critical modulus and its supercritical derivative as a determinant quotient with strictly negative denominator. The subcritical formula, limits and positivity of the manuscript’s sign factors are proved. The algebra identifying the derivative sign with those factors remains open in Lean.",
+          "scope": "Lean proves continuity of the actual upper slope across the critical modulus and its supercritical derivative as a determinant quotient with strictly negative denominator. The subcritical formula, limits and positivity of the manuscript’s sign factors are proved. The sign identification is supplied by JacobiConcrete.upper_slope_deriv_pos.",
           "terms": [
             "JacobiConcrete.continuous_upper_time",
             "JacobiConcrete.continuous_edge_amplitude",
@@ -579,6 +588,22 @@
             "JacobiConcrete.upper_slope_continuous",
             "JacobiConcrete.moving_edge_differentiable",
             "JacobiConcrete.moving_upper_derivative"
+          ]
+        },
+        {
+          "id": "lem:upper-slope",
+          "line": 762,
+          "scope": "Lean proves every clause of the upper-slope lemma for the rotating first caustic: equality with the elementary slope through the critical modulus, strict increase on the full open modulus interval and both endpoint limits. The positive derivative on the supercritical branch is evaluated on the constructed endpoint.",
+          "terms": [
+            "SE2UpperEdge.normalized_edge_determinant",
+            "SE2UpperEdge.eliminate_endpoint_velocity",
+            "JacobiConcrete.edge_factor_constraint",
+            "JacobiConcrete.edge_factors_amplitude",
+            "JacobiConcrete.edge_factors_modulus",
+            "JacobiConcrete.normalized_factor_rates",
+            "JacobiConcrete.actual_edge_factor_rates",
+            "JacobiConcrete.upper_slope_deriv_pos",
+            "JacobiConcrete.upper_slope_strictMono"
           ]
         }
       ]
@@ -2599,7 +2624,7 @@
       "line": 783,
       "dependency": "SE2UpperEdge.G_pos",
       "path": "value/body/body/body/body/body/body/body/body/body/body/arg/body/body/arg/body/body/body/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/fn/arg/body/body/arg/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
-      "scope": "Both factors of the proposed derivative sign are positive at the actual supercritical endpoint. Identifying that sign with the modulus derivative is a further obligation."
+      "scope": "Both factors of the proposed derivative sign are positive at the actual supercritical endpoint. The sign identification is supplied by JacobiConcrete.upper_slope_deriv_pos."
     },
     "JacobiFull.upper_edge_ratios": {
       "module": "SE2Conjugate.UpperEdgeBounds",
@@ -2708,6 +2733,87 @@
       "dependency": "JacobiConcrete.moving_edge_differentiable",
       "path": "value/body/body/body/body/body/body/body/body/value/fn/fn/fn",
       "scope": "Differentiation on the actual supercritical endpoint gives the determinant quotient for the upper slope, with a strictly negative denominator."
+    },
+    "SE2UpperEdge.normalized_edge_determinant": {
+      "module": "SE2Conjugate.EdgeSignIdentity",
+      "article": "first_caustic_se2",
+      "claim": "lem:upper-slope",
+      "line": 783,
+      "dependency": "SE2UpperEdge.minusF",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/value/fn/fn/fn",
+      "scope": "An exact rational identity expresses the normalized determinant through the two sign factors."
+    },
+    "SE2UpperEdge.eliminate_endpoint_velocity": {
+      "module": "SE2Conjugate.EdgeSignIdentity",
+      "article": "first_caustic_se2",
+      "claim": "lem:upper-slope",
+      "line": 782,
+      "dependency": "Mathlib.Tactic.LinearCombination.mul_const_eq",
+      "path": "value/body/body/body/body/body/body/body/body/body/fn/arg/fn/fn/fn/fn/fn/fn",
+      "scope": "The differentiated product constraint eliminates the unknown endpoint velocity without division."
+    },
+    "JacobiConcrete.edge_factor_constraint": {
+      "module": "SE2Conjugate.EdgeFactorRates",
+      "article": "first_caustic_se2",
+      "claim": "lem:upper-slope",
+      "line": 774,
+      "dependency": "Real.sin_sq_add_cos_sq",
+      "path": "value/body/body/body/body/arg/arg/arg/arg/fn/arg/fn/arg/fn",
+      "scope": "Where both elliptic denominators are nonzero, the amplitude constraint X equals the product of those denominators and one minus the product of the two slope factors."
+    },
+    "JacobiConcrete.edge_factors_amplitude": {
+      "module": "SE2Conjugate.EdgeFactorRates",
+      "article": "first_caustic_se2",
+      "claim": "lem:upper-slope",
+      "line": 782,
+      "dependency": "JacobiConcrete.hasDerivAt_speed_amplitude",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/arg/arg/fn/fn/fn/fn/arg/fn/fn/fn/fn",
+      "scope": "Partial derivatives of both slope factors with respect to amplitude are proved from the elliptic integral and speed derivatives."
+    },
+    "JacobiConcrete.edge_factors_modulus": {
+      "module": "SE2Conjugate.EdgeFactorRates",
+      "article": "first_caustic_se2",
+      "claim": "lem:upper-slope",
+      "line": 782,
+      "dependency": "JacobiConcrete.hasDerivAt_firstIntegral_modulus",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/value/fn/arg/fn/fn/fn/fn",
+      "scope": "Partial derivatives of both slope factors with respect to the modulus are proved at fixed amplitude."
+    },
+    "JacobiConcrete.normalized_factor_rates": {
+      "module": "SE2Conjugate.EdgeFactorRates",
+      "article": "first_caustic_se2",
+      "claim": "lem:upper-slope",
+      "line": 785,
+      "dependency": "SE2UpperEdge.minusF",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/value/fn/fn/fn",
+      "scope": "The four raw derivatives reduce to rational expressions using the squared Jacobi speed identity and the endpoint substitution."
+    },
+    "JacobiConcrete.actual_edge_factor_rates": {
+      "module": "SE2Conjugate.EdgeFactorRates",
+      "article": "first_caustic_se2",
+      "claim": "lem:upper-slope",
+      "line": 782,
+      "dependency": "JacobiConcrete.normalized_factor_rates",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/fn/arg/body/fn/arg/body/fn/arg/body/fn/arg/body/body/body/body/body/body/body/body/body/fn/arg/body/body/body/body/body/body/fn/arg/body/fn/arg/body/body/body/body/body/body/value/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "All four normalized derivative identities hold at the constructed supercritical upper endpoint."
+    },
+    "JacobiConcrete.upper_slope_deriv_pos": {
+      "module": "SE2Conjugate.EdgeFactorRates",
+      "article": "first_caustic_se2",
+      "claim": "lem:upper-slope",
+      "line": 783,
+      "dependency": "SE2UpperEdge.normalized_edge_determinant",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/fn/arg/body/fn/arg/body/fn/arg/body/fn/arg/body/fn/arg/body/fn/arg/body/body/body/body/body/body/body/body/body/body/arg/body/body/arg/body/body/arg/body/body/fn/arg/body/fn/arg/body/fn/arg/body/fn/arg/body/body/value/fn/fn/fn/fn/fn/fn",
+      "scope": "The derivative of the actual upper slope is strictly positive above the critical modulus."
+    },
+    "JacobiConcrete.upper_slope_strictMono": {
+      "module": "SE2Conjugate.EdgeFactorRates",
+      "article": "first_caustic_se2",
+      "claim": "lem:upper-slope",
+      "line": 763,
+      "dependency": "JacobiConcrete.upper_slope_deriv_pos",
+      "path": "value/arg/body/body/arg/body/body/arg/body/body/body/value/arg/body/body/fn/fn/fn/fn/fn/fn",
+      "scope": "Strict increase holds on the full open modulus interval, including comparisons across the critical modulus."
     }
   },
   "modules": {
@@ -2734,6 +2840,8 @@
     "SE2Conjugate.TangencyCount": "dda4fd761f1466366733fe78eb0864b543674a805cbd233b136c2fcc188ed54a",
     "SE2Conjugate.CausticSlope": "0f9843460ac1b500ceb3cf75f1504afdea717ba25dd2f66eba7cb9ccd64aef07",
     "SE2Conjugate.UpperEdgeBounds": "a27da1c2c56611235f3493c230d3db664b1fef50a3e819ec63aacecd7d246c93",
-    "SE2Conjugate.MovingUpperEdge": "1167e6522466e695e176956a558ba392e3e6e48bfff4e730dc3dafc0bd2db65e"
+    "SE2Conjugate.MovingUpperEdge": "1167e6522466e695e176956a558ba392e3e6e48bfff4e730dc3dafc0bd2db65e",
+    "SE2Conjugate.EdgeFactorRates": "3d5f38b10bf6ac06521e7c3afe3c28a23cc7f6f3eaee4a3d14ade984b5921977",
+    "SE2Conjugate.EdgeSignIdentity": "3b42c525749d19b12291bfee0454234e3a12340a2e1f8c3c75fbaa311ed48639"
   }
 }

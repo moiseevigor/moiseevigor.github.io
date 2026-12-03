@@ -141,11 +141,11 @@ Two further proofs connect the first-time and first-caustic articles. [Each inte
 
 [The count in each Maxwell cell](/articles/se2-conjugate-times/#distinct-cell-times) now includes the endpoint convention. Passing to an open interval loses the left root exactly at its corner phase. At the critical modulus and exceptional phase the two branches meet at a single interior time with a positive quartic coefficient.
 
-In the first-caustic article, the slope increases strictly between the two seams at fixed modulus. A unit-vector estimate at the upper seam puts its slope between $k/(\sqrt2\,k^{\prime})$ and $k/k^{\prime}$, yielding both endpoint limits. [Read the proof and its remaining modulus-monotonicity condition](/articles/se2-conjugate-locus/#slope-between-seams).
+In the first-caustic article, the slope increases strictly between the two seams at fixed modulus. A unit-vector estimate at the upper seam puts its slope between $k/(\sqrt2\,k^{\prime})$ and $k/k^{\prime}$, yielding both endpoint limits. [Read the slope estimates](/articles/se2-conjugate-locus/#slope-between-seams).
 
-The three supercritical endpoint bounds in the first-caustic appendix now have Lean proofs. The energy estimate follows from monotonicity of epsilon plus the Jacobi sine and a single inequality at the endpoint. [Read the shorter proof and the remaining derivative step](/articles/se2-conjugate-locus/#supercritical-energy).
+The three supercritical endpoint bounds in the first-caustic appendix now have Lean proofs. The energy estimate follows from monotonicity of epsilon plus the Jacobi sine and a single inequality at the endpoint. [Read the shorter endpoint proof](/articles/se2-conjugate-locus/#supercritical-energy).
 
-The upper endpoint is the maximum of the first-time function over the phase circle. This gives continuity across the critical modulus and identifies the supercritical endpoint with the local implicit branch. Lean now checks the derivative of the upper slope on that branch. Its sign still requires an algebraic identification. [Read the derivative proof](/articles/se2-conjugate-locus/#moving-upper-slope).
+The upper endpoint is the maximum of the first-time function over the phase circle. This gives continuity across the critical modulus and identifies the supercritical endpoint with the local implicit branch. Lean now checks the derivative of the upper slope on that branch. Differentiating the product constraint on the endpoint gives the sign from the two positive factors in the manuscript. Lean now proves strict increase over the full modulus interval, completing the upper-slope lemma. [Inspect the sign calculation](/articles/se2-conjugate-locus/#upper-slope-monotonicity). [Read the derivative proof](/articles/se2-conjugate-locus/#moving-upper-slope).
 
 </div>
 
