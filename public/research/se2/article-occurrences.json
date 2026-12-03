@@ -102,9 +102,12 @@
           "kind": "theorem",
           "line": 796,
           "statement_sha256": "c3fb4b654ba0cccd3e359a0d689ea54abebf2d0079a943fabd88dfdf16e0215c",
-          "coverage": "The exact physical determinant polynomial in part (i) is mapped.",
+          "coverage": "For part (i) the exact physical determinant polynomial is linked. For part (ii) three further compiled declarations verify the uniform two-term y profile, one-term r profile and convergence of both real branches, with an explicit order bound on compact regular offsets. These links do not certify every endpoint expansion or the ordered physical conjugate-time law.",
           "evidence": [
-            "JacobiConcrete.Floquet.geometric_polynomial"
+            "JacobiConcrete.Floquet.geometric_polynomial",
+            "JacobiConcrete.FloquetProfile.compact_profiles",
+            "JacobiConcrete.FloquetProfile.compact_zero_curves",
+            "JacobiConcrete.FloquetProfile.compact_regular_curves"
           ]
         },
         {
@@ -232,6 +235,16 @@
           "scope": "Both bracket orientations give the same criterion after shifting the phase origin by zero or K.",
           "terms": [
             "SBracket.J2_zero_iff_fold"
+          ]
+        },
+        {
+          "id": "thm:floquet",
+          "line": 814,
+          "scope": "For part (i) the exact physical determinant polynomial is linked. For part (ii) three further compiled declarations verify the uniform two-term y profile, one-term r profile and convergence of both real branches, with an explicit order bound on compact regular offsets. These links do not certify every endpoint expansion or the ordered physical conjugate-time law.",
+          "terms": [
+            "JacobiConcrete.FloquetProfile.compact_profiles",
+            "JacobiConcrete.FloquetProfile.compact_zero_curves",
+            "JacobiConcrete.FloquetProfile.compact_regular_curves"
           ]
         }
       ]
@@ -6324,6 +6337,33 @@
       "dependency": "SE2Inverse.Separatrix.hyperbolic_deficit_pos",
       "path": "value/body/body/body/value/fn/fn",
       "scope": "The hyperbolic expression for H′−2H coth P is strictly negative for every P positive."
+    },
+    "JacobiConcrete.FloquetProfile.compact_profiles": {
+      "module": "SE2Conjugate.FloquetProfile",
+      "article": "conjugate_times_se2",
+      "claim": "thm:floquet",
+      "line": 814,
+      "dependency": "JacobiConcrete.FloquetProfile.linearCorrection",
+      "path": "value/body/body/body/fn/fn/arg/body/arg/body/arg/fn/arg/body/body/body/body/body/fn/arg/fn/arg/arg/arg/arg/fn/fn",
+      "scope": "On compact parameter sets the corrected y profile has a uniform O(1/n²) remainder, and the r profile has a uniform O(1/n) error."
+    },
+    "JacobiConcrete.FloquetProfile.compact_zero_curves": {
+      "module": "SE2Conjugate.FloquetProfile",
+      "article": "conjugate_times_se2",
+      "claim": "thm:floquet",
+      "line": 818,
+      "dependency": "JacobiConcrete.FloquetProfile.cellR",
+      "path": "value/body/body/body/body/body/body/body/body/fn/fn/arg/arg/body/fn/body/body/body/body/value/fn/fn/fn",
+      "scope": "Where the finite-cell real branches exist, their phases converge uniformly to the two limiting lines, including normalized offsets zero and ±1."
+    },
+    "JacobiConcrete.FloquetProfile.compact_regular_curves": {
+      "module": "SE2Conjugate.FloquetProfile",
+      "article": "conjugate_times_se2",
+      "claim": "thm:floquet",
+      "line": 819,
+      "dependency": "JacobiConcrete.FloquetProfile.cellR",
+      "path": "value/body/body/body/body/fn/fn/arg/body/arg/body/arg/fn/arg/body/body/body/body/value/fn/fn/fn",
+      "scope": "On compact sets away from normalized offsets zero and ±1 both branches eventually exist and converge at rate O(1/n)."
     }
   },
   "modules": {
@@ -6404,6 +6444,7 @@
     "SE2Conjugate.FoldRateAlgebra": "b1d3d19130ef2c622acc8c89785ad606f9c0ef7abe8e75e0028e3847a5e7db2b",
     "SE2Conjugate.FoldRateReduction": "b5ed618fc8d85e25d28f139cad8af153f7b1c8741a2859143ca71a220cd29ff0",
     "SE2Conjugate.FoldScaleData": "c37afb704b54c527310213651b76c82ee718c3a2f5ce264f25dbd3a231eac7e4",
-    "SE2Conjugate.SeparatrixCurvature": "f7d456720056b69f99a58aae15fb73c82cf9c1c5f27f7717bbe8c183d728a160"
+    "SE2Conjugate.SeparatrixCurvature": "f7d456720056b69f99a58aae15fb73c82cf9c1c5f27f7717bbe8c183d728a160",
+    "SE2Conjugate.FloquetProfile": "f830c866f18d68fd1b04a375018ada374adb60409b10ca5d058b7348d7091ed2"
   }
 }
