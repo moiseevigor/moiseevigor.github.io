@@ -243,7 +243,7 @@
           "kind": "proposition",
           "line": 689,
           "statement_sha256": "4e486a002aa758e10bd0456fe8dd11dae63eb66780d981f8993c33896f2d02b9",
-          "coverage": "The Jacobian of the actual projected formulas is positive in (k,p) coordinates throughout the open fundamental patch. Its proof uses the same positive polynomial Q as the fold criterion.",
+          "coverage": "The half-angle chart of the rotating SE(2) endpoint agrees identically with the three parametric formulas. On the first sheet, the signs of sn and cn identify the actual signed patch. The projected determinant in (k,p) coordinates was checked separately.",
           "evidence": [
             "JacobiConcrete.patch_chart_strict",
             "SE2Fold.projection_factorization",
@@ -253,7 +253,9 @@
             "JacobiConcrete.projection_amplitude_rates",
             "JacobiConcrete.patch_squares_eq",
             "JacobiConcrete.amplitude_projection_positive",
-            "JacobiConcrete.patch_projection_positive"
+            "JacobiConcrete.patch_projection_positive",
+            "JacobiCore.half_angle_atlas",
+            "JacobiConcrete.signed_endpoint_eq"
           ]
         },
         {
@@ -714,6 +716,15 @@
             "JacobiConcrete.patch_squares_eq",
             "JacobiConcrete.amplitude_projection_positive",
             "JacobiConcrete.patch_projection_positive"
+          ]
+        },
+        {
+          "id": "prop:atlas",
+          "line": 689,
+          "scope": "The half-angle chart of the rotating SE(2) endpoint agrees identically with the three parametric formulas. On the first sheet, the signs of sn and cn identify the actual signed patch. The projected determinant in (k,p) coordinates was checked separately.",
+          "terms": [
+            "JacobiCore.half_angle_atlas",
+            "JacobiConcrete.signed_endpoint_eq"
           ]
         }
       ]
@@ -3221,6 +3232,24 @@
       "dependency": "JacobiConcrete.fundamental_projection_openEmbedding",
       "path": "value/body/body/body/body/body/body/value/fn/arg/arg",
       "scope": "For the manuscript’s parametric formulas, each reflected open patch has an injective (U,V) projection and the full three-coordinate map is a topological embedding."
+    },
+    "JacobiCore.half_angle_atlas": {
+      "module": "SE2Conjugate.HalfAngleAtlas",
+      "article": "first_caustic_se2",
+      "claim": "prop:atlas",
+      "line": 704,
+      "dependency": "JacobiCore.Addition.epsilon_midpoint",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/fn/arg/body/fn/arg/body/fn/arg/body/fn/arg/body/body/value/value/fn/fn/fn",
+      "scope": "For all initial midpoint phases and scaled times, half-angle rectification of the actual rotating SE(2) endpoint gives the three atlas formulas. This identity holds off the conjugate sheet as well."
+    },
+    "JacobiConcrete.signed_endpoint_eq": {
+      "module": "SE2Conjugate.HalfAngleAtlas",
+      "article": "first_caustic_se2",
+      "claim": "prop:atlas",
+      "line": 695,
+      "dependency": "JacobiCore.half_angle_atlas",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/fn/arg/body/body/body/body/body/arg/fn/arg/arg/arg/fn/fn/fn/fn",
+      "scope": "At every phase on the first sheet over the open rectangle, the physical endpoint equals the signed parametric map. The two phase signs are determined by sn and cn."
     }
   },
   "modules": {
@@ -3257,6 +3286,7 @@
     "SE2Conjugate.PatchEmbedding": "20cff326e24280b642f2481cf72450e6f0fdd5d0fa37a2def587867019004d00",
     "SE2Conjugate.ProjectionColumns": "15c8c4c23fa32e60a32382ce1563d6823a2a072fa4b2bbb63bfbecfd3377ba31",
     "SE2Conjugate.ProjectionInjectivity": "c09661fdd408051edb833b9a7ffe1fe53c96b0e7a329373167fb29f083e2282c",
-    "SE2Conjugate.ProjectionSign": "50ac1c4771defb9c509223f9672a2d6ef20b802dcc980f21e243705b8435f121"
+    "SE2Conjugate.ProjectionSign": "50ac1c4771defb9c509223f9672a2d6ef20b802dcc980f21e243705b8435f121",
+    "SE2Conjugate.HalfAngleAtlas": "3e9257065fa2e833c62528039ed7bcb52ce59a3d8a30bf35ebad98ded9fcbf84"
   }
 }
