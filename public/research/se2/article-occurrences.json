@@ -1541,7 +1541,7 @@
           "kind": "lemma",
           "line": 786,
           "statement_sha256": "dfa75213ae76b090e684ed9055b9a3da6dea6ce5523f6a9d4bdca879c36034f8",
-          "coverage": "Lean verifies the four tail neighborhoods, the drift-ratio estimate and the quotient sign criterion. For admissible trials it proves the physical signed numerator and the exact heading-dependent wrap. The signed integral and both partial derivatives are uniformly bounded through unit modulus. Convergent endpoint data with positive limiting numerator imply approach from above. The unit-modulus numerator at the four explicit cuts divided by the radius tends to one, hence is eventually positive. The physical cosine coordinates at each nonzero principal cut have the prescribed signed values. The one-sided physical limit still needs the passage from adjacent admissible trials to these endpoint data. Uniform derivative control on the moving tails is open.",
+          "coverage": "Lean verifies the four tail neighborhoods, the drift-ratio estimate and the quotient sign criterion. For admissible trials it proves the physical signed numerator and the exact heading-dependent wrap. The signed integral and both partial derivatives are uniformly bounded through unit modulus. Convergent endpoint data with positive limiting numerator imply approach from above. The unit-modulus numerator at the four explicit cuts divided by the radius tends to one, hence is eventually positive. The physical cosine coordinates at each nonzero principal cut have the prescribed signed values. For generic principal angles a single radius threshold gives the physical level limit from above on every admissible approach to each of the four cuts, with the explicit wrap coefficient. Uniform derivative control on the moving tails is open.",
           "evidence": [
             "SE2Inverse.RayProfile.ray_drift_ratio_bound",
             "SE2Inverse.RayProfile.ray_drift_ratio_limit",
@@ -1561,7 +1561,10 @@
             "SE2Inverse.Trial.physical_tail_asymptotic",
             "SE2Inverse.RayProfile.ray_cut_residue_ratio",
             "SE2Inverse.RayProfile.ray_cut_residue_positive",
-            "SE2Inverse.RayProfile.ray_cut_signed_cosines"
+            "SE2Inverse.RayProfile.ray_cut_signed_cosines",
+            "SE2Inverse.RayProfile.ray_cut_level_limit",
+            "SE2Inverse.RayProfile.ray_eventual_cut_level_limit",
+            "SE2Inverse.RayProfile.ray_four_cut_level_limits"
           ]
         },
         {
@@ -2971,7 +2974,7 @@
         {
           "id": "lem:tails",
           "line": 786,
-          "scope": "Lean verifies the four tail neighborhoods, the drift-ratio estimate and the quotient sign criterion. For admissible trials it proves the physical signed numerator and the exact heading-dependent wrap. The signed integral and both partial derivatives are uniformly bounded through unit modulus. Convergent endpoint data with positive limiting numerator imply approach from above. The unit-modulus numerator at the four explicit cuts divided by the radius tends to one, hence is eventually positive. The physical cosine coordinates at each nonzero principal cut have the prescribed signed values. The one-sided physical limit still needs the passage from adjacent admissible trials to these endpoint data. Uniform derivative control on the moving tails is open.",
+          "scope": "Lean verifies the four tail neighborhoods, the drift-ratio estimate and the quotient sign criterion. For admissible trials it proves the physical signed numerator and the exact heading-dependent wrap. The signed integral and both partial derivatives are uniformly bounded through unit modulus. Convergent endpoint data with positive limiting numerator imply approach from above. The unit-modulus numerator at the four explicit cuts divided by the radius tends to one, hence is eventually positive. The physical cosine coordinates at each nonzero principal cut have the prescribed signed values. For generic principal angles a single radius threshold gives the physical level limit from above on every admissible approach to each of the four cuts, with the explicit wrap coefficient. Uniform derivative control on the moving tails is open.",
           "terms": [
             "SE2Inverse.RayProfile.ray_drift_ratio_bound",
             "SE2Inverse.RayProfile.ray_drift_ratio_limit",
@@ -2991,7 +2994,10 @@
             "SE2Inverse.Trial.physical_tail_asymptotic",
             "SE2Inverse.RayProfile.ray_cut_residue_ratio",
             "SE2Inverse.RayProfile.ray_cut_residue_positive",
-            "SE2Inverse.RayProfile.ray_cut_signed_cosines"
+            "SE2Inverse.RayProfile.ray_cut_signed_cosines",
+            "SE2Inverse.RayProfile.ray_cut_level_limit",
+            "SE2Inverse.RayProfile.ray_eventual_cut_level_limit",
+            "SE2Inverse.RayProfile.ray_four_cut_level_limits"
           ]
         },
         {
@@ -9038,6 +9044,33 @@
       "dependency": "SE2Inverse.Trial.Chart.angle_circles",
       "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/arg/body/body/arg/body/body/body/body/body/body/body/fn/arg/fn/fn",
       "scope": "At every nonzero moving cut with radius greater than two and principal initial angle, the physical cosine coordinates are exactly the two signed moving cosines."
+    },
+    "SE2Inverse.RayProfile.ray_cut_level_limit": {
+      "module": "SE2Conjugate.RayCutLimit",
+      "article": "inversion_counts_se2",
+      "claim": "lem:tails",
+      "line": 807,
+      "dependency": "SE2Inverse.Trial.physical_tail_asymptotic",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/arg/body/body/arg/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/arg/body/body/fn/arg/body/fn/arg/body/body/body/body/body/body/body/fn/arg/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "At a nonzero principal cut of fixed radius with positive endpoint numerator, every admissible approach has the one-sided physical level limit. Continuity of the trial coordinates gives the limiting modulus and fixes the two signs near the cut."
+    },
+    "SE2Inverse.RayProfile.ray_eventual_cut_level_limit": {
+      "module": "SE2Conjugate.RayCutLimit",
+      "article": "inversion_counts_se2",
+      "claim": "lem:tails",
+      "line": 808,
+      "dependency": "SE2Inverse.RayProfile.ray_cut_level_limit",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/arg/arg/arg/arg/arg/arg/arg/arg/body/body/body/body/body/body/body/body/body/body/body/body/body/body/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "At strict limiting angles and a nonzero limiting signed cut, all sufficiently large radii satisfy the fixed-radius hypotheses. The physical level tends to minus its explicit wrap coefficient from above."
+    },
+    "SE2Inverse.RayProfile.ray_four_cut_level_limits": {
+      "module": "SE2Conjugate.RayCutLimit",
+      "article": "inversion_counts_se2",
+      "claim": "lem:tails",
+      "line": 790,
+      "dependency": "SE2Inverse.RayProfile.ray_eventual_cut_level_limit",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/fn/arg/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "For a generic ray with both limiting angles in the open principal interval and unequal limiting cosines, a single radius threshold gives the physical level limit from above at all four cuts, with the half-period or full-wrap coefficient determined by the two signs and the heading."
     }
   },
   "modules": {
@@ -9148,6 +9181,7 @@
     "SE2Conjugate.TailResidual": "402ae16e5547b66dc6bc28188b80b2360d64f649bc611f97f9c5f6ed8ce207d2",
     "SE2Conjugate.TailQuadrature": "fadac031f37ad249d1191d08ceb417f2ce7a7e0b05530a80944912cb8fc0f350",
     "SE2Conjugate.TailEndpointLimit": "95d24d1acf506873b4f2527d229d7a4c9cea59c0fd6a68893d02b716c90207c8",
-    "SE2Conjugate.RayCutResidue": "831d9ead5164516d33b5f24d3e933b0ae03d595f72a88f5588a4be15aefa615a"
+    "SE2Conjugate.RayCutResidue": "831d9ead5164516d33b5f24d3e933b0ae03d595f72a88f5588a4be15aefa615a",
+    "SE2Conjugate.RayCutLimit": "71fc7b63bf09d14789c422724a41874a334bf40923e7adc95cbebaf3ee4aaf4f"
   }
 }
