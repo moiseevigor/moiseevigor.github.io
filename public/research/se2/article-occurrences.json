@@ -376,7 +376,13 @@
           "id": "prop:cellbounds",
           "kind": "proposition",
           "line": 489,
-          "statement_sha256": "a365c5ea41f7ebe5dc5f9c14d8ac5c2ccd64f1a1c148925056631b751af6dce8"
+          "statement_sha256": "a365c5ea41f7ebe5dc5f9c14d8ac5c2ccd64f1a1c148925056631b751af6dce8",
+          "coverage": "full stated conclusion on the rotating chart",
+          "evidence": [
+            "JacobiCore.radial_cell_estimate",
+            "JacobiCore.angular_cell_estimate",
+            "JacobiConcrete.Floquet.admissible_period_count"
+          ]
         },
         {
           "id": "prop:positive-finite",
@@ -766,18 +772,24 @@
       "mapped_step": {
         "id": "prop:cellbounds",
         "line": 505,
-        "scope": "The radial cell band follows from the displacement decomposition and component bounds. The angular bound and the geometric derivation of the component inequalities remain separate steps.",
+        "scope": "The exact cell bounds are verified for rotating sources with positive period count and radius greater than two. The angular estimate assumes the stated polar chart, and the integer cutoff assumes a positive corrected modulus. For negative rotation the chart uses the negated spatial target.",
         "terms": [
-          "SE2Article.cell_band"
+          "SE2Article.cell_band",
+          "JacobiCore.radial_cell_estimate",
+          "JacobiCore.angular_cell_estimate",
+          "JacobiConcrete.Floquet.admissible_period_count"
         ]
       },
       "mapped_steps": [
         {
           "id": "prop:cellbounds",
           "line": 505,
-          "scope": "The radial cell band follows from the displacement decomposition and component bounds. The angular bound and the geometric derivation of the component inequalities remain separate steps.",
+          "scope": "The exact cell bounds are verified for rotating sources with positive period count and radius greater than two. The angular estimate assumes the stated polar chart, and the integer cutoff assumes a positive corrected modulus. For negative rotation the chart uses the negated spatial target.",
           "terms": [
-            "SE2Article.cell_band"
+            "SE2Article.cell_band",
+            "JacobiCore.radial_cell_estimate",
+            "JacobiCore.angular_cell_estimate",
+            "JacobiConcrete.Floquet.admissible_period_count"
           ]
         },
         {
@@ -786,6 +798,23 @@
           "scope": "For the rotating source chart, the differential of physical travel time equals the terminal covector applied to the endpoint differential. The explicit coefficients of the subsequent window formula require further substitutions.",
           "terms": [
             "JacobiConcrete.AmplitudeChart.paper_first_variation"
+          ]
+        },
+        {
+          "id": "eq:decomposition",
+          "line": 375,
+          "terms": [
+            "JacobiCore.endpoint_components",
+            "JacobiCore.longitudinal_integral"
+          ]
+        },
+        {
+          "id": "eq:bound",
+          "line": 388,
+          "terms": [
+            "JacobiCore.transverse_bound",
+            "JacobiCore.longitudinal_cell",
+            "JacobiCore.residual_pos_of_heading_ne_zero"
           ]
         }
       ]
@@ -894,11 +923,84 @@
       "dependency": "JacobiConcrete.AmplitudeChart.paper_first_variation",
       "path": "value/body/body/body/body/body/body/body/arg/arg/fn/fn/fn/fn/fn/fn",
       "scope": "A null vector of the concrete endpoint differential has zero physical-time component."
+    },
+    "JacobiCore.endpoint_components": {
+      "module": "SE2Conjugate.DisplacementBounds",
+      "article": "inversion_counts_se2",
+      "claim": "eq:decomposition",
+      "line": 375,
+      "dependency": "JacobiFull.sin_rotationAngle",
+      "path": "value/body/body/body/body/body/arg/body/arg/fn/arg/arg/arg/fn/fn",
+      "scope": "The rotating endpoint resolves into its longitudinal and transverse components in the initial-angle frame."
+    },
+    "JacobiCore.longitudinal_integral": {
+      "module": "SE2Conjugate.DisplacementBounds",
+      "article": "inversion_counts_se2",
+      "claim": "eq:decomposition",
+      "line": 376,
+      "dependency": "intervalIntegral.integral_eq_sub_of_hasDerivAt",
+      "path": "value/body/body/body/body/body/value/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "Integrating the squared Jacobi sine gives the longitudinal displacement in the endpoint formula."
+    },
+    "JacobiCore.transverse_bound": {
+      "module": "SE2Conjugate.DisplacementBounds",
+      "article": "inversion_counts_se2",
+      "claim": "eq:bound",
+      "line": 388,
+      "dependency": "abs_mul",
+      "path": "value/body/body/body/body/arg/fn/arg/arg/arg/fn/fn/fn/fn/fn/fn",
+      "scope": "The transverse displacement is bounded in absolute value by twice the modulus."
+    },
+    "JacobiCore.longitudinal_cell": {
+      "module": "SE2Conjugate.DisplacementBounds",
+      "article": "inversion_counts_se2",
+      "claim": "eq:bound",
+      "line": 389,
+      "dependency": "JacobiCore.endpointW_strict",
+      "path": "value/body/body/body/body/value/fn/fn",
+      "scope": "At every nonnegative time, the actual floor of time divided by the physical period selects the half-open displacement interval."
+    },
+    "JacobiCore.residual_pos_of_heading_ne_zero": {
+      "module": "SE2Conjugate.DisplacementBounds",
+      "article": "inversion_counts_se2",
+      "claim": "eq:bound",
+      "line": 392,
+      "dependency": "JacobiCore.s_shift_n",
+      "path": "value/body/body/body/body/body/body/body/body/value/body/arg/body/arg/arg/arg/value/fn/fn/fn",
+      "scope": "A nonzero heading excludes the lower end of that interval."
+    },
+    "JacobiCore.radial_cell_estimate": {
+      "module": "SE2Conjugate.DisplacementBounds",
+      "article": "inversion_counts_se2",
+      "claim": "prop:cellbounds",
+      "line": 493,
+      "dependency": "SE2Article.cell_band",
+      "path": "value/body/body/body/body/body/body/body/body/body/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "The radius of the actual endpoint bounds the drift per period from above and below."
+    },
+    "JacobiCore.angular_cell_estimate": {
+      "module": "SE2Conjugate.DisplacementBounds",
+      "article": "inversion_counts_se2",
+      "claim": "prop:cellbounds",
+      "line": 498,
+      "dependency": "Real.abs_sin_sub_sin_le",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/value/body/body/arg/arg/fn/arg/fn/fn",
+      "scope": "A positive longitudinal component selects the principal angular branch. Both initial and terminal angles then constrain the modulus."
+    },
+    "JacobiConcrete.Floquet.admissible_period_count": {
+      "module": "SE2Conjugate.DisplacementBounds",
+      "article": "inversion_counts_se2",
+      "claim": "prop:cellbounds",
+      "line": 501,
+      "dependency": "JacobiConcrete.Floquet.length_derivative",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/value/fn/arg/body/body/arg/arg/arg/fn/fn",
+      "scope": "Monotonicity of the drift in the modulus gives the explicit upper bound on the integer period count, for both rotation signs."
     }
   },
   "modules": {
     "SE2Conjugate.ArticleBridges": "7430f3d27a86ceaf169b2a81b9f707693642fe5b8c69f163fba3196bdbb98ffe",
     "SE2Conjugate.FoldedDeterminant": "d46742e69b264b8e1fa46852e1c9a0ea4b7c3340c30b0c1277d1e57fbc045e2f",
-    "SE2Conjugate.FirstVariation": "c55ee0283bf7c0f02732707582cc6f500e1891d40f133eaa72d6fc4924213702"
+    "SE2Conjugate.FirstVariation": "c55ee0283bf7c0f02732707582cc6f500e1891d40f133eaa72d6fc4924213702",
+    "SE2Conjugate.DisplacementBounds": "41626d3ffa1a60cb8dc3f5454caf7ab0b78a7e55e9561b71fbe4230795514c5b"
   }
 }

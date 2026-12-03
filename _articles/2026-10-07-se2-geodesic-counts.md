@@ -78,6 +78,8 @@ The source phase is taken modulo $4K$; phases separated by $2K$ generally repres
 
 The endpoint equations give $f-g=B$ and $f^2-g^2=d/H$. Both pairs satisfy $f^2+z^2/H=g^2+D^2/H=m$. Solving them yields the algebraic data above. The admissibility inequalities choose the correct principal angle, positive longitudinal coordinate and real modulus. The remaining longitudinal displacement separates into a residual piece $Q_0$ and an integer number of full-period drifts $nL$.
 
+For targets of radius greater than two, the endpoint bounds the possible periods before the inverse equation is solved. The longitudinal displacement lies between the drifts for consecutive whole periods, and its transverse component is at most twice the modulus. Lean verifies the resulting radial band, angular and modulus bounds, and integer period cutoff for both rotation signs. [Inspect the exact cell bounds and their hypotheses](/projects/proof-atlas/se2-articles/#radial_cell_estimate).
+
 No division by the endpoint cosines is required. Their zeros therefore do not disappear from the inverse chart. Local phase lifts handle the apparent jumps caused by the chosen amplitude representatives.
 
 </div>
