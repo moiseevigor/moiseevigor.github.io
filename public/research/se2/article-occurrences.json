@@ -438,7 +438,7 @@
           "kind": "proposition",
           "line": 927,
           "statement_sha256": "891a85d26b58c6f1b64d6e80f4e462d71e72803862e60e50bdafd05099d3f6ca",
-          "coverage": "partial: phase-time classification, boundary collision, exact integral branch radii, negative modulus derivative and strict long-branch growth on the interior; strict convexity in m, uniqueness of any interior minimum, at most two interior short roots and upper-end slope divergence for positive index; attained unique interior minimum and both monotone sides for positive index, shared lower-end radius limits and strict upper bound on the minimum; exact open-branch ranges and upper-end limits, both threshold bounds, consecutive gap and finite eligible cells",
+          "coverage": "full stated conclusion on the positive half-heading zero-transverse rotating chart",
           "evidence": [
             "JacobiCore.seam_half_heading",
             "JacobiConcrete.Seam.phase_cases",
@@ -482,7 +482,19 @@
             "JacobiConcrete.Seam.positive_short_ranges",
             "JacobiConcrete.Seam.minimum_bounds",
             "JacobiConcrete.Seam.consecutive_minimum_gap",
-            "JacobiConcrete.Seam.finite_cells"
+            "JacobiConcrete.Seam.finite_cells",
+            "JacobiConcrete.Seam.zero_parameter_count",
+            "JacobiConcrete.Seam.positive_parameter_count",
+            "JacobiConcrete.Seam.parameter_source_bijection",
+            "JacobiConcrete.Seam.ray_coordinates",
+            "JacobiConcrete.Seam.source_parameter_card",
+            "JacobiConcrete.Seam.zero_source_count",
+            "JacobiConcrete.Seam.positive_source_count",
+            "JacobiConcrete.Seam.threshold_attained",
+            "JacobiConcrete.Seam.seam_count",
+            "JacobiConcrete.Seam.seam_finite",
+            "JacobiConcrete.Seam.count_error_bound",
+            "JacobiConcrete.Seam.seam_count_asymptotic"
           ]
         },
         {
@@ -896,7 +908,7 @@
         {
           "id": "prop:seam",
           "line": 945,
-          "scope": "For a fixed modulus, positive half-heading and period index, Lean identifies every canonical phase and travel time, evaluates both radii in Jacobi coordinates, and counts the shared source at the boundary once. The short-integral proofs below establish the integral identity and strict decrease on the interior. The count across all moduli remains partial.",
+          "scope": "For a fixed modulus, positive half-heading and period index, Lean identifies every canonical phase and travel time, evaluates both radii in Jacobi coordinates, and counts the shared source at the boundary once. The short-integral proofs below establish the integral identity and strict decrease on the interior. The complete across-modulus count is linked below.",
           "terms": [
             "JacobiCore.seam_half_heading",
             "JacobiConcrete.Seam.phase_cases",
@@ -954,7 +966,7 @@
         {
           "id": "prop:seam",
           "line": 929,
-          "scope": "For 0<s<1 and each positive period index, the short branch attains its minimum at exactly one interior squared modulus. It strictly decreases and then strictly increases. Both lower endpoint radius limits equal the shared collision value, which is strictly greater than the minimum. The upper-end radius limits and branch ranges are verified below. Assembly of the full physical source count remains open.",
+          "scope": "For 0<s<1 and each positive period index, the short branch attains its minimum at exactly one interior squared modulus. It strictly decreases and then strictly increases. Both lower endpoint radius limits equal the shared collision value, which is strictly greater than the minimum. The upper-end radius limits and branch ranges are verified below. The physical source count is verified below.",
           "terms": [
             "JacobiConcrete.Seam.short_slope_bound",
             "JacobiConcrete.Seam.short_slope_lower_limit",
@@ -970,7 +982,7 @@
         {
           "id": "prop:seam",
           "line": 985,
-          "scope": "All open branches have exact ranges with unique modulus preimages. Lean verifies the finite upper limit 2Q for the zero-cell short radius, divergence for the other radii, both threshold bounds, the consecutive gap and finiteness of eligible positive cells. The single cardinality identity for physical sources and its asymptotic remain separate obligations.",
+          "scope": "All open branches have exact ranges with unique modulus preimages. Lean verifies the finite upper limit 2Q for the zero-cell short radius, divergence for the other radii, both threshold bounds, the consecutive gap and finiteness of eligible positive cells. The exact cardinality identity and its asymptotic are verified below.",
           "terms": [
             "JacobiConcrete.Seam.short_at_one",
             "JacobiConcrete.Seam.short_upper_value",
@@ -983,6 +995,25 @@
             "JacobiConcrete.Seam.minimum_bounds",
             "JacobiConcrete.Seam.consecutive_minimum_gap",
             "JacobiConcrete.Seam.finite_cells"
+          ]
+        },
+        {
+          "id": "prop:seam",
+          "line": 933,
+          "scope": "For 0<s<1 on the positive half-heading ray, Lean counts all positive-time, canonical positive-sign rotating sources with zero transverse displacement. It proves the exact indicator formula, finiteness, the threshold estimates, and an absolute error at most four from 2R/L* for nonnegative radius.",
+          "terms": [
+            "JacobiConcrete.Seam.zero_parameter_count",
+            "JacobiConcrete.Seam.positive_parameter_count",
+            "JacobiConcrete.Seam.parameter_source_bijection",
+            "JacobiConcrete.Seam.ray_coordinates",
+            "JacobiConcrete.Seam.source_parameter_card",
+            "JacobiConcrete.Seam.zero_source_count",
+            "JacobiConcrete.Seam.positive_source_count",
+            "JacobiConcrete.Seam.threshold_attained",
+            "JacobiConcrete.Seam.seam_count",
+            "JacobiConcrete.Seam.seam_finite",
+            "JacobiConcrete.Seam.count_error_bound",
+            "JacobiConcrete.Seam.seam_count_asymptotic"
           ]
         }
       ]
@@ -1640,6 +1671,114 @@
       "dependency": "JacobiConcrete.Seam.minimum_bounds",
       "path": "value/body/body/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/value/fn/arg/arg/fn/fn/fn/fn/fn/fn/fn/fn",
       "scope": "For a prescribed target radius the positive cells whose minimum is at or below it form a finite set. The proof bounds the index explicitly using the lower threshold estimate."
+    },
+    "JacobiConcrete.Seam.zero_parameter_count": {
+      "module": "SE2Conjugate.SeamCellCount",
+      "article": "inversion_counts_se2",
+      "claim": "prop:seam",
+      "line": 962,
+      "dependency": "JacobiConcrete.Seam.zero_short_range",
+      "path": "value/body/body/body/body/arg/fn/arg/arg/arg/fn/arg/fn/fn/fn",
+      "scope": "The two disjoint open modulus ranges in period cell zero and their shared closed join together contribute one parameter exactly when R>2Q."
+    },
+    "JacobiConcrete.Seam.positive_parameter_count": {
+      "module": "SE2Conjugate.SeamCellCount",
+      "article": "inversion_counts_se2",
+      "claim": "prop:seam",
+      "line": 987,
+      "dependency": "JacobiConcrete.Seam.positive_short_ranges",
+      "path": "value/body/body/body/body/body/body/body/body/body/fn/arg/fn/fn/fn/fn/fn",
+      "scope": "A positive cell contributes zero, one or two distinct tagged moduli. The join is included once even when the increasing short branch also reaches its radius."
+    },
+    "JacobiConcrete.Seam.parameter_source_bijection": {
+      "module": "SE2Conjugate.SeamCellCount",
+      "article": "inversion_counts_se2",
+      "claim": "prop:seam",
+      "line": 945,
+      "dependency": "JacobiConcrete.Seam.quarter_spec",
+      "path": "value/body/body/body/body/body/body/body/arg/fn/arg/body/arg/body/body/body/body/arg/body/body/body/body/body/fn/arg/body/body/fn/fn/fn/fn/fn/arg/body/body/body/body/fn/arg/body/body/arg/body/body/value/body/arg/fn/arg/arg/arg/fn/fn/fn/fn/fn",
+      "scope": "The normalized initial phase and positive physical travel time are reconstructed bijectively from squared modulus and branch. At the join there is a single tag. Every physical source recovers its tag and modulus."
+    },
+    "JacobiConcrete.Seam.ray_coordinates": {
+      "module": "SE2Conjugate.SeamCellCount",
+      "article": "inversion_counts_se2",
+      "claim": "prop:seam",
+      "line": 942,
+      "dependency": "JacobiCore.endpoint_components",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/fn/arg/body/body/body/fn/arg/body/body/fn/arg/fn/fn/fn/fn",
+      "scope": "At positive time and zero transverse displacement, specifying radius R and heading 2α is equivalent to specifying the spatial endpoint (R sin α,−R cos α) for positive rotation sign."
+    },
+    "JacobiConcrete.Seam.source_parameter_card": {
+      "module": "SE2Conjugate.SeamCellCount",
+      "article": "inversion_counts_se2",
+      "claim": "prop:seam",
+      "line": 986,
+      "dependency": "JacobiConcrete.Seam.parameter_source_bijection",
+      "path": "value/body/body/body/body/body/value/fn/fn/fn/fn/fn",
+      "scope": "The physical-source set and the tagged-parameter set have equal extended natural cardinality, including the boundary collision."
+    },
+    "JacobiConcrete.Seam.zero_source_count": {
+      "module": "SE2Conjugate.SeamCellCount",
+      "article": "inversion_counts_se2",
+      "claim": "prop:seam",
+      "line": 962,
+      "dependency": "JacobiConcrete.Seam.zero_parameter_count",
+      "path": "value/body/body/body/body/arg/fn/arg/arg/arg/fn/fn/fn/fn",
+      "scope": "There is one physical source in cell zero above 2Q and none at or below 2Q."
+    },
+    "JacobiConcrete.Seam.positive_source_count": {
+      "module": "SE2Conjugate.SeamCellCount",
+      "article": "inversion_counts_se2",
+      "claim": "prop:seam",
+      "line": 986,
+      "dependency": "JacobiConcrete.Seam.positive_parameter_count",
+      "path": "value/body/body/body/body/body/body/body/body/body/arg/fn/arg/arg/arg/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "The set of actual canonical rotating sources in a positive cell has cardinal zero below the minimum, one at the minimum and two above it."
+    },
+    "JacobiConcrete.Seam.threshold_attained": {
+      "module": "SE2Conjugate.SeamCellCount",
+      "article": "inversion_counts_se2",
+      "claim": "prop:seam",
+      "line": 930,
+      "dependency": "JacobiConcrete.Seam.exists_unique_minimum",
+      "path": "value/body/body/body/body/body/fn/arg/fn/fn/fn/fn/fn",
+      "scope": "The infimum used in the count equals the value at the attained interior minimum."
+    },
+    "JacobiConcrete.Seam.seam_count": {
+      "module": "SE2Conjugate.SeamCellCount",
+      "article": "inversion_counts_se2",
+      "claim": "prop:seam",
+      "line": 933,
+      "dependency": "JacobiConcrete.Seam.positive_source_count",
+      "path": "value/body/body/body/body/body/body/body/value/body/body/arg/body/body/arg/body/body/arg/body/body/arg/fn/arg/arg/arg/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "The complete zero-transverse source count is the cell-zero indicator plus twice the number of positive thresholds below R, plus the number equal to R. Cells are disjoint by their physical period count."
+    },
+    "JacobiConcrete.Seam.seam_finite": {
+      "module": "SE2Conjugate.SeamCellCount",
+      "article": "inversion_counts_se2",
+      "claim": "prop:seam",
+      "line": 935,
+      "dependency": "JacobiConcrete.Seam.seam_count",
+      "path": "value/body/body/body/body/body/arg/fn/arg/arg/arg/fn/fn/fn/fn",
+      "scope": "The union of physical source sets over all cells is finite for every target radius."
+    },
+    "JacobiConcrete.Seam.count_error_bound": {
+      "module": "SE2Conjugate.SeamCellCount",
+      "article": "inversion_counts_se2",
+      "claim": "prop:seam",
+      "line": 994,
+      "dependency": "JacobiConcrete.Seam.minimum_bounds",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/value/body/body/arg/body/body/arg/body/body/arg/body/body/arg/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "For every nonnegative radius, the absolute difference between the physical source count and 2R/L* is at most four, uniformly for 0<s<1."
+    },
+    "JacobiConcrete.Seam.seam_count_asymptotic": {
+      "module": "SE2Conjugate.SeamCellCount",
+      "article": "inversion_counts_se2",
+      "claim": "prop:seam",
+      "line": 935,
+      "dependency": "JacobiConcrete.Seam.count_error_bound",
+      "path": "value/body/body/body/arg/arg/arg/arg/arg/body/body/arg/fn/fn/fn/fn/fn",
+      "scope": "For each fixed positive half-heading sine below one, the full seam count is 2R/L*+O(1) as R tends to infinity."
     }
   },
   "modules": {
@@ -1652,6 +1791,7 @@
     "SE2Conjugate.ShortIntegral": "91f793676af6c4aaa22cf0b2d0e266ff93a2ceb6b8c2915269ffc389a28fd9a9",
     "SE2Conjugate.SeamConvexity": "87804798987aecb06dbf9334bbe889c87b7ad895d4dc56e63a3fbdf992070259",
     "SE2Conjugate.SeamMinimum": "aaffe1a02cbcd9dfe2770860b0972f6e5f2b7ee2c2ed4f3962fddbd156b9e06f",
-    "SE2Conjugate.SeamUpper": "96861bef44908d68fa18c7d362a46524aaa6684f0e068a9395b8f5814021d7ec"
+    "SE2Conjugate.SeamUpper": "96861bef44908d68fa18c7d362a46524aaa6684f0e068a9395b8f5814021d7ec",
+    "SE2Conjugate.SeamCellCount": "624695bcf3203ec02d1df431b81092532f1179e1781114a1102804f31e54d92e"
   }
 }

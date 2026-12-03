@@ -135,6 +135,8 @@ The word “count” needs a declared object. The **rotating fiber** is finite a
 
 On one especially tractable half-heading ray, the manuscript gives an exact rotating count at every positive radius. Changes occur at analytically defined seam and cusp thresholds. At a threshold itself, equality matters; the count there cannot be inferred simply by drawing a step between the two neighboring values.
 
+Lean verifies the zero-transverse contribution on the positive half-heading ray, including the shared branch endpoint. Each positive period cell contributes zero, one or two sources according to the target radius relative to its minimum. The sum differs from twice the radius divided by the limiting cell drift by at most four. [Read the exact seam count and its hypotheses](/articles/se2-geodesic-counts/#physical-seam-fiber).
+
 </div>
 
 {% include se2-figure.html mode="ray" kicker="A count with explicit thresholds" title="How the rotating fiber grows along a ray" caption="The ray is q(R) = (R(sin α, −cos α), 2α), with α = 0.35. The diagram evaluates the manuscript's threshold formula using tabulated numerical thresholds. It shows values away from equality cases; purple guides identify Sₙ. The formula in Article C states the exact threshold values." %}
