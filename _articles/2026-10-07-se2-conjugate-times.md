@@ -72,7 +72,7 @@ r=-\frac{\beta}{\alpha-\beta}.$$
 
 Let $u(p)\in[0,K]$ be the inverse phase with $\operatorname{sn}^2u=r$. The zero set lifts to $\tau\equiv\pm u(p)\pmod{2K}$; a geodesic is the line $\tau=\psi+p$.
 
-Fold the phase into $[0,K]$ by taking its distance to the nearest multiple of $2K$. A root occurs when the folded phase equals $u(p)$. Moving from $p$ to $q$ changes the folded phase by at most $|p-q|$. The Riccati bound and analyticity give $|u(p)-u(q)|>|p-q|$ for distinct parameters. The difference is strictly monotone, and its values at the ends of the bracket straddle zero. This counts either corner once even though both signs represent it.
+Fold the phase into $[0,K]$ by taking its distance to the nearest multiple of $2K$. A root occurs when the folded phase equals $u(p)$. Moving from $p$ to $q$ changes the folded phase by at most $\lvert p-q\rvert$. The Riccati bound and analyticity give $\lvert u(p)-u(q)\rvert>\lvert p-q\rvert$ for distinct parameters. The difference is strictly monotone, and its values at the ends of the bracket straddle zero. This counts either corner once even though both signs represent it.
 
 Equivalently, composing the fold with the inverse height gives a strictly distance-decreasing self-map of the bracket. Its unique fixed point is the conjugate-time parameter. The [proof comparison and statement review](/public/research/se2/conjugate-times-review.zip) explain the degree-one circle interpretation and why the determinant orders still require local analysis.
 
