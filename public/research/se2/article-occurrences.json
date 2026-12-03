@@ -438,7 +438,7 @@
           "kind": "proposition",
           "line": 927,
           "statement_sha256": "891a85d26b58c6f1b64d6e80f4e462d71e72803862e60e50bdafd05099d3f6ca",
-          "coverage": "partial: fixed-modulus phase-time classification, branch radii in Jacobi coordinates and boundary collision",
+          "coverage": "partial: phase-time classification, boundary collision, exact integral branch radii, negative modulus derivative and strict long-branch growth on the interior",
           "evidence": [
             "JacobiCore.seam_half_heading",
             "JacobiConcrete.Seam.phase_cases",
@@ -448,7 +448,14 @@
             "JacobiCore.seam_radius",
             "JacobiConcrete.Seam.branch_radii",
             "JacobiConcrete.Seam.phase_time_card",
-            "JacobiConcrete.Seam.collision_radius"
+            "JacobiConcrete.Seam.collision_radius",
+            "JacobiConcrete.Seam.short_eq_difference",
+            "JacobiConcrete.Seam.short_odd",
+            "JacobiConcrete.Seam.radii_via_integral",
+            "JacobiConcrete.Seam.short_strictAnti",
+            "JacobiConcrete.Seam.short_modulus_derivative",
+            "JacobiConcrete.Seam.short_slope_negative",
+            "JacobiConcrete.Seam.long_increasing"
           ]
         },
         {
@@ -862,7 +869,7 @@
         {
           "id": "prop:seam",
           "line": 945,
-          "scope": "For a fixed modulus, positive half-heading and period index, Lean identifies every canonical phase and travel time, evaluates both radii in Jacobi coordinates, and counts the shared source at the boundary once. The integral identity for q, its dependence on the modulus and the resulting count at a prescribed radius across all moduli remain separate proof obligations.",
+          "scope": "For a fixed modulus, positive half-heading and period index, Lean identifies every canonical phase and travel time, evaluates both radii in Jacobi coordinates, and counts the shared source at the boundary once. The short-integral proofs below establish the integral identity and strict decrease on the interior. The count across all moduli remains partial.",
           "terms": [
             "JacobiCore.seam_half_heading",
             "JacobiConcrete.Seam.phase_cases",
@@ -873,6 +880,27 @@
             "JacobiConcrete.Seam.branch_radii",
             "JacobiConcrete.Seam.phase_time_card",
             "JacobiConcrete.Seam.collision_radius"
+          ]
+        },
+        {
+          "id": "eq:short",
+          "line": 767,
+          "scope": "Signed quadrature identity and oddness.",
+          "terms": [
+            "JacobiConcrete.Seam.short_eq_difference",
+            "JacobiConcrete.Seam.short_odd"
+          ]
+        },
+        {
+          "id": "prop:seam",
+          "line": 948,
+          "scope": "On the interior, Lean proves both branch formulas using the manuscript quadrature, its exact negative modulus derivative, and strict increase of every long branch. The limit values and the unique minimum of each positive-index short branch remain open here.",
+          "terms": [
+            "JacobiConcrete.Seam.radii_via_integral",
+            "JacobiConcrete.Seam.short_strictAnti",
+            "JacobiConcrete.Seam.short_modulus_derivative",
+            "JacobiConcrete.Seam.short_slope_negative",
+            "JacobiConcrete.Seam.long_increasing"
           ]
         }
       ]
@@ -1224,6 +1252,69 @@
       "dependency": "JacobiConcrete.Seam.branch_radii",
       "path": "value/body/body/body/body/body/value/arg/fn/fn/fn/fn/fn/fn",
       "scope": "At k=s the shared radius equals (n+1/2)L for every nonnegative cell index."
+    },
+    "JacobiConcrete.Seam.short_eq_difference": {
+      "module": "SE2Conjugate.ShortIntegral",
+      "article": "inversion_counts_se2",
+      "claim": "eq:short",
+      "line": 767,
+      "dependency": "intervalIntegral.integral_eq_sub_of_hasDerivAt",
+      "path": "value/body/body/body/body/body/body/body/body/value/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "For either sign of s with |s|<k<1 and k positive, the signed integral q(s,k²) equals u−ε(u), where u is the inverse phase."
+    },
+    "JacobiConcrete.Seam.short_odd": {
+      "module": "SE2Conjugate.ShortIntegral",
+      "article": "inversion_counts_se2",
+      "claim": "eq:short",
+      "line": 770,
+      "dependency": "intervalIntegral.integral_comp_neg",
+      "path": "value/body/body/arg/arg/arg/arg/arg/fn/fn/fn/fn/fn/fn",
+      "scope": "Reflection of the integration variable makes the short integral odd in its upper limit."
+    },
+    "JacobiConcrete.Seam.radii_via_integral": {
+      "module": "SE2Conjugate.ShortIntegral",
+      "article": "inversion_counts_se2",
+      "claim": "prop:seam",
+      "line": 948,
+      "dependency": "JacobiConcrete.Seam.branch_radii",
+      "path": "value/body/body/body/body/body/body/body/body/body/value/fn/fn/fn/fn/fn/fn",
+      "scope": "For 0<s<k<1 the two actual source radii equal nL+2q and (n+1)L−2q in their physical period cell."
+    },
+    "JacobiConcrete.Seam.short_strictAnti": {
+      "module": "SE2Conjugate.ShortIntegral",
+      "article": "inversion_counts_se2",
+      "claim": "prop:seam",
+      "line": 960,
+      "dependency": "intervalIntegral.integral_lt_integral_of_continuousOn_of_le_of_exists_lt",
+      "path": "value/body/body/body/body/body/body/body/body/fn/arg/body/body/body/body/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "For fixed 0<s<1, increasing m above s² strictly decreases q(s,m). Direct comparison under the integral proves this independently of differentiation."
+    },
+    "JacobiConcrete.Seam.short_modulus_derivative": {
+      "module": "SE2Conjugate.ShortIntegral",
+      "article": "inversion_counts_se2",
+      "claim": "prop:seam",
+      "line": 956,
+      "dependency": "intervalIntegral.hasDerivAt_integral_of_dominated_loc_of_deriv_le",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/arg/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "On m>s² the derivative equals the integral of the differentiated density. The bound is uniform on a neighborhood of each interior modulus."
+    },
+    "JacobiConcrete.Seam.short_slope_negative": {
+      "module": "SE2Conjugate.ShortIntegral",
+      "article": "inversion_counts_se2",
+      "claim": "prop:seam",
+      "line": 957,
+      "dependency": "JacobiConcrete.Seam.short_modulus_derivative",
+      "path": "value/body/body/body/body/body/fn/arg/arg/arg/arg/fn/fn/fn/fn/fn",
+      "scope": "The modulus derivative is strictly negative. The density of the derivative is negative away from the integration endpoint zero."
+    },
+    "JacobiConcrete.Seam.long_increasing": {
+      "module": "SE2Conjugate.ShortIntegral",
+      "article": "inversion_counts_se2",
+      "claim": "prop:seam",
+      "line": 959,
+      "dependency": "JacobiConcrete.Seam.short_strictAnti",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/value/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "For every nonnegative period index the long radius is strictly increasing on s<k<1, by the increasing drift and decreasing short integral."
     }
   },
   "modules": {
@@ -1232,6 +1323,7 @@
     "SE2Conjugate.FirstVariation": "c55ee0283bf7c0f02732707582cc6f500e1891d40f133eaa72d6fc4924213702",
     "SE2Conjugate.DisplacementBounds": "41626d3ffa1a60cb8dc3f5454caf7ab0b78a7e55e9561b71fbe4230795514c5b",
     "SE2Conjugate.ScalarInverse": "d76fb0f9124d5fc5176850cc6024fc2cb44c244a96aac65f1b0abddad10936d7",
-    "SE2Conjugate.SeamPhases": "5eb91b2b769c6bd37e2c20028e870510a3b1a76ab7452d0c5513e89a1309d185"
+    "SE2Conjugate.SeamPhases": "5eb91b2b769c6bd37e2c20028e870510a3b1a76ab7452d0c5513e89a1309d185",
+    "SE2Conjugate.ShortIntegral": "91f793676af6c4aaa22cf0b2d0e266ff93a2ceb6b8c2915269ffc389a28fd9a9"
   }
 }
