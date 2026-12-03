@@ -97,7 +97,7 @@ def build():
         shards[bucket][key] = record
     OUT.mkdir(parents=True,exist_ok=True)
     for i, shard in enumerate(shards):
-        (OUT/f'{i}.json').write_text(json.dumps(shard,ensure_ascii=False,separators=(',',':'))+'\n')
+        (OUT/f'se2-reader-page-{i}.json').write_text(json.dumps(shard,ensure_ascii=False,separators=(',',':'))+'\n')
     print(len(records),'routes;',sum(map(len,statements.values())),'statement links')
 
 if __name__ == '__main__':

@@ -93,7 +93,7 @@
     for(const byte of new TextEncoder().encode(key)) bucket=(bucket+byte)%32;
     try {
       if(!cache.has(bucket)){
-        const res=await fetch(base+bucket+'.json');
+        const res=await fetch(base+'se2-reader-page-'+bucket+'.json');
         if(!res.ok) throw Error('Fetch failed');
         cache.set(bucket,await res.json());
       }
