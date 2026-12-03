@@ -1,0 +1,11 @@
+.se2-reader{max-width:45rem;margin:clamp(1.5rem,5vw,4rem) auto 4rem;padding:0 1.15rem;line-height:1.55;overflow-wrap:anywhere}
+.se2-reader h1{font-size:clamp(1.8rem,5vw,2.7rem);line-height:1.15;margin:.65em 0 .45em}
+.se2-reader h2{font-size:1.18rem;margin:1.35em 0 .5em}
+.se2-reader .paper-list dt{font-size:1.15em;font-weight:600;margin:1em 0 .15em}
+.se2-reader .paper-list dd{margin:0}.se2-reader .reader-foot{margin-top:2em;font-size:.9em}
+.se2-reader details{margin:1rem 0}.se2-reader summary{cursor:pointer;font-weight:600}
+.se2-reader pre{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.45;font-size:.87em}
+.se2-reader ul{padding-inline-start:1.3rem}.se2-reader li{margin:.35em 0}
+.se2-reader button{font:inherit;padding:.25rem .65rem;margin-right:.65rem;cursor:pointer}
+.se2-reader input{box-sizing:border-box;font:inherit;width:100%;margin:.3rem 0;padding:.4rem .6rem;color:inherit;background:transparent;border:1px solid currentColor;border-radius:.2rem}
+.se2-reader [hidden]{display:none!important}

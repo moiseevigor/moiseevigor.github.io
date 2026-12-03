@@ -34,3 +34,9 @@ The conjugate-times companion reports the verified local fixed-cell splitting an
 The October interval audit retained 304 residual boxes in 32 cells. Later reviews repaired the domain description and closed all of those boxes. Analytic arguments cover both corners and a local double-flip neighborhood. The finite tube, the remaining slab and regimes outside the grid still limit the global incidence count. The former total exclusion-volume estimate was withdrawn.
 
 The bracket endpoint proof archive supplies a compact-uniform second-order bound for all three endpoints in Theorem 5.1(ii). The companion and November manuscript link to the updated claim review.
+
+## Publishing proof updates
+
+The program post introduces the three mathematical questions. Keep individual proof updates in the companion and proof reader. The reader opens one record at a time and paginates lists.
+
+Update the edition ledger, proof archive and full technical reference in `projects/proof-atlas/se2-proof-reference.html`. Run `python3 research/se2/build-reader.py` from the site checkout and publish the resulting JSON files in `public/research/se2/reader/` together with those inputs. The public reader at `projects/proof-atlas/se2-articles.html` retains the historical fragment links.
