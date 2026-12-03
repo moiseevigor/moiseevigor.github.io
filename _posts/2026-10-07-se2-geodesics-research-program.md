@@ -93,6 +93,8 @@ Lean also verifies the [Floquet determinant and its limiting curves](/articles/s
 
 Lean verifies that the first conjugate time varies continuously with the modulus and initial phase, including at tangencies. It also identifies the unique phase at each extreme. The cut-time comparison uses Sachkov’s published geometric formula. [Proof and formal sources](/articles/se2-conjugate-times/#how-the-first-root-varies)
 
+A [shorter proof of the bracket count](/articles/se2-conjugate-times/#why-the-crossing-is-unique) folds the two phase branches into one distance function. The same proof works on either bracket and includes its endpoints.
+
 ## From times to a caustic
 
 A conjugate time is a location in source coordinates. Apply the exponential map and it becomes a point on the **conjugate locus**, or caustic. The second article studies this image.

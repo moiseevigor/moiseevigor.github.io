@@ -20,7 +20,7 @@ manuscript_status: "manuscript candidate; final review open"
 
 <div class="se2-review"><strong>Author manuscript · manuscript candidate; final review open.</strong> This web companion states the principal results and explains their arguments. The complete hypotheses, detailed proofs, figures and bibliography are in the full manuscript linked below. The November updates cover the fixed-cell splitting, the bracket endpoints, coefficient sign chart and exact Riccati slope deficit.</div>
 
-<div class="se2-manuscript"><a href="/public/research/se2/conjugate-times-dec03.pdf">Read the proofread manuscript · 30 pages</a><a href="/public/research/se2/conjugate_times_se2.tex">October TeX snapshot</a><a href="/mathematics/2026/10/07/se2-geodesics-research-program/">The SE(2) program</a></div>
+<div class="se2-manuscript"><a href="/public/research/se2/conjugate-times-folded-phase.pdf">Read the proofread manuscript · 30 pages</a><a href="/public/research/se2/conjugate_times_se2.tex">October TeX snapshot</a><a href="/mathematics/2026/10/07/se2-geodesics-research-program/">The SE(2) program</a></div>
 
 
 ## The problem and its normalization
@@ -72,7 +72,9 @@ r=-\frac{\beta}{\alpha-\beta}.$$
 
 Let $u(p)\in[0,K]$ be the inverse phase with $\operatorname{sn}^2u=r$. The zero set lifts to $\tau\equiv\pm u(p)\pmod{2K}$; a geodesic is the line $\tau=\psi+p$.
 
-The Riccati identities control the derivatives of the two coefficient ratios. Their product identity and the arithmetic–geometric mean inequality imply $\lvert u^\prime\rvert\ge1$, with a fixed orientation on each bracket. An oriented monotonicity argument then gives a unique time for the crossing. The two signs describe the same time at a corner, so the conclusion is uniqueness of **time**, rather than uniqueness of a signed pair.
+Fold the phase into $[0,K]$ by taking its distance to the nearest multiple of $2K$. A root occurs when the folded phase equals $u(p)$. Moving from $p$ to $q$ changes the folded phase by at most $|p-q|$. The Riccati bound and analyticity give $|u(p)-u(q)|>|p-q|$ for distinct parameters. The difference is strictly monotone, and its values at the ends of the bracket straddle zero. This counts either corner once even though both signs represent it.
+
+Equivalently, composing the fold with the inverse height gives a strictly distance-decreasing self-map of the bracket. Its unique fixed point is the conjugate-time parameter. The [proof comparison and statement review](/public/research/se2/conjugate-times-review.zip) explain the degree-one circle interpretation and why the determinant orders still require local analysis.
 
 The lift can have unit slope at a tangency. The concrete counting theorem handles these contacts and proves uniqueness for every admissible modulus and phase. Its statement requires no separate finiteness assumption on tangencies.
 
@@ -129,7 +131,7 @@ Fix a compact range of interior moduli and keep the normalized phase a positive 
 
 Write $p=2nK+s$. At a root, the determinant gives a quadratic weight multiplying $\operatorname{cn}\psi\,\operatorname{cn}(\psi+2s)$. The remainder grows at most linearly in $n$, and stays bounded when $K=2E$. Thus the terminal angular speed tends to zero at the corresponding rate. The left bracket picks the simple zero at $-K$ and the right bracket picks $K$. Solving for $s$ gives the two offsets and the cell count gives their ranks.
 
-The [revised manuscript](/public/research/se2/conjugate-times-dec03.pdf) gives the proof. The [Lean source and axiom record](/public/research/se2/large-index-law.zip) reproduce the formal check.
+The [revised manuscript](/public/research/se2/conjugate-times-folded-phase.pdf) gives the proof. The [Lean source and axiom record](/public/research/se2/large-index-law.zip) reproduce the formal check.
 
 The 23 November proofread covers all eleven numbered results. The Floquet determinant has degree at most two in the period index, and the late scaled times approach an arithmetic progression. The [whole-paper statement review and Lean coverage ledger](/public/research/se2/conjugate-times-review.zip) lists all eleven numbered results and the evidence for 34 claim groups. Of 33 mathematical groups, 27 have full Lean coverage, two have partial coverage and four retain analytic or external steps. The numerical group is reported separately.
 
