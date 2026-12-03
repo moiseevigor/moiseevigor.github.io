@@ -352,6 +352,16 @@ For a fixed index, a compact superlevel of a real analytic function on an open c
 
 <span id="period-zero-bounds"></span>Every rotating source of actual index zero satisfies $R\leq t<R+2\pi$. For the lower bound, project the trajectory onto its final displacement and apply the mean value theorem. For the upper bound, the residual phase advances by less than one period, so the increment of the Jacobi epsilon function is less than $4E\leq2\pi$. The initial vertical momentum also satisfies $\lvert c\rvert\leq2/\lvert\sin(\theta/2)\rvert$ for nonzero strict heading. Controlling accumulation at the energy-one boundary is a further step in the off-seam finiteness proof. [Displacement](/projects/proof-atlas/se2-articles/#rotating_radius_le_time) · [Travel time](/projects/proof-atlas/se2-articles/#zero_period_time_bounds) · [Initial momentum](/projects/proof-atlas/se2-articles/#initial_vertical_bound).
 
+<span id="seam-uniform-bound"></span>**A uniform bound along the target seam.** Let $R>0$ be the spatial radius, let $s=\sin(\lvert\theta\rvert/2)$ and write $L_{\ast}=L(s^2)>0$ for the drift in the manuscript’s squared-modulus convention. The exact ray count implies the elementary bound
+
+$$
+N_{\mathrm{rot}}\le 2\left\lceil\frac{2R}{L_{\ast}}\right\rceil-1.
+$$
+
+To see this, set aside the zero-transverse contribution of period zero, which is at most one. For each positive period $n$, label its zero-transverse contribution by $j=2n$. Even at equality with the minimum radius, a contribution requires $nL_{\ast}<R$ and has size at most two. Label the nonzero-transverse pair of period $n\ge0$ by $j=2n+1$. Its transition radius exceeds $(n+1/2)L_{\ast}$, so it too requires $j<2R/L_{\ast}$. The labels are distinct positive integers. There are exactly $\lceil2R/L_{\ast}\rceil-1$ possible labels, including when $2R/L_{\ast}$ is an integer. Each contributes at most two sources. Spatial negation and reflection preserve the count.
+
+On any compact family contained in the target seam with nonzero radius and strict nonzero heading, take the maximum radius and the positive minimum drift to obtain a single bound. Lean checks the signed count, the two threshold inequalities and the uniform positive-period bound on compact families off the seam. The ceiling estimate here is a human deduction. Uniform control of the full fiber on families crossing the seam remains open in Lean. [Uniform-finiteness statement and proof records](/projects/proof-atlas/se2-articles/#statement-inversion_counts_se2-prop-uniform-finite)
+
 ## Large distance, fixed angles
 
 The far-field theorem fixes $a_0,b_0\in(-\pi/2,\pi/2)$ with $\theta=a_0-b_0\ne0$. Put
@@ -441,6 +451,8 @@ $$\widetilde\theta(t)=\theta+2\pi\ell.$$
 For the strict-heading targets in the stated theorem, every nonzero winding class has exactly one oscillating source, at every positive radius. The zero-winding fiber is finite. For the fixed-angle rays of the preceding far-field theorem, its eventual count equals the rotating count $4R/L_*+O(1)$; the other direction regimes retain their separate hypotheses. Thus a finite rotating count and a countably infinite full fiber coexist.
 
 Headings zero and $\pi$ have separate catalogues. They are not obtained by plugging those boundary headings into a strict-heading theorem. The nonzero vertical axis at heading zero is among the cases with an infinite rotating fiber.
+
+At strict principal heading, the real separatrix heading stays between $-\pi$ and $\pi$ for either sign. Every nonzero winding lift lies outside that interval. This excludes the separatrix from those windings. The separate existence, uniqueness and regularity claims for oscillating sources at strict nonzero principal heading still await Lean verification. [Strict-heading proposition and range theorem](/projects/proof-atlas/se2-articles/#statement-inversion_counts_se2-prop-global-winding)
 
 ## Other manuscript results and their scope
 

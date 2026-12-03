@@ -1779,7 +1779,17 @@
           "id": "prop:uniform-finite",
           "kind": "proposition",
           "line": 1556,
-          "statement_sha256": "a303fbfdb03edce8bbc85e774bfe1328ba91b550b3e5c8f2ffd31c5085d612ec"
+          "statement_sha256": "a303fbfdb03edce8bbc85e774bfe1328ba91b550b3e5c8f2ffd31c5085d612ec",
+          "coverage": "Lean supplies a uniform bound for positive actual periods on compact off-seam families. On the seam, the exact signed ray count, the two strict lower bounds on contributing radii and reflection give inputs for the ceiling estimate in the article. Its counting deduction and the full bound through the seam, including period zero off the seam, have not been verified in Lean.",
+          "evidence": [
+            "SE2Inverse.TargetFamily.uniform_positive_sources",
+            "JacobiConcrete.signed_ray_count",
+            "JacobiConcrete.Seam.threshold_attained",
+            "JacobiConcrete.Seam.minimum_bounds",
+            "JacobiConcrete.maxwell_transition_lower",
+            "JacobiConcrete.ray_reflection_image",
+            "JacobiConcrete.ray_negation_image"
+          ]
         },
         {
           "id": "prop:scale",
@@ -1797,7 +1807,11 @@
           "id": "prop:global-winding",
           "kind": "proposition",
           "line": 1868,
-          "statement_sha256": "dd27addcf5020f4485a7a27ef1ea1f84b7a2a797796369f51c90deb2a576ce2f"
+          "statement_sha256": "dd27addcf5020f4485a7a27ef1ea1f84b7a2a797796369f51c90deb2a576ce2f",
+          "coverage": "The unsigned lifted separatrix angle at positive time lies strictly between minus pi and zero. Either sign therefore stays within the principal interval. For strict principal target heading this rules out a nonzero winding in C3 by integer arithmetic. The cited Lean theorem checks the range. Existence, uniqueness and regularity of C1 at strict nonzero heading remain open in this bridge.",
+          "evidence": [
+            "JacobiConcrete.Winding.separatrix_heading_range"
+          ]
         },
         {
           "id": "lem:c3exclude",
@@ -2895,6 +2909,28 @@
             "SE2Inverse.RayProfile.ray_tail_slope",
             "SE2Inverse.RayProfile.ray_tail_neighborhood",
             "SE2Inverse.RayProfile.ray_four_tail_neighborhoods"
+          ]
+        },
+        {
+          "id": "prop:uniform-finite",
+          "line": 1556,
+          "scope": "Lean supplies a uniform bound for positive actual periods on compact off-seam families. On the seam, the exact signed ray count, the two strict lower bounds on contributing radii and reflection give inputs for the ceiling estimate in the article. Its counting deduction and the full bound through the seam, including period zero off the seam, have not been verified in Lean.",
+          "terms": [
+            "SE2Inverse.TargetFamily.uniform_positive_sources",
+            "JacobiConcrete.signed_ray_count",
+            "JacobiConcrete.Seam.threshold_attained",
+            "JacobiConcrete.Seam.minimum_bounds",
+            "JacobiConcrete.maxwell_transition_lower",
+            "JacobiConcrete.ray_reflection_image",
+            "JacobiConcrete.ray_negation_image"
+          ]
+        },
+        {
+          "id": "prop:global-winding",
+          "line": 1868,
+          "scope": "The unsigned lifted separatrix angle at positive time lies strictly between minus pi and zero. Either sign therefore stays within the principal interval. For strict principal target heading this rules out a nonzero winding in C3 by integer arithmetic. The cited Lean theorem checks the range. Existence, uniqueness and regularity of C1 at strict nonzero heading remain open in this bridge.",
+          "terms": [
+            "JacobiConcrete.Winding.separatrix_heading_range"
           ]
         }
       ]
