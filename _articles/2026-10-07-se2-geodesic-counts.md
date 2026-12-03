@@ -401,9 +401,36 @@ $$
 0<\frac{L(m)}{L^{\prime}(m)}\le\pi\sqrt{1-m}.
 $$
 
-The formal proof of monotonicity on the full physical tails still requires the signed residual formula and uniform bounds on its numerator and transverse derivative. The eventual integer count depends on that remaining step.
+The endpoint proof below applies this estimate to the physical numerator.
 
 Lean proofs: [longitudinal difference](/projects/proof-atlas/se2-articles/#longitudinal_difference) · [bounded coordinates](/projects/proof-atlas/se2-articles/#bounded_coordinates) · [bounded modulus](/projects/proof-atlas/se2-articles/#bounded_modulus) · [bounded admissible](/projects/proof-atlas/se2-articles/#bounded_admissible) · [extension smooth](/projects/proof-atlas/se2-articles/#ray_extension_smooth) · [bounded unit increment](/projects/proof-atlas/se2-articles/#bounded_unit_increment) · [extension zero](/projects/proof-atlas/se2-articles/#ray_extension_zero) · [extension slice](/projects/proof-atlas/se2-articles/#ray_extension_slice) · [jet continuous](/projects/proof-atlas/se2-articles/#ray_jet_continuous) · [derivative limit](/projects/proof-atlas/se2-articles/#ray_derivative_limit) · [compact derivatives](/projects/proof-atlas/se2-articles/#ray_compact_derivatives) · [stationary test](/projects/proof-atlas/se2-articles/#ray_stationary_test) · [interior exclusion](/projects/proof-atlas/se2-articles/#ray_interior_exclusion) · [peak branch](/projects/proof-atlas/se2-articles/#ray_peak_branch) · [finite peak](/projects/proof-atlas/se2-articles/#ray_finite_peak) · [drift ratio bound](/projects/proof-atlas/se2-articles/#ray_drift_ratio_bound) · [drift ratio limit](/projects/proof-atlas/se2-articles/#ray_drift_ratio_limit) · [tail slope](/projects/proof-atlas/se2-articles/#ray_tail_slope) · [tail neighborhood](/projects/proof-atlas/se2-articles/#ray_tail_neighborhood) · [four tail neighborhoods](/projects/proof-atlas/se2-articles/#ray_four_tail_neighborhoods).
+
+<span id="tail-monotonicity"></span>**Why the physical level is monotone near each endpoint.** Use the squared modulus $m$ as a local coordinate. The four endpoint neighborhoods have $\lvert dm/dB\rvert\ge\gamma>0$, so $\lvert dB/dm\rvert\le1/\gamma$. The claim reduces to showing that the numerator grows with $R$ while its derivative with respect to $m$ stays bounded.
+
+Write $s=\sin a$, $t=\sin b$, $b=a-\theta$, and let $q$ denote the signed short integral
+
+$$
+q(v,m)=\int_0^v\frac{u^2\,du}{\sqrt{1-u^2}\sqrt{m-u^2}}.
+$$
+
+The cosine signs $\sigma_0,\sigma_1$ are fixed on each sufficiently small tail. A positive cosine selects the amplitude $u=\arcsin(v/\sqrt m)$, and a negative cosine selects $\pi-u$. Reflection gives the respective drift primitives $q(v,m)$ and $L/2-q(v,m)$, since the drift density is even and $\pi$-periodic. Add $L$ when the terminal lift precedes the initial lift. Opposite signs give $c=1/2$ in either order. For equal signs, the positive branch preserves the order of the principal angles and the negative branch reverses it. Hence $c=1$ precisely when $\sigma_0\theta>0$ in this case, and $c=0$ otherwise. Subtracting the two primitives gives
+
+$$
+N_R=P/L-c,\qquad P=A+\sigma_0q(s,m)-\sigma_1q(t,m),\qquad A=\sqrt{R^2-B^2}.
+$$
+
+Choose $S<1$ and $m_c>S^2$ so that both sines have absolute value at most $S$ and $m\ge m_c$ on the tail. On the compact integration strip through $m=1$, the density and its modulus derivative are bounded because both denominators stay positive. Thus $q,q_v,q_m$ are uniformly bounded, including for negative upper limits. Here $P=R+O(1)$ uniformly, since $\lvert B\rvert<2$. The angle derivatives with respect to $B$ are both $-1/A$, and $dA/dB=-B/A$. The bound on $dB/dm$ and the chain rule therefore give $\lvert dP/dm\rvert\le C$ independently of large $R$.
+
+Differentiating in the modulus coordinate gives
+
+$$
+\frac{dN_R}{dm}=\frac{L^{\prime}(m)}{L(m)^2}
+\left(\frac{L(m)}{L^{\prime}(m)}\frac{dP}{dm}-P\right).
+$$
+
+The prefactor is positive. The drift ratio is bounded by $\pi$, so the quantity in parentheses is negative once $P>\pi C$. Returning to $B$ gives $\operatorname{sgn}(dN_R/dB)=-\operatorname{sgn}(dm/dB)$ on all four tails for sufficiently large $R$. At fixed such $R$, the numerator stays positive and bounded while $L(m)\to\infty$ as $m\uparrow1$. Consequently $N_R$ tends to $-c$ from above.
+
+**Lean coverage of this argument.** Lean verifies the four uniform neighborhoods, the drift-ratio estimate and the quotient sign criterion. The physical wrap identity, numerator estimates and endpoint limit above have a human proof. Their kernel verification is still open. [Endpoint neighborhoods](/projects/proof-atlas/se2-articles/#ray_four_tail_neighborhoods) · [Drift estimate](/projects/proof-atlas/se2-articles/#ray_drift_ratio_bound) · [Quotient sign criterion](/projects/proof-atlas/se2-articles/#ray_tail_slope)
 
 ## Winding explains the infinite full fiber
 
