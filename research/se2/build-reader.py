@@ -16,6 +16,10 @@ PAPERS = {
     'inversion_counts_se2': ('Geodesic counts', 'se2-geodesic-counts'),
 }
 NAMES = {
+    'simultaneous_negation': 'Reversing the three signs',
+    'common_end': 'Why the fold polynomial vanishes at the common end',
+    'face_identity': 'An affine formula on the boundary',
+    'face_negative': 'Negativity in the first boundary regime',
     'ray_cut_signed_cosines': 'Which signs belong to an endpoint?',
     'ray_cut_residue_ratio': 'How the endpoint numerator grows',
     'ray_cut_residue_positive': 'Why the endpoint numerator is positive',
@@ -98,7 +102,10 @@ def build():
         scope = e.get('scope') or 'The proof archive identifies the compiled dependency used at this manuscript passage. Open the related statement for its mathematical scope.'
         companion = re.search(r'href="(/articles/[^"]+)"', re.split(r'<h[23]\b|</section>',raw.split('id="'+key+'"',1)[1],maxsplit=1)[0])
         source = paper+'.tex'
-        records[key] = dict(kind='proof',title=title(key),scope=scope,term=full,dep=e['dependency'],path=e['path'],source=source,line=e['line'],raw=posts[paper][e['line']-1],items=statements.get(key,[]),article=slug,read=companion[1] if companion else '/articles/'+slug+'/',parent='paper-'+slug)
+        records[key] = dict(kind='proof',title=title(key),scope=scope,term=full,dep=e['dependency'],path=e['path'],source=source,line=e['line'],raw='\n'.join(posts[paper][e['line']-1:e.get('line_end',e['line'])]),items=statements.get(key,[]),article=slug,read=companion[1] if companion else '/articles/'+slug+'/',parent='paper-'+slug)
+        if 'line_end' in e:
+            assert 1 <= e['line'] <= e['line_end'] <= len(posts[paper])
+            records[key]['end'] = e['line_end']
         records['paper-'+slug].setdefault('proofs',[]).append([key,title(key)])
     for key, record in records.items():
         if record['kind'] in ('statement','passage'):

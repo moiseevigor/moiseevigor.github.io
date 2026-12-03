@@ -815,7 +815,14 @@
           "id": "prop:app-right",
           "kind": "proposition",
           "line": 3150,
-          "statement_sha256": "df34d2fe799d7afb83146204b99121e523aca0202104f68045a02c46c87d0bce"
+          "statement_sha256": "df34d2fe799d7afb83146204b99121e523aca0202104f68045a02c46c87d0bce",
+          "evidence": [
+            "SE2Fold.RightFace.simultaneous_negation",
+            "SE2Fold.RightFace.common_end",
+            "SE2Fold.RightFace.face_identity",
+            "SE2Fold.RightFace.face_negative"
+          ],
+          "coverage": "Lean verifies the simultaneous sign symmetry of Q and its zero under the normalized common-end data. On the boundary ab=1 it verifies the affine modulus formula and proves Q<0 throughout the regime g squared at most 1−4h squared. The other boundary regime, the second face, and the full right-sheet sign conclusion remain to be formalized."
         }
       ],
       "mapped_step": {
@@ -1324,6 +1331,17 @@
             "JacobiConcrete.AmplitudeChart.period_edge_kernel_dimension",
             "JacobiConcrete.AmplitudeChart.unique_corank_two_period_edge"
           ]
+        },
+        {
+          "id": "prop:app-right",
+          "line": 3150,
+          "terms": [
+            "SE2Fold.RightFace.simultaneous_negation",
+            "SE2Fold.RightFace.common_end",
+            "SE2Fold.RightFace.face_identity",
+            "SE2Fold.RightFace.face_negative"
+          ],
+          "scope": "Lean verifies the simultaneous sign symmetry of Q and its zero under the normalized common-end data. On the boundary ab=1 it verifies the affine modulus formula and proves Q<0 throughout the regime g squared at most 1−4h squared. The other boundary regime, the second face, and the full right-sheet sign conclusion remain to be formalized."
         }
       ]
     },
@@ -9071,6 +9089,46 @@
       "dependency": "SE2Inverse.RayProfile.ray_eventual_cut_level_limit",
       "path": "value/body/body/body/body/body/body/body/body/body/body/fn/arg/fn/fn/fn/fn/fn/fn/fn/fn/fn",
       "scope": "For a generic ray with both limiting angles in the open principal interval and unequal limiting cosines, a single radius threshold gives the physical level limit from above at all four cuts, with the half-period or full-wrap coefficient determined by the two signs and the heading."
+    },
+    "SE2Fold.RightFace.simultaneous_negation": {
+      "module": "SE2Conjugate.RightFoldFace",
+      "article": "first_caustic_se2",
+      "claim": "prop:app-right",
+      "line": 3156,
+      "line_end": 3160,
+      "dependency": "SE2Fold.Q",
+      "path": "value/body/body/body/body/body/fn/arg/fn/arg/fn/fn/fn/fn/fn",
+      "scope": "Reversing all three signed coordinates leaves the fold polynomial unchanged for every modulus parameter and sine coordinate."
+    },
+    "SE2Fold.RightFace.common_end": {
+      "module": "SE2Conjugate.RightFoldFace",
+      "article": "first_caustic_se2",
+      "claim": "prop:app-right",
+      "line": 940,
+      "line_end": 941,
+      "dependency": "SE2Fold.Q",
+      "path": "value/body/body/body/fn/fn/fn/arg/body/fn/arg/fn/fn/fn/fn/fn",
+      "scope": "Substituting the common-end data a=b=−c, s=0 and c squared equal to one gives Q=0 for every modulus parameter. Identifying a physical endpoint with those data is a separate step."
+    },
+    "SE2Fold.RightFace.face_identity": {
+      "module": "SE2Conjugate.RightFoldFace",
+      "article": "first_caustic_se2",
+      "claim": "prop:app-right",
+      "line": 3213,
+      "line_end": 3219,
+      "dependency": "SE2Fold.RightFace.faceValue",
+      "path": "value/body/body/body/body/body/body/body/fn/arg/arg/fn/fn/fn",
+      "scope": "On the face ab=1, substituting b=gw, a=1/b and c=−g with s squared equal to 1−g squared gives an explicit affine function of m after multiplying −Q by b squared."
+    },
+    "SE2Fold.RightFace.face_negative": {
+      "module": "SE2Conjugate.RightFoldFace",
+      "article": "first_caustic_se2",
+      "claim": "prop:app-right",
+      "line": 3220,
+      "line_end": 3225,
+      "dependency": "SE2Fold.RightFace.face_identity",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/value/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "On the ab=1 face with g,h positive, s squared equal to 1−g squared and m<1, the inequality g squared at most 1−4h squared implies Q<0 for b=g(1−h), a=1/b and c=−g."
     }
   },
   "modules": {
@@ -9182,6 +9240,7 @@
     "SE2Conjugate.TailQuadrature": "fadac031f37ad249d1191d08ceb417f2ce7a7e0b05530a80944912cb8fc0f350",
     "SE2Conjugate.TailEndpointLimit": "95d24d1acf506873b4f2527d229d7a4c9cea59c0fd6a68893d02b716c90207c8",
     "SE2Conjugate.RayCutResidue": "831d9ead5164516d33b5f24d3e933b0ae03d595f72a88f5588a4be15aefa615a",
-    "SE2Conjugate.RayCutLimit": "71fc7b63bf09d14789c422724a41874a334bf40923e7adc95cbebaf3ee4aaf4f"
+    "SE2Conjugate.RayCutLimit": "71fc7b63bf09d14789c422724a41874a334bf40923e7adc95cbebaf3ee4aaf4f",
+    "SE2Conjugate.RightFoldFace": "f3cb60b50276da6ab095780474290bb72647de34f88eb6198c63912720678feb"
   }
 }

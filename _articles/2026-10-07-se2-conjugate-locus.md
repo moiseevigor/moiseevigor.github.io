@@ -157,7 +157,7 @@ $$P=S_0+\mathsf B S_B+\mathsf Z S_Z,$$
 
 with $\mathsf B>0$, $\mathsf Z\ge0$ and each $S$ a sum of positive Bernstein-basis products. The table contains **216 strictly positive rational coefficients**. Its identity and scaling are checked with exact fractions. Thus the positivity argument is algebraic, rather than an extrapolation from a color plot or a floating-point sample.
 
-Later right-sheet sign statements have their own domain and rational certificates. Neither this positivity identity nor a local fold test establishes the global incidence-count conjecture.
+<span id="right-sheet-face"></span>On the right sheets, one boundary calculation simplifies. At $ab=1$, multiplying $-Q$ by $b^2$ gives an affine function of the modulus parameter. Its value at one factors, which proves $Q<0$ in the first boundary regime. [Read the hypotheses and the remaining cases](/projects/proof-atlas/se2-articles/#statement-first_caustic_se2-prop-app-right). Neither this positivity identity nor a local fold test establishes the global incidence-count conjecture.
 
 </div>
 
