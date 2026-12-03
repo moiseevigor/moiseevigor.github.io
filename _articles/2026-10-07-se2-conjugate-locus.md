@@ -31,6 +31,8 @@ The time equation tells us where to look, but the geometry of the image needs mo
 
 The manuscript studies the first caustic, the later sheets and the target-incidence question. Its fold/cusp results and its global count criterion use separate certificates with separate domains.
 
+<span id="regular-determinant-sheet"></span>Along the interior of the first sheet, varying the midpoint phase gives a nonzero derivative of $J_2$. At either ordinary edge, fixing that phase and varying scaled time gives a simple zero. These two observations prove that the full differential is nonzero outside the critical corner. [Inspect the joint differential and its exceptional set](/projects/proof-atlas/se2-articles/#first_sheet_regular).
+
 ## First variation isolates the kernel
 
 On Hamiltonian energy $H=1/2$, the first variation pairs the terminal covector with the two parameter variations to zero, while its pairing with the time velocity is one. Hence a null vector of the full differential has zero time component.

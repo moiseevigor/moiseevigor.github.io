@@ -28,7 +28,20 @@
           "id": "thm:first",
           "kind": "theorem",
           "line": 482,
-          "statement_sha256": "62cf5aa3beaf801f5646acdf49ffb759f5fc926918834e4975f57f2c5f4053af"
+          "statement_sha256": "62cf5aa3beaf801f5646acdf49ffb759f5fc926918834e4975f57f2c5f4053af",
+          "coverage": "Lean identifies the least positive stationary endpoint time on both rotating charts, the inverse branches, joint continuity in normalized phase, and the exact extremal phases. The cut-time comparison takes the published cut-time formula as a hypothesis. The phase cardinalities are consequences of the inverse branches.",
+          "evidence": [
+            "JacobiFull.first_branch_inverse",
+            "JacobiFull.first_root_period",
+            "JacobiFull.first_root_range",
+            "JacobiConcrete.FirstRoot.least_stationary_time",
+            "JacobiConcrete.FirstRoot.physical_range",
+            "JacobiConcrete.FirstRoot.physical_extreme_phases",
+            "JacobiConcrete.FirstRoot.continuous_rootOnTurns",
+            "JacobiConcrete.FirstRoot.conditional_cut_comparison",
+            "JacobiFull.first_phase_pair",
+            "JacobiFull.first_phase_count"
+          ]
         },
         {
           "id": "thm:cells",
@@ -66,7 +79,26 @@
           "SBracket.J2_zero_iff_fold",
           "SBracket.exact_time_via_fold"
         ]
-      }
+      },
+      "mapped_steps": [
+        {
+          "id": "thm:first",
+          "line": 482,
+          "scope": "Lean identifies the least positive stationary endpoint time on both rotating charts, the inverse branches, joint continuity in normalized phase, and the exact extremal phases. The cut-time comparison takes the published cut-time formula as a hypothesis. The phase cardinalities are consequences of the inverse branches.",
+          "terms": [
+            "JacobiFull.first_branch_inverse",
+            "JacobiFull.first_root_period",
+            "JacobiFull.first_root_range",
+            "JacobiConcrete.FirstRoot.least_stationary_time",
+            "JacobiConcrete.FirstRoot.physical_range",
+            "JacobiConcrete.FirstRoot.physical_extreme_phases",
+            "JacobiConcrete.FirstRoot.continuous_rootOnTurns",
+            "JacobiConcrete.FirstRoot.conditional_cut_comparison",
+            "JacobiFull.first_phase_pair",
+            "JacobiFull.first_phase_count"
+          ]
+        }
+      ]
     },
     {
       "source": "first_caustic_se2.tex",
@@ -76,7 +108,17 @@
           "id": "lem:sheet-smooth",
           "kind": "lemma",
           "line": 291,
-          "statement_sha256": "85d40049a013912680c57784df357dbd085d50b54d53f7fd8378f36d35400333"
+          "statement_sha256": "85d40049a013912680c57784df357dbd085d50b54d53f7fd8378f36d35400333",
+          "coverage": "Lean proves that the differential of the midpoint determinant in phase, scaled time and modulus is nonzero on the closed first sheet outside the corner characterized by K=2E, p=2K and cn(τ)=0. The value of the full differential at the excluded point is outside this claim.",
+          "evidence": [
+            "JacobiCore.first_sheet_phase_partial",
+            "JacobiCore.first_sheet_lower_partial",
+            "JacobiCore.first_sheet_upper_partial",
+            "JacobiCore.first_sheet_nonzero_partial",
+            "JacobiConcrete.AmplitudeChart.sheetJ_eq",
+            "JacobiConcrete.AmplitudeChart.sheetJ_diff",
+            "JacobiConcrete.AmplitudeChart.first_sheet_regular"
+          ]
         },
         {
           "id": "lem:first-variation",
@@ -334,6 +376,20 @@
             "JacobiConcrete.AmplitudeChart.rotating_terminal_momenta",
             "JacobiConcrete.AmplitudeChart.paper_first_variation",
             "JacobiConcrete.AmplitudeChart.paper_rank"
+          ]
+        },
+        {
+          "id": "lem:sheet-smooth",
+          "line": 291,
+          "scope": "Lean proves that the differential of the midpoint determinant in phase, scaled time and modulus is nonzero on the closed first sheet outside the corner characterized by K=2E, p=2K and cn(τ)=0. The value of the full differential at the excluded point is outside this claim.",
+          "terms": [
+            "JacobiCore.first_sheet_phase_partial",
+            "JacobiCore.first_sheet_lower_partial",
+            "JacobiCore.first_sheet_upper_partial",
+            "JacobiCore.first_sheet_nonzero_partial",
+            "JacobiConcrete.AmplitudeChart.sheetJ_eq",
+            "JacobiConcrete.AmplitudeChart.sheetJ_diff",
+            "JacobiConcrete.AmplitudeChart.first_sheet_regular"
           ]
         }
       ]
@@ -1779,6 +1835,159 @@
       "dependency": "JacobiConcrete.Seam.count_error_bound",
       "path": "value/body/body/body/arg/arg/arg/arg/arg/body/body/arg/fn/fn/fn/fn/fn",
       "scope": "For each fixed positive half-heading sine below one, the full seam count is 2R/L*+O(1) as R tends to infinity."
+    },
+    "JacobiFull.first_branch_inverse": {
+      "module": "SE2Conjugate.FirstTimeAtlas",
+      "article": "conjugate_times_se2",
+      "claim": "thm:first",
+      "line": 491,
+      "dependency": "JacobiFull.firstRoot_eq_iff",
+      "path": "value/body/body/body/body/body/fn/arg/arg/arg/arg/fn/fn/fn/fn",
+      "scope": "On the closed bracket, the two signed inverse graphs describe exactly the phases realizing a prescribed first time."
+    },
+    "JacobiFull.first_root_period": {
+      "module": "SE2Conjugate.FirstTimeAtlas",
+      "article": "conjugate_times_se2",
+      "claim": "thm:first",
+      "line": 483,
+      "dependency": "JacobiFull.first_branch_inverse",
+      "path": "value/body/body/body/body/fn/arg/fn/arg/fn/fn/fn/fn",
+      "scope": "Adding a determinant phase period leaves the first scaled time unchanged."
+    },
+    "JacobiFull.first_root_range": {
+      "module": "SE2Conjugate.FirstTimeAtlas",
+      "article": "conjugate_times_se2",
+      "claim": "thm:first",
+      "line": 491,
+      "dependency": "JacobiFull.first_branch_inverse",
+      "path": "value/body/arg/body/arg/body/arg/fn/arg/fn/fn/fn/fn",
+      "scope": "Every scaled time in the closed bracket is attained."
+    },
+    "JacobiConcrete.FirstRoot.least_stationary_time": {
+      "module": "SE2Conjugate.FirstTimeAtlas",
+      "article": "conjugate_times_se2",
+      "claim": "thm:first",
+      "line": 487,
+      "dependency": "JacobiConcrete.AmplitudeChart.first_stationary_time_unique",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/arg/body/body/arg/body/body/arg/arg/body/value/fn/fn/fn/fn/fn/fn",
+      "scope": "For either rotation sign, the first time is the least positive time admitting a stationary variation of the normalized endpoint."
+    },
+    "JacobiConcrete.FirstRoot.physical_range": {
+      "module": "SE2Conjugate.FirstTimeAtlas",
+      "article": "conjugate_times_se2",
+      "claim": "thm:first",
+      "line": 492,
+      "dependency": "JacobiFull.first_root_range",
+      "path": "value/body/body/body/arg/body/arg/body/body/fn/arg/fn/arg/arg/arg/fn",
+      "scope": "The physical times fill the closed interval with endpoints 2kp₀ and 2kp₁."
+    },
+    "JacobiConcrete.FirstRoot.physical_extreme_phases": {
+      "module": "SE2Conjugate.FirstTimeAtlas",
+      "article": "conjugate_times_se2",
+      "claim": "thm:first",
+      "line": 493,
+      "dependency": "JacobiFull.firstRoot_upper_iff",
+      "path": "value/body/body/body/body/body/arg/arg/fn/fn",
+      "scope": "The two extremal times each have a unique determinant phase class."
+    },
+    "JacobiConcrete.FirstRoot.continuous_rootOnTurns": {
+      "module": "SE2Conjugate.FirstTimeAtlas",
+      "article": "conjugate_times_se2",
+      "claim": "thm:first",
+      "line": 489,
+      "dependency": "JacobiConcrete.FirstRoot.continuous_scaled",
+      "path": "value/body/arg/body/arg/fn/arg",
+      "scope": "Using turns on a fixed unit circle gives joint continuity as the modulus and phase vary."
+    },
+    "JacobiConcrete.FirstRoot.conditional_cut_comparison": {
+      "module": "SE2Conjugate.FirstTimeAtlas",
+      "article": "conjugate_times_se2",
+      "claim": "thm:first",
+      "line": 494,
+      "dependency": "JacobiFull.first_time_cut_comparison",
+      "path": "value/body/body/body/body/body/body/body/arg/arg/fn/fn/fn/fn",
+      "scope": "Given the published cut-time identity, Lean proves the comparison and its exact equality condition."
+    },
+    "JacobiFull.first_phase_pair": {
+      "module": "SE2Conjugate.FirstTimeAtlas",
+      "article": "conjugate_times_se2",
+      "claim": "thm:first",
+      "line": 491,
+      "dependency": "JacobiFull.first_branch_inverse",
+      "path": "value/body/body/body/body/arg/body/fn/arg/body/arg/body/body/arg/body/body/fn/fn/arg/fn/arg/fn/arg/fn/fn/fn/fn",
+      "scope": "Consequence of the branch formula. The determinant phase fiber consists of the two indicated classes, which may coincide."
+    },
+    "JacobiFull.first_phase_count": {
+      "module": "SE2Conjugate.FirstTimeAtlas",
+      "article": "conjugate_times_se2",
+      "claim": "thm:first",
+      "line": 491,
+      "dependency": "Set.ncard_pair",
+      "path": "value/body/body/body/body/body/body/arg/arg/arg/body/arg/body/body/body/body/fn/arg/body/fn/arg/body/body/body/fn/fn/fn/fn",
+      "scope": "Consequence of the branch formula. Each interior value has two distinct phase classes modulo 2K and each endpoint has one."
+    },
+    "JacobiCore.first_sheet_phase_partial": {
+      "module": "SE2Conjugate.SheetRegularity",
+      "article": "first_caustic_se2",
+      "claim": "lem:sheet-smooth",
+      "line": 295,
+      "dependency": "SBracket.J2_eq_zero_iff",
+      "path": "value/body/body/body/body/body/body/body/body/value/fn/arg/fn/fn/fn/fn",
+      "scope": "The phase derivative equals 2SCD(α−β) and is nonzero throughout the open first sheet."
+    },
+    "JacobiCore.first_sheet_lower_partial": {
+      "module": "SE2Conjugate.SheetRegularity",
+      "article": "first_caustic_se2",
+      "claim": "lem:sheet-smooth",
+      "line": 296,
+      "dependency": "JacobiCore.CellEndpointOrder.outer",
+      "path": "value/body/body/body/body/body/body/body/body/fn/arg/body/body/body/body/arg/fn/fn/fn/fn",
+      "scope": "With midpoint phase fixed, the lower edge is a simple zero in scaled time."
+    },
+    "JacobiCore.first_sheet_upper_partial": {
+      "module": "SE2Conjugate.SheetRegularity",
+      "article": "first_caustic_se2",
+      "claim": "lem:sheet-smooth",
+      "line": 298,
+      "dependency": "JacobiCore.CellEndpointOrder.inner",
+      "path": "value/body/body/body/body/body/body/body/body/body/fn/arg/body/body/body/body/arg/fn/fn/fn/fn/fn",
+      "scope": "With midpoint phase fixed, the upper edge is a simple zero in scaled time away from the critical modulus."
+    },
+    "JacobiCore.first_sheet_nonzero_partial": {
+      "module": "SE2Conjugate.SheetRegularity",
+      "article": "first_caustic_se2",
+      "claim": "lem:sheet-smooth",
+      "line": 292,
+      "dependency": "JacobiCore.first_sheet_phase_partial",
+      "path": "value/body/body/body/body/body/body/body/arg/body/arg/body/fn/arg/fn/fn/fn/fn/fn",
+      "scope": "At least one of the phase and scaled-time derivatives is nonzero outside the critical corner."
+    },
+    "JacobiConcrete.AmplitudeChart.sheetJ_eq": {
+      "module": "SE2Conjugate.SheetRegularity",
+      "article": "first_caustic_se2",
+      "claim": "lem:sheet-smooth",
+      "line": 292,
+      "dependency": "JacobiConcrete.AmplitudeChart.midpointJ_eq",
+      "path": "value/body/body/body/body/body/arg/arg/fn/fn/fn/fn/fn",
+      "scope": "The joint amplitude-coordinate expression agrees with the manuscript midpoint determinant on the rotating chart."
+    },
+    "JacobiConcrete.AmplitudeChart.sheetJ_diff": {
+      "module": "SE2Conjugate.SheetRegularity",
+      "article": "first_caustic_se2",
+      "claim": "lem:sheet-smooth",
+      "line": 292,
+      "dependency": "JacobiConcrete.AmplitudeChart.inverse_source_strict",
+      "path": "value/body/body/body/body/value/fn/arg/arg/fn/fn/fn",
+      "scope": "The joint determinant is differentiable in midpoint phase, scaled time and modulus on the open modulus interval."
+    },
+    "JacobiConcrete.AmplitudeChart.first_sheet_regular": {
+      "module": "SE2Conjugate.SheetRegularity",
+      "article": "first_caustic_se2",
+      "claim": "lem:sheet-smooth",
+      "line": 292,
+      "dependency": "JacobiCore.first_sheet_nonzero_partial",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/value/fn/fn/fn/fn/fn/fn",
+      "scope": "The full differential of the midpoint determinant is nonzero on its closed first sheet outside the critical corner."
     }
   },
   "modules": {
@@ -1792,6 +2001,8 @@
     "SE2Conjugate.SeamConvexity": "87804798987aecb06dbf9334bbe889c87b7ad895d4dc56e63a3fbdf992070259",
     "SE2Conjugate.SeamMinimum": "aaffe1a02cbcd9dfe2770860b0972f6e5f2b7ee2c2ed4f3962fddbd156b9e06f",
     "SE2Conjugate.SeamUpper": "96861bef44908d68fa18c7d362a46524aaa6684f0e068a9395b8f5814021d7ec",
-    "SE2Conjugate.SeamCellCount": "624695bcf3203ec02d1df431b81092532f1179e1781114a1102804f31e54d92e"
+    "SE2Conjugate.SeamCellCount": "624695bcf3203ec02d1df431b81092532f1179e1781114a1102804f31e54d92e",
+    "SE2Conjugate.FirstTimeAtlas": "d2f57356233376aa0cb5a4875eb1b747eb291107c2e5a3447fc0e28b997f2b00",
+    "SE2Conjugate.SheetRegularity": "9fa669217143d60b5395889960103644d0f5ebe94f82dbc30b9b2f2547695f2c"
   }
 }

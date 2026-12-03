@@ -63,6 +63,8 @@ Dividing the scaled root by $K(k)$ puts it in the fixed interval $[1,2]$. On tha
 
 The lower endpoint occurs exactly at $\psi\equiv-p_0$ and the upper endpoint exactly at $\psi\equiv K-p_1$ modulo $2K$. Lean proves both equivalences and joint continuity. Using Sachkov’s published geometric cut-time formula as an explicit hypothesis, it also proves the cut-time comparison and its equality case. [Lean sources and axiom report](/public/research/se2/first-root-dependence.zip)
 
+<span id="first-time-phase-fiber"></span>Inverting the two branches gives a count on the determinant phase circle. Each interior first time comes from two distinct phases modulo $2K$. At either endpoint those phases coincide, so the count drops to one. The formal proof also identifies $2kp_*$ as the least positive stationary endpoint time for either rotation sign. Its comparison with the cut time uses the published identity $t_{\rm cut}=2kp_0$. [Inspect the phase count](/projects/proof-atlas/se2-articles/#first_phase_count) and [the cut-time hypothesis](/projects/proof-atlas/se2-articles/#conditional_cut_comparison).
+
 ## Why the crossing is unique
 
 On an admissible bracket, solve the Jacobian equation for the phase ratio:
