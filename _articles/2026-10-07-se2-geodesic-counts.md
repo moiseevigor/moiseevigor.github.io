@@ -144,6 +144,16 @@ $$
 $$
 The strict inequality follows from $(q^2-w)\mathrm{cn}^2(p)=(1-k^2)\mathrm{sn}^2(p)>0$ at a positive Maxwell root. This leaves a scalar radius equation in the modulus for each period. [Root identity](/projects/proof-atlas/se2-articles/#maxwell_root_square) · [Common radius](/projects/proof-atlas/se2-articles/#maxwell_radius_identity) · [Strict bound](/projects/proof-atlas/se2-articles/#maxwell_radius_strict).
 
+<span id="moving-maxwell-root"></span>The modulus count has a direct proof. Write $A=\operatorname{am}(P_n)$, $p=F(A,k)$, $e=E(A,k)$ and $d=\sqrt{1-k^2\sin^2 A}$. The root equation is $G=p-e+d\tan A=0$. At the root its partial derivatives simplify to
+$$
+ G_A=\frac{d}{\cos^2 A},\qquad G_k=\frac{kp}{1-k^2}.
+$$
+The local solution stays inside the same open half-cell, where the Maxwell root is unique. Implicit differentiation therefore tracks the actual root of period $n$. Introduce the positive quantity $\lambda=-\sqrt{1-k^2}\tan A$. Substituting $A^{\prime}=-G_k/G_A$ gives
+$$
+ \frac{d\lambda}{dk}=\frac{k e}{\sqrt{1-k^2}\,d}>0,\qquad R=2\sqrt{\sin^2\alpha+\lambda^2}.
+$$
+Thus the radius increases strictly. The heading weight $w=k^2/(1+(1-k^2)/\lambda^2)$ also increases strictly, from zero to one. There is a unique $\kappa$ with $w(\kappa)=\sin^2\alpha$. As $k$ approaches one, the drift $q$ is bounded below by $K-E$, which diverges. Since $\lambda^2=q^2-w$, the radius tends to infinity. Every $R>R(\kappa)$ therefore selects exactly one modulus above $\kappa$. [Root derivative](/projects/proof-atlas/se2-articles/#maxwell_amplitude_derivative) · [Positive scale derivative](/projects/proof-atlas/se2-articles/#maxwell_branch_scale_rate) · [Physical radius](/projects/proof-atlas/se2-articles/#maxwell_physical_radius) · [Heading threshold](/projects/proof-atlas/se2-articles/#maxwell_weight_threshold) · [Exact range](/projects/proof-atlas/se2-articles/#maxwell_radius_range).
+
 ## Large distance, fixed angles
 
 The far-field theorem fixes $a_0,b_0\in(-\pi/2,\pi/2)$ with $\theta=a_0-b_0\ne0$. Put
