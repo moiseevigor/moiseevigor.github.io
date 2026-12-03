@@ -951,7 +951,12 @@
           "kind": "proposition",
           "line": 997,
           "statement_sha256": "5b7e910e679676e416770777886ed66c2badce8d9dd8cbac906a705686fb20a1",
-          "previous_id": "source-line-997"
+          "previous_id": "source-line-997",
+          "coverage": "The long-branch scalar equation has a unique root and its radius agrees with the Maxwell transition. Classification of the endpoint singularity as an ordinary cusp requires further differential information.",
+          "evidence": [
+            "JacobiConcrete.maxwell_threshold_long",
+            "JacobiConcrete.maxwell_long_equation"
+          ]
         },
         {
           "id": "cor:seam-cusps",
@@ -987,7 +992,7 @@
           "line": 1249,
           "statement_sha256": "564e050c025f11591aadaa8bfecc9b1b8505f4da7cb435353d469bbeac950e97",
           "previous_id": "source-line-1249",
-          "coverage": "The Maxwell-root step in the ray-count proof is verified for each modulus: uniqueness, simplicity, absence of other positive roots, and recovery of the actual period index. The subsequent nonzero-transverse source count requires additional arguments. Lean also counts all midpoint phases at the prescribed heading for each fixed Maxwell time. Lean verifies the common radius and strict lower bound at positive Maxwell roots. The moving Maxwell root is differentiable. Its radius and heading weight increase strictly; above the heading threshold each larger radius selects one modulus. The nonzero-transverse physical fiber has exactly two sources per period above its threshold and zero at or below it. The threshold is defined by the heading weight. Its identification with the long-branch singularity and the combined all-period count are separate obligations.",
+          "coverage": "The exact all-radius count holds for both rotating signs in canonical physical source coordinates. Each contributing Maxwell period gives two regular sources above threshold. The threshold is the unique long-branch scalar solution, and only finitely many periods contribute. Strict ordering between periods and the alternative ceiling formula are separate clauses.",
           "evidence": [
             "JacobiData.hasDerivAt_f1_div_c",
             "JacobiPeriodic.exists_unique_f1_zero",
@@ -1019,7 +1024,15 @@
             "JacobiConcrete.ray_source_exhaustion",
             "JacobiConcrete.maxwell_ray_cell_count",
             "JacobiConcrete.maxwell_threshold_radius",
-            "JacobiConcrete.maxwell_ray_count_all_radii"
+            "JacobiConcrete.maxwell_ray_count_all_radii",
+            "JacobiConcrete.maxwell_transition_spec",
+            "JacobiConcrete.maxwell_transition_lower",
+            "JacobiConcrete.finite_maxwell_periods",
+            "JacobiConcrete.physical_ray_partition",
+            "JacobiConcrete.off_ray_total_count",
+            "JacobiConcrete.physical_ray_count",
+            "JacobiConcrete.ray_rotation_sign",
+            "JacobiConcrete.signed_ray_count"
           ]
         },
         {
@@ -1608,6 +1621,30 @@
             "JacobiConcrete.maxwell_ray_cell_count",
             "JacobiConcrete.maxwell_threshold_radius",
             "JacobiConcrete.maxwell_ray_count_all_radii"
+          ]
+        },
+        {
+          "id": "prop:seam-singularities",
+          "line": 998,
+          "scope": "The long-branch scalar equation has a unique root and its radius agrees with the Maxwell transition. Classification of the endpoint singularity as an ordinary cusp requires further differential information.",
+          "terms": [
+            "JacobiConcrete.maxwell_threshold_long",
+            "JacobiConcrete.maxwell_long_equation"
+          ]
+        },
+        {
+          "id": "thm:ray-all-radii",
+          "line": 1249,
+          "scope": "The exact all-radius count holds for both rotating signs in canonical physical source coordinates. Each contributing Maxwell period gives two regular sources above threshold. The threshold is the unique long-branch scalar solution, and only finitely many periods contribute. Strict ordering between periods and the alternative ceiling formula are separate clauses.",
+          "terms": [
+            "JacobiConcrete.maxwell_transition_spec",
+            "JacobiConcrete.maxwell_transition_lower",
+            "JacobiConcrete.finite_maxwell_periods",
+            "JacobiConcrete.physical_ray_partition",
+            "JacobiConcrete.off_ray_total_count",
+            "JacobiConcrete.physical_ray_count",
+            "JacobiConcrete.ray_rotation_sign",
+            "JacobiConcrete.signed_ray_count"
           ]
         }
       ]
@@ -3845,6 +3882,96 @@
       "dependency": "JacobiConcrete.maxwell_ray_cell_count",
       "path": "value/body/body/body/body/body/body/arg/body/body/arg/body/body/arg/body/body/arg/fn/arg/arg/arg/arg/body/body/arg/fn/fn/fn/fn/fn/fn/fn/fn",
       "scope": "For each period and half-heading a unique threshold modulus yields the strict two-or-zero count for every positive radius. The named singularity classification at the threshold is a separate statement."
+    },
+    "JacobiConcrete.maxwell_threshold_long": {
+      "module": "SE2Conjugate.MaxwellJoin",
+      "article": "inversion_counts_se2",
+      "claim": "prop:seam-singularities",
+      "line": 1008,
+      "dependency": "JacobiConcrete.Seam.radii_via_integral",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/arg/body/body/arg/body/body/fn/arg/body/fn/arg/body/body/fn/arg/body/body/body/body/body/body/body/body/fn/arg/body/body/body/fn/arg/body/value/arg/fn/fn/fn/fn/fn/fn",
+      "scope": "At the threshold the Maxwell radius agrees with the long seam radius at the squared modulus."
+    },
+    "JacobiConcrete.maxwell_long_equation": {
+      "module": "SE2Conjugate.MaxwellJoin",
+      "article": "inversion_counts_se2",
+      "claim": "prop:seam-singularities",
+      "line": 1008,
+      "dependency": "JacobiConcrete.maxwell_threshold_long",
+      "path": "value/body/body/body/body/body/body/arg/body/body/arg/body/body/body/value/fn/arg/arg/fn/fn/fn/fn/fn/fn",
+      "scope": "The long-branch scalar equation has exactly one solution in the open modulus interval. The differential cusp classification is separate."
+    },
+    "JacobiConcrete.maxwell_transition_spec": {
+      "module": "SE2Conjugate.MaxwellJoin",
+      "article": "inversion_counts_se2",
+      "claim": "thm:ray-all-radii",
+      "line": 1251,
+      "dependency": "JacobiConcrete.maxwell_ray_count_all_radii",
+      "path": "value/body/body/body/fn/arg/fn/fn/fn",
+      "scope": "The selected threshold modulus lies in (0,1) and has exactly the prescribed heading weight."
+    },
+    "JacobiConcrete.maxwell_transition_lower": {
+      "module": "SE2Conjugate.MaxwellJoin",
+      "article": "inversion_counts_se2",
+      "claim": "thm:ray-all-radii",
+      "line": 1269,
+      "dependency": "JacobiConcrete.Seam.long_range",
+      "path": "value/body/body/body/arg/body/body/body/body/body/arg/arg/fn/fn/arg/fn/fn/fn/fn",
+      "scope": "The transition radius exceeds the cell index plus one half times the limiting drift."
+    },
+    "JacobiConcrete.finite_maxwell_periods": {
+      "module": "SE2Conjugate.MaxwellJoin",
+      "article": "inversion_counts_se2",
+      "claim": "thm:ray-all-radii",
+      "line": 1269,
+      "dependency": "JacobiConcrete.maxwell_transition_lower",
+      "path": "value/body/body/body/body/body/body/body/body/arg/body/body/arg/arg/value/fn/arg/fn/fn/fn",
+      "scope": "Only finitely many Maxwell periods contribute at any fixed real radius."
+    },
+    "JacobiConcrete.physical_ray_partition": {
+      "module": "SE2Conjugate.MaxwellCanonical",
+      "article": "inversion_counts_se2",
+      "claim": "thm:ray-all-radii",
+      "line": 1338,
+      "dependency": "JacobiConcrete.Seam.ray_coordinates",
+      "path": "value/body/body/body/body/body/body/arg/body/arg/body/body/arg/body/body/fn/arg/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/body/body/fn/arg/body/body/value/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "The fiber in initial phase and positive physical time is the union of the actual seam and Maxwell cells."
+    },
+    "JacobiConcrete.off_ray_total_count": {
+      "module": "SE2Conjugate.MaxwellCanonical",
+      "article": "inversion_counts_se2",
+      "claim": "thm:ray-all-radii",
+      "line": 1265,
+      "dependency": "JacobiConcrete.maxwell_ray_cell_count",
+      "path": "value/body/body/body/body/body/body/value/body/body/arg/arg/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "Each eligible period contributes two distinct nonzero-transverse physical sources, including the wrap of the initial phase into a full period."
+    },
+    "JacobiConcrete.physical_ray_count": {
+      "module": "SE2Conjugate.MaxwellCanonical",
+      "article": "inversion_counts_se2",
+      "claim": "thm:ray-all-radii",
+      "line": 1263,
+      "dependency": "JacobiConcrete.Seam.seam_count",
+      "path": "value/body/body/body/body/body/body/body/body/arg/arg/arg/fn/arg/arg/arg/fn/fn/fn/fn",
+      "scope": "The exact physical positive-sign count sums seam and nonzero-transverse sources. At equality the common phase is counted only in the seam."
+    },
+    "JacobiConcrete.ray_rotation_sign": {
+      "module": "SE2Conjugate.MaxwellCanonical",
+      "article": "inversion_counts_se2",
+      "claim": "thm:ray-all-radii",
+      "line": 1338,
+      "dependency": "JacobiCore.ray_components",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/value/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "The positive spatial projection forces positive rotation sign even at a seam source."
+    },
+    "JacobiConcrete.signed_ray_count": {
+      "module": "SE2Conjugate.MaxwellCanonical",
+      "article": "inversion_counts_se2",
+      "claim": "thm:ray-all-radii",
+      "line": 1263,
+      "dependency": "JacobiConcrete.physical_ray_count",
+      "path": "value/body/body/body/body/body/arg/arg/fn/fn/fn/fn",
+      "scope": "The all-radius cardinality formula holds for the full fiber allowing both rotation signs, canonical initial phase and positive physical time."
     }
   },
   "modules": {
@@ -3896,6 +4023,8 @@
     "SE2Conjugate.MaxwellThreshold": "d9242956c41a75e210c6d645638da26466de19fd82dedb9a7f6ba4d2abe131b8",
     "SE2Conjugate.MaxwellVariation": "cb1b8d506e721e80093e2fe1278613bc88b49b4868d42c2d954ae4b1f376bae2",
     "SE2Conjugate.MaxwellRay": "b6551955370144a26b6b3caefc102cc4378fab5690399968e4b7491ea22ead82",
-    "SE2Conjugate.MaxwellRayCount": "f6d5976f817f45942c3fc34b7b53dc1b8404de79078fc22f71e77db6a7e27e2c"
+    "SE2Conjugate.MaxwellRayCount": "f6d5976f817f45942c3fc34b7b53dc1b8404de79078fc22f71e77db6a7e27e2c",
+    "SE2Conjugate.MaxwellCanonical": "499a49afbcd381e499c72cfdd3d6b07e2a58c4f56a37d31a068a8d463b95b529",
+    "SE2Conjugate.MaxwellJoin": "00b0d54bde7712a6c2e58c1ce054f49547c4940b80bfe7821dcd6ae444731d8b"
   }
 }

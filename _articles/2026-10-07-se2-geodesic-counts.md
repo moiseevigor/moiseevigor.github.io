@@ -166,6 +166,18 @@ $$
 $$
 For $R>C_n$ the radius selects one modulus, with exactly two midpoint phases in a full period. Both have $B\ne0$. At equality the single phase has $B=0$ and belongs to the seam count. Below the threshold there are no nonzero-transverse sources. Lean proves this for every period, every positive radius and every half-heading strictly between zero and $\pi/2$. [Exhaustion of ray sources](/projects/proof-atlas/se2-articles/#ray_source_exhaustion) · [Threshold radius](/projects/proof-atlas/se2-articles/#maxwell_threshold_radius) · [Exact count](/projects/proof-atlas/se2-articles/#maxwell_ray_count_all_radii).
 
+<span id="long-branch-threshold"></span>At the transition, reflection of the Maxwell time gives the long seam time. Writing $s=\sin\alpha$, the squared modulus $m$ solves
+$$
+R_n^{\rm long}(m)=\frac{2s\cos\alpha}{\sqrt{m-s^2}} .
+$$
+The left side increases and the right side decreases on $(s^2,1)$. Their intersection therefore identifies the transition uniquely. The ordinary cusp classification requires a separate differential argument. [Threshold identity](/projects/proof-atlas/se2-articles/#maxwell_threshold_long) · [Unique intersection](/projects/proof-atlas/se2-articles/#maxwell_long_equation).
+
+<span id="full-ray-count"></span>For $0<\alpha<\pi/2$ and $R>0$, set $Q=\operatorname{artanh}(s)-s$. Let $S_n$ be the short-branch minimum for $n\ge1$ and $C_n$ the long-branch transition radius. The number of rotating sources is
+$$
+\mathbf{1}_{R>2Q}+2\#\{n\ge1:S_n<R\}+\#\{n\ge1:S_n=R\}+2\#\{n\ge0:C_n<R\}.
+$$
+The first three terms count seam sources. The final term counts the two sources away from the seam in each eligible period. At $R=C_n$ the meeting phase lies on the seam and contributes nothing to the final term. The proof counts initial phases in one full period and uses positive physical time. The spatial projection forces the positive rotation sign for this ray. [Partition](/projects/proof-atlas/se2-articles/#physical_ray_partition) · [Finite period count](/projects/proof-atlas/se2-articles/#finite_maxwell_periods) · [Rotation sign](/projects/proof-atlas/se2-articles/#ray_rotation_sign) · [Full count](/projects/proof-atlas/se2-articles/#signed_ray_count).
+
 ## Large distance, fixed angles
 
 The far-field theorem fixes $a_0,b_0\in(-\pi/2,\pi/2)$ with $\theta=a_0-b_0\ne0$. Put
