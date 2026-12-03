@@ -1834,9 +1834,15 @@
             "SE2Inverse.PureOrientation.return_spatial_momenta_zero",
             "SE2Inverse.PureOrientation.return_rotation_lift",
             "SE2Inverse.PureOrientation.lift_time_sign",
-            "SE2Inverse.PureOrientation.rotation_determinant_positive"
+            "SE2Inverse.PureOrientation.rotation_determinant_positive",
+            "SE2Inverse.PureOrientation.lift_length_bound",
+            "SE2Inverse.PureOrientation.shortest_heading_lifts",
+            "SE2Inverse.PureOrientation.least_return_length",
+            "SE2Inverse.PureOrientation.minimizing_return_windings",
+            "SE2Inverse.PureOrientation.rotation_source_minimizes_iff",
+            "SE2Inverse.PureOrientation.identity_no_positive_minimum"
           ],
-          "coverage": "For a unit-speed trajectory satisfying the stated SE(2) Hamilton equations, spatial return forces zero translational control and zero spatial momenta. The lift then has constant unit angular speed, and each nonzero displacement fixes the positive time and rotation sign. Lean also verifies positivity of the displayed determinant expression. Identifying that expression with the endpoint determinant and the minimizing clauses are separate obligations."
+          "coverage": "For a unit-speed trajectory satisfying the stated SE(2) Hamilton equations, spatial return forces zero translational control and zero spatial momenta. The lift then has constant unit angular speed, and each nonzero displacement fixes the positive time and rotation sign. Lean also verifies positivity of the displayed determinant expression. Identifying that expression with the endpoint determinant remains a separate obligation. Across all integrable horizontal controls returning to the same spatial point, the least length is the absolute principal heading. A positive-time unit-speed rotation attains it precisely in winding zero or, at π, also in winding minus one. The identity has no positive-time minimizing source."
         },
         {
           "id": "thm:pi",
@@ -2395,7 +2401,7 @@
         {
           "id": "lem:orientation",
           "line": 4739,
-          "scope": "For a unit-speed trajectory satisfying the stated SE(2) Hamilton equations, spatial return forces zero translational control and zero spatial momenta. The lift then has constant unit angular speed, and each nonzero displacement fixes the positive time and rotation sign. Lean also verifies positivity of the displayed determinant expression. Identifying that expression with the endpoint determinant and the minimizing clauses are separate obligations.",
+          "scope": "For a unit-speed trajectory satisfying the stated SE(2) Hamilton equations, spatial return forces zero translational control and zero spatial momenta. The lift then has constant unit angular speed, and each nonzero displacement fixes the positive time and rotation sign. Lean also verifies positivity of the displayed determinant expression. Identifying that expression with the endpoint determinant remains a separate obligation.",
           "terms": [
             "SE2Inverse.PureOrientation.projection_rate",
             "SE2Inverse.PureOrientation.return_control_zero",
@@ -2403,6 +2409,19 @@
             "SE2Inverse.PureOrientation.return_rotation_lift",
             "SE2Inverse.PureOrientation.lift_time_sign",
             "SE2Inverse.PureOrientation.rotation_determinant_positive"
+          ]
+        },
+        {
+          "id": "lem:orientation",
+          "line": 4739,
+          "scope": "Across all integrable horizontal controls returning to the same spatial point, the least length is the absolute principal heading. A positive-time unit-speed rotation attains it precisely in winding zero or, at π, also in winding minus one. The identity has no positive-time minimizing source.",
+          "terms": [
+            "SE2Inverse.PureOrientation.lift_length_bound",
+            "SE2Inverse.PureOrientation.shortest_heading_lifts",
+            "SE2Inverse.PureOrientation.least_return_length",
+            "SE2Inverse.PureOrientation.minimizing_return_windings",
+            "SE2Inverse.PureOrientation.rotation_source_minimizes_iff",
+            "SE2Inverse.PureOrientation.identity_no_positive_minimum"
           ]
         }
       ]
@@ -6773,6 +6792,60 @@
       "dependency": "Real.sin_sq_lt_sq",
       "path": "value/body/body/fn/arg/arg/fn/fn",
       "scope": "The scalar expression for the determinant in the manuscript is positive at every positive flight time."
+    },
+    "SE2Inverse.PureOrientation.lift_length_bound": {
+      "module": "SE2Conjugate.RotationLength",
+      "article": "inversion_counts_se2",
+      "claim": "lem:orientation",
+      "line": 4768,
+      "dependency": "intervalIntegral.abs_integral_le_integral_abs",
+      "path": "value/body/body/body/body/body/body/fn/arg/fn/fn/fn/fn/fn",
+      "scope": "The integral of sub-Riemannian speed bounds the absolute angular displacement for arbitrary integrable controls."
+    },
+    "SE2Inverse.PureOrientation.shortest_heading_lifts": {
+      "module": "SE2Conjugate.RotationLength",
+      "article": "inversion_counts_se2",
+      "claim": "lem:orientation",
+      "line": 4745,
+      "dependency": "Real.pi_pos",
+      "path": "value/body/body/body/arg/body/body/value",
+      "scope": "The shortest winding is zero, with the additional winding minus one exactly at the principal heading π."
+    },
+    "SE2Inverse.PureOrientation.least_return_length": {
+      "module": "SE2Conjugate.RotationLength",
+      "article": "inversion_counts_se2",
+      "claim": "lem:orientation",
+      "line": 4768,
+      "dependency": "SE2Inverse.PureOrientation.lift_length_bound",
+      "path": "value/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/fn/fn/arg/arg/fn/fn/fn/fn/fn/fn",
+      "scope": "The least spatial-return length at fixed lifted displacement is its absolute value, achieved by constant angular control and zero translation."
+    },
+    "SE2Inverse.PureOrientation.minimizing_return_windings": {
+      "module": "SE2Conjugate.RotationLength",
+      "article": "inversion_counts_se2",
+      "claim": "lem:orientation",
+      "line": 4768,
+      "dependency": "SE2Inverse.PureOrientation.least_return_length",
+      "path": "value/body/body/fn/arg/fn/arg/arg/arg/arg/arg/fn",
+      "scope": "Taking all winding classes gives the absolute principal heading as the attained least cost and characterizes which windings attain it."
+    },
+    "SE2Inverse.PureOrientation.rotation_source_minimizes_iff": {
+      "module": "SE2Conjugate.RotationLength",
+      "article": "inversion_counts_se2",
+      "claim": "lem:orientation",
+      "line": 4744,
+      "dependency": "SE2Inverse.PureOrientation.lift_time_sign",
+      "path": "value/body/body/body/body/body/body/body/body/value/arg/arg/fn/arg/fn/fn/fn/fn",
+      "scope": "A positive-time unit-speed rotation minimizes among all spatial-return controls exactly in the shortest winding classes."
+    },
+    "SE2Inverse.PureOrientation.identity_no_positive_minimum": {
+      "module": "SE2Conjugate.RotationLength",
+      "article": "inversion_counts_se2",
+      "claim": "lem:orientation",
+      "line": 4746,
+      "dependency": "SE2Inverse.PureOrientation.minimizing_return_windings",
+      "path": "value/body/body/body/body/value/arg/arg/fn/fn",
+      "scope": "At the identity a positive flight time cannot be the least cost."
     }
   },
   "modules": {
@@ -6863,6 +6936,7 @@
     "SE2Conjugate.FoldTransversality": "2ea547080611b1e67132e7354c64c049b71f0bf685d06f844a79ac0eb9f24cf7",
     "SE2Conjugate.PaperEndpointDet": "3ffba03885f5a4a4df6005d76eb7a2b87c17097a4023f782ed00156304675a6a",
     "SE2Conjugate.FirstSheetKernel": "54d063f4f5df63972192d9bb1d44c40c822ad9e6a0ffc70e48cf1d8f77ac9d77",
-    "SE2Conjugate.PureOrientation": "0317d430cf43aac22f596cc8ac77a1e856c52948feaf9043ac59186ca1c30f48"
+    "SE2Conjugate.PureOrientation": "0317d430cf43aac22f596cc8ac77a1e856c52948feaf9043ac59186ca1c30f48",
+    "SE2Conjugate.RotationLength": "31f2721e1e00f105fd290544a030f9344bde8c77ebe6b38745ec2c14866ef646"
   }
 }

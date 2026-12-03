@@ -137,6 +137,8 @@ On one especially tractable half-heading ray, the manuscript gives an exact rota
 
 The [pure-orientation proof](/articles/se2-geodesic-counts/#pure-orientation-return) now derives the rotation time and sign from the Hamilton equations: a spatial return forces the translational control to vanish throughout the flight.
 
+The [rotation length comparison](/articles/se2-geodesic-counts/#pure-orientation-minimizers) now proves which lifted rotations minimize among all horizontal controls, including the two-way tie at a half-turn.
+
 Lean verifies the zero-transverse contribution on the positive half-heading ray, including the shared branch endpoint. Each positive period cell contributes zero, one or two sources according to the target radius relative to its minimum. The sum differs from twice the radius divided by the limiting cell drift by at most four. [Read the exact seam count and its hypotheses](/articles/se2-geodesic-counts/#physical-seam-fiber).
 
 Two further proofs connect the first-time and first-caustic articles. [Each interior first time has two determinant phase classes](/articles/se2-conjugate-times/#first-time-phase-fiber), merging at each extremal value. [The first determinant sheet has nonzero differential outside its critical corner](/articles/se2-conjugate-locus/#regular-determinant-sheet).
