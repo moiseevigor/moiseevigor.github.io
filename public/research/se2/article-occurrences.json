@@ -10,13 +10,24 @@
           "id": "lem:identities",
           "kind": "lemma",
           "line": 253,
-          "statement_sha256": "895215e47c845118e041f490bbe1a8b879ae63cae7b2739e402cf7a0a262b8b9"
+          "statement_sha256": "895215e47c845118e041f490bbe1a8b879ae63cae7b2739e402cf7a0a262b8b9",
+          "coverage": "All three quotient derivatives in clause (ii) are linked to compiled proofs.",
+          "evidence": [
+            "JacobiData.hasDerivAt_f1_div_c",
+            "JacobiData.hasDerivAt_β1_div_c",
+            "JacobiData.hasDerivAt_α1_div_d"
+          ]
         },
         {
           "id": "lem:riccati",
           "kind": "lemma",
           "line": 357,
-          "statement_sha256": "c642f11f672fefd2f858917ea7ef15c58b06db54fed14006823f8c3448824b1f"
+          "statement_sha256": "c642f11f672fefd2f858917ea7ef15c58b06db54fed14006823f8c3448824b1f",
+          "coverage": "The positive squared deficit, slope bounds, equality condition and simplicity of zeros of H are mapped.",
+          "evidence": [
+            "JacobiCore.RiccatiDeficit.squared_deficit",
+            "JacobiCore.RiccatiDeficit.article_slope"
+          ]
         },
         {
           "id": "lem:crossing",
@@ -83,13 +94,21 @@
           "id": "thm:floquet",
           "kind": "theorem",
           "line": 796,
-          "statement_sha256": "c3fb4b654ba0cccd3e359a0d689ea54abebf2d0079a943fabd88dfdf16e0215c"
+          "statement_sha256": "c3fb4b654ba0cccd3e359a0d689ea54abebf2d0079a943fabd88dfdf16e0215c",
+          "coverage": "The exact physical determinant polynomial in part (i) is mapped.",
+          "evidence": [
+            "JacobiConcrete.Floquet.geometric_polynomial"
+          ]
         },
         {
           "id": "prop:late-folds",
           "kind": "proposition",
           "line": 1006,
-          "statement_sha256": "07eb0617ec1652d856df87051278bd96088ca9d65c79ad677ff55b42a675c993"
+          "statement_sha256": "07eb0617ec1652d856df87051278bd96088ca9d65c79ad677ff55b42a675c993",
+          "coverage": "The leading-coefficient factorization in the proof is mapped. Eventual geometric fold classification is still open in Lean.",
+          "evidence": [
+            "JacobiCore.LargeIndex.leading_factor"
+          ]
         }
       ],
       "mapped_step": {
@@ -163,6 +182,41 @@
             "JacobiConcrete.cell_tangencies",
             "SBracket.counted_contact",
             "JacobiConcrete.critical_contact_phases"
+          ]
+        },
+        {
+          "id": "lem:identities",
+          "line": 253,
+          "scope": "All three quotient derivatives in clause (ii) are linked to compiled proofs.",
+          "terms": [
+            "JacobiData.hasDerivAt_f1_div_c",
+            "JacobiData.hasDerivAt_β1_div_c",
+            "JacobiData.hasDerivAt_α1_div_d"
+          ]
+        },
+        {
+          "id": "lem:riccati",
+          "line": 357,
+          "scope": "The positive squared deficit, slope bounds, equality condition and simplicity of zeros of H are mapped.",
+          "terms": [
+            "JacobiCore.RiccatiDeficit.squared_deficit",
+            "JacobiCore.RiccatiDeficit.article_slope"
+          ]
+        },
+        {
+          "id": "thm:floquet",
+          "line": 796,
+          "scope": "The exact physical determinant polynomial in part (i) is mapped.",
+          "terms": [
+            "JacobiConcrete.Floquet.geometric_polynomial"
+          ]
+        },
+        {
+          "id": "prop:late-folds",
+          "line": 1006,
+          "scope": "The leading-coefficient factorization in the proof is mapped. Eventual geometric fold classification is still open in Lean.",
+          "terms": [
+            "JacobiCore.LargeIndex.leading_factor"
           ]
         }
       ]
@@ -410,10 +464,11 @@
           "statement_sha256": "5bc58c2a3cb96e09ac4f0d7647369ff2ddf4538ad19ae6dfa90d7bac78660adc"
         },
         {
-          "id": "source-line-1530",
+          "id": "prop:large-residual-cover",
           "kind": "proposition",
           "line": 1530,
-          "statement_sha256": "77ae449f91167e4cf2ef81ed5ae4e4e2076d1f6079daa1094307b135d8ae1f85"
+          "statement_sha256": "77ae449f91167e4cf2ef81ed5ae4e4e2076d1f6079daa1094307b135d8ae1f85",
+          "previous_id": "source-line-1530"
         },
         {
           "id": "lem:short-arc-critical",
@@ -422,10 +477,11 @@
           "statement_sha256": "90ee3c3221b4c6c07f46a5e3609b5492ae169af9c8ea9e716b58778aa6511f06"
         },
         {
-          "id": "source-line-1676",
+          "id": "prop:short-arc-cover",
           "kind": "proposition",
           "line": 1676,
-          "statement_sha256": "920bf572f4ef8233707f23cd72340fcdaaf9898c51027d7217931c871b303950"
+          "statement_sha256": "920bf572f4ef8233707f23cd72340fcdaaf9898c51027d7217931c871b303950",
+          "previous_id": "source-line-1676"
         },
         {
           "id": "prop:bisector-branches",
@@ -446,16 +502,18 @@
           "statement_sha256": "95ba21ec60095e6decfcd5c30134f965a7179343536ff8e5526bfa3cfd0f0427"
         },
         {
-          "id": "source-line-2068",
+          "id": "prop:double-flip-cone",
           "kind": "proposition",
           "line": 2068,
-          "statement_sha256": "424d9d9e6382eb506b58683cd73e83d94afdb14e02e3b6ac16dfeb71fd2d2f7e"
+          "statement_sha256": "424d9d9e6382eb506b58683cd73e83d94afdb14e02e3b6ac16dfeb71fd2d2f7e",
+          "previous_id": "source-line-2068"
         },
         {
-          "id": "source-line-2226",
+          "id": "prop:double-flip-neighborhood",
           "kind": "proposition",
           "line": 2226,
-          "statement_sha256": "41a86037f201aa1bcde6602e5300bedf8d3a1edb245aa69bc06a7abe0934ac11"
+          "statement_sha256": "41a86037f201aa1bcde6602e5300bedf8d3a1edb245aa69bc06a7abe0934ac11",
+          "previous_id": "source-line-2226"
         },
         {
           "id": "lem:positive-superlevels",
@@ -889,10 +947,11 @@
           ]
         },
         {
-          "id": "source-line-997",
+          "id": "prop:seam-singularities",
           "kind": "proposition",
           "line": 997,
-          "statement_sha256": "5b7e910e679676e416770777886ed66c2badce8d9dd8cbac906a705686fb20a1"
+          "statement_sha256": "5b7e910e679676e416770777886ed66c2badce8d9dd8cbac906a705686fb20a1",
+          "previous_id": "source-line-997"
         },
         {
           "id": "cor:seam-cusps",
@@ -901,22 +960,33 @@
           "statement_sha256": "673d5c3680c464cb865cb265af0523a64fdb0bfb7112a31fac07463e85c80178"
         },
         {
-          "id": "source-line-1124",
+          "id": "prop:seam-local-counts",
           "kind": "proposition",
           "line": 1124,
-          "statement_sha256": "6cabeb6bc1228bacd0b7b09480875be7109640aaabf302b8a35cb832087dcbee"
+          "statement_sha256": "6cabeb6bc1228bacd0b7b09480875be7109640aaabf302b8a35cb832087dcbee",
+          "previous_id": "source-line-1124"
         },
         {
-          "id": "source-line-1202",
+          "id": "lem:ray-maxwell-regular",
           "kind": "lemma",
           "line": 1202,
-          "statement_sha256": "dce7e2056fb19701f20a2c8e162da6898643df5eaf6c92bf8e8a54a5bb249c15"
+          "statement_sha256": "dce7e2056fb19701f20a2c8e162da6898643df5eaf6c92bf8e8a54a5bb249c15",
+          "previous_id": "source-line-1202"
         },
         {
-          "id": "source-line-1249",
+          "id": "thm:ray-all-radii",
           "kind": "theorem",
           "line": 1249,
-          "statement_sha256": "564e050c025f11591aadaa8bfecc9b1b8505f4da7cb435353d469bbeac950e97"
+          "statement_sha256": "564e050c025f11591aadaa8bfecc9b1b8505f4da7cb435353d469bbeac950e97",
+          "previous_id": "source-line-1249",
+          "coverage": "The Maxwell-root step in the ray-count proof is verified for each modulus: uniqueness, simplicity, absence of other positive roots, and recovery of the actual period index. The subsequent nonzero-transverse source count requires additional arguments.",
+          "evidence": [
+            "JacobiData.hasDerivAt_f1_div_c",
+            "JacobiPeriodic.exists_unique_f1_zero",
+            "JacobiPeriodic.maxwell_root_derivative",
+            "JacobiConcrete.simple_maxwell_root",
+            "JacobiConcrete.maxwell_period_iff"
+          ]
         },
         {
           "id": "cor:ray-cut-status",
@@ -985,22 +1055,25 @@
           "statement_sha256": "9a6969cb1b6922a7cd3eea26eb955e5e389a10fc2f9d61fe09d5fb8368c85885"
         },
         {
-          "id": "source-line-2101",
+          "id": "thm:rotating-image-parity",
           "kind": "theorem",
           "line": 2101,
-          "statement_sha256": "cf6e37a9fc979dfb975b79527ba7536e6d704fe49b694ec4e7dce0329b75756f"
+          "statement_sha256": "cf6e37a9fc979dfb975b79527ba7536e6d704fe49b694ec4e7dce0329b75756f",
+          "previous_id": "source-line-2101"
         },
         {
-          "id": "source-line-2154",
+          "id": "cor:separatrix-collar",
           "kind": "corollary",
           "line": 2154,
-          "statement_sha256": "8ec71323aa8c7644f0adaaa0c45abe05e5eea29b44ee4fa75da2983bb846f609"
+          "statement_sha256": "8ec71323aa8c7644f0adaaa0c45abe05e5eea29b44ee4fa75da2983bb846f609",
+          "previous_id": "source-line-2154"
         },
         {
-          "id": "source-line-2177",
+          "id": "cor:zero-winding-regimes",
           "kind": "corollary",
           "line": 2177,
-          "statement_sha256": "cb9beae4d13778bde73415b5ef4e84b870483c7a734c191bb3b882569fe0a7bc"
+          "statement_sha256": "cb9beae4d13778bde73415b5ef4e84b870483c7a734c191bb3b882569fe0a7bc",
+          "previous_id": "source-line-2177"
         },
         {
           "id": "lem:image-convexity",
@@ -1009,10 +1082,11 @@
           "statement_sha256": "0433644fccb34de9fc3d0ad680d7b02918ceee0239f91e095f17730a1637a823"
         },
         {
-          "id": "source-line-2314",
+          "id": "prop:radial-existence",
           "kind": "proposition",
           "line": 2314,
-          "statement_sha256": "cbbeb2051c534f6611a4882df40ef3af6de05c212aec571d25d7368b8f526014"
+          "statement_sha256": "cbbeb2051c534f6611a4882df40ef3af6de05c212aec571d25d7368b8f526014",
+          "previous_id": "source-line-2314"
         },
         {
           "id": "lem:exterior-periods",
@@ -1027,106 +1101,123 @@
           "statement_sha256": "3b07684b44f97ab4be91839e13ecff20d92597b501b48c88f60e8187cdbf3dc4"
         },
         {
-          "id": "source-line-2562",
+          "id": "prop:exterior-three",
           "kind": "proposition",
           "line": 2562,
-          "statement_sha256": "eab50c35599474064f76fae3f423bd73c29e0269301362298b6523e7973c460e"
+          "statement_sha256": "eab50c35599474064f76fae3f423bd73c29e0269301362298b6523e7973c460e",
+          "previous_id": "source-line-2562"
         },
         {
-          "id": "source-line-2680",
+          "id": "thm:exterior-thresholds",
           "kind": "theorem",
           "line": 2680,
-          "statement_sha256": "1021a1df8f304b2906aec8b2407bd8ce06fc201c77429ec7626c2a9a1adca904"
+          "statement_sha256": "1021a1df8f304b2906aec8b2407bd8ce06fc201c77429ec7626c2a9a1adca904",
+          "previous_id": "source-line-2680"
         },
         {
-          "id": "source-line-2807",
+          "id": "cor:angular-threshold-certificate",
           "kind": "corollary",
           "line": 2807,
-          "statement_sha256": "45c2b785b89a7d3f7720c9a1508c25ad3c0255c8ad559bff289736966b5ea49f"
+          "statement_sha256": "45c2b785b89a7d3f7720c9a1508c25ad3c0255c8ad559bff289736966b5ea49f",
+          "previous_id": "source-line-2807"
         },
         {
-          "id": "source-line-2890",
+          "id": "thm:threshold-fold-window",
           "kind": "theorem",
           "line": 2890,
-          "statement_sha256": "0186cfda4c8f055fb0b2d45628ee35833b03245f23366e25d972b7ed11ecce28"
+          "statement_sha256": "0186cfda4c8f055fb0b2d45628ee35833b03245f23366e25d972b7ed11ecce28",
+          "previous_id": "source-line-2890"
         },
         {
-          "id": "source-line-3034",
+          "id": "cor:effective-fold-window",
           "kind": "corollary",
           "line": 3034,
-          "statement_sha256": "960ca87b046d11eae783a66bf2f68a86302f1c81dc3945714b5449ce2112dcae"
+          "statement_sha256": "960ca87b046d11eae783a66bf2f68a86302f1c81dc3945714b5449ce2112dcae",
+          "previous_id": "source-line-3034"
         },
         {
-          "id": "source-line-3167",
+          "id": "thm:window-time-order",
           "kind": "theorem",
           "line": 3167,
-          "statement_sha256": "45afa834d58bf7ff1af8965ae0aa2ba98aff08ea70f75299dfe8e6c8aa537220"
+          "statement_sha256": "45afa834d58bf7ff1af8965ae0aa2ba98aff08ea70f75299dfe8e6c8aa537220",
+          "previous_id": "source-line-3167"
         },
         {
-          "id": "source-line-3317",
+          "id": "prop:period-action",
           "kind": "proposition",
           "line": 3317,
-          "statement_sha256": "4b9e39343d635b47f1e2f45b0f88c99d0155df26902714d312889c164c56ab68"
+          "statement_sha256": "4b9e39343d635b47f1e2f45b0f88c99d0155df26902714d312889c164c56ab68",
+          "previous_id": "source-line-3317"
         },
         {
-          "id": "source-line-3374",
+          "id": "prop:period-action-example",
           "kind": "proposition",
           "line": 3374,
-          "statement_sha256": "8db27c78b6ce5c3dd2751a0e77c8dec7df56022cbd4e3488625c31f90fa5cd78"
+          "statement_sha256": "8db27c78b6ce5c3dd2751a0e77c8dec7df56022cbd4e3488625c31f90fa5cd78",
+          "previous_id": "source-line-3374"
         },
         {
-          "id": "source-line-3565",
+          "id": "prop:nine-source-interval",
           "kind": "proposition",
           "line": 3565,
-          "statement_sha256": "b37f5e8ba293271161afdcf627b6343de94086b1017f4208520fdd3f0e9a91b0"
+          "statement_sha256": "b37f5e8ba293271161afdcf627b6343de94086b1017f4208520fdd3f0e9a91b0",
+          "previous_id": "source-line-3565"
         },
         {
-          "id": "source-line-3715",
+          "id": "thm:general-pair-order",
           "kind": "theorem",
           "line": 3715,
-          "statement_sha256": "a730fc6c1f7005476e0a4ced98a89bd4c3940f1a801311135d064df49679c09f"
+          "statement_sha256": "a730fc6c1f7005476e0a4ced98a89bd4c3940f1a801311135d064df49679c09f",
+          "previous_id": "source-line-3715"
         },
         {
-          "id": "source-line-3871",
+          "id": "thm:line-time-order",
           "kind": "corollary",
           "line": 3871,
-          "statement_sha256": "040f98529717eb88d0c2d693604c12f4985fd0c6a98c059224d457b05216d3bd"
+          "statement_sha256": "040f98529717eb88d0c2d693604c12f4985fd0c6a98c059224d457b05216d3bd",
+          "previous_id": "source-line-3871"
         },
         {
-          "id": "source-line-3970",
+          "id": "lem:dilation-action",
           "kind": "lemma",
           "line": 3970,
-          "statement_sha256": "710e21ffc506d39e3a60ccb63924c090af16c4980c8c1b33590a68c2806ca450"
+          "statement_sha256": "710e21ffc506d39e3a60ccb63924c090af16c4980c8c1b33590a68c2806ca450",
+          "previous_id": "source-line-3970"
         },
         {
-          "id": "source-line-4034",
+          "id": "lem:dilation-limit",
           "kind": "lemma",
           "line": 4034,
-          "statement_sha256": "46c4b4ec2f8f83c40e5867f752e6e3fe45e53f5d88bd146ac2a21f8818b7c0ee"
+          "statement_sha256": "46c4b4ec2f8f83c40e5867f752e6e3fe45e53f5d88bd146ac2a21f8818b7c0ee",
+          "previous_id": "source-line-4034"
         },
         {
-          "id": "source-line-4071",
+          "id": "thm:dilation-strict",
           "kind": "theorem",
           "line": 4071,
-          "statement_sha256": "12f6e3069e4716e0c8e59d72c51d4c714c884f8261cfff67c50f482693a2e787"
+          "statement_sha256": "12f6e3069e4716e0c8e59d72c51d4c714c884f8261cfff67c50f482693a2e787",
+          "previous_id": "source-line-4071"
         },
         {
-          "id": "source-line-4157",
+          "id": "thm:dilation-critical",
           "kind": "theorem",
           "line": 4157,
-          "statement_sha256": "a1a04a35b3cc8712cf96247e35512c8cb856da8696789cb97f57d25b79986d03"
+          "statement_sha256": "a1a04a35b3cc8712cf96247e35512c8cb856da8696789cb97f57d25b79986d03",
+          "previous_id": "source-line-4157"
         },
         {
-          "id": "source-line-4226",
+          "id": "prop:dilation-critical-examples",
           "kind": "proposition",
           "line": 4226,
-          "statement_sha256": "9bbe18f6a6616a28622e92753cdca0bf6eb7fc3d8ba4693c009311a09032cd19"
+          "statement_sha256": "9bbe18f6a6616a28622e92753cdca0bf6eb7fc3d8ba4693c009311a09032cd19",
+          "previous_id": "source-line-4226"
         },
         {
-          "id": "source-line-4266",
+          "id": "prop:dilation-obstruction",
           "kind": "proposition",
           "line": 4266,
-          "statement_sha256": "cd9008fec8c5125207b599d94e3d9a9916ab6f79501015572b89a9c5fe8b2fd0"
+          "statement_sha256": "cd9008fec8c5125207b599d94e3d9a9916ab6f79501015572b89a9c5fe8b2fd0",
+          "previous_id": "source-line-4266"
         },
         {
           "id": "lem:boundary-chart",
@@ -1405,6 +1496,18 @@
             "JacobiConcrete.Seam.seam_finite",
             "JacobiConcrete.Seam.count_error_bound",
             "JacobiConcrete.Seam.seam_count_asymptotic"
+          ]
+        },
+        {
+          "id": "thm:ray-all-radii",
+          "line": 1249,
+          "scope": "The Maxwell-root step in the ray-count proof is verified for each modulus: uniqueness, simplicity, absence of other positive roots, and recovery of the actual period index. The subsequent nonzero-transverse source count requires additional arguments.",
+          "terms": [
+            "JacobiData.hasDerivAt_f1_div_c",
+            "JacobiPeriodic.exists_unique_f1_zero",
+            "JacobiPeriodic.maxwell_root_derivative",
+            "JacobiConcrete.simple_maxwell_root",
+            "JacobiConcrete.maxwell_period_iff"
           ]
         }
       ]
@@ -3250,6 +3353,119 @@
       "dependency": "JacobiCore.half_angle_atlas",
       "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/fn/arg/body/body/body/body/body/arg/fn/arg/arg/arg/fn/fn/fn/fn",
       "scope": "At every phase on the first sheet over the open rectangle, the physical endpoint equals the signed parametric map. The two phase signs are determined by sn and cn."
+    },
+    "JacobiData.hasDerivAt_f1_div_c": {
+      "module": "SE2Conjugate.Identities",
+      "dependency": "JacobiData.hasDerivAt_f1",
+      "path": "value/body/body/body/value/fn/fn/arg/fn/fn",
+      "article": "conjugate_times_se2",
+      "claim": "lem:identities",
+      "line": 259,
+      "scope": "The quotient f₁/c has derivative −d²/c² wherever c is nonzero.",
+      "passages": [
+        {
+          "article": "conjugate_times_se2",
+          "claim": "lem:identities",
+          "line": 259,
+          "scope": "The quotient f₁/c has derivative −d²/c² wherever c is nonzero."
+        },
+        {
+          "article": "inversion_counts_se2",
+          "claim": "thm:ray-all-radii",
+          "line": 1282,
+          "scope": "The ray-count proof uses the same derivative on each pole-free interval to obtain strict monotonicity."
+        }
+      ]
+    },
+    "JacobiData.hasDerivAt_β1_div_c": {
+      "module": "SE2Conjugate.Identities",
+      "dependency": "JacobiData.hasDerivAt_β1",
+      "path": "value/body/body/body/value/fn/fn/arg/fn/fn",
+      "article": "conjugate_times_se2",
+      "claim": "lem:identities",
+      "line": 260,
+      "scope": "The quotient β₁/c has derivative −(1−k²)s²/c² wherever c is nonzero."
+    },
+    "JacobiData.hasDerivAt_α1_div_d": {
+      "module": "SE2Conjugate.Identities",
+      "dependency": "JacobiData.hasDerivAt_α1",
+      "path": "value/body/body/body/value/fn/fn/arg/fn/fn",
+      "article": "conjugate_times_se2",
+      "claim": "lem:identities",
+      "line": 261,
+      "scope": "The quotient α₁/d has derivative −ε f₁/d² wherever d is nonzero."
+    },
+    "JacobiPeriodic.exists_unique_f1_zero": {
+      "module": "SE2Conjugate.ZerosF1",
+      "dependency": "JacobiPeriodic.f1_div_c_strictAntiOn_I",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/arg/body/body/arg/body/body/body/body/arg/arg/body/body/arg/body/body/body/body/fn/fn/fn/fn/fn/arg/fn/fn",
+      "article": "inversion_counts_se2",
+      "claim": "thm:ray-all-radii",
+      "line": 1279,
+      "scope": "Endpoint signs give existence, and strict decrease of f₁/c gives uniqueness on each indicated half-cell."
+    },
+    "JacobiPeriodic.maxwell_root_derivative": {
+      "module": "SE2Conjugate.MaxwellRoot",
+      "dependency": "JacobiData.hasDerivAt_f1_div_c",
+      "path": "value/body/body/body/arg/body/body/body/value/fn/fn/fn",
+      "article": "inversion_counts_se2",
+      "claim": "thm:ray-all-radii",
+      "line": 1287,
+      "scope": "At the selected root the derivative of the numerator is exactly −d²/c."
+    },
+    "JacobiConcrete.simple_maxwell_root": {
+      "module": "SE2Conjugate.MaxwellRoot",
+      "dependency": "JacobiPeriodic.maxwell_root_derivative",
+      "path": "value/body/body/body/body/body/body/arg/body/body/body/arg/arg/arg/fn/arg/fn/arg/arg/arg/fn/fn",
+      "article": "inversion_counts_se2",
+      "claim": "thm:ray-all-radii",
+      "line": 1278,
+      "scope": "For each concrete modulus and nonnegative period index there is exactly one root in the specified open half-cell, and its derivative is nonzero."
+    },
+    "JacobiConcrete.maxwell_period_iff": {
+      "module": "SE2Conjugate.MaxwellRoot",
+      "dependency": "JacobiPeriodic.f1_ne_zero_after",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/fn/arg/body/fn/arg/body/fn/arg/body/fn/arg/fn/arg/arg/body/fn/arg/body/fn/arg/body/body/fn/fn/fn/arg/body/fn/fn/fn/fn/fn",
+      "article": "inversion_counts_se2",
+      "claim": "thm:ray-all-radii",
+      "line": 1289,
+      "scope": "For every positive scaled time, f₁ vanishes exactly when that time is the selected root with index equal to the integer part of p/(2K)."
+    },
+    "JacobiCore.RiccatiDeficit.squared_deficit": {
+      "module": "SE2Conjugate.RiccatiDeficit",
+      "dependency": "JacobiData.hasDerivAt_z",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/value/fn/fn/fn/fn/fn/fn",
+      "article": "conjugate_times_se2",
+      "claim": "lem:riccati",
+      "line": 368,
+      "scope": "On the interior, the excess of the absolute lifted slope over one equals a positive weight times the square of the difference of the two square roots."
+    },
+    "JacobiCore.RiccatiDeficit.article_slope": {
+      "module": "SE2Conjugate.RiccatiDeficit",
+      "dependency": "JacobiCore.RiccatiDeficit.unit_slope_iff",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/fn/arg/fn/fn/fn/fn/fn/fn",
+      "article": "conjugate_times_se2",
+      "claim": "lem:riccati",
+      "line": 371,
+      "scope": "Under the manuscript’s interior assumptions, Lean proves both slope bounds, characterizes equality, and proves simplicity at zeros of H."
+    },
+    "JacobiConcrete.Floquet.geometric_polynomial": {
+      "module": "SE2Conjugate.FloquetGeometry",
+      "dependency": "JacobiConcrete.Floquet.period_translation",
+      "path": "value/body/body/body/body/body/arg/body/body/body/body/value/arg/arg/arg/body/body/fn/fn/fn/fn",
+      "article": "conjugate_times_se2",
+      "claim": "thm:floquet",
+      "line": 803,
+      "scope": "For either rotating sign the determinant of the physical endpoint after n periods is a polynomial of degree at most two in n, with the displayed leading and mixed coefficients."
+    },
+    "JacobiCore.LargeIndex.leading_factor": {
+      "module": "SE2Conjugate.LargeIndex",
+      "dependency": "JacobiCore.Addition.addition",
+      "path": "value/body/body/body/value/arg/arg/fn/fn/fn",
+      "article": "conjugate_times_se2",
+      "claim": "prop:late-folds",
+      "line": 1028,
+      "scope": "The Jacobi addition formula gives the product of the two cosine factors in the leading coefficient after setting t=ψ+s. This step does not classify the singularity as a fold."
     }
   },
   "modules": {
@@ -3287,6 +3503,12 @@
     "SE2Conjugate.ProjectionColumns": "15c8c4c23fa32e60a32382ce1563d6823a2a072fa4b2bbb63bfbecfd3377ba31",
     "SE2Conjugate.ProjectionInjectivity": "c09661fdd408051edb833b9a7ffe1fe53c96b0e7a329373167fb29f083e2282c",
     "SE2Conjugate.ProjectionSign": "50ac1c4771defb9c509223f9672a2d6ef20b802dcc980f21e243705b8435f121",
-    "SE2Conjugate.HalfAngleAtlas": "3e9257065fa2e833c62528039ed7bcb52ce59a3d8a30bf35ebad98ded9fcbf84"
+    "SE2Conjugate.HalfAngleAtlas": "3e9257065fa2e833c62528039ed7bcb52ce59a3d8a30bf35ebad98ded9fcbf84",
+    "SE2Conjugate.FloquetGeometry": "cd4ac6726edef5ed0a64aaa8d1a4c94196e3684175672b84c6ca2e72b8a207da",
+    "SE2Conjugate.Identities": "804b14cc2d7f29dbe5cd565ac78b6684f01004b4814873ccc043997246f7bc39",
+    "SE2Conjugate.LargeIndex": "aa8aef53058e65adaa2e0a2509d5214781c1b5afbbfbeb73c023e04700946b41",
+    "SE2Conjugate.MaxwellRoot": "ff5fbe5c8f89e57d55f491009a1e61bd490d896ccb5f941128d4d1a8ecf6a56e",
+    "SE2Conjugate.RiccatiDeficit": "ff35a7c244728dd5c0d769d0f3918d0307c581ec1ac19922bc1d295f5bd6fe98",
+    "SE2Conjugate.ZerosF1": "15b82fc2d5dc21778e04eac7e1ff6f7002d6312199c744489f38bb1db4e43ab0"
   }
 }

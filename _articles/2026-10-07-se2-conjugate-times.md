@@ -88,6 +88,10 @@ The lift can have unit slope at a tangency. The concrete counting theorem handle
 
 <div class="l-body" markdown="1">
 
+<span id="three-quotient-derivatives"></span>Lemma 3.1(ii) controls the signs of the derivatives of three quotients. Where their denominators are nonzero, the derivatives of $f_1/c$, $\beta_1/c$ and $\alpha_1/d$ are respectively $-d^2/c^2$, $-(1-k^2)s^2/c^2$ and $-\epsilon f_1/d^2$. The first is strictly negative. The geodesic-count paper uses that same identity to locate one simple Maxwell root per period. [First quotient](/projects/proof-atlas/se2-articles/#hasDerivAt_f1_div_c) · [Second quotient](/projects/proof-atlas/se2-articles/#hasDerivAt_β1_div_c) · [Third quotient](/projects/proof-atlas/se2-articles/#hasDerivAt_α1_div_d).
+
+<span id="riccati-deficit"></span>The excess of the absolute lifted slope over one is a positive weight times a square. Thus equality occurs exactly when the two square roots agree. [Exact deficit](/projects/proof-atlas/se2-articles/#squared_deficit) · [Equality and simplicity](/projects/proof-atlas/se2-articles/#article_slope).
+
 ## Every Maxwell cell, including the exceptional case
 
 Let $b_n$ be the zero of $\beta_1$ in $(2nK,(2n+1)K)$ and $p_n^\alpha$ the relevant zero of $\alpha_1$. The brackets are
@@ -208,6 +212,10 @@ Writing $v=1/n$ gives a regular rational expression for the profile. Its denomin
 An interior tangency occurs where the lift has unit slope in absolute value. To count these points, put $s=\operatorname{sn}(p)$, $d=\operatorname{dn}(p)$ and $P=2nK$. The Riccati equality expression $H=T_1-T_2$ vanishes at interior tangencies. The function $G=H\ell^2/(sd^5)$ extends continuously through $P$. Its derivative has the sign of $-as$, so $G$ strictly decreases to $P$ and strictly increases after it.
 
 The minimum is $G(P)=2n(2E-K)\ell(P)/d(P)^2$. Below the critical modulus the minimum is positive. At the critical modulus it is zero only at the shared endpoint. Neither case has an interior tangency. Above the critical modulus, $G$ is positive at the two outer endpoints and negative at the two inner endpoints. Each open bracket therefore contains exactly one tangency. The matching phase is $u(p_t)-p_t$ on the left and $-u(p_t)-p_t$ on the right, modulo $2K$. Both contacts are cubic. The [Lean source and declaration audit](/public/research/se2/interior-tangencies.zip) cover every indexed cell.
+
+<span id="floquet-determinant"></span>For both rotating signs the endpoint determinant after $n$ periods is a polynomial of degree at most two in $n$. [Inspect the physical determinant identity](/projects/proof-atlas/se2-articles/#geometric_polynomial).
+
+<span id="late-fold-coefficient"></span>The late-fold proof factors its leading coefficient using Jacobi addition. Lean checks the two cosine factors. The uniform geometric fold classification in Proposition 5.3 remains open in Lean. [Inspect the coefficient factorization](/projects/proof-atlas/se2-articles/#leading_factor).
 
 ## The formal proof boundary
 

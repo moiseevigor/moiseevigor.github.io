@@ -130,6 +130,8 @@ The sums are finite. The equality term at $S_n$ is essential: exactly at that th
 
 <div class="l-body" markdown="1">
 
+<span id="maxwell-period-root"></span>The ray-count proof first needs to know which Maxwell time belongs to each period. On the half-cell $((2n+1)K,(2n+2)K)$, the quotient $f_1/c$ decreases strictly and changes sign. At its unique zero $P_n$, the product rule gives $f_1^{\prime}(P_n)=-d(P_n)^2/c(P_n)\ne0$. Lean also checks the complementary half-period and the endpoints. Thus every positive zero is $P_n$ for its actual period $n=\lfloor p/(2K)\rfloor$. Counting the phases at that time is a further step in the ray theorem. [Shared quotient identity](/projects/proof-atlas/se2-articles/#hasDerivAt_f1_div_c) · [Simple root](/projects/proof-atlas/se2-articles/#simple_maxwell_root) · [Exact period](/projects/proof-atlas/se2-articles/#maxwell_period_iff).
+
 ## Large distance, fixed angles
 
 The far-field theorem fixes $a_0,b_0\in(-\pi/2,\pi/2)$ with $\theta=a_0-b_0\ne0$. Put
