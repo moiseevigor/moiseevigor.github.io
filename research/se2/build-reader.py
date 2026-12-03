@@ -16,6 +16,12 @@ PAPERS = {
     'inversion_counts_se2': ('Geodesic counts', 'se2-geodesic-counts'),
 }
 NAMES = {
+    'cleared_face_cubic': 'How the fold test becomes a cubic',
+    'cubic_controls': 'Four coefficients for a cubic',
+    'last_control_positive': 'Why the last coefficient is positive',
+    'second_face_sign_of_controls': 'Which coefficients remain to be checked',
+    'second_face_lower_cut': 'Where the cubic interval begins',
+
     'margin_polynomial_negative': 'Why the boundary quadratic stays negative',
     'full_face_negative': 'The sign on the whole normalized boundary',
     'signed_face_negative': 'Applying the sheet margin to signed coordinates',

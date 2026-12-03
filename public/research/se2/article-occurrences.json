@@ -823,9 +823,14 @@
             "SE2Fold.RightFace.face_negative",
             "SE2Fold.RightFace.margin_polynomial_negative",
             "SE2Fold.RightFace.full_face_negative",
-            "SE2Fold.RightFace.signed_face_negative"
+            "SE2Fold.RightFace.signed_face_negative",
+            "SE2Fold.RightFace.cleared_face_cubic",
+            "SE2Fold.RightFace.cubic_controls",
+            "SE2Fold.RightFace.last_control_positive",
+            "SE2Fold.RightFace.second_face_sign_of_controls",
+            "SE2Fold.RightFace.second_face_lower_cut"
           ],
-          "coverage": "Lean verifies the simultaneous sign symmetry of Q and its zero under the normalized common-end data. On the entire normalized ab=1 boundary, the affine modulus formula and the strictly convex quadratic give Q<0 under the physical margin, including equality. Step 5 on the other boundary, the reduction from the physical sheet and the full open-sheet sign still need Lean proofs."
+          "coverage": "Lean verifies the sign symmetry, the common-end polynomial value and negativity on the entire normalized ab=1 face under the sheet margin. On the second face it verifies the cubic reduction, the lower interval cut, the Bernstein expansion and strict positivity of its last coefficient. Nonnegativity of the other three coefficients suffices. Their four rational certificates, the reduction from the physical sheet and the full open-sheet sign still need Lean proofs."
         }
       ],
       "mapped_step": {
@@ -1345,9 +1350,14 @@
             "SE2Fold.RightFace.face_negative",
             "SE2Fold.RightFace.margin_polynomial_negative",
             "SE2Fold.RightFace.full_face_negative",
-            "SE2Fold.RightFace.signed_face_negative"
+            "SE2Fold.RightFace.signed_face_negative",
+            "SE2Fold.RightFace.cleared_face_cubic",
+            "SE2Fold.RightFace.cubic_controls",
+            "SE2Fold.RightFace.last_control_positive",
+            "SE2Fold.RightFace.second_face_sign_of_controls",
+            "SE2Fold.RightFace.second_face_lower_cut"
           ],
-          "scope": "Lean verifies the simultaneous sign symmetry of Q and its zero under the normalized common-end data. On the entire normalized ab=1 boundary, the affine modulus formula and the strictly convex quadratic give Q<0 under the physical margin, including equality. Step 5 on the other boundary, the reduction from the physical sheet and the full open-sheet sign still need Lean proofs."
+          "scope": "Lean verifies the sign symmetry, the common-end polynomial value and negativity on the entire normalized ab=1 face under the sheet margin. On the second face it verifies the cubic reduction, the lower interval cut, the Bernstein expansion and strict positivity of its last coefficient. Nonnegativity of the other three coefficients suffices. Their four rational certificates, the reduction from the physical sheet and the full open-sheet sign still need Lean proofs."
         }
       ]
     },
@@ -9165,6 +9175,56 @@
       "dependency": "SE2Fold.RightFace.full_face_negative",
       "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/arg/arg/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
       "scope": "For signed coordinates a,b with ab=1 and b=g(1−h), the original sheet margin S_V≥0 implies Q(a,b,−g,s,m)<0 under the normalized open coordinate ranges and s²=1−g². Multiplication by the positive modulus gives the required bound even at equality."
+    },
+    "SE2Fold.RightFace.cleared_face_cubic": {
+      "module": "SE2Conjugate.RightFaceCubic",
+      "article": "first_caustic_se2",
+      "claim": "prop:app-right",
+      "line": 3241,
+      "line_end": 3245,
+      "dependency": "SE2Fold.Q",
+      "path": "value/body/body/body/body/body/body/body/body/body/fn/arg/arg/arg/arg/fn/fn/fn/fn/fn",
+      "scope": "Under the second face equation and the sine-circle identity, clearing the fold polynomial with the manuscript denominator gives an explicit cubic in z=ab."
+    },
+    "SE2Fold.RightFace.cubic_controls": {
+      "module": "SE2Conjugate.RightFaceCubic",
+      "article": "first_caustic_se2",
+      "claim": "prop:app-right",
+      "line": 3244,
+      "line_end": 3247,
+      "dependency": "SE2Fold.RightFace.Cubic.slope",
+      "path": "value/body/body/body/fn/arg/arg/fn/arg/fn/arg/arg/arg/arg/fn/arg/arg/fn/fn",
+      "scope": "The cubic on the interval from l to one equals its Bernstein expansion. Its two interior coefficients are computed from the endpoint slopes."
+    },
+    "SE2Fold.RightFace.last_control_positive": {
+      "module": "SE2Conjugate.RightFaceCubic",
+      "article": "first_caustic_se2",
+      "claim": "prop:app-right",
+      "line": 3251,
+      "line_end": 3252,
+      "dependency": "SE2Fold.RightFace.full_face_negative",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/arg/value/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "The last Bernstein coefficient is strictly positive by the verified ab=1 boundary sign, with the squared-modulus and open chart hypotheses."
+    },
+    "SE2Fold.RightFace.second_face_sign_of_controls": {
+      "module": "SE2Conjugate.RightFaceCubic",
+      "article": "first_caustic_se2",
+      "claim": "prop:app-right",
+      "line": 3253,
+      "line_end": 3260,
+      "dependency": "SE2Fold.RightFace.last_control_positive",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/value/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "Nonnegative first, second and third Bernstein coefficients imply a strictly negative fold polynomial on the second face for l<ab≤1. Positivity at the upper endpoint follows from the ab=1 theorem. The three coefficient inequalities are explicit hypotheses."
+    },
+    "SE2Fold.RightFace.second_face_lower_cut": {
+      "module": "SE2Conjugate.RightFaceCubic",
+      "article": "first_caustic_se2",
+      "claim": "prop:app-right",
+      "line": 3241,
+      "line_end": 3245,
+      "dependency": "SE2Fold.RightFace.lowerCut",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/fn/fn/arg/body/expr/arg/arg/arg/fn/arg/fn/fn",
+      "scope": "For b=g(1−c), the second-face equation gives both positive margins and makes the Step 1 ratio inequality equivalent to the explicit lower bound z₀<ab."
     }
   },
   "modules": {
@@ -9278,6 +9338,7 @@
     "SE2Conjugate.RayCutResidue": "831d9ead5164516d33b5f24d3e933b0ae03d595f72a88f5588a4be15aefa615a",
     "SE2Conjugate.RayCutLimit": "71fc7b63bf09d14789c422724a41874a334bf40923e7adc95cbebaf3ee4aaf4f",
     "SE2Conjugate.RightFoldFace": "f3cb60b50276da6ab095780474290bb72647de34f88eb6198c63912720678feb",
-    "SE2Conjugate.RightFaceComplete": "9f18c2fe5a63ec18f1c9b7c8a6671c5f386e10010ab042c673f9feb72bff2a25"
+    "SE2Conjugate.RightFaceComplete": "9f18c2fe5a63ec18f1c9b7c8a6671c5f386e10010ab042c673f9feb72bff2a25",
+    "SE2Conjugate.RightFaceCubic": "68ed7092a5cada9466085aa6e3ae3867a387c5312c558d4e3af07ae82ca1d92e"
   }
 }
