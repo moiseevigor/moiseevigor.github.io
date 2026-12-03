@@ -25,6 +25,18 @@ NAMES = {
     'ray_level_quadratic': 'A quadratic equation for the limiting levels',
     'ray_square_deficit': 'A square gives the exact deficit',
 }
+# Reader titles and inclusive excerpt ranges in the edition checked against the ledger.
+PASSAGES = {
+    'rem:coincident': ('When two bracket roots give one time', 657, 658, '990e2cd90a42d9ab1365e8566cdc20a2c2d1f68f0a5b708a9e4fefd709bd2cec'),
+    'eq:zero-set': ('The phase condition for a zero', 352, 355, 'd292ca491f47a4252e7c347da083fe25f1d5e603b6d1cbba9d0555763f9e2e9b'),
+    'rem:exceptional-phase': ('Ordering the roots at the exceptional phase', 969, 1004, '02b4021e2377602aa062a4742f775ac7c92904c0c3c5644ed70fa7a71b3bb7b2'),
+    'counts-first-variation': ('How travel time varies with the endpoint', 3195, 3200, 'aab9d7e486e049f650c2ddc65f59269b741bb541e4163c580dce72aa62fd1c7a'),
+    'eq:decomposition': ('Displacement along and across the initial axis', 373, 379, '05ebf30136fd90b6d9f7a78db2a52c12ae1f813c1eb157bce071f33298a4b808'),
+    'eq:bound': ('Bounding displacement over complete periods', 387, 394, '0dbef95fff6577f5e8fb198bc6aec73fe2546d85952b74a1877f43a2ca80e774'),
+    'eq:short': ('The signed short integral', 765, 779, 'd244dbdaa81771d2046bb01813d7fa414ac3faf0980ea48d08db8fcb7b41a16b'),
+    'eq:Lm': ('How the period drift varies with the modulus', 752, 755, '3405eb888048fd6c9a972ee0bbfd1cd965a6db2e75fbcfc3237991a9d7f7867c'),
+}
+
 def plain(s):
     return html.unescape(re.sub('<[^>]*>', '', s)).strip()
 
@@ -44,7 +56,9 @@ def build():
         for article in ledger['articles']:
             paper = Path(article['source']).stem
             name, slug = PAPERS[paper]
-            lines = archive.read('manuscripts/' + article['source']).decode().splitlines()
+            manuscript = archive.read('manuscripts/' + article['source'])
+            assert hashlib.sha256(manuscript).hexdigest() == article['sha256'], paper
+            lines = manuscript.decode().splitlines()
             posts[paper] = lines
             paper_id = 'paper-' + slug
             entries = []
@@ -60,6 +74,23 @@ def build():
                 for term in evidence:
                     statements.setdefault(term,[]).append([key,heading])
             records[paper_id] = dict(kind='paper',title=name,article=slug,items=entries)
+            inventory = {item['id'] for item in article['inventory']}
+            for step in article['mapped_steps']:
+                label = step['id']
+                if label in inventory:
+                    continue
+                heading, start, end, checksum = PASSAGES[label]
+                assert 1 <= start <= step['line'] <= end <= len(lines)
+                excerpt = '\n'.join(lines[start-1:end])
+                assert hashlib.sha256(excerpt.encode()).hexdigest() == checksum, (paper,label)
+                passage_id = anchor(paper,label).replace('statement-','passage-',1)
+                terms = [term.rsplit('.',1)[-1] for term in step['terms']]
+                records[passage_id] = dict(kind='passage',title=heading,scope=step.get('scope',''),
+                    raw=excerpt,line=start,end=end,source=article['source'],
+                    parent=paper_id,article=slug,items=[[key,title(key)] for key in terms])
+                records[paper_id].setdefault('passages',[]).append([passage_id,heading])
+                for term in terms:
+                    statements.setdefault(term,[]).append([passage_id,heading])
     for full, e in ledger['reverse'].items():
         key = full.rsplit('.',1)[-1]
         paper = e['article']
@@ -69,6 +100,12 @@ def build():
         source = paper+'.tex'
         records[key] = dict(kind='proof',title=title(key),scope=scope,term=full,dep=e['dependency'],path=e['path'],source=source,line=e['line'],raw=posts[paper][e['line']-1],items=statements.get(key,[]),article=slug,read=companion[1] if companion else '/articles/'+slug+'/',parent='paper-'+slug)
         records['paper-'+slug].setdefault('proofs',[]).append([key,title(key)])
+    for key, record in records.items():
+        if record['kind'] in ('statement','passage'):
+            for term,_ in record['items']:
+                assert [key,record['title']] in records[term]['items'], (key,term)
+        elif record['kind']=='proof':
+            assert record['items'], record['term']
     # Retain earlier topic and passage links as navigable views.
     current = None
     body = raw[raw.index('<!-- statement index ends -->'):]
@@ -98,7 +135,7 @@ def build():
     OUT.mkdir(parents=True,exist_ok=True)
     for i, shard in enumerate(shards):
         (OUT/f'se2-reader-page-{i}.json').write_text(json.dumps(shard,ensure_ascii=False,separators=(',',':'))+'\n')
-    print(len(records),'routes;',sum(map(len,statements.values())),'statement links')
+    print(len(records),'routes;',sum(map(len,statements.values())),'statement and passage links')
 
 if __name__ == '__main__':
     build()

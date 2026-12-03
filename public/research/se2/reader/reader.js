@@ -73,9 +73,10 @@
       a.append(link('Read the article',r.read || '/articles/'+r.article+'/'));
       view.append(a);
     }
-    if(r.items?.length) view.append(listView(r.items,r.kind==='paper'?'Manuscript statements':r.kind==='proof'?'Related statements':'Proof steps'));
+    if(r.items?.length) view.append(listView(r.items,r.kind==='paper'?'Manuscript statements':r.kind==='proof'?'Manuscript links':'Proof steps'));
+    if(r.passages?.length) view.append(panel('Equations and remarks',listView(r.passages,'Linked passages')));
     if(r.proofs?.length) view.append(panel('Browse all proof steps',listView(r.proofs,'Proof steps')));
-    if(r.raw) view.append(panel('Manuscript text',node('p',r.source+', line '+r.line),node('pre',r.raw)));
+    if(r.raw) view.append(panel('Manuscript text',node('p',r.source+(r.end?', lines '+r.line+'–'+r.end:', line '+r.line)),node('pre',r.raw)));
     if(r.term) view.append(panel('Lean proof details',node('p','Declaration'),node('code',r.term),node('p','Dependency at the recorded location'),node('code',r.dep),node('p','Path in the compiled proof'),node('pre',r.path)));
     document.title=r.title+' · SE(2) proof reader';
     heading.focus({preventScroll:true});
