@@ -438,7 +438,7 @@
           "kind": "proposition",
           "line": 927,
           "statement_sha256": "891a85d26b58c6f1b64d6e80f4e462d71e72803862e60e50bdafd05099d3f6ca",
-          "coverage": "partial: phase-time classification, boundary collision, exact integral branch radii, negative modulus derivative and strict long-branch growth on the interior",
+          "coverage": "partial: phase-time classification, boundary collision, exact integral branch radii, negative modulus derivative and strict long-branch growth on the interior; strict convexity in m, uniqueness of any interior minimum, at most two interior short roots and upper-end slope divergence for positive index",
           "evidence": [
             "JacobiCore.seam_half_heading",
             "JacobiConcrete.Seam.phase_cases",
@@ -455,7 +455,14 @@
             "JacobiConcrete.Seam.short_strictAnti",
             "JacobiConcrete.Seam.short_modulus_derivative",
             "JacobiConcrete.Seam.short_slope_negative",
-            "JacobiConcrete.Seam.long_increasing"
+            "JacobiConcrete.Seam.long_increasing",
+            "JacobiConcrete.Seam.drift_derivative",
+            "JacobiConcrete.Seam.short_slope_increasing",
+            "JacobiConcrete.Seam.radius_slope_increasing",
+            "JacobiConcrete.Seam.shortRadius_strictConvex",
+            "JacobiConcrete.Seam.minimum_unique",
+            "JacobiConcrete.Seam.no_three_roots",
+            "JacobiConcrete.Seam.slope_upper_limit"
           ]
         },
         {
@@ -894,13 +901,34 @@
         {
           "id": "prop:seam",
           "line": 948,
-          "scope": "On the interior, Lean proves both branch formulas using the manuscript quadrature, its exact negative modulus derivative, and strict increase of every long branch. The limit values and the unique minimum of each positive-index short branch remain open here.",
+          "scope": "On the interior, Lean proves both branch formulas using the manuscript quadrature, its exact negative modulus derivative, and strict increase of every long branch. Strict convexity and the upper-end slope limit are verified below. The endpoint radius values and existence of an interior minimum remain open here.",
           "terms": [
             "JacobiConcrete.Seam.radii_via_integral",
             "JacobiConcrete.Seam.short_strictAnti",
             "JacobiConcrete.Seam.short_modulus_derivative",
             "JacobiConcrete.Seam.short_slope_negative",
             "JacobiConcrete.Seam.long_increasing"
+          ]
+        },
+        {
+          "id": "eq:Lm",
+          "line": 754,
+          "scope": "Differentiating L in the squared modulus gives 2E/(1−m) on 0<m<1.",
+          "terms": [
+            "JacobiConcrete.Seam.drift_derivative"
+          ]
+        },
+        {
+          "id": "prop:seam",
+          "line": 981,
+          "scope": "As a function of m=k², every interior short branch is strictly convex. It has at most one minimizer and at most two roots at a fixed radius. For positive cell index its slope tends to positive infinity at the upper endpoint. The lower-end slope and both endpoint radius limits are outstanding for the full fiber count.",
+          "terms": [
+            "JacobiConcrete.Seam.short_slope_increasing",
+            "JacobiConcrete.Seam.radius_slope_increasing",
+            "JacobiConcrete.Seam.shortRadius_strictConvex",
+            "JacobiConcrete.Seam.minimum_unique",
+            "JacobiConcrete.Seam.no_three_roots",
+            "JacobiConcrete.Seam.slope_upper_limit"
           ]
         }
       ]
@@ -1315,6 +1343,69 @@
       "dependency": "JacobiConcrete.Seam.short_strictAnti",
       "path": "value/body/body/body/body/body/body/body/body/body/body/body/value/fn/fn/fn/fn/fn/fn/fn/fn",
       "scope": "For every nonnegative period index the long radius is strictly increasing on s<k<1, by the increasing drift and decreasing short integral."
+    },
+    "JacobiConcrete.Seam.drift_derivative": {
+      "module": "SE2Conjugate.SeamConvexity",
+      "article": "inversion_counts_se2",
+      "claim": "eq:Lm",
+      "line": 754,
+      "dependency": "JacobiConcrete.Floquet.length_derivative",
+      "path": "value/body/body/body/fn/arg/fn/arg/arg/fn/fn",
+      "scope": "Differentiating L in the squared modulus gives 2E/(1−m) on 0<m<1."
+    },
+    "JacobiConcrete.Seam.short_slope_increasing": {
+      "module": "SE2Conjugate.SeamConvexity",
+      "article": "inversion_counts_se2",
+      "claim": "prop:seam",
+      "line": 971,
+      "dependency": "JacobiConcrete.Seam.short_modulus_derivative",
+      "path": "value/body/body/body/body/body/body/body/body/fn/arg/arg/arg/arg/fn/fn/fn/fn/fn",
+      "scope": "Direct comparison of the differentiated integrands shows that the modulus derivative of q increases strictly with m while remaining negative."
+    },
+    "JacobiConcrete.Seam.radius_slope_increasing": {
+      "module": "SE2Conjugate.SeamConvexity",
+      "article": "inversion_counts_se2",
+      "claim": "prop:seam",
+      "line": 981,
+      "dependency": "JacobiConcrete.Seam.short_slope_increasing",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/arg/arg/value/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "An alternative proof of uniqueness: the derivative of nL+2q increases strictly throughout the admissible open interval."
+    },
+    "JacobiConcrete.Seam.shortRadius_strictConvex": {
+      "module": "SE2Conjugate.SeamConvexity",
+      "article": "inversion_counts_se2",
+      "claim": "prop:seam",
+      "line": 984,
+      "dependency": "JacobiConcrete.Seam.radius_slope_increasing",
+      "path": "value/body/body/body/body/arg/arg/fn/fn/fn/fn",
+      "scope": "Every short radius is strictly convex in the squared modulus m on s²<m<1, including cell zero."
+    },
+    "JacobiConcrete.Seam.minimum_unique": {
+      "module": "SE2Conjugate.SeamConvexity",
+      "article": "inversion_counts_se2",
+      "claim": "prop:seam",
+      "line": 981,
+      "dependency": "StrictConvexOn.eq_of_isMinOn",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "Two global minimizers in the open modulus interval agree. Existence of an interior minimizer is a separate assertion."
+    },
+    "JacobiConcrete.Seam.no_three_roots": {
+      "module": "SE2Conjugate.SeamConvexity",
+      "article": "inversion_counts_se2",
+      "claim": "prop:seam",
+      "line": 986,
+      "dependency": "StrictConvexOn.slope_strict_mono_adjacent",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/value/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "A prescribed radius has at most two short-branch preimages in one open modulus interval. Three ordered roots would give two equal secant slopes."
+    },
+    "JacobiConcrete.Seam.slope_upper_limit": {
+      "module": "SE2Conjugate.SeamConvexity",
+      "article": "inversion_counts_se2",
+      "claim": "prop:seam",
+      "line": 984,
+      "dependency": "JacobiConcrete.completeSecond_ge_one",
+      "path": "value/body/body/body/body/body/body/body/arg/body/body/body/body/arg/arg/arg/arg/body/body/body/body/body/value/fn/fn",
+      "scope": "For every positive period index, the short-radius derivative tends to positive infinity as m approaches one from below. This derivative limit alone does not give the limit of the radius."
     }
   },
   "modules": {
@@ -1324,6 +1415,7 @@
     "SE2Conjugate.DisplacementBounds": "41626d3ffa1a60cb8dc3f5454caf7ab0b78a7e55e9561b71fbe4230795514c5b",
     "SE2Conjugate.ScalarInverse": "d76fb0f9124d5fc5176850cc6024fc2cb44c244a96aac65f1b0abddad10936d7",
     "SE2Conjugate.SeamPhases": "5eb91b2b769c6bd37e2c20028e870510a3b1a76ab7452d0c5513e89a1309d185",
-    "SE2Conjugate.ShortIntegral": "91f793676af6c4aaa22cf0b2d0e266ff93a2ceb6b8c2915269ffc389a28fd9a9"
+    "SE2Conjugate.ShortIntegral": "91f793676af6c4aaa22cf0b2d0e266ff93a2ceb6b8c2915269ffc389a28fd9a9",
+    "SE2Conjugate.SeamConvexity": "87804798987aecb06dbf9334bbe889c87b7ad895d4dc56e63a3fbdf992070259"
   }
 }
