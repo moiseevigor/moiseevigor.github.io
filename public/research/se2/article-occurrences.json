@@ -981,7 +981,7 @@
           "kind": "proposition",
           "line": 398,
           "statement_sha256": "1e76535795976a45a99544dc690d943695f760ca8d7042ff16d5ff33aef1382e",
-          "coverage": "full stated conclusion on the off-seam rotating chart. The accompanying domain factorization is checked. For any target admitting a slope, at most seven distinct real cut roots suffice, and admissibility is constant on every connected interval avoiding them. The rotation identity further splits both quadratics. Explicit midpoint and tail tests at at most eight slopes recover the admissible intervals and decide whether the domain is empty, with identically zero factors handled separately.",
+          "coverage": "full stated conclusion on the off-seam rotating chart. The accompanying domain factorization is checked. For any target admitting a slope, at most seven distinct real cut roots suffice, and admissibility is constant on every connected interval avoiding them. The rotation identity further splits both quadratics. Explicit midpoint and tail tests at at most eight slopes recover the admissible intervals and decide whether the domain is empty, with identically zero factors handled separately. The single real-valued level defined on all admissible slopes is now related directly to the integer intersection predicate, with strict residual range.",
           "evidence": [
             "SE2Inverse.Trial.data_spec",
             "JacobiConcrete.signed_phase",
@@ -1006,7 +1006,9 @@
             "SE2Inverse.Trial.test_count",
             "SE2Inverse.Trial.finite_sign_tests",
             "SE2Inverse.Trial.right_angle_domain",
-            "SE2Inverse.Trial.admissible_test_iff"
+            "SE2Inverse.Trial.admissible_test_iff",
+            "SE2Inverse.Trial.residual_range",
+            "SE2Inverse.Trial.intersection_iff_level"
           ]
         },
         {
@@ -1033,7 +1035,7 @@
           "kind": "proposition",
           "line": 516,
           "statement_sha256": "10fc200b165b4cce0041906566f85fcf6f4b2e694172c13c548527c9ec0e5991",
-          "coverage": "The physical strict index cutoff, the half-heading modulus bound and the exclusion of positive indices below the drift are proved. The analytic isolation, repeated Rolle and finite-cover steps are checked with their hypotheses explicit. Their application to the specific elliptic level function still requires joint analyticity and compactness of the relevant superlevels and joint root sets. For fixed off-seam targets, Lean now constructs a compact enclosure inside the admissible domain and proves compactness of any continuous inverse superlevel satisfying the displacement floor and modulus cap. The hypotheses on the physical elliptic level and the joint compactness over target families remain to be verified.",
+          "coverage": "Lean proves the strict period cutoff, the half-heading modulus bound and the exclusion of positive indices below the drift. For the physical elliptic level, it proves the displacement floor and a squared-modulus cap uniform on bounded target radii. For fixed strict off-seam targets, compactness of positive superlevels now requires only continuity on the admissible domain. The analytic isolation, repeated Rolle and finite-cover steps are checked with their hypotheses explicit. Physical continuity and joint analyticity across phase cuts, and the joint compactness and local bounds needed for uniform counting, remain open.",
           "evidence": [
             "JacobiConcrete.half_heading_modulus",
             "JacobiConcrete.actual_period_strict",
@@ -1045,7 +1047,12 @@
             "SE2Inverse.Trial.boundedSlope_of_admissible",
             "SE2Inverse.Trial.admissible_of_boundedSlope",
             "SE2Inverse.Trial.compact_boundedSlopes",
-            "SE2Inverse.Trial.compact_slope_superlevel"
+            "SE2Inverse.Trial.compact_slope_superlevel",
+            "SE2Inverse.Trial.physical_level_bounds",
+            "SE2Inverse.Trial.physical_half_heading",
+            "SE2Inverse.Trial.physical_displacement_floor",
+            "SE2Inverse.Trial.physical_modulus_cap",
+            "SE2Inverse.Trial.compact_physical_superlevel"
           ]
         },
         {
@@ -1994,6 +2001,27 @@
             "SE2Inverse.Trial.admissible_of_boundedSlope",
             "SE2Inverse.Trial.compact_boundedSlopes",
             "SE2Inverse.Trial.compact_slope_superlevel"
+          ]
+        },
+        {
+          "id": "prop:inverse",
+          "line": 445,
+          "scope": "full stated conclusion on the off-seam rotating chart. The accompanying domain factorization is checked. For any target admitting a slope, at most seven distinct real cut roots suffice, and admissibility is constant on every connected interval avoiding them. The rotation identity further splits both quadratics. Explicit midpoint and tail tests at at most eight slopes recover the admissible intervals and decide whether the domain is empty, with identically zero factors handled separately. The single real-valued level defined on all admissible slopes is now related directly to the integer intersection predicate, with strict residual range.",
+          "terms": [
+            "SE2Inverse.Trial.residual_range",
+            "SE2Inverse.Trial.intersection_iff_level"
+          ]
+        },
+        {
+          "id": "prop:positive-finite",
+          "line": 545,
+          "scope": "Lean proves the strict period cutoff, the half-heading modulus bound and the exclusion of positive indices below the drift. For the physical elliptic level, it proves the displacement floor and a squared-modulus cap uniform on bounded target radii. For fixed strict off-seam targets, compactness of positive superlevels now requires only continuity on the admissible domain. The analytic isolation, repeated Rolle and finite-cover steps are checked with their hypotheses explicit. Physical continuity and joint analyticity across phase cuts, and the joint compactness and local bounds needed for uniform counting, remain open.",
+          "terms": [
+            "SE2Inverse.Trial.physical_level_bounds",
+            "SE2Inverse.Trial.physical_half_heading",
+            "SE2Inverse.Trial.physical_displacement_floor",
+            "SE2Inverse.Trial.physical_modulus_cap",
+            "SE2Inverse.Trial.compact_physical_superlevel"
           ]
         }
       ]
@@ -5167,6 +5195,69 @@
       "dependency": "SE2Inverse.Trial.compact_boundedSlopes",
       "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/value/fn/fn/fn/fn",
       "scope": "For a fixed off-seam target, continuity on admissible slopes and the two physical estimates suffice for compactness of the entire slope superlevel. The elliptic level must still be shown to meet these hypotheses."
+    },
+    "SE2Inverse.Trial.residual_range": {
+      "module": "SE2Conjugate.PhysicalLevel",
+      "article": "inversion_counts_se2",
+      "claim": "prop:inverse",
+      "line": 445,
+      "dependency": "JacobiCore.endpointW_strict",
+      "path": "value/body/body/body/arg/body/body/arg/body/body/arg/body/body/body/body/body/body/body/value/fn/fn/fn/fn/fn",
+      "scope": "At every admissible trial the canonical forward arc has longitudinal displacement Q strictly between zero and one drift length."
+    },
+    "SE2Inverse.Trial.intersection_iff_level": {
+      "module": "SE2Conjugate.PhysicalLevel",
+      "article": "inversion_counts_se2",
+      "claim": "prop:inverse",
+      "line": 445,
+      "dependency": "JacobiConcrete.signed_phase",
+      "path": "value/body/body/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/body/body/body/body/fn/arg/body/arg/arg/arg/fn/arg/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/value/fn/fn/fn/fn/fn",
+      "scope": "Equality of the physical real-valued inverse level with n is equivalent to the original canonical-phase intersection predicate for each natural n."
+    },
+    "SE2Inverse.Trial.physical_level_bounds": {
+      "module": "SE2Conjugate.PhysicalLevel",
+      "article": "inversion_counts_se2",
+      "claim": "prop:positive-finite",
+      "line": 544,
+      "dependency": "SE2Inverse.Trial.residual_range",
+      "path": "value/body/body/body/body/value/fn/fn",
+      "scope": "Every superlevel point satisfies the physical bounds ℓL ≤ A−Q < A ≤ R, including noninteger levels."
+    },
+    "SE2Inverse.Trial.physical_half_heading": {
+      "module": "SE2Conjugate.PhysicalLevel",
+      "article": "inversion_counts_se2",
+      "claim": "prop:positive-finite",
+      "line": 539,
+      "dependency": "JacobiConcrete.half_heading_modulus",
+      "path": "value/body/body/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/body/body/body/body/body/fn/arg/body/body/body/fn/arg/body/fn/arg/body/body/body/fn/fn/arg/fn/fn/fn",
+      "scope": "The reconstructed forward arc realizes the target heading, giving |sin(θ/2)| ≤ √m for every admissible trial at strict heading."
+    },
+    "SE2Inverse.Trial.physical_displacement_floor": {
+      "module": "SE2Conjugate.PhysicalLevel",
+      "article": "inversion_counts_se2",
+      "claim": "prop:positive-finite",
+      "line": 545,
+      "dependency": "SE2Inverse.Trial.physical_half_heading",
+      "path": "value/body/body/body/body/body/body/body/body/value/fn/fn/fn",
+      "scope": "For a positive threshold and nonzero half-heading sine, the explicit positive floor ℓL(sin²(θ/2)) is strictly below the longitudinal displacement."
+    },
+    "SE2Inverse.Trial.physical_modulus_cap": {
+      "module": "SE2Conjugate.PhysicalLevel",
+      "article": "inversion_counts_se2",
+      "claim": "prop:positive-finite",
+      "line": 545,
+      "dependency": "JacobiConcrete.Seam.drift_upper_limit",
+      "path": "value/body/body/body/value/fn/arg",
+      "scope": "One strict squared-modulus cap M<1 works for every admissible trial in the physical superlevel with target radius at most R. The cap is existential."
+    },
+    "SE2Inverse.Trial.compact_physical_superlevel": {
+      "module": "SE2Conjugate.PhysicalLevel",
+      "article": "inversion_counts_se2",
+      "claim": "prop:positive-finite",
+      "line": 564,
+      "dependency": "SE2Inverse.Trial.compact_slope_superlevel",
+      "path": "value/body/body/body/body/body/body/body/body/fn/arg/body/arg/body/body/body/body/body/body/arg/body/body/arg/body/body/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "For the actual scalar level at a fixed strict off-seam heading, continuity on admissible slopes implies compactness of every positive superlevel. Both physical estimates are discharged."
     }
   },
   "modules": {
@@ -5234,6 +5325,7 @@
     "SE2Conjugate.RaySmallHeading": "15aef85332d75edef5a66c1ddef11d3304b011345b5d7f98e8d9e1360d9ecec8",
     "SE2Conjugate.OffSeamBounds": "f8ce805e174b48ffe0f37b47c83b6cfa7efa45e797b566820d35c5fb4a75d07c",
     "SE2Conjugate.AffineSlopeCuts": "d886da2ff6c8e84e33f8d3192488ccc36da64632670acb4b68818e006024b8b9",
-    "SE2Conjugate.CompactSlope": "43769dd2e360c020670db8067b85936f999776a1b80ea8ab477e9a1a27887a54"
+    "SE2Conjugate.CompactSlope": "43769dd2e360c020670db8067b85936f999776a1b80ea8ab477e9a1a27887a54",
+    "SE2Conjugate.PhysicalLevel": "4330cea9997f29bfd07de30e348335dd3d957ff91150cadd31a8ac3062889096"
   }
 }
