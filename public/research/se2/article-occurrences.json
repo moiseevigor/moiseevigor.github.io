@@ -1,5 +1,5 @@
 {
-  "format": 2,
+  "format": 3,
   "lean": "leanprover/lean4:v4.33.1",
   "articles": [
     {
@@ -770,7 +770,25 @@
         "terms": [
           "SE2Article.cell_band"
         ]
-      }
+      },
+      "mapped_steps": [
+        {
+          "id": "prop:cellbounds",
+          "line": 505,
+          "scope": "The radial cell band follows from the displacement decomposition and component bounds. The angular bound and the geometric derivation of the component inequalities remain separate steps.",
+          "terms": [
+            "SE2Article.cell_band"
+          ]
+        },
+        {
+          "id": "counts-first-variation",
+          "line": 3196,
+          "scope": "For the rotating source chart, the differential of physical travel time equals the terminal covector applied to the endpoint differential. The explicit coefficients of the subsequent window formula require further substitutions.",
+          "terms": [
+            "JacobiConcrete.AmplitudeChart.paper_first_variation"
+          ]
+        }
+      ]
     }
   ],
   "reverse": {
@@ -849,7 +867,15 @@
       "line": 309,
       "dependency": "JacobiConcrete.AmplitudeChart.rectified_first_variation",
       "path": "value/body/body/body/body/body/body/body/body/arg/arg/arg/arg/fn/arg/arg/arg/fn/fn/fn/fn/fn/fn",
-      "scope": "On a normalized rotating source, evaluating the terminal covector on any endpoint variation gives its physical-time component."
+      "scope": "On a normalized rotating source, evaluating the terminal covector on any endpoint variation gives its physical-time component.",
+      "additional_passages": [
+        {
+          "article": "inversion_counts_se2",
+          "claim": "counts-first-variation",
+          "line": 3196,
+          "scope": "For the rotating source chart, the differential of physical travel time equals the terminal covector applied to the endpoint differential. The explicit coefficients of the subsequent window formula require further substitutions."
+        }
+      ]
     },
     "JacobiConcrete.AmplitudeChart.paper_rank": {
       "module": "SE2Conjugate.FirstVariation",

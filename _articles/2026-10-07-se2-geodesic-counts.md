@@ -155,4 +155,6 @@ Return to [the unified SE(2) program](/mathematics/2026/10/07/se2-geodesics-rese
 
 [Inspect the Lean proof step and its manuscript passage in Proof Atlas](/projects/proof-atlas/se2-articles/#se2-geodesic-counts).
 
+The counting-window calculation also uses the terminal covector to differentiate travel time. [Follow its shared Lean proof in the caustic paper](/projects/proof-atlas/se2-articles/#counts-first-variation).
+
 </div>
