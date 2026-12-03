@@ -1541,13 +1541,24 @@
           "kind": "lemma",
           "line": 786,
           "statement_sha256": "dfa75213ae76b090e684ed9055b9a3da6dea6ce5523f6a9d4bdca879c36034f8",
-          "coverage": "Lean constructs fixed-width neighborhoods of all four moving endpoints with uniform sine and modulus separation and a uniform lower bound on the absolute modulus derivative. A direct integral bound gives 0 < L/L_m <= pi sqrt(1-m), hence a zero one-sided limit. The quotient rule proves the claimed sign conditional on the numerator comparison. The physical signed short-integral representation, its uniform numerator estimates and the endpoint-level limits remain open in this bridge.",
+          "coverage": "Lean verifies the four tail neighborhoods, the drift-ratio estimate and the quotient sign criterion. For admissible trials it proves the physical signed numerator and the exact heading-dependent wrap. The signed integral and both partial derivatives are uniformly bounded through unit modulus. Convergent endpoint data with positive limiting numerator imply approach from above. Still open are the uniform chain-rule estimate along the four moving ray tails and verification of the endpoint hypotheses there.",
           "evidence": [
             "SE2Inverse.RayProfile.ray_drift_ratio_bound",
             "SE2Inverse.RayProfile.ray_drift_ratio_limit",
             "SE2Inverse.RayProfile.ray_tail_slope",
             "SE2Inverse.RayProfile.ray_tail_neighborhood",
-            "SE2Inverse.RayProfile.ray_four_tail_neighborhoods"
+            "SE2Inverse.RayProfile.ray_four_tail_neighborhoods",
+            "JacobiConcrete.Seam.signed_arc",
+            "SE2Inverse.Trial.physical_short_residual",
+            "SE2Inverse.Trial.short_wrap_coefficient",
+            "SE2Inverse.Trial.physical_tail_formula",
+            "JacobiConcrete.Seam.signed_short_modulus",
+            "JacobiConcrete.Seam.signed_short_endpoint",
+            "JacobiConcrete.Seam.short_slope_continuous",
+            "JacobiConcrete.Seam.short_joint_derivative",
+            "JacobiConcrete.Seam.short_uniform_strip",
+            "JacobiConcrete.Seam.signed_short_at_one",
+            "SE2Inverse.Trial.physical_tail_asymptotic"
           ]
         },
         {
@@ -2957,13 +2968,24 @@
         {
           "id": "lem:tails",
           "line": 786,
-          "scope": "Lean constructs fixed-width neighborhoods of all four moving endpoints with uniform sine and modulus separation and a uniform lower bound on the absolute modulus derivative. A direct integral bound gives 0 < L/L_m <= pi sqrt(1-m), hence a zero one-sided limit. The quotient rule proves the claimed sign conditional on the numerator comparison. The physical signed short-integral representation, its uniform numerator estimates and the endpoint-level limits remain open in this bridge.",
+          "scope": "Lean verifies the four tail neighborhoods, the drift-ratio estimate and the quotient sign criterion. For admissible trials it proves the physical signed numerator and the exact heading-dependent wrap. The signed integral and both partial derivatives are uniformly bounded through unit modulus. Convergent endpoint data with positive limiting numerator imply approach from above. Still open are the uniform chain-rule estimate along the four moving ray tails and verification of the endpoint hypotheses there.",
           "terms": [
             "SE2Inverse.RayProfile.ray_drift_ratio_bound",
             "SE2Inverse.RayProfile.ray_drift_ratio_limit",
             "SE2Inverse.RayProfile.ray_tail_slope",
             "SE2Inverse.RayProfile.ray_tail_neighborhood",
-            "SE2Inverse.RayProfile.ray_four_tail_neighborhoods"
+            "SE2Inverse.RayProfile.ray_four_tail_neighborhoods",
+            "JacobiConcrete.Seam.signed_arc",
+            "SE2Inverse.Trial.physical_short_residual",
+            "SE2Inverse.Trial.short_wrap_coefficient",
+            "SE2Inverse.Trial.physical_tail_formula",
+            "JacobiConcrete.Seam.signed_short_modulus",
+            "JacobiConcrete.Seam.signed_short_endpoint",
+            "JacobiConcrete.Seam.short_slope_continuous",
+            "JacobiConcrete.Seam.short_joint_derivative",
+            "JacobiConcrete.Seam.short_uniform_strip",
+            "JacobiConcrete.Seam.signed_short_at_one",
+            "SE2Inverse.Trial.physical_tail_asymptotic"
           ]
         },
         {
@@ -8884,6 +8906,105 @@
       "dependency": "JacobiConcrete.signed_seam_ceiling",
       "path": "value/body/body/body/body/body/body/body/body/body/fn/arg/body/body/body/body/arg/body/body/arg/body/body/arg/body/fn/arg/fn/fn/fn/fn",
       "scope": "Every continuous family of nonzero signed radii and strict nonzero half-headings parametrized by a compact space admits one finite rotating-source bound on the target seam. The bound also covers the empty family."
+    },
+    "JacobiConcrete.Seam.signed_arc": {
+      "module": "SE2Conjugate.TailResidual",
+      "article": "inversion_counts_se2",
+      "claim": "lem:tails",
+      "line": 783,
+      "dependency": "_private.SE2Conjugate.TailResidual.0.JacobiConcrete.Seam.lift_primitive",
+      "path": "value/body/body/body/body/body/body/body/body/arg/arg/fn/arg/body/arg/arg/arg/arg/arg/fn/arg/arg/arg/fn/fn/fn/fn/fn",
+      "scope": "The displacement between the signed amplitude lifts equals the two signed short integrals plus the exact full-wrap and half-period contribution."
+    },
+    "SE2Inverse.Trial.physical_short_residual": {
+      "module": "SE2Conjugate.TailResidual",
+      "article": "inversion_counts_se2",
+      "claim": "lem:tails",
+      "line": 773,
+      "dependency": "SE2Inverse.Trial.residual_of_lifts",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/arg/body/body/arg/body/body/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/fn/arg/body/fn/arg/body/fn/arg/body/fn/arg/body/fn/arg/body/fn/arg/body/fn/arg/body/fn/arg/body/body/value/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "The physical residual of an admissible trial with nonzero endpoint cosines obeys the signed forward-arc formula, including a full wrap when the terminal lift precedes the initial lift."
+    },
+    "SE2Inverse.Trial.short_wrap_coefficient": {
+      "module": "SE2Conjugate.TailResidual",
+      "article": "inversion_counts_se2",
+      "claim": "lem:tails",
+      "line": 779,
+      "dependency": "SE2Inverse.Trial.terminal_angle_mem",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/arg/body/body/arg/body/body/body/body/body/body/value/fn/fn/fn",
+      "scope": "At strict principal heading the coefficient is one half for opposite cosine signs. For equal signs it is the indicator that the initial cosine sign times the heading is positive."
+    },
+    "SE2Inverse.Trial.physical_tail_formula": {
+      "module": "SE2Conjugate.TailResidual",
+      "article": "inversion_counts_se2",
+      "claim": "lem:tails",
+      "line": 775,
+      "dependency": "SE2Inverse.Trial.physical_short_residual",
+      "path": "value/body/body/body/body/body/value/fn/fn/fn/fn",
+      "scope": "The actual physical level of an admissible trial with strict principal heading and nonvanishing endpoint cosines equals the signed short-integral numerator divided by the drift minus the heading coefficient."
+    },
+    "JacobiConcrete.Seam.signed_short_modulus": {
+      "module": "SE2Conjugate.TailQuadrature",
+      "article": "inversion_counts_se2",
+      "claim": "lem:tails",
+      "line": 797,
+      "dependency": "JacobiConcrete.Seam.short_modulus_derivative",
+      "path": "value/body/body/body/body/fn/arg/body/value/fn/fn/fn/fn/fn",
+      "scope": "For every signed upper limit with s squared below both one and the modulus parameter, the modulus derivative is the signed integral of the differentiated density."
+    },
+    "JacobiConcrete.Seam.signed_short_endpoint": {
+      "module": "SE2Conjugate.TailQuadrature",
+      "article": "inversion_counts_se2",
+      "claim": "lem:tails",
+      "line": 797,
+      "dependency": "intervalIntegral.integral_hasDerivAt_right",
+      "path": "value/body/body/body/body/body/body/body/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "The derivative with respect to the signed upper limit equals the endpoint density throughout the strict integration strip."
+    },
+    "JacobiConcrete.Seam.short_slope_continuous": {
+      "module": "SE2Conjugate.TailQuadrature",
+      "article": "inversion_counts_se2",
+      "claim": "lem:tails",
+      "line": 798,
+      "dependency": "intervalIntegral.continuous_parametric_primitive_of_continuous",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/value/arg/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "The signed modulus derivative is jointly continuous in the modulus parameter and upper limit throughout the strict strip, including its face at modulus one."
+    },
+    "JacobiConcrete.Seam.short_joint_derivative": {
+      "module": "SE2Conjugate.TailQuadrature",
+      "article": "inversion_counts_se2",
+      "claim": "lem:tails",
+      "line": 797,
+      "dependency": "JacobiConcrete.Seam.signed_short_modulus",
+      "path": "value/body/body/body/body/arg/fn/fn/fn/arg/arg/arg/arg/body/body/arg/fn/fn/fn/fn",
+      "scope": "The signed integral has a strict joint derivative whose two coefficients are its signed modulus integral and endpoint density."
+    },
+    "JacobiConcrete.Seam.short_uniform_strip": {
+      "module": "SE2Conjugate.TailQuadrature",
+      "article": "inversion_counts_se2",
+      "claim": "lem:tails",
+      "line": 798,
+      "dependency": "JacobiConcrete.Seam.short_joint_derivative",
+      "path": "value/body/body/body/body/body/body/body/value/body/body/body/body/body/arg/fn/arg/fn/arg/arg/arg/fn/fn/fn/fn",
+      "scope": "One constant bounds the signed integral and both partial derivatives on the entire closed strip with s between minus S and S and modulus between mc and one, whenever S is nonnegative and S squared is strictly below mc."
+    },
+    "JacobiConcrete.Seam.signed_short_at_one": {
+      "module": "SE2Conjugate.TailEndpointLimit",
+      "article": "inversion_counts_se2",
+      "claim": "lem:tails",
+      "line": 807,
+      "dependency": "JacobiConcrete.Seam.short_at_one",
+      "path": "value/body/body/fn/arg/body/value/fn/fn/fn",
+      "scope": "At unit squared modulus the signed integral is artanh(s) minus s for all s of absolute value below one."
+    },
+    "SE2Inverse.Trial.physical_tail_asymptotic": {
+      "module": "SE2Conjugate.TailEndpointLimit",
+      "article": "inversion_counts_se2",
+      "claim": "lem:tails",
+      "line": 808,
+      "dependency": "SE2Inverse.Trial.physical_tail_formula",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/value/arg/arg/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/fn/arg/arg/arg/fn/fn/fn/fn/fn",
+      "scope": "For physical trials approaching unit modulus from below with converging longitudinal and strict sine data, fixed cosine signs and fixed wrap coefficient, drift times the level offset has an explicit finite limit. If this limiting numerator is positive, the physical level tends to minus the wrap coefficient from above."
     }
   },
   "modules": {
@@ -8990,6 +9111,9 @@
     "SE2Conjugate.RayDerivatives": "a08fe0ec62b768f1d5ab5811bba6241271ffde735d28ef52db705db6ef4e09fb",
     "SE2Conjugate.SeamPeriodLabels": "29a86a971828a66af189677f9a34159aacddfe2551ac81f27ddb16fa54c0de8f",
     "SE2Conjugate.SeamPeriodSets": "b98654f8d069059f129a6f5ca114f2eb279759a6a4fa318171f0d643cc992320",
-    "SE2Conjugate.PhysicalSeamBound": "28f5f4d8e4cc1e9cd2836f5854555e97184c7af30fd6762e0bde4f4a7876ce16"
+    "SE2Conjugate.PhysicalSeamBound": "28f5f4d8e4cc1e9cd2836f5854555e97184c7af30fd6762e0bde4f4a7876ce16",
+    "SE2Conjugate.TailResidual": "402ae16e5547b66dc6bc28188b80b2360d64f649bc611f97f9c5f6ed8ce207d2",
+    "SE2Conjugate.TailQuadrature": "fadac031f37ad249d1191d08ceb417f2ce7a7e0b05530a80944912cb8fc0f350",
+    "SE2Conjugate.TailEndpointLimit": "95d24d1acf506873b4f2527d229d7a4c9cea59c0fd6a68893d02b716c90207c8"
   }
 }
