@@ -154,7 +154,7 @@ y(2nK+s)=\operatorname{sn}^2s+
 \frac{(K-2E)\operatorname{sn}s\,\operatorname{cn}s\,\operatorname{dn}s}{2nE(K-E)}+O(n^{-2}).
 $$
 
-The other profile satisfies $r(2nK+s)=\operatorname{sn}^2(K-s)+O(n^{-1})$. Lean bounds both errors uniformly on the compact parameter sets specified in its theorem. Where the finite-cell value of $r$ lies in the closed unit interval, the two real phases converge uniformly to $K-|s|$ and $K+|s|$. On compact sets with $0<|s|/K<1$, both phases eventually exist and their errors are bounded by a constant times $1/n$. At the central offset and the two boundary offsets the linked convergence result assumes the finite-cell branches exist. [Profile error bounds](/projects/proof-atlas/se2-articles/#compact_profiles) · [Real branch limits](/projects/proof-atlas/se2-articles/#compact_zero_curves) · [Regular branch rate](/projects/proof-atlas/se2-articles/#compact_regular_curves).
+The other profile satisfies $r(2nK+s)=\operatorname{sn}^2(K-s)+O(n^{-1})$. Lean bounds both errors uniformly on the compact parameter sets specified in its theorem. Where the finite-cell value of $r$ lies in the closed unit interval, the two real phases converge uniformly to $K-\lvert s\rvert$ and $K+\lvert s\rvert$. On compact sets with $0<\lvert s\rvert/K<1$, both phases eventually exist and their errors are bounded by a constant times $1/n$. At the central offset and the two boundary offsets the linked convergence result assumes the finite-cell branches exist. [Profile error bounds](/projects/proof-atlas/se2-articles/#compact_profiles) · [Real branch limits](/projects/proof-atlas/se2-articles/#compact_zero_curves) · [Regular branch rate](/projects/proof-atlas/se2-articles/#compact_regular_curves).
 
 ### The three bracket endpoints
 
