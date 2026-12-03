@@ -1038,7 +1038,7 @@
           "kind": "proposition",
           "line": 516,
           "statement_sha256": "10fc200b165b4cce0041906566f85fcf6f4b2e694172c13c548527c9ec0e5991",
-          "coverage": "Lean proves the physical period cutoff and modulus and displacement bounds, continuity across the phase cuts, and componentwise compactness at each strict off-seam target. Over any compact family, the positive-integer root graph is jointly compact in angle, target, period and sign. Only finitely many labels occur. Product neighborhoods satisfying the Rolle derivative conditions suffice for a uniform bound per cell and, after finite summation, for all positive indices. Verifying the local derivative conditions and physical real analyticity remains open.",
+          "coverage": "For every compact continuous family of strict nonzero headings off the seam, one natural number bounds the number of canonical rotating sources of positive actual period over each target, counting both rotation signs. Lean proves joint analyticity of the incomplete elliptic integrals and the physical level, finite slope multiplicity, the uniform Rolle bound and the injection from physical sources. The bound is existential.",
           "evidence": [
             "JacobiConcrete.half_heading_modulus",
             "JacobiConcrete.actual_period_strict",
@@ -1080,7 +1080,30 @@
             "SE2Inverse.TargetFamily.uniform_total_from_cells",
             "SE2Inverse.TargetFamily.root_iff_source",
             "SE2Inverse.TargetFamily.signed_total_from_cells",
-            "SE2Inverse.TargetFamily.signed_angle_roots_compact"
+            "SE2Inverse.TargetFamily.signed_angle_roots_compact",
+            "SE2Inverse.Trial.level_chart_regularity",
+            "SE2Inverse.Trial.finite_root_order",
+            "SE2Inverse.Trial.coordinate_level_smooth",
+            "SE2Inverse.Trial.coordinate_level_analytic",
+            "SE2Inverse.Trial.partial_jet_smooth",
+            "SE2Inverse.TargetFamily.family_domain_open",
+            "SE2Inverse.TargetFamily.continuous_physical_jet",
+            "SE2Inverse.TargetFamily.uniform_cells_of_slice_analytic",
+            "SE2Inverse.TargetFamily.signed_uniform_of_primitives",
+            "JacobiConcrete.AnalyticElliptic.sinePath_analytic",
+            "JacobiConcrete.AnalyticElliptic.path_binomial_radius",
+            "JacobiConcrete.AnalyticElliptic.path_power_analytic",
+            "JacobiConcrete.AnalyticElliptic.path_power_apply",
+            "JacobiConcrete.AnalyticElliptic.argument_small",
+            "JacobiConcrete.AnalyticElliptic.average_apply",
+            "JacobiConcrete.AnalyticElliptic.rescaled_power_analytic",
+            "JacobiConcrete.AnalyticElliptic.rescaled_power_eq",
+            "JacobiConcrete.AnalyticElliptic.incomplete_analytic",
+            "SE2Inverse.Trial.physical_level_analytic",
+            "SE2Inverse.TargetFamily.signed_positive_slope_count",
+            "SE2Inverse.TargetFamily.physical_source_hits",
+            "SE2Inverse.TargetFamily.signed_source_injection",
+            "SE2Inverse.TargetFamily.uniform_positive_sources"
           ]
         },
         {
@@ -1984,7 +2007,7 @@
         {
           "id": "prop:positive-finite",
           "line": 527,
-          "scope": "The physical strict index cutoff, the half-heading modulus bound and the exclusion of positive indices below the drift are proved. The analytic isolation, repeated Rolle and finite-cover steps are checked with their hypotheses explicit. Their application to the specific elliptic level function still requires joint analyticity and compactness of the relevant superlevels and joint root sets.",
+          "scope": "The physical strict index cutoff, the half-heading modulus bound and the exclusion of positive indices below the drift are proved. The analytic isolation, repeated Rolle and finite-cover steps are checked with their hypotheses explicit. The application uses joint analyticity and compactness of the relevant superlevels and joint root sets.",
           "terms": [
             "JacobiConcrete.half_heading_modulus",
             "JacobiConcrete.actual_period_strict",
@@ -2022,7 +2045,7 @@
         {
           "id": "prop:positive-finite",
           "line": 564,
-          "scope": "The physical strict index cutoff, the half-heading modulus bound and the exclusion of positive indices below the drift are proved. The analytic isolation, repeated Rolle and finite-cover steps are checked with their hypotheses explicit. Their application to the specific elliptic level function still requires joint analyticity and compactness of the relevant superlevels and joint root sets. For fixed off-seam targets, Lean now constructs a compact enclosure inside the admissible domain and proves compactness of any continuous inverse superlevel satisfying the displacement floor and modulus cap. The hypotheses on the physical elliptic level and the joint compactness over target families remain to be verified.",
+          "scope": "The physical strict index cutoff, the half-heading modulus bound and the exclusion of positive indices below the drift are proved. The analytic isolation, repeated Rolle and finite-cover steps are checked with their hypotheses explicit. The application uses joint analyticity and compactness of the relevant superlevels and joint root sets. For fixed off-seam targets, Lean now constructs a compact enclosure inside the admissible domain and proves compactness of any continuous inverse superlevel satisfying the displacement floor and modulus cap. The physical level and compact target families are treated in the later linked steps.",
           "terms": [
             "SE2Inverse.Trial.collision_on_seam",
             "SE2Inverse.Trial.boundedSlope_of_admissible",
@@ -2043,7 +2066,7 @@
         {
           "id": "prop:positive-finite",
           "line": 545,
-          "scope": "Lean proves the strict period cutoff, the half-heading modulus bound and the exclusion of positive indices below the drift. For the physical elliptic level, it proves the displacement floor and a squared-modulus cap uniform on bounded target radii. For fixed strict off-seam targets, compactness of positive superlevels now requires only continuity on the admissible domain. The analytic isolation, repeated Rolle and finite-cover steps are checked with their hypotheses explicit. Physical continuity and joint analyticity across phase cuts, and the joint compactness and local bounds needed for uniform counting, remain open.",
+          "scope": "Lean proves the strict period cutoff, the half-heading modulus bound and the exclusion of positive indices below the drift. For the physical elliptic level, it proves the displacement floor and a squared-modulus cap uniform on bounded target radii. For fixed strict off-seam targets, compactness of positive superlevels now requires only continuity on the admissible domain. The analytic isolation, repeated Rolle and finite-cover steps are checked with their hypotheses explicit. The uniform fiber proof combines these estimates with physical analyticity, compactness and finite slope order.",
           "terms": [
             "SE2Inverse.Trial.physical_level_bounds",
             "SE2Inverse.Trial.physical_half_heading",
@@ -2065,7 +2088,7 @@
         {
           "id": "prop:positive-finite",
           "line": 579,
-          "scope": "Lean proves the physical period cutoff and modulus and displacement bounds. The physical level is continuous along every continuous admissible family, including at the amplitude cuts. Each positive superlevel at a fixed strict off-seam target is compact, globally and on each admissible component. Every such component contains slopes below every positive threshold. Componentwise real analyticity suffices for finite level sets and still needs verification for the physical function. The uniform counting argument also needs joint compactness and local derivative bounds.",
+          "scope": "Lean proves the physical period cutoff and modulus and displacement bounds. The physical level is continuous along every continuous admissible family, including at the amplitude cuts. Each positive superlevel at a fixed strict off-seam target is compact, globally and on each admissible component. Every such component contains slopes below every positive threshold. Componentwise analyticity yields finite level sets. Joint compactness and local derivative bounds then give the uniform count.",
           "terms": [
             "JacobiConcrete.arc_density",
             "JacobiConcrete.arc_shift",
@@ -2083,7 +2106,7 @@
         {
           "id": "prop:positive-finite",
           "line": 604,
-          "scope": "Lean proves the physical period cutoff and modulus and displacement bounds, continuity across the phase cuts, and componentwise compactness at each strict off-seam target. Over any compact family, the positive-integer root graph is jointly compact in angle, target, period and sign. Only finitely many labels occur. Product neighborhoods satisfying the Rolle derivative conditions suffice for a uniform bound per cell and, after finite summation, for all positive indices. Verifying the local derivative conditions and physical real analyticity remains open.",
+          "scope": "Lean proves the physical period cutoff and modulus and displacement bounds, continuity across the phase cuts, and componentwise compactness at each strict off-seam target. Over any compact family, the positive-integer root graph is jointly compact in angle, target, period and sign. Only finitely many labels occur. Product neighborhoods satisfying the Rolle derivative conditions suffice for a uniform bound per cell and, after finite summation, for all positive indices. The analytic elliptic and finite-order proofs discharge the local derivative conditions.",
           "terms": [
             "SE2Inverse.TargetFamily.half_mem",
             "SE2Inverse.TargetFamily.level_eq",
@@ -2099,6 +2122,36 @@
             "SE2Inverse.TargetFamily.root_iff_source",
             "SE2Inverse.TargetFamily.signed_total_from_cells",
             "SE2Inverse.TargetFamily.signed_angle_roots_compact"
+          ]
+        },
+        {
+          "id": "prop:positive-finite",
+          "line": 604,
+          "scope": "For every compact continuous family of strict nonzero headings off the seam, one natural number bounds the number of canonical rotating sources of positive actual period over each target, counting both rotation signs. Lean proves joint analyticity of the incomplete elliptic integrals and the physical level, finite slope multiplicity, the uniform Rolle bound and the injection from physical sources. The bound is existential.",
+          "terms": [
+            "SE2Inverse.Trial.level_chart_regularity",
+            "SE2Inverse.Trial.finite_root_order",
+            "SE2Inverse.Trial.coordinate_level_smooth",
+            "SE2Inverse.Trial.coordinate_level_analytic",
+            "SE2Inverse.Trial.partial_jet_smooth",
+            "SE2Inverse.TargetFamily.family_domain_open",
+            "SE2Inverse.TargetFamily.continuous_physical_jet",
+            "SE2Inverse.TargetFamily.uniform_cells_of_slice_analytic",
+            "SE2Inverse.TargetFamily.signed_uniform_of_primitives",
+            "JacobiConcrete.AnalyticElliptic.sinePath_analytic",
+            "JacobiConcrete.AnalyticElliptic.path_binomial_radius",
+            "JacobiConcrete.AnalyticElliptic.path_power_analytic",
+            "JacobiConcrete.AnalyticElliptic.path_power_apply",
+            "JacobiConcrete.AnalyticElliptic.argument_small",
+            "JacobiConcrete.AnalyticElliptic.average_apply",
+            "JacobiConcrete.AnalyticElliptic.rescaled_power_analytic",
+            "JacobiConcrete.AnalyticElliptic.rescaled_power_eq",
+            "JacobiConcrete.AnalyticElliptic.incomplete_analytic",
+            "SE2Inverse.Trial.physical_level_analytic",
+            "SE2Inverse.TargetFamily.signed_positive_slope_count",
+            "SE2Inverse.TargetFamily.physical_source_hits",
+            "SE2Inverse.TargetFamily.signed_source_injection",
+            "SE2Inverse.TargetFamily.uniform_positive_sources"
           ]
         }
       ]
@@ -5587,6 +5640,213 @@
       "dependency": "SE2Inverse.TargetFamily.compact_roots",
       "path": "value/body/body/body/body/fn/arg/fn/fn/fn/fn",
       "scope": "The positive-integer graph in angle coordinates is compact with both rotation signs, the target parameter and the actual cell label retained."
+    },
+    "SE2Inverse.Trial.level_chart_regularity": {
+      "module": "SE2Conjugate.PhysicalMultiplicity",
+      "article": "inversion_counts_se2",
+      "claim": "prop:positive-finite",
+      "line": 570,
+      "dependency": "SE2Inverse.Trial.residual_of_lifts",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/arg/arg/arg/arg/arg/arg/arg/body/body/body/body/body/arg/body/body/arg/body/body/body/value/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "Local angle lifts transfer regularity of the two elliptic primitives to the physical level across phase cuts."
+    },
+    "SE2Inverse.Trial.finite_root_order": {
+      "module": "SE2Conjugate.PhysicalMultiplicity",
+      "article": "inversion_counts_se2",
+      "claim": "prop:positive-finite",
+      "line": 605,
+      "dependency": "analyticOrderAt_eq_nat_iff_iteratedDeriv_eq_zero",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/value/fn/arg/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "Every positive root on an analytic slope slice has a first nonzero derivative of finite positive order."
+    },
+    "SE2Inverse.Trial.coordinate_level_smooth": {
+      "module": "SE2Conjugate.PhysicalMultiplicity",
+      "article": "inversion_counts_se2",
+      "claim": "prop:positive-finite",
+      "line": 567,
+      "dependency": "JacobiConcrete.incomplete_integrals_smooth",
+      "path": "value/body/body/arg/body/fn/fn",
+      "scope": "The physical level is smooth in slope and target coordinates on its admissible domain."
+    },
+    "SE2Inverse.Trial.coordinate_level_analytic": {
+      "module": "SE2Conjugate.PhysicalMultiplicity",
+      "article": "inversion_counts_se2",
+      "claim": "prop:positive-finite",
+      "line": 567,
+      "dependency": "SE2Inverse.Trial.level_chart_regularity",
+      "path": "value/body/body/body/arg/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "Analyticity of the primitives implies joint analyticity in the slope chart and target coordinates."
+    },
+    "SE2Inverse.Trial.partial_jet_smooth": {
+      "module": "SE2Conjugate.PhysicalMultiplicity",
+      "article": "inversion_counts_se2",
+      "claim": "prop:positive-finite",
+      "line": 606,
+      "dependency": "ContDiffAt.fderiv",
+      "path": "value/body/body/body/body/body/body/body/fn/arg/body/body/body/body/value/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "Each pure slope derivative of a jointly smooth scalar function is jointly smooth."
+    },
+    "SE2Inverse.TargetFamily.family_domain_open": {
+      "module": "SE2Conjugate.PhysicalMultiplicity",
+      "article": "inversion_counts_se2",
+      "claim": "prop:positive-finite",
+      "line": 567,
+      "dependency": "SE2Inverse.Trial.admissible_factor_signs",
+      "path": "value/body/body/body/body/body/body/body/value/arg/body/arg/fn",
+      "scope": "Admissibility is open in slope and continuous target parameters."
+    },
+    "SE2Inverse.TargetFamily.continuous_physical_jet": {
+      "module": "SE2Conjugate.PhysicalMultiplicity",
+      "article": "inversion_counts_se2",
+      "claim": "prop:positive-finite",
+      "line": 607,
+      "dependency": "SE2Inverse.Trial.partial_jet_smooth",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/fn/arg/arg/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "Each slope derivative varies continuously with the slope and the target parameter."
+    },
+    "SE2Inverse.TargetFamily.uniform_cells_of_slice_analytic": {
+      "module": "SE2Conjugate.PhysicalMultiplicity",
+      "article": "inversion_counts_se2",
+      "claim": "prop:positive-finite",
+      "line": 609,
+      "dependency": "SE2Inverse.Trial.finite_root_order",
+      "path": "value/body/body/body/body/body/arg/body/arg/body/body/arg/body/body/body/arg/body/body/body/body/body/body/fn/arg/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "Finite order and continuity provide the product neighborhoods needed for the uniform Rolle bound."
+    },
+    "SE2Inverse.TargetFamily.signed_uniform_of_primitives": {
+      "module": "SE2Conjugate.PhysicalMultiplicity",
+      "article": "inversion_counts_se2",
+      "claim": "prop:positive-finite",
+      "line": 610,
+      "dependency": "SE2Inverse.TargetFamily.uniform_cells_of_slice_analytic",
+      "path": "value/body/body/body/body/body/fn/arg/fn/fn/fn/fn/fn",
+      "scope": "Analytic elliptic primitives suffice for a uniform bound on signed positive-period slopes."
+    },
+    "JacobiConcrete.AnalyticElliptic.sinePath_analytic": {
+      "module": "SE2Conjugate.AnalyticElliptic",
+      "article": "inversion_counts_se2",
+      "claim": "prop:positive-finite",
+      "line": 577,
+      "dependency": "NormedSpace.exp_analytic",
+      "path": "value/body/body/body/value/fn/arg/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "The rescaled sine path depends analytically on the real amplitude in the uniform norm."
+    },
+    "JacobiConcrete.AnalyticElliptic.path_binomial_radius": {
+      "module": "SE2Conjugate.AnalyticElliptic",
+      "article": "inversion_counts_se2",
+      "claim": "prop:positive-finite",
+      "line": 577,
+      "dependency": "binomialSeries_radius_ge_one",
+      "path": "value/body/body/arg/fn/fn/fn/fn/fn/fn",
+      "scope": "The binomial series in continuous paths has convergence radius at least one."
+    },
+    "JacobiConcrete.AnalyticElliptic.path_power_analytic": {
+      "module": "SE2Conjugate.AnalyticElliptic",
+      "article": "inversion_counts_se2",
+      "claim": "prop:positive-finite",
+      "line": 577,
+      "dependency": "JacobiConcrete.AnalyticElliptic.path_binomial_radius",
+      "path": "value/body/body/body/value/fn",
+      "scope": "The binomial sum is analytic on the open unit ball of continuous paths."
+    },
+    "JacobiConcrete.AnalyticElliptic.path_power_apply": {
+      "module": "SE2Conjugate.AnalyticElliptic",
+      "article": "inversion_counts_se2",
+      "claim": "prop:positive-finite",
+      "line": 577,
+      "dependency": "Real.one_add_rpow_hasFPowerSeriesOnBall_zero",
+      "path": "value/body/body/body/body/body/body/value/fn/fn/arg/fn",
+      "scope": "Point evaluation identifies the path series with the scalar real power."
+    },
+    "JacobiConcrete.AnalyticElliptic.argument_small": {
+      "module": "SE2Conjugate.AnalyticElliptic",
+      "article": "inversion_counts_se2",
+      "claim": "prop:positive-finite",
+      "line": 577,
+      "dependency": "Real.sin_sq_le_one",
+      "path": "value/body/body/fn/arg/arg/body/arg/arg/arg/arg/fn/arg/fn",
+      "scope": "The path in the binomial expansion has uniform norm bounded by the squared modulus, strictly below one."
+    },
+    "JacobiConcrete.AnalyticElliptic.average_apply": {
+      "module": "SE2Conjugate.AnalyticElliptic",
+      "article": "inversion_counts_se2",
+      "claim": "prop:positive-finite",
+      "line": 578,
+      "dependency": "MeasureTheory.L1.integral_eq_integral",
+      "path": "value/body/body/arg/arg/fn/arg/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "The continuous linear averaging operator agrees with integration on the unit interval."
+    },
+    "JacobiConcrete.AnalyticElliptic.rescaled_power_analytic": {
+      "module": "SE2Conjugate.AnalyticElliptic",
+      "article": "inversion_counts_se2",
+      "claim": "prop:positive-finite",
+      "line": 577,
+      "dependency": "JacobiConcrete.AnalyticElliptic.path_power_analytic",
+      "path": "value/body/body/body/body/arg/arg/fn/arg/fn/fn/fn",
+      "scope": "For each fixed real exponent the amplitude times the path average is jointly analytic."
+    },
+    "JacobiConcrete.AnalyticElliptic.rescaled_power_eq": {
+      "module": "SE2Conjugate.AnalyticElliptic",
+      "article": "inversion_counts_se2",
+      "claim": "prop:positive-finite",
+      "line": 578,
+      "dependency": "intervalIntegral.smul_integral_comp_mul_right",
+      "path": "value/body/body/body/body/arg/body/arg/arg/arg/arg/value/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "The fixed-interval formula equals the oriented integral for every real amplitude."
+    },
+    "JacobiConcrete.AnalyticElliptic.incomplete_analytic": {
+      "module": "SE2Conjugate.AnalyticElliptic",
+      "article": "inversion_counts_se2",
+      "claim": "prop:positive-finite",
+      "line": 577,
+      "dependency": "JacobiConcrete.AnalyticElliptic.rescaled_power_analytic",
+      "path": "value/body/body/body/fn/arg/fn/arg/fn/fn/fn",
+      "scope": "Both incomplete elliptic integrals are jointly real analytic at every interior modulus and real amplitude."
+    },
+    "SE2Inverse.Trial.physical_level_analytic": {
+      "module": "SE2Conjugate.AnalyticElliptic",
+      "article": "inversion_counts_se2",
+      "claim": "prop:positive-finite",
+      "line": 567,
+      "dependency": "JacobiConcrete.AnalyticElliptic.incomplete_analytic",
+      "path": "value/body/body/arg/body/fn/fn",
+      "scope": "The primitive hypotheses are discharged for the actual physical level in slope and target coordinates."
+    },
+    "SE2Inverse.TargetFamily.signed_positive_slope_count": {
+      "module": "SE2Conjugate.AnalyticElliptic",
+      "article": "inversion_counts_se2",
+      "claim": "prop:positive-finite",
+      "line": 610,
+      "dependency": "SE2Inverse.TargetFamily.signed_uniform_of_primitives",
+      "path": "value/body/body/body/body/fn/fn/fn/fn/fn",
+      "scope": "One finite bound covers both rotation signs and all positive integer periods over the compact family."
+    },
+    "SE2Inverse.TargetFamily.physical_source_hits": {
+      "module": "SE2Conjugate.AnalyticElliptic",
+      "article": "inversion_counts_se2",
+      "claim": "prop:positive-finite",
+      "line": 590,
+      "dependency": "JacobiCore.seam_half_heading",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/arg/body/body/arg/body/body/arg/body/body/fn/arg/body/fn/arg/body/fn/arg/body/value/body/value/arg/arg/fn/fn/fn/fn/fn",
+      "scope": "A physical source hitting an off-seam target yields a marked root at its actual positive period."
+    },
+    "SE2Inverse.TargetFamily.signed_source_injection": {
+      "module": "SE2Conjugate.AnalyticElliptic",
+      "article": "inversion_counts_se2",
+      "claim": "prop:positive-finite",
+      "line": 588,
+      "dependency": "SE2Inverse.Trial.unique_source",
+      "path": "value/body/body/body/body/body/arg/body/body/body/body/arg/body/body/body/body/body/fn/fn/fn/fn/arg/body/body/body/body/body/arg/fn/fn/fn/fn/fn/fn",
+      "scope": "The sign and initial-angle slope distinguish physical sources in each positive-period target fiber."
+    },
+    "SE2Inverse.TargetFamily.uniform_positive_sources": {
+      "module": "SE2Conjugate.AnalyticElliptic",
+      "article": "inversion_counts_se2",
+      "claim": "prop:positive-finite",
+      "line": 610,
+      "dependency": "SE2Inverse.TargetFamily.signed_positive_slope_count",
+      "path": "value/body/body/body/body/fn/arg/fn/fn/fn/fn",
+      "scope": "A common natural number bounds the cardinality of the actual signed positive-period source fiber over every target in the compact family."
     }
   },
   "modules": {
@@ -5657,6 +5917,8 @@
     "SE2Conjugate.CompactSlope": "43769dd2e360c020670db8067b85936f999776a1b80ea8ab477e9a1a27887a54",
     "SE2Conjugate.PhysicalLevel": "4330cea9997f29bfd07de30e348335dd3d957ff91150cadd31a8ac3062889096",
     "SE2Conjugate.AmplitudeResidual": "e26edda33a5d60569a78e688309b4a1bd14e11a61fcf3308e648be188212db9f",
-    "SE2Conjugate.CompactTargetFamily": "378bd5f9d46e9a0b8c6ce663fdf69cb5607440fe8912a8c8d951c01df6a8518c"
+    "SE2Conjugate.CompactTargetFamily": "378bd5f9d46e9a0b8c6ce663fdf69cb5607440fe8912a8c8d951c01df6a8518c",
+    "SE2Conjugate.AnalyticElliptic": "bf92418ec25d0ac0ac49c147703faecfa68dc586c0a7f1f8b4c518a2de117a70",
+    "SE2Conjugate.PhysicalMultiplicity": "5bdcc0ee7c658b518e4ad3ee83a72cc65f5de87507d02ab4e347d032342a9c55"
   }
 }
