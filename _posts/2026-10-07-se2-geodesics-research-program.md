@@ -141,7 +141,7 @@ Two further proofs connect the first-time and first-caustic articles. [Each inte
 
 [The count in each Maxwell cell](/articles/se2-conjugate-times/#distinct-cell-times) now includes the endpoint convention. Passing to an open interval loses the left root exactly at its corner phase. At the critical modulus and exceptional phase the two branches meet at a single interior time with a positive quartic coefficient.
 
-In the first-caustic article, the slope increases strictly between the two seams at fixed modulus. A unit-vector estimate at the upper seam puts its slope between $k/(\sqrt2\,k')$ and $k/k'$, yielding both endpoint limits. [Read the proof and its remaining modulus-monotonicity condition](/articles/se2-conjugate-locus/#slope-between-seams).
+In the first-caustic article, the slope increases strictly between the two seams at fixed modulus. A unit-vector estimate at the upper seam puts its slope between $k/(\sqrt2\,k^{\prime})$ and $k/k^{\prime}$, yielding both endpoint limits. [Read the proof and its remaining modulus-monotonicity condition](/articles/se2-conjugate-locus/#slope-between-seams).
 
 </div>
 

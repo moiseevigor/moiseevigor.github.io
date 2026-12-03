@@ -80,11 +80,11 @@ The reviewed source statements for Morin and generating-family recognition are e
 
 An explicit half-angle chart parametrizes the first caustic in eight patches. Within each open patch, a slope argument establishes injectivity of the spatial chart, and hence of the full endpoint chart.
 
-<span id="slope-between-seams"></span>At fixed modulus the slope $H=V/U$ increases from zero at the Maxwell seam to $H_1(k)$ at the upper seam. On the fundamental patch, $H=(k/k')a\sqrt{ab}$, where $k'=\sqrt{1-k^2}$. The logarithmic derivative is positive because both $a$ and $ab$ have positive derivatives. Inverting the atlas coordinate preserves this sign. [Inspect the slope identity](/projects/proof-atlas/se2-articles/#patch_slope_ratio), [the derivative in the atlas coordinate](/projects/proof-atlas/se2-articles/#patch_atlas_slope) and [the range including both seams](/projects/proof-atlas/se2-articles/#patch_slope_range).
+<span id="slope-between-seams"></span>At fixed modulus the slope $H=V/U$ increases from zero at the Maxwell seam to $H_1(k)$ at the upper seam. On the fundamental patch, $H=(k/k^{\prime})a\sqrt{ab}$, where $k^{\prime}=\sqrt{1-k^2}$. The logarithmic derivative is positive because both $a$ and $ab$ have positive derivatives. Inverting the atlas coordinate preserves this sign. [Inspect the slope identity](/projects/proof-atlas/se2-articles/#patch_slope_ratio), [the derivative in the atlas coordinate](/projects/proof-atlas/se2-articles/#patch_atlas_slope) and [the range including both seams](/projects/proof-atlas/se2-articles/#patch_slope_range).
 
 There is a short bound for the upper slope. At the upper seam $ab=1$. Write $s=\operatorname{sn}p$, $c=\operatorname{cn}p$, $d=\operatorname{dn}p$ and $e=\varepsilon(p)$. Then $b=-c+(d/e)s$ is the scalar product of the unit vector $(-c,s)$ with $(1,d/e)$. Here $0<d/e<1$, since $d\le1$ and $e>E(k)\ge1$. Cauchy's inequality gives $b\le\sqrt2$. Together with the upper estimate this proves
 
-$$\frac{k}{\sqrt2\,k'}\le H_1(k)\le\frac{k}{k'}.$$
+$$\frac{k}{\sqrt2\,k^{\prime}}\le H_1(k)\le\frac{k}{k^{\prime}}.$$
 
 The upper equality holds precisely for $k\le k_0$. The bounds give both limits, at zero and at one, directly. Lean also verifies strict increase through $k_0$. The manuscript’s supercritical monotonicity argument still needs a Lean proof. [Inspect the lower estimate](/projects/proof-atlas/se2-articles/#upper_slope_lower), [the equality condition](/projects/proof-atlas/se2-articles/#upper_slope_regime) and [the limit at one](/projects/proof-atlas/se2-articles/#upper_slope_infty).
 
