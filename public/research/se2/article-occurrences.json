@@ -284,14 +284,25 @@
           "kind": "theorem",
           "line": 378,
           "statement_sha256": "f4efa4188d706c49f61831f3b845fbd18652f545aa65820fb184375e8d7d3ed5",
-          "coverage": "Lean verifies the phase derivatives of the reduced Jacobian and physical endpoint heading, the two endpoint gamma identities, and the denominator identity on the zero sheet. The reduction of the full kernel derivative to the fold polynomial Q still uses external symbolic algebra.",
+          "coverage": "Lean verifies the phase derivatives of the reduced Jacobian and physical endpoint heading, the two endpoint gamma identities, and the denominator identity on the zero sheet. It also proves all four fixed-argument Jacobi modulus derivatives and the physical heading derivative at fixed initial phase and flight time. The reduction of the full kernel derivative to the fold polynomial Q still uses external symbolic algebra.",
           "evidence": [
             "JacobiCore.FoldMidpoint.phase_J2",
             "JacobiCore.FoldMidpoint.sheet_delta",
             "JacobiCore.FoldMidpoint.gamma_increment",
             "JacobiCore.FoldMidpoint.gamma_initial",
             "JacobiCore.FoldMidpoint.midpoint_heading_rate",
-            "JacobiCore.FoldMidpoint.physical_heading_phase"
+            "JacobiCore.FoldMidpoint.physical_heading_phase",
+            "JacobiConcrete.FixedArgument.jacobi_values",
+            "JacobiConcrete.FixedArgument.amp_rate",
+            "JacobiConcrete.FixedArgument.sn_rate",
+            "JacobiConcrete.FixedArgument.cn_rate",
+            "JacobiConcrete.FixedArgument.dn_rate",
+            "JacobiConcrete.FixedArgument.epsilon_rate",
+            "JacobiConcrete.FixedArgument.rotation_modulus",
+            "JacobiConcrete.FixedArgument.rotation_along",
+            "JacobiConcrete.FixedArgument.heading_eq",
+            "JacobiConcrete.FixedArgument.heading_phase_diff",
+            "JacobiConcrete.FixedArgument.heading_modulus"
           ]
         },
         {
@@ -972,6 +983,24 @@
             "JacobiCore.FoldMidpoint.gamma_initial",
             "JacobiCore.FoldMidpoint.midpoint_heading_rate",
             "JacobiCore.FoldMidpoint.physical_heading_phase"
+          ]
+        },
+        {
+          "id": "thm:fold-identity",
+          "line": 405,
+          "scope": "Lean verifies the phase derivatives of the reduced Jacobian and physical endpoint heading, the two endpoint gamma identities, and the denominator identity on the zero sheet. It also proves all four fixed-argument Jacobi modulus derivatives and the physical heading derivative at fixed initial phase and flight time. The reduction of the full kernel derivative to the fold polynomial Q still uses external symbolic algebra.",
+          "terms": [
+            "JacobiConcrete.FixedArgument.jacobi_values",
+            "JacobiConcrete.FixedArgument.amp_rate",
+            "JacobiConcrete.FixedArgument.sn_rate",
+            "JacobiConcrete.FixedArgument.cn_rate",
+            "JacobiConcrete.FixedArgument.dn_rate",
+            "JacobiConcrete.FixedArgument.epsilon_rate",
+            "JacobiConcrete.FixedArgument.rotation_modulus",
+            "JacobiConcrete.FixedArgument.rotation_along",
+            "JacobiConcrete.FixedArgument.heading_eq",
+            "JacobiConcrete.FixedArgument.heading_phase_diff",
+            "JacobiConcrete.FixedArgument.heading_modulus"
           ]
         }
       ]
@@ -5923,6 +5952,105 @@
       "dependency": "JacobiCore.FoldMidpoint.midpoint_heading_rate",
       "path": "value/body/body/body/body/value/fn/arg/fn/fn/fn",
       "scope": "The signed midpoint quotient gives the initial-phase derivative of the physical endpoint heading at fixed flight time and modulus."
+    },
+    "JacobiConcrete.FixedArgument.jacobi_values": {
+      "module": "SE2Conjugate.FixedArgument",
+      "article": "first_caustic_se2",
+      "claim": "thm:fold-identity",
+      "line": 403,
+      "dependency": "JacobiConcrete.FixedArgument.amp_eq",
+      "path": "value/body/body/body/arg/arg/fn/arg/fn/arg/arg/fn/arg/fn/arg/arg/arg/fn/fn/fn",
+      "scope": "On the open modulus interval the four fixed-argument functions equal the original Jacobi sine, cosine, delta amplitude and epsilon."
+    },
+    "JacobiConcrete.FixedArgument.amp_rate": {
+      "module": "SE2Conjugate.FixedArgument",
+      "article": "first_caustic_se2",
+      "claim": "thm:fold-identity",
+      "line": 403,
+      "dependency": "JacobiConcrete.hasStrictFDerivAt_firstIntegral",
+      "path": "value/body/body/body/body/body/body/value/fn/arg/arg/fn/fn/fn/fn",
+      "scope": "Differentiation of the inverse first-integral equation gives the amplitude derivative at fixed real argument."
+    },
+    "JacobiConcrete.FixedArgument.sn_rate": {
+      "module": "SE2Conjugate.FixedArgument",
+      "article": "first_caustic_se2",
+      "claim": "thm:fold-identity",
+      "line": 405,
+      "dependency": "JacobiConcrete.FixedArgument.amp_rate",
+      "path": "value/body/body/body/fn/arg/arg/fn/fn/fn",
+      "scope": "The fixed-argument modulus derivative of the Jacobi sine equals the displayed gamma formula."
+    },
+    "JacobiConcrete.FixedArgument.cn_rate": {
+      "module": "SE2Conjugate.FixedArgument",
+      "article": "first_caustic_se2",
+      "claim": "thm:fold-identity",
+      "line": 406,
+      "dependency": "JacobiConcrete.FixedArgument.amp_rate",
+      "path": "value/body/body/body/fn/arg/arg/fn/fn/fn",
+      "scope": "The fixed-argument modulus derivative of the Jacobi cosine equals the displayed gamma formula."
+    },
+    "JacobiConcrete.FixedArgument.dn_rate": {
+      "module": "SE2Conjugate.FixedArgument",
+      "article": "first_caustic_se2",
+      "claim": "thm:fold-identity",
+      "line": 407,
+      "dependency": "JacobiConcrete.FixedArgument.sn_rate",
+      "path": "value/body/body/body/value/fn/arg/arg/arg/fn/arg/fn/fn/fn",
+      "scope": "Differentiating the positive square root gives the stated fixed-argument modulus derivative of dn."
+    },
+    "JacobiConcrete.FixedArgument.epsilon_rate": {
+      "module": "SE2Conjugate.FixedArgument",
+      "article": "first_caustic_se2",
+      "claim": "thm:fold-identity",
+      "line": 408,
+      "dependency": "JacobiConcrete.hasStrictFDerivAt_secondIntegral",
+      "path": "value/body/body/body/value/fn/arg/arg/fn/fn/fn/fn",
+      "scope": "The joint differential of the incomplete second integral gives the stated modulus derivative of Jacobi epsilon at fixed argument."
+    },
+    "JacobiConcrete.FixedArgument.rotation_modulus": {
+      "module": "SE2Conjugate.FixedArgument",
+      "article": "first_caustic_se2",
+      "claim": "thm:fold-identity",
+      "line": 411,
+      "dependency": "JacobiConcrete.FixedArgument.sn_rate",
+      "path": "value/body/body/body/body/body/body/body/body/value/arg/arg/fn/fn/fn",
+      "scope": "At fixed phase the rotation angle has modulus derivative (sn dn minus gamma cn) divided by the complementary squared modulus."
+    },
+    "JacobiConcrete.FixedArgument.rotation_along": {
+      "module": "SE2Conjugate.FixedArgument",
+      "article": "first_caustic_se2",
+      "claim": "thm:fold-identity",
+      "line": 411,
+      "dependency": "JacobiConcrete.FixedArgument.rotation_modulus",
+      "path": "value/body/body/body/body/body/body/body/body/body/value/arg/fn/fn/fn",
+      "scope": "Along a differentiable moving phase, its velocity adds its product with k cn to the fixed-phase rotation derivative."
+    },
+    "JacobiConcrete.FixedArgument.heading_eq": {
+      "module": "SE2Conjugate.FixedArgument",
+      "article": "first_caustic_se2",
+      "claim": "thm:fold-identity",
+      "line": 411,
+      "dependency": "JacobiConcrete.FixedArgument.rotation_eq",
+      "path": "value/body/body/body/body/arg/fn/arg/arg/arg/fn/fn/fn",
+      "scope": "The modulus-parametrized heading is the physical endpoint heading on the open modulus interval."
+    },
+    "JacobiConcrete.FixedArgument.heading_phase_diff": {
+      "module": "SE2Conjugate.FixedArgument",
+      "article": "first_caustic_se2",
+      "claim": "thm:fold-identity",
+      "line": 414,
+      "dependency": "JacobiFull.hasDerivAt_rotationAngle",
+      "path": "value/body/body/body/body/body/value/fn/arg/fn/fn",
+      "scope": "The initial-phase derivative of the heading equals the modulus times the difference of the endpoint Jacobi cosines."
+    },
+    "JacobiConcrete.FixedArgument.heading_modulus": {
+      "module": "SE2Conjugate.FixedArgument",
+      "article": "first_caustic_se2",
+      "claim": "thm:fold-identity",
+      "line": 413,
+      "dependency": "JacobiConcrete.FixedArgument.rotation_along",
+      "path": "value/body/body/body/body/body/body/body/fn/arg/arg/fn/fn/fn/fn/fn",
+      "scope": "The physical heading derivative at fixed initial phase and flight time satisfies the full two-line formula, including the terminal phase drift and the initial gamma times the phase derivative."
     }
   },
   "modules": {
@@ -5996,6 +6124,7 @@
     "SE2Conjugate.CompactTargetFamily": "378bd5f9d46e9a0b8c6ce663fdf69cb5607440fe8912a8c8d951c01df6a8518c",
     "SE2Conjugate.AnalyticElliptic": "bf92418ec25d0ac0ac49c147703faecfa68dc586c0a7f1f8b4c518a2de117a70",
     "SE2Conjugate.PhysicalMultiplicity": "5bdcc0ee7c658b518e4ad3ee83a72cc65f5de87507d02ab4e347d032342a9c55",
-    "SE2Conjugate.FoldMidpoint": "2a0beb730c8e4920d7d9a1cb5616728723fcc397e55bbc958072a71107f0f7a6"
+    "SE2Conjugate.FoldMidpoint": "2a0beb730c8e4920d7d9a1cb5616728723fcc397e55bbc958072a71107f0f7a6",
+    "SE2Conjugate.FixedArgument": "ac3551d69ec2ab40cd81b22e18311365668bd780464d3c079bc8acb791f3c841"
   }
 }
