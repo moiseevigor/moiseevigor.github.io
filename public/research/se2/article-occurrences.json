@@ -1227,13 +1227,30 @@
           "id": "thm:ray-small-heading-count",
           "kind": "theorem",
           "line": 1457,
-          "statement_sha256": "7942bef45e08b4d83c23e3236e3d11d57803d712cb57c6c4e10117793bdffa5e"
+          "statement_sha256": "7942bef45e08b4d83c23e3236e3d11d57803d712cb57c6c4e10117793bdffa5e",
+          "coverage": "The strict two-sided count-error inequality is proved for the full rotating fiber, including fold equality and an empty nonzero-transverse contribution. The small-heading expansion, compact-uniform remainder and minimizing-source count are separate clauses.",
+          "evidence": [
+            "JacobiConcrete.Seam.sharp_seam_error",
+            "JacobiConcrete.ray_quarter_gap",
+            "JacobiConcrete.sharp_off_seam_error",
+            "JacobiConcrete.ray_bounded_count_error"
+          ]
         },
         {
           "id": "cor:seam-finite",
           "kind": "corollary",
           "line": 1537,
-          "statement_sha256": "2c9df20381d5ac94f444246aaeecae2f9bebb62d01612209a6fa1d8643f57ab6"
+          "statement_sha256": "2c9df20381d5ac94f444246aaeecae2f9bebb62d01612209a6fa1d8643f57ab6",
+          "coverage": "Lean proves finiteness of the entire rotating fiber on the target seam for nonzero signed radius and strict nonzero heading of either sign. Finiteness off this seam and bounds uniform over compact target families are separate clauses.",
+          "evidence": [
+            "JacobiConcrete.halfTurn_phase",
+            "JacobiConcrete.halfTurn_endpoint",
+            "JacobiConcrete.ray_reflection_image",
+            "JacobiConcrete.ray_negation_image",
+            "JacobiConcrete.ray_card_symmetries",
+            "JacobiConcrete.positive_ray_finite",
+            "JacobiConcrete.signed_seam_finite"
+          ]
         },
         {
           "id": "prop:uniform-finite",
@@ -1840,6 +1857,31 @@
             "JacobiConcrete.transition_radius_strictMono",
             "JacobiConcrete.ray_eligible_iff_level",
             "JacobiConcrete.ray_ceiling_count"
+          ]
+        },
+        {
+          "id": "cor:seam-finite",
+          "line": 1539,
+          "scope": "Lean proves finiteness of the entire rotating fiber on the target seam for nonzero signed radius and strict nonzero heading of either sign. Finiteness off this seam and bounds uniform over compact target families are separate clauses.",
+          "terms": [
+            "JacobiConcrete.halfTurn_phase",
+            "JacobiConcrete.halfTurn_endpoint",
+            "JacobiConcrete.ray_reflection_image",
+            "JacobiConcrete.ray_negation_image",
+            "JacobiConcrete.ray_card_symmetries",
+            "JacobiConcrete.positive_ray_finite",
+            "JacobiConcrete.signed_seam_finite"
+          ]
+        },
+        {
+          "id": "thm:ray-small-heading-count",
+          "line": 1461,
+          "scope": "The strict two-sided count-error inequality is proved for the full rotating fiber, including fold equality and an empty nonzero-transverse contribution. The small-heading expansion, compact-uniform remainder and minimizing-source count are separate clauses.",
+          "terms": [
+            "JacobiConcrete.Seam.sharp_seam_error",
+            "JacobiConcrete.ray_quarter_gap",
+            "JacobiConcrete.sharp_off_seam_error",
+            "JacobiConcrete.ray_bounded_count_error"
           ]
         }
       ]
@@ -4626,6 +4668,105 @@
       "dependency": "JacobiConcrete.Umbilic.stationary_curve_second",
       "path": "value/body/body/body/body/body/body/body/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/fn/arg/body/fn/arg/body/fn/arg/body/body/body/body/body/body/body/arg/arg/arg/arg/fn/arg/body/body/value/fn/fn/fn/fn/fn",
       "scope": "In every straightened direction the same smooth lifted line realizes both printed singular quadratics. Half the actual second derivative of the sheared physical U equals the printed spatial form, and W has the stated continuous quadratic factor."
+    },
+    "JacobiConcrete.halfTurn_phase": {
+      "module": "SE2Conjugate.SeamReflection",
+      "article": "inversion_counts_se2",
+      "claim": "cor:seam-finite",
+      "line": 1548,
+      "dependency": "JacobiConcrete.halfTurn",
+      "path": "value/body/body/body/fn/fn/arg/body/fn/arg/arg/fn/fn",
+      "scope": "The half-period shift interchanges the two half-open phase intervals and is its own inverse, including phases zero and 2K."
+    },
+    "JacobiConcrete.halfTurn_endpoint": {
+      "module": "SE2Conjugate.SeamReflection",
+      "article": "inversion_counts_se2",
+      "claim": "cor:seam-finite",
+      "line": 1548,
+      "dependency": "JacobiConcrete.halfTurn",
+      "path": "value/body/body/body/body/fn/arg/fn/arg/fn/arg/fn/arg/fn/fn",
+      "scope": "A half-period shift reverses heading and x and preserves y in the physical rotating endpoint."
+    },
+    "JacobiConcrete.ray_reflection_image": {
+      "module": "SE2Conjugate.SeamReflection",
+      "article": "inversion_counts_se2",
+      "claim": "cor:seam-finite",
+      "line": 1548,
+      "dependency": "JacobiConcrete.reflectPhase",
+      "path": "value/body/body/fn/arg/fn/arg",
+      "scope": "Reflection gives an exact image identity between fibers at opposite half-headings."
+    },
+    "JacobiConcrete.ray_negation_image": {
+      "module": "SE2Conjugate.SeamReflection",
+      "article": "inversion_counts_se2",
+      "claim": "cor:seam-finite",
+      "line": 1546,
+      "dependency": "JacobiConcrete.flipSign",
+      "path": "value/body/body/fn/arg/fn/arg",
+      "scope": "Flipping the rotation sign identifies the rotating fibers at opposite signed radii."
+    },
+    "JacobiConcrete.ray_card_symmetries": {
+      "module": "SE2Conjugate.SeamReflection",
+      "article": "inversion_counts_se2",
+      "claim": "cor:seam-finite",
+      "line": 1550,
+      "dependency": "JacobiConcrete.ray_reflection_image",
+      "path": "value/body/body/fn/arg/fn/arg/arg/arg/fn/fn",
+      "scope": "Both source symmetries preserve the extended cardinality of the canonical physical fiber."
+    },
+    "JacobiConcrete.positive_ray_finite": {
+      "module": "SE2Conjugate.SeamReflection",
+      "article": "inversion_counts_se2",
+      "claim": "cor:seam-finite",
+      "line": 1552,
+      "dependency": "JacobiConcrete.signed_ray_count",
+      "path": "value/body/body/body/body/body/body/arg/fn/arg/arg/arg/fn/fn/fn/fn",
+      "scope": "The finite cardinal expression for the signed physical rotating fiber excludes infinity at every positive radius and positive strict half-heading."
+    },
+    "JacobiConcrete.signed_seam_finite": {
+      "module": "SE2Conjugate.SeamReflection",
+      "article": "inversion_counts_se2",
+      "claim": "cor:seam-finite",
+      "line": 1539,
+      "dependency": "JacobiConcrete.ray_negation_image",
+      "path": "value/body/body/body/body/value/body/body/fn/arg/body/arg/arg/arg/fn/fn",
+      "scope": "All nonzero signed radii and both strict heading signs on the target seam have finite rotating fibers. The statement concerns the seam."
+    },
+    "JacobiConcrete.Seam.sharp_seam_error": {
+      "module": "SE2Conjugate.SeamReflection",
+      "article": "inversion_counts_se2",
+      "claim": "thm:ray-small-heading-count",
+      "line": 1482,
+      "dependency": "JacobiConcrete.Seam.seam_count",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/value/fn/arg/arg/arg/fn/fn/fn/fn",
+      "scope": "The exact zero-transverse source count differs from twice radius over limiting drift by strictly between −2 and 1 when R exceeds 2Q. Threshold equality counts once."
+    },
+    "JacobiConcrete.ray_quarter_gap": {
+      "module": "SE2Conjugate.SeamReflection",
+      "article": "inversion_counts_se2",
+      "claim": "thm:ray-small-heading-count",
+      "line": 1494,
+      "dependency": "JacobiInit.longitudinal_strict",
+      "path": "value/body/body/body/body/body/value/value/fn/arg/fn",
+      "scope": "For every amplitude strictly inside the first quadrant, the incomplete longitudinal integral lies strictly between zero and one quarter of the complete drift."
+    },
+    "JacobiConcrete.sharp_off_seam_error": {
+      "module": "SE2Conjugate.SeamReflection",
+      "article": "inversion_counts_se2",
+      "claim": "thm:ray-small-heading-count",
+      "line": 1497,
+      "dependency": "JacobiConcrete.ray_ceiling_count",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/fn/arg/body/body/body/body/body/body/body/body/body/body/body/arg/body/body/fn/arg/body/fn/arg/body/body/body/body/body/body/body/body/value/arg/fn/arg/arg/arg/fn/fn/fn/fn",
+      "scope": "The nonzero-transverse count on the ray differs from twice radius over selected drift by strictly between −2 and 1, including a nonpositive center level."
+    },
+    "JacobiConcrete.ray_bounded_count_error": {
+      "module": "SE2Conjugate.SeamReflection",
+      "article": "inversion_counts_se2",
+      "claim": "thm:ray-small-heading-count",
+      "line": 1461,
+      "dependency": "JacobiConcrete.Seam.sharp_seam_error",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/fn/arg/fn/fn/fn/fn/fn",
+      "scope": "For R above both printed thresholds, the total signed rotating count satisfies the strict two-sided bounded-error inequality at every such radius."
     }
   },
   "modules": {
@@ -4688,6 +4829,7 @@
     "SE2Conjugate.UmbilicGeometry": "fca0347e3d2174e7c48bb8945811c967c5304122249d84ee1c35503acf91ed17",
     "SE2Conjugate.UmbilicCoordinates": "dc874865cd633c27e2d8f8eddc91c53634ac06a90e894a48dfde78b8ca8c5143",
     "SE2Conjugate.UmbilicTransport": "ee2776f92972d37d634fa2a988d3f179325ff635acb61efae1af8b5e63f5d7ea",
-    "SE2Conjugate.UmbilicSpatial": "e26a3f009e8ec87984f66a1ba9b760fe1592588806d9a9f889e73ce59984f6b8"
+    "SE2Conjugate.UmbilicSpatial": "e26a3f009e8ec87984f66a1ba9b760fe1592588806d9a9f889e73ce59984f6b8",
+    "SE2Conjugate.SeamReflection": "8f8818ead20a20d774dd453b56a662436f39cd3839022a5e8d1b7c63a6c9d3f9"
   }
 }

@@ -186,6 +186,14 @@ M_0=\frac{R+2q_c}{L(m_c)}-1,\qquad C_n<R\quad\Longleftrightarrow\quad n<M_0 .
 $$
 Each eligible nonnegative integer contributes two sources away from the seam. Their count is $2\max(0,\lceil M_0\rceil)$. When $M_0$ is an integer, the strict inequality excludes that period. [Elliptic expression](/projects/proof-atlas/se2-articles/#ray_center_integral) · [Integer criterion](/projects/proof-atlas/se2-articles/#ray_eligible_iff_level) · [Ceiling count](/projects/proof-atlas/se2-articles/#ray_ceiling_count).
 
+<span id="signed-seam-finiteness"></span>On the target seam write the spatial point as $R(\sin\alpha,-\cos\alpha)$ and the heading as $2\alpha$. The canonical phase interval is $[0,4K)$. Interchanging its two halves sends $(x,y,\theta)$ to $(-x,y,-\theta)$, since the Jacobi sine and cosine change sign and the Jacobi function $\operatorname{dn}$ has period $2K$. Flipping the rotation sign negates both spatial coordinates. Each operation is an involution on sources. Thus all four sign choices have the same count, and the positive-ray formula proves finiteness whenever $R\ne0$ and $0<|\alpha|<\pi/2$. [Phase involution](/projects/proof-atlas/se2-articles/#halfTurn_phase) · [Reflected endpoint](/projects/proof-atlas/se2-articles/#halfTurn_endpoint) · [Heading reflection](/projects/proof-atlas/se2-articles/#ray_reflection_image) · [Spatial negation](/projects/proof-atlas/se2-articles/#ray_negation_image) · [Cardinality](/projects/proof-atlas/se2-articles/#ray_card_symmetries) · [Positive ray](/projects/proof-atlas/se2-articles/#positive_ray_finite) · [Both signs](/projects/proof-atlas/se2-articles/#signed_seam_finite).
+
+<span id="ray-count-error"></span>The ray count admits a bound at finite radius. Take $0<\alpha<\pi/2$, $s=\sin\alpha$, $Q=\operatorname{artanh}(s)-s$, and $R>\max(2s,2Q)$. In the paper’s squared-modulus convention let $m_c=s^2+4s^2\cos^2(\alpha)/R^2$ and $L_*=L(s^2)$. Then
+$$
+-4<N_{\mathrm{rot}}-2R/L_*-2R/L(m_c)<2.
+$$
+The two contributions each have error strictly between $-2$ and $1$. For the zero-transverse contribution, the endpoints of each fold bracket bound how many thresholds lie below the radius. A threshold equal to the radius contributes one source. For the other contribution, the incomplete longitudinal integral lies strictly between zero and one quarter of the complete drift. Rounding the resulting center level up gives the second bound, including when the count is zero. The small-heading asymptotic coefficient requires a further estimate of the complete drift. [Fold brackets](/projects/proof-atlas/se2-articles/#sharp_seam_error) · [Integral bound](/projects/proof-atlas/se2-articles/#ray_quarter_gap) · [Ceiling bound](/projects/proof-atlas/se2-articles/#sharp_off_seam_error) · [Full count](/projects/proof-atlas/se2-articles/#ray_bounded_count_error).
+
 ## Large distance, fixed angles
 
 The far-field theorem fixes $a_0,b_0\in(-\pi/2,\pi/2)$ with $\theta=a_0-b_0\ne0$. Put
