@@ -239,13 +239,34 @@
           "id": "lem:slope",
           "kind": "lemma",
           "line": 743,
-          "statement_sha256": "7b1df9db1e81fe8e29a94b5f492ba5276653efe44917e34bb0d77bfb3d958e02"
+          "statement_sha256": "7b1df9db1e81fe8e29a94b5f492ba5276653efe44917e34bb0d77bfb3d958e02",
+          "coverage": "In the displayed half-angle parametrization of the fundamental first patch, Lean verifies V/U, the logarithmic derivative, strict increase in scaled time and in the atlas coordinate, and the complete fixed-modulus range including both seams. The identification of U and V with spatial endpoint coordinates belongs to the preceding atlas proposition.",
+          "evidence": [
+            "JacobiFull.patch_slope_ratio",
+            "JacobiFull.patch_a_increasing",
+            "JacobiFull.patch_log_slope",
+            "JacobiFull.patch_log_positive",
+            "JacobiFull.patch_slope_range",
+            "JacobiFull.patch_time_spec",
+            "JacobiFull.patch_atlas_slope"
+          ]
         },
         {
           "id": "lem:upper-slope",
           "kind": "lemma",
           "line": 762,
-          "statement_sha256": "c43f396988969ff441bd6b0194e064c942ba78d69549104016d36cb42cac8a87"
+          "statement_sha256": "c43f396988969ff441bd6b0194e064c942ba78d69549104016d36cb42cac8a87",
+          "coverage": "Lean verifies equality with k/k′ exactly through the critical modulus, strict increase on that subinterval, and both endpoint limits. A uniform lower bound follows from the unit-circle identity. Strict increase above the critical modulus remains to be connected to a Lean proof.",
+          "evidence": [
+            "JacobiFull.upper_slope_factor",
+            "JacobiFull.upper_slope_sharp",
+            "JacobiConcrete.upper_slope_bound",
+            "JacobiConcrete.upper_slope_regime",
+            "JacobiConcrete.upper_slope_subcritical",
+            "JacobiConcrete.upper_slope_zero",
+            "JacobiConcrete.upper_slope_lower",
+            "JacobiConcrete.upper_slope_infty"
+          ]
         },
         {
           "id": "thm:univalence",
@@ -457,6 +478,35 @@
             "JacobiConcrete.AmplitudeChart.sheetJ_eq",
             "JacobiConcrete.AmplitudeChart.sheetJ_diff",
             "JacobiConcrete.AmplitudeChart.first_sheet_regular"
+          ]
+        },
+        {
+          "id": "lem:slope",
+          "line": 743,
+          "scope": "In the displayed half-angle parametrization of the fundamental first patch, Lean verifies V/U, the logarithmic derivative, strict increase in scaled time and in the atlas coordinate, and the complete fixed-modulus range including both seams. The identification of U and V with spatial endpoint coordinates belongs to the preceding atlas proposition.",
+          "terms": [
+            "JacobiFull.patch_slope_ratio",
+            "JacobiFull.patch_a_increasing",
+            "JacobiFull.patch_log_slope",
+            "JacobiFull.patch_log_positive",
+            "JacobiFull.patch_slope_range",
+            "JacobiFull.patch_time_spec",
+            "JacobiFull.patch_atlas_slope"
+          ]
+        },
+        {
+          "id": "lem:upper-slope",
+          "line": 762,
+          "scope": "Lean verifies equality with k/k′ exactly through the critical modulus, strict increase on that subinterval, and both endpoint limits. A uniform lower bound follows from the unit-circle identity. Strict increase above the critical modulus remains to be connected to a Lean proof.",
+          "terms": [
+            "JacobiFull.upper_slope_factor",
+            "JacobiFull.upper_slope_sharp",
+            "JacobiConcrete.upper_slope_bound",
+            "JacobiConcrete.upper_slope_regime",
+            "JacobiConcrete.upper_slope_subcritical",
+            "JacobiConcrete.upper_slope_zero",
+            "JacobiConcrete.upper_slope_lower",
+            "JacobiConcrete.upper_slope_infty"
           ]
         }
       ]
@@ -2235,6 +2285,141 @@
       "dependency": "JacobiConcrete.unique_critical_modulus",
       "path": "value/fn/arg",
       "scope": "There is one uniquely characterized critical modulus for all cells. Each bracket has zero tangent phase classes modulo 2K up to that modulus and exactly one above it."
+    },
+    "JacobiFull.patch_slope_ratio": {
+      "module": "SE2Conjugate.CausticSlope",
+      "article": "first_caustic_se2",
+      "claim": "lem:slope",
+      "line": 748,
+      "dependency": "SBracket.J2_eq_zero_iff",
+      "path": "value/body/body/body/body/body/body/value/fn/arg/fn/fn/fn/fn",
+      "scope": "For the displayed U,V parametrization, the quotient agrees with the Riccati formula on the closed first sheet with nonnegative midpoint sine."
+    },
+    "JacobiFull.patch_a_increasing": {
+      "module": "SE2Conjugate.CausticSlope",
+      "article": "first_caustic_se2",
+      "claim": "lem:slope",
+      "line": 758,
+      "dependency": "JacobiData.a_deriv_form",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/arg/fn/arg/arg/arg/fn/fn/fn/fn/fn",
+      "scope": "The first-bracket inequality a<−cn makes the Riccati derivative of a positive."
+    },
+    "JacobiFull.patch_log_slope": {
+      "module": "SE2Conjugate.CausticSlope",
+      "article": "first_caustic_se2",
+      "claim": "lem:slope",
+      "line": 749,
+      "dependency": "JacobiFull.patch_a_increasing",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/fn/arg/body/body/body/body/fn/arg/body/body/body/arg/arg/value/fn/fn/fn",
+      "scope": "The logarithmic derivative is a′/a+ζ′/(2ζ), and the scaled-time derivative of the slope is positive."
+    },
+    "JacobiFull.patch_log_positive": {
+      "module": "SE2Conjugate.CausticSlope",
+      "article": "first_caustic_se2",
+      "claim": "lem:slope",
+      "line": 749,
+      "dependency": "JacobiFull.patch_log_slope",
+      "path": "value/body/body/body/body/body/body/body/fn/arg/arg/arg/arg/arg/fn/fn/fn",
+      "scope": "The logarithmic derivative is strictly positive on the open first bracket."
+    },
+    "JacobiFull.patch_slope_range": {
+      "module": "SE2Conjugate.CausticSlope",
+      "article": "first_caustic_se2",
+      "claim": "lem:slope",
+      "line": 752,
+      "dependency": "JacobiFull.patch_slope_continuous",
+      "path": "value/body/value/fn/arg/fn",
+      "scope": "For each modulus, the slope increases strictly across the closed bracket and attains every value from zero to the upper seam exactly once."
+    },
+    "JacobiFull.patch_time_spec": {
+      "module": "SE2Conjugate.CausticSlope",
+      "article": "first_caustic_se2",
+      "claim": "lem:slope",
+      "line": 759,
+      "dependency": "JacobiFull.patchCoordinate",
+      "path": "value/body/body/body/arg/fn/fn/fn/arg/fn/arg/arg/arg/fn/arg/arg/fn",
+      "scope": "Inverting the atlas coordinate on the full closed interval recovers a time in the first bracket and gives the prescribed coordinate."
+    },
+    "JacobiFull.patch_atlas_slope": {
+      "module": "SE2Conjugate.CausticSlope",
+      "article": "first_caustic_se2",
+      "claim": "lem:slope",
+      "line": 751,
+      "dependency": "HasDerivAt.of_local_left_inverse",
+      "path": "value/body/body/body/arg/body/body/body/body/body/body/value/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "In the actual inverse atlas coordinate, the derivative of the slope is strictly positive for 0<z<1."
+    },
+    "JacobiFull.upper_slope_factor": {
+      "module": "SE2Conjugate.CausticSlope",
+      "article": "first_caustic_se2",
+      "claim": "lem:upper-slope",
+      "line": 770,
+      "dependency": "SBracket.z_p1",
+      "path": "value/body/body/value/arg/fn/arg/arg/arg/fn",
+      "scope": "At the upper seam ζ=1, so the slope is (k/k′)a evaluated at the upper time."
+    },
+    "JacobiFull.upper_slope_sharp": {
+      "module": "SE2Conjugate.CausticSlope",
+      "article": "first_caustic_se2",
+      "claim": "lem:upper-slope",
+      "line": 769,
+      "dependency": "JacobiFull.eL_lt_iff",
+      "path": "value/body/body/body/body/body/value/arg/arg/fn/fn",
+      "scope": "The upper slope never exceeds k/k′. Equality holds precisely when K≤2E."
+    },
+    "JacobiConcrete.upper_slope_bound": {
+      "module": "SE2Conjugate.CausticSlope",
+      "article": "first_caustic_se2",
+      "claim": "lem:upper-slope",
+      "line": 763,
+      "dependency": "JacobiFull.upper_slope_sharp",
+      "path": "value/body/body/body/arg/arg/body/arg/arg/fn",
+      "scope": "The concrete upper slope is positive and bounded above by k/k′."
+    },
+    "JacobiConcrete.upper_slope_regime": {
+      "module": "SE2Conjugate.CausticSlope",
+      "article": "first_caustic_se2",
+      "claim": "lem:upper-slope",
+      "line": 763,
+      "dependency": "JacobiConcrete.gap_strictAnti",
+      "path": "value/body/body/body/body/body/body/arg/arg/arg/arg/arg/arg/body/value/fn/fn/fn/fn/arg",
+      "scope": "Relative to the critical modulus, equality with k/k′ holds exactly for k≤k₀."
+    },
+    "JacobiConcrete.upper_slope_subcritical": {
+      "module": "SE2Conjugate.CausticSlope",
+      "article": "first_caustic_se2",
+      "claim": "lem:upper-slope",
+      "line": 763,
+      "dependency": "JacobiConcrete.upper_slope_regime",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/fn/arg/arg/arg/fn/arg/fn/fn/fn/fn/fn",
+      "scope": "The upper slope increases strictly on the interval from modulus zero (excluded) to the critical modulus (included)."
+    },
+    "JacobiConcrete.upper_slope_zero": {
+      "module": "SE2Conjugate.CausticSlope",
+      "article": "first_caustic_se2",
+      "claim": "lem:upper-slope",
+      "line": 764,
+      "dependency": "JacobiConcrete.upper_slope_bound",
+      "path": "value/body/fn/arg/arg/arg/arg/arg/body/body/body/arg/arg/fn/fn",
+      "scope": "The upper slope tends to zero as the modulus decreases to zero."
+    },
+    "JacobiConcrete.upper_slope_lower": {
+      "module": "SE2Conjugate.CausticSlope",
+      "article": "first_caustic_se2",
+      "claim": "lem:upper-slope",
+      "line": 801,
+      "dependency": "JacobiConcrete.completeSecond_ge_one",
+      "path": "value/body/body/body/body/body/value/arg/arg/fn/fn",
+      "scope": "At the upper seam ab=1. A two-dimensional Cauchy inequality bounds b by √2, giving the uniform lower bound (k/k′)/√2."
+    },
+    "JacobiConcrete.upper_slope_infty": {
+      "module": "SE2Conjugate.CausticSlope",
+      "article": "first_caustic_se2",
+      "claim": "lem:upper-slope",
+      "line": 764,
+      "dependency": "JacobiConcrete.upper_slope_lower",
+      "path": "value/body/body/fn/arg/arg/arg/arg/arg/body/body/body/fn/arg/body/body/arg/fn/fn",
+      "scope": "The lower bound forces the upper slope to diverge as the modulus increases to one."
     }
   },
   "modules": {
@@ -2258,6 +2443,7 @@
     "SE2Conjugate.LeftBracket": "fc9c4a71b19bcfb712d9a7f790dfe1c4e869b41770d1972534126c6289427150",
     "SE2Conjugate.OpenCell": "c93d99f5a50736c9ab4dc9b185f1183189e2cbb30663fedeb87075482df861fa",
     "SE2Conjugate.RightBracket": "e2a54bda145c53260c29cd3d780b5326c6bb06199b8a4f3171aa977edc31985b",
-    "SE2Conjugate.TangencyCount": "dda4fd761f1466366733fe78eb0864b543674a805cbd233b136c2fcc188ed54a"
+    "SE2Conjugate.TangencyCount": "dda4fd761f1466366733fe78eb0864b543674a805cbd233b136c2fcc188ed54a",
+    "SE2Conjugate.CausticSlope": "0f9843460ac1b500ceb3cf75f1504afdea717ba25dd2f66eba7cb9ccd64aef07"
   }
 }
