@@ -33,7 +33,14 @@
           "id": "lem:crossing",
           "kind": "lemma",
           "line": 422,
-          "statement_sha256": "d0cb91ddef0b50d7ff26e77ed56ff5d8de67ac6c36da0d368d48de8f6976decf"
+          "statement_sha256": "d0cb91ddef0b50d7ff26e77ed56ff5d8de67ac6c36da0d368d48de8f6976decf",
+          "coverage": "On either signed bracket, the shifted folded-phase equation is equivalent to the vanishing determinant at every point of the closed interval. Strict expansion of the oriented height and continuity then give precisely one root. The order of vanishing is a separate local result.",
+          "evidence": [
+            "SE2Article.circle_crossing",
+            "SE2Article.folded_crossing",
+            "SE2Article.fold_iff_lifts",
+            "SBracket.exact_time_via_fold"
+          ]
         },
         {
           "id": "thm:first",
@@ -218,6 +225,14 @@
           "terms": [
             "JacobiCore.LargeIndex.leading_factor"
           ]
+        },
+        {
+          "id": "eq:zero-set",
+          "line": 353,
+          "scope": "Both bracket orientations give the same criterion after shifting the phase origin by zero or K.",
+          "terms": [
+            "SBracket.J2_zero_iff_fold"
+          ]
         }
       ]
     },
@@ -257,7 +272,12 @@
           "id": "prop:kernel",
           "kind": "proposition",
           "line": 330,
-          "statement_sha256": "f9180f8415eb83d81d8eec292c8bf3024dbe27182489dcd07bbf114a23454623"
+          "statement_sha256": "f9180f8415eb83d81d8eec292c8bf3024dbe27182489dcd07bbf114a23454623",
+          "coverage": "The abstract kernel deduction uses the two angular annihilations and unit time pairing. The first-variation lemma below establishes these inputs for the rotating endpoint.",
+          "evidence": [
+            "SE2Article.kernel_time",
+            "JacobiConcrete.AmplitudeChart.paper_kernel_time"
+          ]
         },
         {
           "id": "thm:fold-identity",
@@ -843,7 +863,8 @@
           "evidence": [
             "JacobiCore.radial_cell_estimate",
             "JacobiCore.angular_cell_estimate",
-            "JacobiConcrete.Floquet.admissible_period_count"
+            "JacobiConcrete.Floquet.admissible_period_count",
+            "SE2Article.cell_band"
           ]
         },
         {
