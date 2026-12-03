@@ -322,7 +322,7 @@
           "kind": "proposition",
           "line": 589,
           "statement_sha256": "51655b2508d01026a8c0be68742488c800f1aa907907c082880eb427f1fd3eac",
-          "coverage": "At the critical modulus the image of the physical differential in the article’s half-angle target coordinates is exactly the V-axis. This establishes the first-order image assertion in the proof. For the printed jet, Lean checks the pairing constraints, negative discriminant, the four-dimensional polynomial Jacobi algebra, the independent parameter class and the homogeneous quartic basis. In the physical amplitude chart, the V partials select the stated frame, the six U partials give a,b,c up to the pure regular square, and the W quadratic variation gives d,f. The physical V coordinate now gives a locally invertible source change with a smooth inverse at the critical base image. In the exact regular chart Lean proves the heading quadratic along every straight direction and validates the invertible target shear for the regular square. The U quadratic in the new source coordinates and the smooth generating-family recognition still need proofs.",
+          "coverage": "At the critical modulus the image of the physical differential in the article’s half-angle target coordinates is exactly the V-axis. This establishes the first-order image assertion in the proof. For the printed jet, Lean checks the pairing constraints, negative discriminant, the four-dimensional polynomial Jacobi algebra, the independent parameter class and the homogeneous quartic basis. In the physical amplitude chart, the V partials select the stated frame, the six U partials give a,b,c up to the pure regular square, and the W quadratic variation gives d,f. The physical V coordinate now gives a locally invertible source change with a smooth inverse at the critical base image. In the exact regular chart Lean proves the heading quadratic along every straight direction and validates the invertible target shear for the regular square. On the same smooth lifted line the actual second derivative of the sheared U coordinate yields twice the printed quadratic. This completes the two singular quadratic formulas in the straightened coordinates. Realizing the generating family and proving smooth germ recognition remain open.",
           "evidence": [
             "JacobiConcrete.AmplitudeChart.edge_half_coordinates_eq",
             "JacobiConcrete.AmplitudeChart.critical_half_differential",
@@ -356,7 +356,12 @@
             "JacobiConcrete.Umbilic.heading_along_curve",
             "JacobiConcrete.Umbilic.regular_square_shear",
             "JacobiConcrete.Umbilic.regular_frame",
-            "JacobiConcrete.Umbilic.straightened_heading"
+            "JacobiConcrete.Umbilic.straightened_heading",
+            "JacobiConcrete.Umbilic.stationary_curve_second",
+            "JacobiConcrete.Umbilic.physicalU_smooth",
+            "JacobiConcrete.Umbilic.physicalU_stationary",
+            "JacobiConcrete.Umbilic.physicalU_hessian_frame",
+            "JacobiConcrete.Umbilic.straightened_singular_quadratics"
           ]
         },
         {
@@ -933,6 +938,18 @@
             "JacobiConcrete.Umbilic.regular_square_shear",
             "JacobiConcrete.Umbilic.regular_frame",
             "JacobiConcrete.Umbilic.straightened_heading"
+          ]
+        },
+        {
+          "id": "prop:d4",
+          "line": 608,
+          "scope": "At the critical modulus the image of the physical differential in the article’s half-angle target coordinates is exactly the V-axis. This establishes the first-order image assertion in the proof. For the printed jet, Lean checks the pairing constraints, negative discriminant, the four-dimensional polynomial Jacobi algebra, the independent parameter class and the homogeneous quartic basis. In the physical amplitude chart, the V partials select the stated frame, the six U partials give a,b,c up to the pure regular square, and the W quadratic variation gives d,f. The physical V coordinate now gives a locally invertible source change with a smooth inverse at the critical base image. In the exact regular chart Lean proves the heading quadratic along every straight direction and validates the invertible target shear for the regular square. On the same smooth lifted line the actual second derivative of the sheared U coordinate yields twice the printed quadratic. This completes the two singular quadratic formulas in the straightened coordinates. Realizing the generating family and proving smooth germ recognition remain open.",
+          "terms": [
+            "JacobiConcrete.Umbilic.stationary_curve_second",
+            "JacobiConcrete.Umbilic.physicalU_smooth",
+            "JacobiConcrete.Umbilic.physicalU_stationary",
+            "JacobiConcrete.Umbilic.physicalU_hessian_frame",
+            "JacobiConcrete.Umbilic.straightened_singular_quadratics"
           ]
         }
       ]
@@ -4564,6 +4581,51 @@
       "dependency": "JacobiConcrete.Umbilic.heading_along_curve",
       "path": "value/body/body/body/body/body/body/body/body/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/fn/arg/body/fn/arg/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/arg/arg/arg/arg/fn/arg/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
       "scope": "A line in the exact regular chart lifts to a source curve with the manuscript tangent. Its physical W coordinate has quadratic coefficient Kkxy−σx in every direction."
+    },
+    "JacobiConcrete.Umbilic.stationary_curve_second": {
+      "module": "SE2Conjugate.UmbilicSpatial",
+      "article": "first_caustic_se2",
+      "claim": "prop:d4",
+      "line": 603,
+      "dependency": "HasDerivAt.clm_apply",
+      "path": "value/body/body/body/body/body/body/body/body/value/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "General chain rule used here. For a twice continuously differentiable scalar function with zero first differential, the second derivative on a twice continuously differentiable curve is its Hessian on the curve’s tangent twice."
+    },
+    "JacobiConcrete.Umbilic.physicalU_smooth": {
+      "module": "SE2Conjugate.UmbilicSpatial",
+      "article": "first_caustic_se2",
+      "claim": "prop:d4",
+      "line": 602,
+      "dependency": "JacobiConcrete.incomplete_integrals_smooth",
+      "path": "value/body/body/body/body/fn/arg/fn/fn",
+      "scope": "Joint smoothness of the physical U coordinate on the full rotating amplitude chart."
+    },
+    "JacobiConcrete.Umbilic.physicalU_stationary": {
+      "module": "SE2Conjugate.UmbilicSpatial",
+      "article": "first_caustic_se2",
+      "claim": "prop:d4",
+      "line": 601,
+      "dependency": "JacobiConcrete.Umbilic.critical_modulus_curvature",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/value/arg/arg/fn/fn/fn",
+      "scope": "At the critical source the full first differential of physical U vanishes in the amplitude chart."
+    },
+    "JacobiConcrete.Umbilic.physicalU_hessian_frame": {
+      "module": "SE2Conjugate.UmbilicSpatial",
+      "article": "first_caustic_se2",
+      "claim": "prop:d4",
+      "line": 602,
+      "dependency": "JacobiConcrete.Umbilic.geometric_U_quadratic",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/value/fn/fn/fn/fn/fn/fn",
+      "scope": "The six manuscript partials give the full Fréchet Hessian evaluated on the regular/kernel frame. Symmetry supplies the three transposed mixed entries."
+    },
+    "JacobiConcrete.Umbilic.straightened_singular_quadratics": {
+      "module": "SE2Conjugate.UmbilicSpatial",
+      "article": "first_caustic_se2",
+      "claim": "prop:d4",
+      "line": 608,
+      "dependency": "JacobiConcrete.Umbilic.stationary_curve_second",
+      "path": "value/body/body/body/body/body/body/body/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/fn/arg/body/fn/arg/body/fn/arg/body/body/body/body/body/body/body/arg/arg/arg/arg/fn/arg/body/body/value/fn/fn/fn/fn/fn",
+      "scope": "In every straightened direction the same smooth lifted line realizes both printed singular quadratics. Half the actual second derivative of the sheared physical U equals the printed spatial form, and W has the stated continuous quadratic factor."
     }
   },
   "modules": {
@@ -4625,6 +4687,7 @@
     "SE2Conjugate.UmbilicCubic": "90ffc50fb1e6accf91206bda71613588e7b0b512edd9c6404c7f5b342f453425",
     "SE2Conjugate.UmbilicGeometry": "fca0347e3d2174e7c48bb8945811c967c5304122249d84ee1c35503acf91ed17",
     "SE2Conjugate.UmbilicCoordinates": "dc874865cd633c27e2d8f8eddc91c53634ac06a90e894a48dfde78b8ca8c5143",
-    "SE2Conjugate.UmbilicTransport": "ee2776f92972d37d634fa2a988d3f179325ff635acb61efae1af8b5e63f5d7ea"
+    "SE2Conjugate.UmbilicTransport": "ee2776f92972d37d634fa2a988d3f179325ff635acb61efae1af8b5e63f5d7ea",
+    "SE2Conjugate.UmbilicSpatial": "e26a3f009e8ec87984f66a1ba9b760fe1592588806d9a9f889e73ce59984f6b8"
   }
 }
