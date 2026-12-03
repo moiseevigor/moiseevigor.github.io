@@ -979,13 +979,16 @@
           "line": 1249,
           "statement_sha256": "564e050c025f11591aadaa8bfecc9b1b8505f4da7cb435353d469bbeac950e97",
           "previous_id": "source-line-1249",
-          "coverage": "The Maxwell-root step in the ray-count proof is verified for each modulus: uniqueness, simplicity, absence of other positive roots, and recovery of the actual period index. The subsequent nonzero-transverse source count requires additional arguments.",
+          "coverage": "The Maxwell-root step in the ray-count proof is verified for each modulus: uniqueness, simplicity, absence of other positive roots, and recovery of the actual period index. The subsequent nonzero-transverse source count requires additional arguments. Lean also counts all midpoint phases at the prescribed heading for each fixed Maxwell time. The radius and the remaining modulus count are separate steps.",
           "evidence": [
             "JacobiData.hasDerivAt_f1_div_c",
             "JacobiPeriodic.exists_unique_f1_zero",
             "JacobiPeriodic.maxwell_root_derivative",
             "JacobiConcrete.simple_maxwell_root",
-            "JacobiConcrete.maxwell_period_iff"
+            "JacobiConcrete.maxwell_period_iff",
+            "JacobiCore.heading_cosine_iff",
+            "JacobiConcrete.cosine_phase_count",
+            "JacobiConcrete.ray_heading_phase_count"
           ]
         },
         {
@@ -1508,6 +1511,16 @@
             "JacobiPeriodic.maxwell_root_derivative",
             "JacobiConcrete.simple_maxwell_root",
             "JacobiConcrete.maxwell_period_iff"
+          ]
+        },
+        {
+          "id": "thm:ray-all-radii",
+          "line": 1249,
+          "scope": "The Maxwell-root step in the ray-count proof is verified for each modulus: uniqueness, simplicity, absence of other positive roots, and recovery of the actual period index. The subsequent nonzero-transverse source count requires additional arguments. Lean also counts all midpoint phases at the prescribed heading for each fixed Maxwell time. The radius and the remaining modulus count are separate steps.",
+          "terms": [
+            "JacobiCore.heading_cosine_iff",
+            "JacobiConcrete.cosine_phase_count",
+            "JacobiConcrete.ray_heading_phase_count"
           ]
         }
       ]
@@ -3466,6 +3479,33 @@
       "claim": "prop:late-folds",
       "line": 1028,
       "scope": "The Jacobi addition formula gives the product of the two cosine factors in the leading coefficient after setting t=ψ+s. This step does not classify the singularity as a fold."
+    },
+    "JacobiCore.heading_cosine_iff": {
+      "module": "SE2Conjugate.MaxwellHeading",
+      "article": "inversion_counts_se2",
+      "claim": "thm:ray-all-radii",
+      "line": 1293,
+      "dependency": "JacobiCore.half_angle_atlas",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/value/arg/fn/fn/fn/fn",
+      "scope": "For nonzero sn(p), prescribing the physical endpoint heading is equivalent to prescribing the signed value of cn at the midpoint phase."
+    },
+    "JacobiConcrete.cosine_phase_count": {
+      "module": "SE2Conjugate.MaxwellHeading",
+      "article": "inversion_counts_se2",
+      "claim": "thm:ray-all-radii",
+      "line": 1298,
+      "dependency": "JacobiConcrete.signed_phase",
+      "path": "value/body/body/body/body/body/arg/arg/body/body/body/value/body/body/fn/arg/fn/fn/fn/fn/fn",
+      "scope": "A Jacobi cosine level on one half-open period has two, one or zero phases according as the absolute level is below, at or above one."
+    },
+    "JacobiConcrete.ray_heading_phase_count": {
+      "module": "SE2Conjugate.MaxwellHeading",
+      "article": "inversion_counts_se2",
+      "claim": "thm:ray-all-radii",
+      "line": 1299,
+      "dependency": "JacobiCore.heading_cosine_iff",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/arg/body/body/value/arg/body/arg/body/fn/fn/fn/fn/fn/fn",
+      "scope": "At any fixed scaled time, the exact cardinality for the physical heading is two, one or zero according as k² sn²(p) exceeds, equals or falls below sin²(α). This applies at every selected Maxwell time."
     }
   },
   "modules": {
@@ -3509,6 +3549,7 @@
     "SE2Conjugate.LargeIndex": "aa8aef53058e65adaa2e0a2509d5214781c1b5afbbfbeb73c023e04700946b41",
     "SE2Conjugate.MaxwellRoot": "ff5fbe5c8f89e57d55f491009a1e61bd490d896ccb5f941128d4d1a8ecf6a56e",
     "SE2Conjugate.RiccatiDeficit": "ff35a7c244728dd5c0d769d0f3918d0307c581ec1ac19922bc1d295f5bd6fe98",
-    "SE2Conjugate.ZerosF1": "15b82fc2d5dc21778e04eac7e1ff6f7002d6312199c744489f38bb1db4e43ab0"
+    "SE2Conjugate.ZerosF1": "15b82fc2d5dc21778e04eac7e1ff6f7002d6312199c744489f38bb1db4e43ab0",
+    "SE2Conjugate.MaxwellHeading": "375af9f1b1f28c5a10fd0e5f9f8708f392d65b1064507d5271695d17aaa631d1"
   }
 }

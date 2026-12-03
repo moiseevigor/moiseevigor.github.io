@@ -130,7 +130,13 @@ The sums are finite. The equality term at $S_n$ is essential: exactly at that th
 
 <div class="l-body" markdown="1">
 
-<span id="maxwell-period-root"></span>The ray-count proof first needs to know which Maxwell time belongs to each period. On the half-cell $((2n+1)K,(2n+2)K)$, the quotient $f_1/c$ decreases strictly and changes sign. At its unique zero $P_n$, the product rule gives $f_1^{\prime}(P_n)=-d(P_n)^2/c(P_n)\ne0$. Lean also checks the complementary half-period and the endpoints. Thus every positive zero is $P_n$ for its actual period $n=\lfloor p/(2K)\rfloor$. Counting the phases at that time is a further step in the ray theorem. [Shared quotient identity](/projects/proof-atlas/se2-articles/#hasDerivAt_f1_div_c) · [Simple root](/projects/proof-atlas/se2-articles/#simple_maxwell_root) · [Exact period](/projects/proof-atlas/se2-articles/#maxwell_period_iff).
+<span id="maxwell-period-root"></span>The ray-count proof first needs to know which Maxwell time belongs to each period. On the half-cell $((2n+1)K,(2n+2)K)$, the quotient $f_1/c$ decreases strictly and changes sign. At its unique zero $P_n$, the product rule gives $f_1^{\prime}(P_n)=-d(P_n)^2/c(P_n)\ne0$. Lean also checks the complementary half-period and the endpoints. Thus every positive zero is $P_n$ for its actual period $n=\lfloor p/(2K)\rfloor$. The heading determines the phase count below. [Shared quotient identity](/projects/proof-atlas/se2-articles/#hasDerivAt_f1_div_c) · [Simple root](/projects/proof-atlas/se2-articles/#simple_maxwell_root) · [Exact period](/projects/proof-atlas/se2-articles/#maxwell_period_iff).
+
+<span id="maxwell-heading-phases"></span>At a fixed Maxwell time $p=P_n$, how many phases give heading $2\alpha$? The half-angle identity fixes one cosine level,
+$$
+ \mathrm{cn}(\tau)=-\frac{\mathrm{dn}(p)\tan\alpha}{k\,\mathrm{sn}(p)}.
+$$
+Over one full period a line of constant cosine meets the unit phase circle twice, once at tangency, or never. Writing $w=k^2\mathrm{sn}^2(p)$ gives two phases for $w>\sin^2\alpha$, one for equality and none for $w<\sin^2\alpha$. Lean counts representatives in the half-open interval $[0,4K)$, so an endpoint phase occurs only once. The radius constraint still has to be imposed to count sources at a specified target. [Physical heading equation](/projects/proof-atlas/se2-articles/#heading_cosine_iff) · [Count on the phase circle](/projects/proof-atlas/se2-articles/#cosine_phase_count) · [Exact phase count](/projects/proof-atlas/se2-articles/#ray_heading_phase_count).
 
 ## Large distance, fixed angles
 
