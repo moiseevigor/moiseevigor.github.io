@@ -145,6 +145,8 @@ The [half-turn time comparison](/articles/se2-geodesic-counts/#half-turn-time-sp
 
 The [radial variation proof](/articles/se2-geodesic-counts/#half-turn-radial-gaps) now gives both time-offset bounds, strict decrease of the gap with radius, and its two limiting values. The large-index asymptotic expansion remains open in Lean.
 
+The [zero-heading winding reconstruction](/articles/se2-geodesic-counts/#winding-reconstruction) now has a Lean proof of existence and uniqueness for the oscillating endpoint chart at every nonzero spatial target and positive winding magnitude. Lean also verifies the separatrix exclusion and the canonical phase equations at heading π.
+
 Lean verifies the zero-transverse contribution on the positive half-heading ray, including the shared branch endpoint. Each positive period cell contributes zero, one or two sources according to the target radius relative to its minimum. The sum differs from twice the radius divided by the limiting cell drift by at most four. [Read the exact seam count and its hypotheses](/articles/se2-geodesic-counts/#physical-seam-fiber).
 
 Two further proofs connect the first-time and first-caustic articles. [Each interior first time has two determinant phase classes](/articles/se2-conjugate-times/#first-time-phase-fiber), merging at each extremal value. [The first determinant sheet has nonzero differential outside its critical corner](/articles/se2-conjugate-locus/#regular-determinant-sheet).

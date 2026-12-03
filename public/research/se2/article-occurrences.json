@@ -1880,9 +1880,13 @@
             "JacobiConcrete.HalfTurn.radius_at_zero",
             "JacobiConcrete.HalfTurn.radius_at_one",
             "JacobiConcrete.HalfTurn.radius_bijection",
-            "JacobiConcrete.HalfTurn.unique_modulus"
+            "JacobiConcrete.HalfTurn.unique_modulus",
+            "JacobiConcrete.Winding.integral_half_shift",
+            "JacobiConcrete.Winding.lifted_time_iff",
+            "JacobiConcrete.Winding.canonical_parameters",
+            "JacobiConcrete.Winding.half_turn_parameters"
           ],
-          "coverage": "The radius equation has a unique interior modulus for every positive radius and pair parameter. The phase classification, regularity and minimization require separate evidence."
+          "coverage": "The radius equation has a unique interior modulus for every positive radius and pair parameter. For each sign and odd pair parameter, the displayed target equations have one modulus and one canonical phase. The lifted amplitude fixes the time. Exhaustiveness among strata, endpoint regularity and minimization require separate proofs."
         },
         {
           "id": "prop:pi-times",
@@ -1916,7 +1920,21 @@
           "id": "thm:zero-axes",
           "kind": "theorem",
           "line": 4855,
-          "statement_sha256": "4b0feb117f4eb103d766c854d1a2149bbb67ee40fd4c7517835abec11e27a7db"
+          "statement_sha256": "4b0feb117f4eb103d766c854d1a2149bbb67ee40fd4c7517835abec11e27a7db",
+          "coverage": "For every nonzero integer winding Lean checks existence and uniqueness of the sign, modulus, canonical phase and positive time for the displayed C₁ chart. The C₃ heading excludes every full turn at positive time. Regularity, the cut-time comparison, the zero-winding axis classification and the vertical counting asymptotic await evidence here.",
+          "evidence": [
+            "JacobiConcrete.Winding.amplitude_half_turns",
+            "JacobiConcrete.Winding.nonzero_winding_parameters",
+            "JacobiConcrete.Winding.separatrix_angle_strictMono",
+            "JacobiConcrete.Winding.separatrix_heading_range",
+            "JacobiConcrete.Winding.separatrix_excludes_full_turn",
+            "JacobiConcrete.Winding.zero_heading_chart",
+            "JacobiConcrete.Winding.chart_target_iff",
+            "JacobiConcrete.Winding.windingSource_iff",
+            "JacobiConcrete.Winding.unique_winding_source",
+            "JacobiConcrete.Winding.signed_source_iff",
+            "JacobiConcrete.Winding.unique_integer_winding_source"
+          ]
         },
         {
           "id": "thm:zero-count",
@@ -2543,7 +2561,7 @@
         {
           "id": "thm:pi",
           "line": 4772,
-          "scope": "The radius equation has a unique interior modulus for every positive radius and pair parameter. The phase classification, regularity and minimization require separate evidence.",
+          "scope": "The radius equation has a unique interior modulus for every positive radius and pair parameter.",
           "terms": [
             "JacobiConcrete.HalfTurn.slope_pos",
             "JacobiConcrete.HalfTurn.radius_strictMono",
@@ -2570,6 +2588,35 @@
             "JacobiConcrete.HalfTurn.modulus_at_origin",
             "JacobiConcrete.HalfTurn.gap_limit_radius",
             "JacobiConcrete.HalfTurn.gap_limit_index"
+          ]
+        },
+        {
+          "id": "thm:pi",
+          "line": 4772,
+          "scope": "For each sign and odd pair parameter, the displayed target equations have one modulus and one canonical phase. The lifted amplitude fixes the time. Exhaustiveness among strata, endpoint regularity and minimization require separate proofs.",
+          "terms": [
+            "JacobiConcrete.Winding.integral_half_shift",
+            "JacobiConcrete.Winding.lifted_time_iff",
+            "JacobiConcrete.Winding.canonical_parameters",
+            "JacobiConcrete.Winding.half_turn_parameters"
+          ]
+        },
+        {
+          "id": "thm:zero-axes",
+          "line": 4855,
+          "scope": "For every nonzero integer winding Lean checks existence and uniqueness of the sign, modulus, canonical phase and positive time for the displayed C₁ chart. The C₃ heading excludes every full turn at positive time. Regularity, the cut-time comparison, the zero-winding axis classification and the vertical counting asymptotic await evidence here.",
+          "terms": [
+            "JacobiConcrete.Winding.amplitude_half_turns",
+            "JacobiConcrete.Winding.nonzero_winding_parameters",
+            "JacobiConcrete.Winding.separatrix_angle_strictMono",
+            "JacobiConcrete.Winding.separatrix_heading_range",
+            "JacobiConcrete.Winding.separatrix_excludes_full_turn",
+            "JacobiConcrete.Winding.zero_heading_chart",
+            "JacobiConcrete.Winding.chart_target_iff",
+            "JacobiConcrete.Winding.windingSource_iff",
+            "JacobiConcrete.Winding.unique_winding_source",
+            "JacobiConcrete.Winding.signed_source_iff",
+            "JacobiConcrete.Winding.unique_integer_winding_source"
           ]
         }
       ]
@@ -7444,6 +7491,141 @@
       "dependency": "JacobiConcrete.HalfTurn.modulus_at_origin",
       "path": "value/body/body/body/body/value/body/body/body/body/value/arg/arg/fn/arg",
       "scope": "At fixed positive radius the consecutive time gap tends to 2π as the real pair parameter increases without bound."
+    },
+    "JacobiConcrete.Winding.integral_half_shift": {
+      "module": "SE2Conjugate.WindingReconstruction",
+      "article": "inversion_counts_se2",
+      "claim": "thm:pi",
+      "line": 4793,
+      "dependency": "JacobiConcrete.integral_full_turn",
+      "path": "value/body/body/body/body/body/body/fn/arg/arg/body/arg/arg/fn/arg/fn/arg/arg/fn/arg/arg/fn/fn",
+      "scope": "Increasing the integration angle by π increases the incomplete elliptic integral of the first kind by exactly 2K, for every starting angle."
+    },
+    "JacobiConcrete.Winding.amplitude_half_turns": {
+      "module": "SE2Conjugate.WindingReconstruction",
+      "article": "inversion_counts_se2",
+      "claim": "thm:zero-axes",
+      "line": 4880,
+      "dependency": "JacobiConcrete.Winding.integral_half_shift",
+      "path": "value/body/body/body/body/arg/arg/fn/arg/body/body/arg/arg/fn/arg/arg/arg/fn/fn/fn",
+      "scope": "Advancing the Jacobi time by 2mK advances its real amplitude by mπ, for every nonnegative integer m."
+    },
+    "JacobiConcrete.Winding.lifted_time_iff": {
+      "module": "SE2Conjugate.WindingReconstruction",
+      "article": "inversion_counts_se2",
+      "claim": "thm:pi",
+      "line": 4794,
+      "dependency": "JacobiConcrete.Winding.amplitude_half_turns",
+      "path": "value/body/body/body/body/body/fn/arg/body/value/arg/value/fn/arg/arg/arg/fn/fn/fn/fn",
+      "scope": "A prescribed amplitude increase mπ is equivalent to the exact flight time 2mK."
+    },
+    "JacobiConcrete.Winding.canonical_parameters": {
+      "module": "SE2Conjugate.WindingReconstruction",
+      "article": "inversion_counts_se2",
+      "claim": "thm:pi",
+      "line": 4784,
+      "dependency": "JacobiConcrete.signed_phase",
+      "path": "value/body/body/body/body/body/body/body/body/body/arg/body/body/arg/body/body/arg/body/body/body/body/fn/arg/fn/fn/fn/fn/fn",
+      "scope": "For a positive pair parameter and a nonzero planar target of radius R, the radial and signed phase equations jointly specify exactly one modulus and one canonical phase."
+    },
+    "JacobiConcrete.Winding.nonzero_winding_parameters": {
+      "module": "SE2Conjugate.WindingReconstruction",
+      "article": "inversion_counts_se2",
+      "claim": "thm:zero-axes",
+      "line": 4860,
+      "dependency": "JacobiConcrete.Winding.canonical_parameters",
+      "path": "value/body/body/body/body/body/body/body/body/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "For a full winding of magnitude n≥1, the radius and signed phase equations have a unique joint solution, including on both spatial axes."
+    },
+    "JacobiConcrete.Winding.half_turn_parameters": {
+      "module": "SE2Conjugate.WindingReconstruction",
+      "article": "inversion_counts_se2",
+      "claim": "thm:pi",
+      "line": 4787,
+      "dependency": "JacobiConcrete.Winding.canonical_parameters",
+      "path": "value/body/body/body/body/body/body/body/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "At heading π, for each sign and odd pair parameter, the displayed target equations determine one modulus and one phase in the half-open interval from 0 to 4K."
+    },
+    "JacobiConcrete.Winding.separatrix_angle_strictMono": {
+      "module": "SE2Conjugate.WindingReconstruction",
+      "article": "inversion_counts_se2",
+      "claim": "thm:zero-axes",
+      "line": 4883,
+      "dependency": "Real.artanh_lt_artanh_iff",
+      "path": "value/body/body/body/body/arg/fn/arg/fn/fn/fn/fn",
+      "scope": "The real angle arcsin(tanh u) is strictly increasing on the entire real line."
+    },
+    "JacobiConcrete.Winding.separatrix_heading_range": {
+      "module": "SE2Conjugate.WindingReconstruction",
+      "article": "inversion_counts_se2",
+      "claim": "thm:zero-axes",
+      "line": 4884,
+      "dependency": "JacobiConcrete.Winding.separatrix_angle_strictMono",
+      "path": "value/body/body/body/arg/arg/fn/fn/fn",
+      "scope": "At positive flight time the unsigned separatrix angle difference belongs to the open interval (−π,0)."
+    },
+    "JacobiConcrete.Winding.separatrix_excludes_full_turn": {
+      "module": "SE2Conjugate.WindingReconstruction",
+      "article": "inversion_counts_se2",
+      "claim": "thm:zero-axes",
+      "line": 4862,
+      "dependency": "JacobiConcrete.Winding.separatrix_heading_range",
+      "path": "value/body/body/body/body/body/body/value/fn/fn/fn",
+      "scope": "For either sign the separatrix heading at positive time differs from every integer multiple of 2π."
+    },
+    "JacobiConcrete.Winding.zero_heading_chart": {
+      "module": "SE2Conjugate.WindingReconstruction",
+      "article": "inversion_counts_se2",
+      "claim": "thm:zero-axes",
+      "line": 4881,
+      "dependency": "JacobiCore.eps_even",
+      "path": "value/body/body/body/body/value/fn/fn",
+      "scope": "At half-time 2nK the three oscillating chart components reduce exactly to scaled initial cosine, signed sine, and zero."
+    },
+    "JacobiConcrete.Winding.chart_target_iff": {
+      "module": "SE2Conjugate.WindingReconstruction",
+      "article": "inversion_counts_se2",
+      "claim": "thm:zero-axes",
+      "line": 4860,
+      "dependency": "JacobiConcrete.Winding.zero_heading_chart",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/arg/body/fn/arg/arg/arg/fn/fn/fn/fn",
+      "scope": "The specialized chart reaches the target if and only if the positive radius equation and both signed phase equations hold."
+    },
+    "JacobiConcrete.Winding.windingSource_iff": {
+      "module": "SE2Conjugate.WindingReconstruction",
+      "article": "inversion_counts_se2",
+      "claim": "thm:zero-axes",
+      "line": 4859,
+      "dependency": "JacobiConcrete.Winding.lifted_time_iff",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/value/body/arg/fn/fn/fn/fn/fn",
+      "scope": "The lifted heading and the spatial chart jointly characterize a canonical oscillating source by its reduced parameters and the exact time 4nK."
+    },
+    "JacobiConcrete.Winding.unique_winding_source": {
+      "module": "SE2Conjugate.WindingReconstruction",
+      "article": "inversion_counts_se2",
+      "claim": "thm:zero-axes",
+      "line": 4856,
+      "dependency": "JacobiConcrete.Winding.windingSource_iff",
+      "path": "value/body/body/body/body/body/body/body/arg/body/body/arg/body/body/arg/fn/arg/fn/arg/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "For each sign and positive winding magnitude the displayed C₁ endpoint chart has exactly one canonical modulus, phase and positive flight time at every nonzero planar target."
+    },
+    "JacobiConcrete.Winding.signed_source_iff": {
+      "module": "SE2Conjugate.WindingReconstruction",
+      "article": "inversion_counts_se2",
+      "claim": "thm:zero-axes",
+      "line": 4859,
+      "dependency": "JacobiConcrete.amplitude_strictMono",
+      "path": "value/body/body/body/body/body/body/body/body/body/fn/arg/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/fn/arg/body/value/fn/fn/fn/fn/fn/fn",
+      "scope": "The signed lifted-heading equation forces σ=−sgn(ℓ) and reduces the time equation to winding magnitude |ℓ|."
+    },
+    "JacobiConcrete.Winding.unique_integer_winding_source": {
+      "module": "SE2Conjugate.WindingReconstruction",
+      "article": "inversion_counts_se2",
+      "claim": "thm:zero-axes",
+      "line": 4856,
+      "dependency": "JacobiConcrete.Winding.signed_source_iff",
+      "path": "value/body/body/body/body/body/body/arg/body/body/arg/body/body/arg/fn/arg/fn/arg/fn/fn/fn/fn/fn/fn",
+      "scope": "Every nonzero integer winding has exactly one sign, modulus, canonical phase and positive flight time in the specified C₁ endpoint chart."
     }
   },
   "modules": {
@@ -7540,6 +7722,7 @@
     "SE2Conjugate.RotationChartDet": "e677fdda3a5a50159afa5953477c26bce05466e481521287bf04ac3ac93c3ec9",
     "SE2Conjugate.RotationFlow": "1b35de37a1469cc004b259fb8a1f759abcb88f68dfe66e1b603713cfb243d990",
     "SE2Conjugate.HalfTurnSpectrum": "ae78006b4b0d48168f50f5b4f1f8e96293f382e9a35bc0e7d42c3472a92d4e01",
-    "SE2Conjugate.HalfTurnOffset": "936add7cc7e6acec20f71500c9eb205468a4a8b5b686ca024943a343aca58022"
+    "SE2Conjugate.HalfTurnOffset": "936add7cc7e6acec20f71500c9eb205468a4a8b5b686ca024943a343aca58022",
+    "SE2Conjugate.WindingReconstruction": "871696540908382f05fb7bfce6fd46a37823ffd3cd14ce8cef263e67cef5ca9d"
   }
 }
