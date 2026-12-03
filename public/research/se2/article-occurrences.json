@@ -981,7 +981,7 @@
           "kind": "proposition",
           "line": 398,
           "statement_sha256": "1e76535795976a45a99544dc690d943695f760ca8d7042ff16d5ff33aef1382e",
-          "coverage": "full stated conclusion on the off-seam rotating chart. The accompanying domain factorization is checked. For any target admitting a slope, at most seven distinct real cut roots suffice, and admissibility is constant on every connected interval avoiding them. The rotation identity further splits both quadratics. Explicit midpoint and tail tests at at most eight slopes recover the admissible intervals and decide whether the domain is empty, with identically zero factors handled separately. The single real-valued level defined on all admissible slopes is now related directly to the integer intersection predicate, with strict residual range.",
+          "coverage": "full stated conclusion on the off-seam rotating chart. The accompanying domain factorization is checked. For any target admitting a slope, at most seven distinct real cut roots suffice, and admissibility is constant on every connected interval avoiding them. The rotation identity further splits both quadratics. Explicit midpoint and tail tests at at most eight slopes recover the admissible intervals and decide whether the domain is empty, with identically zero factors handled separately. The single real-valued level defined on all admissible slopes is now related directly to the integer intersection predicate, with strict residual range. Any two oriented amplitude lifts of the physical signed endpoints now give the same residual, including wrapped arcs.",
           "evidence": [
             "SE2Inverse.Trial.data_spec",
             "JacobiConcrete.signed_phase",
@@ -1008,7 +1008,10 @@
             "SE2Inverse.Trial.right_angle_domain",
             "SE2Inverse.Trial.admissible_test_iff",
             "SE2Inverse.Trial.residual_range",
-            "SE2Inverse.Trial.intersection_iff_level"
+            "SE2Inverse.Trial.intersection_iff_level",
+            "JacobiConcrete.first_full_shift",
+            "SE2Inverse.Trial.residual_lifts",
+            "SE2Inverse.Trial.residual_of_lifts"
           ]
         },
         {
@@ -1035,7 +1038,7 @@
           "kind": "proposition",
           "line": 516,
           "statement_sha256": "10fc200b165b4cce0041906566f85fcf6f4b2e694172c13c548527c9ec0e5991",
-          "coverage": "Lean proves the strict period cutoff, the half-heading modulus bound and the exclusion of positive indices below the drift. For the physical elliptic level, it proves the displacement floor and a squared-modulus cap uniform on bounded target radii. For fixed strict off-seam targets, compactness of positive superlevels now requires only continuity on the admissible domain. The analytic isolation, repeated Rolle and finite-cover steps are checked with their hypotheses explicit. Physical continuity and joint analyticity across phase cuts, and the joint compactness and local bounds needed for uniform counting, remain open.",
+          "coverage": "Lean proves the physical period cutoff and modulus and displacement bounds. The physical level is continuous along every continuous admissible family, including at the amplitude cuts. Each positive superlevel at a fixed strict off-seam target is compact, globally and on each admissible component. Every such component contains slopes below every positive threshold. Componentwise real analyticity suffices for finite level sets and still needs verification for the physical function. The uniform counting argument also needs joint compactness and local derivative bounds.",
           "evidence": [
             "JacobiConcrete.half_heading_modulus",
             "JacobiConcrete.actual_period_strict",
@@ -1052,7 +1055,18 @@
             "SE2Inverse.Trial.physical_half_heading",
             "SE2Inverse.Trial.physical_displacement_floor",
             "SE2Inverse.Trial.physical_modulus_cap",
-            "SE2Inverse.Trial.compact_physical_superlevel"
+            "SE2Inverse.Trial.compact_physical_superlevel",
+            "JacobiConcrete.arc_density",
+            "JacobiConcrete.arc_shift",
+            "JacobiConcrete.arc_smooth",
+            "SE2Inverse.Trial.localLift_spec",
+            "SE2Inverse.Trial.continuous_physical_family",
+            "SE2Inverse.Trial.continuous_slopeLevel",
+            "SE2Inverse.Trial.physical_superlevel_compact",
+            "SE2Inverse.Trial.slopeDomain_open",
+            "SE2Inverse.Trial.physical_component_compact",
+            "SE2Inverse.Trial.component_not_constant_positive",
+            "SE2Inverse.Trial.finite_component_of_analytic"
           ]
         },
         {
@@ -2022,6 +2036,34 @@
             "SE2Inverse.Trial.physical_displacement_floor",
             "SE2Inverse.Trial.physical_modulus_cap",
             "SE2Inverse.Trial.compact_physical_superlevel"
+          ]
+        },
+        {
+          "id": "prop:inverse",
+          "line": 448,
+          "scope": "full stated conclusion on the off-seam rotating chart. The accompanying domain factorization is checked. For any target admitting a slope, at most seven distinct real cut roots suffice, and admissibility is constant on every connected interval avoiding them. The rotation identity further splits both quadratics. Explicit midpoint and tail tests at at most eight slopes recover the admissible intervals and decide whether the domain is empty, with identically zero factors handled separately. The single real-valued level defined on all admissible slopes is now related directly to the integer intersection predicate, with strict residual range. Any two oriented amplitude lifts of the physical signed endpoints now give the same residual, including wrapped arcs.",
+          "terms": [
+            "JacobiConcrete.first_full_shift",
+            "SE2Inverse.Trial.residual_lifts",
+            "SE2Inverse.Trial.residual_of_lifts"
+          ]
+        },
+        {
+          "id": "prop:positive-finite",
+          "line": 579,
+          "scope": "Lean proves the physical period cutoff and modulus and displacement bounds. The physical level is continuous along every continuous admissible family, including at the amplitude cuts. Each positive superlevel at a fixed strict off-seam target is compact, globally and on each admissible component. Every such component contains slopes below every positive threshold. Componentwise real analyticity suffices for finite level sets and still needs verification for the physical function. The uniform counting argument also needs joint compactness and local derivative bounds.",
+          "terms": [
+            "JacobiConcrete.arc_density",
+            "JacobiConcrete.arc_shift",
+            "JacobiConcrete.arc_smooth",
+            "SE2Inverse.Trial.localLift_spec",
+            "SE2Inverse.Trial.continuous_physical_family",
+            "SE2Inverse.Trial.continuous_slopeLevel",
+            "SE2Inverse.Trial.physical_superlevel_compact",
+            "SE2Inverse.Trial.slopeDomain_open",
+            "SE2Inverse.Trial.physical_component_compact",
+            "SE2Inverse.Trial.component_not_constant_positive",
+            "SE2Inverse.Trial.finite_component_of_analytic"
           ]
         }
       ]
@@ -5258,6 +5300,132 @@
       "dependency": "SE2Inverse.Trial.compact_slope_superlevel",
       "path": "value/body/body/body/body/body/body/body/body/fn/arg/body/arg/body/body/body/body/body/body/arg/body/body/arg/body/body/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
       "scope": "For the actual scalar level at a fixed strict off-seam heading, continuity on admissible slopes implies compactness of every positive superlevel. Both physical estimates are discharged."
+    },
+    "JacobiConcrete.arc_density": {
+      "module": "SE2Conjugate.AmplitudeResidual",
+      "article": "inversion_counts_se2",
+      "claim": "prop:positive-finite",
+      "line": 575,
+      "dependency": "intervalIntegral.integral_eq_sub_of_hasDerivAt",
+      "path": "value/body/body/body/body/body/body/body/arg/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "The difference of the two incomplete elliptic primitives at the arc endpoints equals the integral of the physical longitudinal density."
+    },
+    "JacobiConcrete.arc_shift": {
+      "module": "SE2Conjugate.AmplitudeResidual",
+      "article": "inversion_counts_se2",
+      "claim": "prop:positive-finite",
+      "line": 578,
+      "dependency": "JacobiConcrete.arc_density",
+      "path": "value/body/body/body/body/body/body/body/fn/arg/arg/arg/fn/fn/fn/fn",
+      "scope": "Simultaneously shifting both amplitudes by any integer multiple of 2π preserves the arc displacement."
+    },
+    "JacobiConcrete.arc_smooth": {
+      "module": "SE2Conjugate.AmplitudeResidual",
+      "article": "inversion_counts_se2",
+      "claim": "prop:positive-finite",
+      "line": 577,
+      "dependency": "JacobiConcrete.incomplete_integrals_smooth",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/value/body/body/fn/arg/fn/fn",
+      "scope": "For smooth modulus and amplitude lifts the displacement is smooth to every finite order. Real analyticity requires a separate argument."
+    },
+    "JacobiConcrete.first_full_shift": {
+      "module": "SE2Conjugate.AmplitudeResidual",
+      "article": "inversion_counts_se2",
+      "claim": "prop:inverse",
+      "line": 444,
+      "dependency": "JacobiConcrete.integral_full_turn",
+      "path": "value/body/body/body/body/fn/arg/arg/arg/arg/fn/fn",
+      "scope": "The first elliptic primitive advances by exactly 4K over a full turn starting at any real amplitude."
+    },
+    "SE2Inverse.Trial.residual_lifts": {
+      "module": "SE2Conjugate.AmplitudeResidual",
+      "article": "inversion_counts_se2",
+      "claim": "prop:inverse",
+      "line": 448,
+      "dependency": "JacobiCore.inverse_terminal",
+      "path": "value/body/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/body/body/body/body/body/body/body/body/body/body/body/body/fn/arg/fn/fn/fn/fn",
+      "scope": "Canonical phases give unwrapped amplitudes with positive span below 2π and exactly the physical residual displacement, including wraparound."
+    },
+    "SE2Inverse.Trial.residual_of_lifts": {
+      "module": "SE2Conjugate.AmplitudeResidual",
+      "article": "inversion_counts_se2",
+      "claim": "prop:inverse",
+      "line": 448,
+      "dependency": "JacobiConcrete.arc_shift",
+      "path": "value/body/body/body/body/body/body/body/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/body/body/body/body/body/body/arg/body/body/body/body/arg/arg/fn/arg/arg/arg/fn/fn/fn/fn/fn",
+      "scope": "Any amplitudes representing the same signed pairs and the same positive orientation give the identical physical residual."
+    },
+    "SE2Inverse.Trial.localLift_spec": {
+      "module": "SE2Conjugate.AmplitudeResidual",
+      "article": "inversion_counts_se2",
+      "claim": "prop:positive-finite",
+      "line": 570,
+      "dependency": "Real.cos_arcsin",
+      "path": "value/body/body/body/body/body/body/body/body/value/fn/arg/arg/arg/fn",
+      "scope": "On a rotated open half-circle the inverse-sine chart recovers both signed coordinates, including when the original cosine vanishes."
+    },
+    "SE2Inverse.Trial.continuous_physical_family": {
+      "module": "SE2Conjugate.AmplitudeResidual",
+      "article": "inversion_counts_se2",
+      "claim": "prop:positive-finite",
+      "line": 579,
+      "dependency": "SE2Inverse.Trial.residual_of_lifts",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/arg/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/arg/arg/arg/arg/arg/arg/body/body/body/body/arg/body/body/arg/body/body/value/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "For every continuous admissible family of target coordinates and slopes the physical scalar level is continuous, including across amplitude cuts."
+    },
+    "SE2Inverse.Trial.continuous_slopeLevel": {
+      "module": "SE2Conjugate.AmplitudeResidual",
+      "article": "inversion_counts_se2",
+      "claim": "prop:positive-finite",
+      "line": 579,
+      "dependency": "SE2Inverse.Trial.continuous_physical_family",
+      "path": "value/body/arg/body/value/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "Specialization to the scalar slope proves continuity throughout its admissible domain."
+    },
+    "SE2Inverse.Trial.physical_superlevel_compact": {
+      "module": "SE2Conjugate.AmplitudeResidual",
+      "article": "inversion_counts_se2",
+      "claim": "prop:positive-finite",
+      "line": 564,
+      "dependency": "SE2Inverse.Trial.continuous_slopeLevel",
+      "path": "value/body/body/body/body/body/body/arg/fn",
+      "scope": "Every positive superlevel of the physical scalar function is compact at a fixed strict off-seam target, without a continuity hypothesis."
+    },
+    "SE2Inverse.Trial.slopeDomain_open": {
+      "module": "SE2Conjugate.AmplitudeResidual",
+      "article": "inversion_counts_se2",
+      "claim": "prop:positive-finite",
+      "line": 583,
+      "dependency": "SE2Inverse.Trial.admissible_factor_signs",
+      "path": "value/body/body/body/value/arg/body/arg/arg/fn",
+      "scope": "The exact admissible slope domain is open by the polynomial sign characterization."
+    },
+    "SE2Inverse.Trial.physical_component_compact": {
+      "module": "SE2Conjugate.AmplitudeResidual",
+      "article": "inversion_counts_se2",
+      "claim": "prop:positive-finite",
+      "line": 565,
+      "dependency": "SE2Inverse.Trial.physical_superlevel_compact",
+      "path": "value/body/body/body/body/body/body/body/body/body/value/fn/fn/fn/fn/fn/fn",
+      "scope": "Intersecting a positive superlevel with any admissible connected component preserves compactness."
+    },
+    "SE2Inverse.Trial.component_not_constant_positive": {
+      "module": "SE2Conjugate.AmplitudeResidual",
+      "article": "inversion_counts_se2",
+      "claim": "prop:positive-finite",
+      "line": 583,
+      "dependency": "SE2Inverse.Trial.physical_component_compact",
+      "path": "value/body/body/body/body/body/body/body/body/body/value/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "Every admissible component contains a slope below each positive threshold, excluding an identically positive constant level."
+    },
+    "SE2Inverse.Trial.finite_component_of_analytic": {
+      "module": "SE2Conjugate.AmplitudeResidual",
+      "article": "inversion_counts_se2",
+      "claim": "prop:positive-finite",
+      "line": 585,
+      "dependency": "JacobiConcrete.finite_analytic_level",
+      "path": "value/body/body/body/body/body/body/body/body/body/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "Real analyticity on the component suffices for finiteness of each positive physical level set. Compactness and the other isolation hypotheses have been discharged."
     }
   },
   "modules": {
@@ -5326,6 +5494,7 @@
     "SE2Conjugate.OffSeamBounds": "f8ce805e174b48ffe0f37b47c83b6cfa7efa45e797b566820d35c5fb4a75d07c",
     "SE2Conjugate.AffineSlopeCuts": "d886da2ff6c8e84e33f8d3192488ccc36da64632670acb4b68818e006024b8b9",
     "SE2Conjugate.CompactSlope": "43769dd2e360c020670db8067b85936f999776a1b80ea8ab477e9a1a27887a54",
-    "SE2Conjugate.PhysicalLevel": "4330cea9997f29bfd07de30e348335dd3d957ff91150cadd31a8ac3062889096"
+    "SE2Conjugate.PhysicalLevel": "4330cea9997f29bfd07de30e348335dd3d957ff91150cadd31a8ac3062889096",
+    "SE2Conjugate.AmplitudeResidual": "e26edda33a5d60569a78e688309b4a1bd14e11a61fcf3308e648be188212db9f"
   }
 }
