@@ -33,6 +33,16 @@ The manuscript studies the first caustic, the later sheets and the target-incide
 
 <span id="regular-determinant-sheet"></span>Along the interior of the first sheet, varying the midpoint phase gives a nonzero derivative of $J_2$. At either ordinary edge, fixing that phase and varying scaled time gives a simple zero. These two observations prove that the full differential is nonzero outside the critical corner. [Inspect the joint differential and its exceptional set](/projects/proof-atlas/se2-articles/#first_sheet_regular).
 
+<span id="fold-kernel-cancellation"></span>**Why the midpoint gamma cancels.** Take the two columns of the derivative of $(\theta,J_2)$ with respect to initial phase and modulus, keeping flight time fixed. Write $P=(\theta_\psi,(J_2)_\psi)$ for the phase column. With $m=k^2$ and midpoint $\tau=\psi+t/(2k)$, Lean proves that the modulus column has the form
+
+$$
+ (\theta_k,(J_2)_k)=(H,B)-\frac{\gamma_\tau}{k(1-m)}P .
+$$
+
+Here $H$ and $B$ are explicit expressions in half-time and midpoint data. This clarifies the sign in the manuscript: the multiple of $P$ has the **same sign** in both entries. The subtraction in the kernel derivative $v(J_2)=\theta_k(J_2)_\psi-\theta_\psi(J_2)_k$ gives the two contributions opposite signs. Thus $v(J_2)=H(J_2)_\psi-\theta_\psi B$ throughout the rotating chart, including before imposing $J_2=0$.
+
+The proof differentiates both half-time coefficients along $p=t/(2k)$ and replaces the endpoint Jacobi triples by their signed addition formulas. The resulting expression uses only the modulus, half-time and Jacobi data at the half-time and midpoint. Its denominators stay regular at $\operatorname{cn}\tau=0$. The subsequent substitution of the zero-sheet relation and identification with the certified polynomial $Q$ still rely on the external symbolic calculation. [Half-time derivative](/projects/proof-atlas/se2-articles/#half_rate) · [Moving amplitude](/projects/proof-atlas/se2-articles/#amplitude_along) · [Physical reduced Jacobian](/projects/proof-atlas/se2-articles/#reduced_eq) · [Four half-time rates](/projects/proof-atlas/se2-articles/#half_jacobi_rates) · [Coefficient derivatives](/projects/proof-atlas/se2-articles/#coefficient_rates) · [Phase column](/projects/proof-atlas/se2-articles/#reduced_phase) · [Jacobian modulus column](/projects/proof-atlas/se2-articles/#jacobian_column) · [Endpoint gamma corrections](/projects/proof-atlas/se2-articles/#endpoint_corrections) · [Heading modulus column](/projects/proof-atlas/se2-articles/#heading_column) · [Cancellation](/projects/proof-atlas/se2-articles/#kernel_gamma_cancels) · [Signed endpoint triples](/projects/proof-atlas/se2-articles/#side_values) · [Physical rational form](/projects/proof-atlas/se2-articles/#kernel_normal_form).
+
 <span id="fold-modulus-derivatives"></span>**Differentiate the amplitude once.** Fix the Jacobi argument $u$, let $m=k^2$, and write $A$ for the amplitude, so that $F(k,A)=u$. Implicit differentiation gives $A_k=-d F_k$, where $d$ is the Jacobi function $\operatorname{dn}(u,k)$. With $s=\sin A$, $c=\cos A$ and $\gamma=\varepsilon(u)-(1-m)u$, this becomes
 
 $$

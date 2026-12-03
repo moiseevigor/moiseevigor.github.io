@@ -284,7 +284,7 @@
           "kind": "theorem",
           "line": 378,
           "statement_sha256": "f4efa4188d706c49f61831f3b845fbd18652f545aa65820fb184375e8d7d3ed5",
-          "coverage": "Lean verifies the phase derivatives of the reduced Jacobian and physical endpoint heading, the two endpoint gamma identities, and the denominator identity on the zero sheet. It also proves all four fixed-argument Jacobi modulus derivatives and the physical heading derivative at fixed initial phase and flight time. The reduction of the full kernel derivative to the fold polynomial Q still uses external symbolic algebra.",
+          "coverage": "Lean verifies the phase derivatives of the reduced Jacobian and physical endpoint heading, the two endpoint gamma identities, and the denominator identity on the zero sheet. It also proves all four fixed-argument Jacobi modulus derivatives and the physical heading derivative at fixed initial phase and flight time. Lean proves cancellation of midpoint gamma in the physical kernel derivative and gives its explicit rational form before restriction to the zero sheet. The final identification with the fold polynomial Q still uses external symbolic algebra.",
           "evidence": [
             "JacobiCore.FoldMidpoint.phase_J2",
             "JacobiCore.FoldMidpoint.sheet_delta",
@@ -302,7 +302,19 @@
             "JacobiConcrete.FixedArgument.rotation_along",
             "JacobiConcrete.FixedArgument.heading_eq",
             "JacobiConcrete.FixedArgument.heading_phase_diff",
-            "JacobiConcrete.FixedArgument.heading_modulus"
+            "JacobiConcrete.FixedArgument.heading_modulus",
+            "JacobiConcrete.FoldShear.half_rate",
+            "JacobiConcrete.FoldShear.amplitude_along",
+            "JacobiConcrete.FoldShear.reduced_eq",
+            "JacobiConcrete.FoldShear.half_jacobi_rates",
+            "JacobiConcrete.FoldShear.coefficient_rates",
+            "JacobiConcrete.FoldShear.reduced_phase",
+            "JacobiConcrete.FoldShear.jacobian_column",
+            "JacobiConcrete.FoldShear.endpoint_corrections",
+            "JacobiConcrete.FoldShear.heading_column",
+            "JacobiConcrete.FoldShear.kernel_gamma_cancels",
+            "JacobiConcrete.FoldShear.side_values",
+            "JacobiConcrete.FoldShear.kernel_normal_form"
           ]
         },
         {
@@ -1001,6 +1013,25 @@
             "JacobiConcrete.FixedArgument.heading_eq",
             "JacobiConcrete.FixedArgument.heading_phase_diff",
             "JacobiConcrete.FixedArgument.heading_modulus"
+          ]
+        },
+        {
+          "id": "thm:fold-identity",
+          "line": 422,
+          "scope": "Lean verifies the phase derivatives of the reduced Jacobian and physical endpoint heading, the two endpoint gamma identities, and the denominator identity on the zero sheet. It also proves all four fixed-argument Jacobi modulus derivatives and the physical heading derivative at fixed initial phase and flight time. Lean proves cancellation of midpoint gamma in the physical kernel derivative and gives its explicit rational form before restriction to the zero sheet. The final identification with the fold polynomial Q still uses external symbolic algebra.",
+          "terms": [
+            "JacobiConcrete.FoldShear.half_rate",
+            "JacobiConcrete.FoldShear.amplitude_along",
+            "JacobiConcrete.FoldShear.reduced_eq",
+            "JacobiConcrete.FoldShear.half_jacobi_rates",
+            "JacobiConcrete.FoldShear.coefficient_rates",
+            "JacobiConcrete.FoldShear.reduced_phase",
+            "JacobiConcrete.FoldShear.jacobian_column",
+            "JacobiConcrete.FoldShear.endpoint_corrections",
+            "JacobiConcrete.FoldShear.heading_column",
+            "JacobiConcrete.FoldShear.kernel_gamma_cancels",
+            "JacobiConcrete.FoldShear.side_values",
+            "JacobiConcrete.FoldShear.kernel_normal_form"
           ]
         }
       ]
@@ -6051,6 +6082,114 @@
       "dependency": "JacobiConcrete.FixedArgument.rotation_along",
       "path": "value/body/body/body/body/body/body/body/fn/arg/arg/fn/fn/fn/fn/fn",
       "scope": "The physical heading derivative at fixed initial phase and flight time satisfies the full two-line formula, including the terminal phase drift and the initial gamma times the phase derivative."
+    },
+    "JacobiConcrete.FoldShear.half_rate": {
+      "module": "SE2Conjugate.FoldShear",
+      "article": "first_caustic_se2",
+      "claim": "thm:fold-identity",
+      "line": 395,
+      "dependency": "HasDerivAt.div",
+      "path": "value/body/body/body/fn/arg/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "At fixed physical flight time the half-time p=t/(2k) has modulus derivative -p/k."
+    },
+    "JacobiConcrete.FoldShear.amplitude_along": {
+      "module": "SE2Conjugate.FoldShear",
+      "article": "first_caustic_se2",
+      "claim": "thm:fold-identity",
+      "line": 395,
+      "dependency": "JacobiConcrete.FixedArgument.amp_rate",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/arg/arg/arg/arg/fn/arg/arg/arg/arg/fn/fn/fn",
+      "scope": "The amplitude along a moving Jacobi argument has the fixed-argument modulus derivative plus argument velocity times dn."
+    },
+    "JacobiConcrete.FoldShear.reduced_eq": {
+      "module": "SE2Conjugate.FoldShear",
+      "article": "first_caustic_se2",
+      "claim": "thm:fold-identity",
+      "line": 398,
+      "dependency": "JacobiConcrete.FixedArgument.amp_eq",
+      "path": "value/body/body/body/body/arg/arg/arg/arg/arg/arg/arg/fn/arg/arg/fn/arg/arg/fn/arg/arg/fn/arg/arg/fn/arg/arg/arg/arg/fn/body/fn/body/fn/fn/fn",
+      "scope": "The expression differentiated in the two original source coordinates equals the existing reduced Jacobian at the physical midpoint and half-time."
+    },
+    "JacobiConcrete.FoldShear.half_jacobi_rates": {
+      "module": "SE2Conjugate.FoldShear",
+      "article": "first_caustic_se2",
+      "claim": "thm:fold-identity",
+      "line": 402,
+      "dependency": "JacobiConcrete.FoldShear.amplitude_along",
+      "path": "value/body/body/body/body/value/fn/arg/fn/fn/fn/fn/fn",
+      "scope": "The total derivatives of all four half-time Jacobi factors at fixed flight time are explicit, including the motion of the half-time."
+    },
+    "JacobiConcrete.FoldShear.coefficient_rates": {
+      "module": "SE2Conjugate.FoldShear",
+      "article": "first_caustic_se2",
+      "claim": "thm:fold-identity",
+      "line": 402,
+      "dependency": "JacobiConcrete.FoldShear.half_jacobi_rates",
+      "path": "value/body/body/body/fn/arg/fn/fn/fn",
+      "scope": "Both determinant coefficient derivatives are evaluated by the product rule using only half-time Jacobi values, half-time and modulus."
+    },
+    "JacobiConcrete.FoldShear.reduced_phase": {
+      "module": "SE2Conjugate.FoldShear",
+      "article": "first_caustic_se2",
+      "claim": "thm:fold-identity",
+      "line": 401,
+      "dependency": "JacobiCore.FoldMidpoint.phase_J2",
+      "path": "value/body/body/body/body/body/body/value/fn/arg/fn/fn/fn",
+      "scope": "Varying initial phase at fixed flight time gives the actual midpoint phase derivative of the reduced Jacobian."
+    },
+    "JacobiConcrete.FoldShear.jacobian_column": {
+      "module": "SE2Conjugate.FoldShear",
+      "article": "first_caustic_se2",
+      "claim": "thm:fold-identity",
+      "line": 399,
+      "dependency": "JacobiConcrete.FoldShear.coefficient_rates",
+      "path": "value/body/body/body/body/body/body/fn/arg/fn/fn/fn",
+      "scope": "The fixed-time Jacobian modulus derivative equals its explicit remainder minus the common gamma multiple of its phase derivative."
+    },
+    "JacobiConcrete.FoldShear.endpoint_corrections": {
+      "module": "SE2Conjugate.FoldShear",
+      "article": "first_caustic_se2",
+      "claim": "thm:fold-identity",
+      "line": 419,
+      "dependency": "JacobiCore.FoldMidpoint.gamma_increment",
+      "path": "value/body/body/body/body/body/value/fn/fn/fn",
+      "scope": "The endpoint gamma difference and initial gamma correction recover both physical gamma values from midpoint and half-time data."
+    },
+    "JacobiConcrete.FoldShear.heading_column": {
+      "module": "SE2Conjugate.FoldShear",
+      "article": "first_caustic_se2",
+      "claim": "thm:fold-identity",
+      "line": 421,
+      "dependency": "JacobiConcrete.FixedArgument.heading_modulus",
+      "path": "value/body/body/body/body/body/body/body/fn/arg/fn/fn/fn/fn",
+      "scope": "The physical heading modulus derivative has the same negative midpoint-gamma multiple of its own phase derivative."
+    },
+    "JacobiConcrete.FoldShear.kernel_gamma_cancels": {
+      "module": "SE2Conjugate.FoldShear",
+      "article": "first_caustic_se2",
+      "claim": "thm:fold-identity",
+      "line": 422,
+      "dependency": "JacobiConcrete.FoldShear.jacobian_column",
+      "path": "value/body/body/body/body/arg/arg/fn/arg/arg/arg/arg/fn/fn/fn/fn",
+      "scope": "In the alternating kernel derivative the two midpoint-gamma contributions cancel exactly, with no restriction to the zero sheet."
+    },
+    "JacobiConcrete.FoldShear.side_values": {
+      "module": "SE2Conjugate.FoldShear",
+      "article": "first_caustic_se2",
+      "claim": "thm:fold-identity",
+      "line": 417,
+      "dependency": "JacobiCore.Addition.addition",
+      "path": "value/body/body/body/body/body/body/value/fn/fn/fn",
+      "scope": "The initial and terminal Jacobi triples are given by signed rational addition formulas using midpoint and half-time Jacobi values."
+    },
+    "JacobiConcrete.FoldShear.kernel_normal_form": {
+      "module": "SE2Conjugate.FoldShear",
+      "article": "first_caustic_se2",
+      "claim": "thm:fold-identity",
+      "line": 423,
+      "dependency": "JacobiConcrete.FoldShear.kernel_gamma_cancels",
+      "path": "value/body/body/body/body/body/body/body/fn/arg/arg/arg/fn/fn/fn/fn",
+      "scope": "The physical kernel derivative equals an explicit expression rational in midpoint and half-time data, before the zero-sheet substitution or comparison with Q."
     }
   },
   "modules": {
@@ -6125,6 +6264,7 @@
     "SE2Conjugate.AnalyticElliptic": "bf92418ec25d0ac0ac49c147703faecfa68dc586c0a7f1f8b4c518a2de117a70",
     "SE2Conjugate.PhysicalMultiplicity": "5bdcc0ee7c658b518e4ad3ee83a72cc65f5de87507d02ab4e347d032342a9c55",
     "SE2Conjugate.FoldMidpoint": "2a0beb730c8e4920d7d9a1cb5616728723fcc397e55bbc958072a71107f0f7a6",
-    "SE2Conjugate.FixedArgument": "ac3551d69ec2ab40cd81b22e18311365668bd780464d3c079bc8acb791f3c841"
+    "SE2Conjugate.FixedArgument": "ac3551d69ec2ab40cd81b22e18311365668bd780464d3c079bc8acb791f3c841",
+    "SE2Conjugate.FoldShear": "e3c023942f886c7dadfd6ca9cac63339b7fab67d9e18d90d6f67c27835c892b1"
   }
 }
