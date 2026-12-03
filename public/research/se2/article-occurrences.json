@@ -981,7 +981,7 @@
           "kind": "proposition",
           "line": 398,
           "statement_sha256": "1e76535795976a45a99544dc690d943695f760ca8d7042ff16d5ff33aef1382e",
-          "coverage": "full stated conclusion on the off-seam rotating chart",
+          "coverage": "full stated conclusion on the off-seam rotating chart. The accompanying domain factorization is checked. For any target admitting a slope, at most seven distinct real cut roots suffice, and admissibility is constant on every connected interval avoiding them.",
           "evidence": [
             "SE2Inverse.Trial.data_spec",
             "JacobiConcrete.signed_phase",
@@ -992,7 +992,13 @@
             "SE2Inverse.Trial.unique_source",
             "SE2Inverse.Trial.intersection_iff_unique",
             "JacobiCore.inverse_sign",
-            "JacobiCore.inverse_endpoint_periodic"
+            "JacobiCore.inverse_endpoint_periodic",
+            "SE2Inverse.Trial.modulus_factor",
+            "SE2Inverse.Trial.admissible_factor_signs",
+            "SE2Inverse.Trial.cut_degree",
+            "SE2Inverse.Trial.admissible_not_cut",
+            "SE2Inverse.Trial.finite_domain_cuts",
+            "SE2Inverse.Trial.admissible_on_cut_interval"
           ]
         },
         {
@@ -1018,13 +1024,28 @@
           "id": "prop:positive-finite",
           "kind": "proposition",
           "line": 516,
-          "statement_sha256": "10fc200b165b4cce0041906566f85fcf6f4b2e694172c13c548527c9ec0e5991"
+          "statement_sha256": "10fc200b165b4cce0041906566f85fcf6f4b2e694172c13c548527c9ec0e5991",
+          "coverage": "The physical strict index cutoff, the half-heading modulus bound and the exclusion of positive indices below the drift are proved. The analytic isolation, repeated Rolle and finite-cover steps are checked with their hypotheses explicit. Their application to the specific elliptic level function still requires joint analyticity and compactness of the relevant superlevels and joint root sets.",
+          "evidence": [
+            "JacobiConcrete.half_heading_modulus",
+            "JacobiConcrete.actual_period_strict",
+            "JacobiConcrete.no_positive_period_below_drift",
+            "JacobiConcrete.finite_analytic_level",
+            "JacobiConcrete.rolle_root_bound",
+            "JacobiConcrete.uniform_fiber_of_local_bounds"
+          ]
         },
         {
           "id": "cor:full-finite",
           "kind": "corollary",
           "line": 615,
-          "statement_sha256": "e44405744532bf39e38e1a327c36421a8df9e74b2921186380a344e1f4c2106c"
+          "statement_sha256": "e44405744532bf39e38e1a327c36421a8df9e74b2921186380a344e1f4c2106c",
+          "coverage": "The physical period-zero time interval and vertical-momentum bound are proved. Finiteness of the full off-seam fiber and uniformity on compact target families remain open in Lean, including control at the energy-one boundary.",
+          "evidence": [
+            "JacobiConcrete.rotating_radius_le_time",
+            "JacobiConcrete.zero_period_time_bounds",
+            "JacobiConcrete.initial_vertical_bound"
+          ]
         },
         {
           "id": "lem:domain",
@@ -1897,6 +1918,42 @@
             "JacobiConcrete.small_heading_remainder",
             "JacobiConcrete.small_heading_uniform",
             "JacobiConcrete.ray_small_heading_asymptotic"
+          ]
+        },
+        {
+          "id": "prop:inverse",
+          "line": 454,
+          "scope": "full stated conclusion on the off-seam rotating chart. The accompanying domain factorization is checked. For any target admitting a slope, at most seven distinct real cut roots suffice, and admissibility is constant on every connected interval avoiding them.",
+          "terms": [
+            "SE2Inverse.Trial.modulus_factor",
+            "SE2Inverse.Trial.admissible_factor_signs",
+            "SE2Inverse.Trial.cut_degree",
+            "SE2Inverse.Trial.admissible_not_cut",
+            "SE2Inverse.Trial.finite_domain_cuts",
+            "SE2Inverse.Trial.admissible_on_cut_interval"
+          ]
+        },
+        {
+          "id": "prop:positive-finite",
+          "line": 527,
+          "scope": "The physical strict index cutoff, the half-heading modulus bound and the exclusion of positive indices below the drift are proved. The analytic isolation, repeated Rolle and finite-cover steps are checked with their hypotheses explicit. Their application to the specific elliptic level function still requires joint analyticity and compactness of the relevant superlevels and joint root sets.",
+          "terms": [
+            "JacobiConcrete.half_heading_modulus",
+            "JacobiConcrete.actual_period_strict",
+            "JacobiConcrete.no_positive_period_below_drift",
+            "JacobiConcrete.finite_analytic_level",
+            "JacobiConcrete.rolle_root_bound",
+            "JacobiConcrete.uniform_fiber_of_local_bounds"
+          ]
+        },
+        {
+          "id": "cor:full-finite",
+          "line": 621,
+          "scope": "The physical period-zero time interval and vertical-momentum bound are proved. Finiteness of the full off-seam fiber and uniformity on compact target families remain open in Lean, including control at the energy-one boundary.",
+          "terms": [
+            "JacobiConcrete.rotating_radius_le_time",
+            "JacobiConcrete.zero_period_time_bounds",
+            "JacobiConcrete.initial_vertical_bound"
           ]
         }
       ]
@@ -4818,6 +4875,141 @@
       "dependency": "JacobiConcrete.small_heading_uniform",
       "path": "value/body/body/arg/arg/fn/arg/fn/fn/fn",
       "scope": "For each fixed positive radius the physical rotating count at half-heading θ/2 equals the printed inverse-square leading term up to a bounded remainder as θ decreases to zero."
+    },
+    "SE2Inverse.Trial.modulus_factor": {
+      "module": "SE2Conjugate.OffSeamBounds",
+      "article": "inversion_counts_se2",
+      "claim": "prop:inverse",
+      "line": 454,
+      "dependency": "SE2Inverse.Trial.m",
+      "path": "value/body/body/body/fn/arg/fn/arg/fn/arg/fn",
+      "scope": "The exact rational identity for m−1 holds at every slope with C nonzero."
+    },
+    "SE2Inverse.Trial.admissible_factor_signs": {
+      "module": "SE2Conjugate.OffSeamBounds",
+      "article": "inversion_counts_se2",
+      "claim": "prop:inverse",
+      "line": 458,
+      "dependency": "SE2Inverse.Trial.modulus_factor",
+      "path": "value/body/body/arg/body/body/body/value/fn/fn",
+      "scope": "Three linear tests and one strict quadratic-product sign test characterize admissibility. Positivity of m follows from C being nonzero."
+    },
+    "SE2Inverse.Trial.cut_degree": {
+      "module": "SE2Conjugate.OffSeamBounds",
+      "article": "inversion_counts_se2",
+      "claim": "prop:inverse",
+      "line": 456,
+      "dependency": "SE2Inverse.Trial.cutPolynomial",
+      "path": "value/body/fn/arg/fn/arg/arg/fn",
+      "scope": "The product of the three linear and two at-most-quadratic factors has degree at most seven, allowing degree drops."
+    },
+    "SE2Inverse.Trial.admissible_not_cut": {
+      "module": "SE2Conjugate.OffSeamBounds",
+      "article": "inversion_counts_se2",
+      "claim": "prop:inverse",
+      "line": 457,
+      "dependency": "SE2Inverse.Trial.admissible_factor_signs",
+      "path": "value/body/body/fn/arg/fn/arg/fn",
+      "scope": "At an admissible slope the cut polynomial is nonzero."
+    },
+    "SE2Inverse.Trial.finite_domain_cuts": {
+      "module": "SE2Conjugate.OffSeamBounds",
+      "article": "inversion_counts_se2",
+      "claim": "prop:inverse",
+      "line": 457,
+      "dependency": "Polynomial.ncard_rootSet_le",
+      "path": "value/body/body/body/body/arg/arg/fn/arg/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "Whenever the target admits a slope, its cut polynomial has at most seven distinct real roots."
+    },
+    "SE2Inverse.Trial.admissible_on_cut_interval": {
+      "module": "SE2Conjugate.OffSeamBounds",
+      "article": "inversion_counts_se2",
+      "claim": "prop:inverse",
+      "line": 457,
+      "dependency": "IsPreconnected.intermediate_value",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/value/body/body/body/body/body/body/body/body/arg/body/fn/arg/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "One sign test decides admissibility throughout any connected subset avoiding the cut roots."
+    },
+    "JacobiConcrete.half_heading_modulus": {
+      "module": "SE2Conjugate.OffSeamBounds",
+      "article": "inversion_counts_se2",
+      "claim": "prop:positive-finite",
+      "line": 539,
+      "dependency": "Real.arcsin_le_arcsin",
+      "path": "value/body/body/body/value/body/body/body/arg/body/body/arg/fn/arg/arg/arg/fn/fn/fn",
+      "scope": "Every rotating source satisfies the target-dependent modulus bound |sin(θ/2)| ≤ k."
+    },
+    "JacobiConcrete.actual_period_strict": {
+      "module": "SE2Conjugate.OffSeamBounds",
+      "article": "inversion_counts_se2",
+      "claim": "prop:positive-finite",
+      "line": 527,
+      "dependency": "JacobiCore.residual_pos_of_heading_ne_zero",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/fn/arg/body/body/body/body/body/body/body/body/body/body/value/fn/fn/fn/fn/fn",
+      "scope": "The actual period index is strictly below radius divided by the drift at the target half-heading modulus for both rotation signs. No large-radius hypothesis is needed."
+    },
+    "JacobiConcrete.no_positive_period_below_drift": {
+      "module": "SE2Conjugate.OffSeamBounds",
+      "article": "inversion_counts_se2",
+      "claim": "prop:positive-finite",
+      "line": 529,
+      "dependency": "JacobiConcrete.actual_period_strict",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/value/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "If the radius is at most that drift and the heading is nonzero, the actual index must be zero."
+    },
+    "JacobiConcrete.finite_analytic_level": {
+      "module": "SE2Conjugate.OffSeamBounds",
+      "article": "inversion_counts_se2",
+      "claim": "prop:positive-finite",
+      "line": 585,
+      "dependency": "AnalyticOnNhd.eqOn_or_eventually_ne_of_preconnected",
+      "path": "value/body/body/body/body/body/body/body/arg/body/body/body/fn/fn/arg/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "Abstract step on one open connected component: analyticity plus compactness of the superlevel imply that the level has finitely many distinct roots."
+    },
+    "JacobiConcrete.rolle_root_bound": {
+      "module": "SE2Conjugate.OffSeamBounds",
+      "article": "inversion_counts_se2",
+      "claim": "prop:positive-finite",
+      "line": 608,
+      "dependency": "Set.exists_subset_encard_eq",
+      "path": "value/body/body/body/body/body/body/arg/body/body/fn/arg/fn/fn/fn/fn",
+      "scope": "A nowhere-zero derivative of order j on an interval, with the lower derivatives continuous there, bounds the extended cardinality of its zero set by j."
+    },
+    "JacobiConcrete.uniform_fiber_of_local_bounds": {
+      "module": "SE2Conjugate.OffSeamBounds",
+      "article": "inversion_counts_se2",
+      "claim": "prop:positive-finite",
+      "line": 609,
+      "dependency": "IsCompact.elim_finite_subcover",
+      "path": "value/body/body/body/body/body/fn/fn/body/body/fn/fn/body/body/fn/arg/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "Abstract uniformity step: if a joint root set is compact and each point has a neighborhood with a uniform finite fiber bound, then one finite bound works globally."
+    },
+    "JacobiConcrete.rotating_radius_le_time": {
+      "module": "SE2Conjugate.OffSeamBounds",
+      "article": "inversion_counts_se2",
+      "claim": "cor:full-finite",
+      "line": 635,
+      "dependency": "exists_hasDerivAt_eq_slope",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/fn/arg/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "For a rotating source of either sign and positive time, the spatial displacement never exceeds elapsed time."
+    },
+    "JacobiConcrete.zero_period_time_bounds": {
+      "module": "SE2Conjugate.OffSeamBounds",
+      "article": "inversion_counts_se2",
+      "claim": "cor:full-finite",
+      "line": 621,
+      "dependency": "JacobiConcrete.rotating_radius_le_time",
+      "path": "value/body/body/body/body/body/body/body/body/body/fn/arg/fn/fn/fn/fn/fn/fn",
+      "scope": "In actual period zero the elapsed time lies in the half-open interval from the spatial radius to that radius plus 2π."
+    },
+    "JacobiConcrete.initial_vertical_bound": {
+      "module": "SE2Conjugate.OffSeamBounds",
+      "article": "inversion_counts_se2",
+      "claim": "cor:full-finite",
+      "line": 641,
+      "dependency": "JacobiConcrete.half_heading_modulus",
+      "path": "value/body/body/body/body/body/body/body/value/fn/fn/fn",
+      "scope": "The initial vertical momentum has absolute value at most 2/|sin(θ/2)| when this denominator is nonzero."
     }
   },
   "modules": {
@@ -4882,6 +5074,7 @@
     "SE2Conjugate.UmbilicTransport": "ee2776f92972d37d634fa2a988d3f179325ff635acb61efae1af8b5e63f5d7ea",
     "SE2Conjugate.UmbilicSpatial": "e26a3f009e8ec87984f66a1ba9b760fe1592588806d9a9f889e73ce59984f6b8",
     "SE2Conjugate.SeamReflection": "8f8818ead20a20d774dd453b56a662436f39cd3839022a5e8d1b7c63a6c9d3f9",
-    "SE2Conjugate.RaySmallHeading": "15aef85332d75edef5a66c1ddef11d3304b011345b5d7f98e8d9e1360d9ecec8"
+    "SE2Conjugate.RaySmallHeading": "15aef85332d75edef5a66c1ddef11d3304b011345b5d7f98e8d9e1360d9ecec8",
+    "SE2Conjugate.OffSeamBounds": "f8ce805e174b48ffe0f37b47c83b6cfa7efa45e797b566820d35c5fb4a75d07c"
   }
 }
