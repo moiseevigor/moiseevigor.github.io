@@ -297,7 +297,13 @@
           "id": "thm:univalence",
           "kind": "theorem",
           "line": 804,
-          "statement_sha256": "8c3e281ad3a9d86ca895a4b9a816df2aa27f3ca781b07df26ab6493fe61476d6"
+          "statement_sha256": "8c3e281ad3a9d86ca895a4b9a816df2aa27f3ca781b07df26ab6493fe61476d6",
+          "coverage": "On the fundamental open patch, every positive slope has a unique threshold modulus. Exactly the moduli between the threshold and one admit an interior source at that slope, and the scaled source time is unique for each of them. Positivity of the derivative of U along a level and global injectivity of the projected patch are further clauses.",
+          "evidence": [
+            "JacobiConcrete.unique_slope_threshold",
+            "JacobiConcrete.open_slope_fiber",
+            "JacobiConcrete.slope_level_moduli"
+          ]
         },
         {
           "id": "thm:closed",
@@ -604,6 +610,16 @@
             "JacobiConcrete.actual_edge_factor_rates",
             "JacobiConcrete.upper_slope_deriv_pos",
             "JacobiConcrete.upper_slope_strictMono"
+          ]
+        },
+        {
+          "id": "thm:univalence",
+          "line": 804,
+          "scope": "On the fundamental open patch, every positive slope has a unique threshold modulus. Exactly the moduli between the threshold and one admit an interior source at that slope, and the scaled source time is unique for each of them. Positivity of the derivative of U along a level and global injectivity of the projected patch are further clauses.",
+          "terms": [
+            "JacobiConcrete.unique_slope_threshold",
+            "JacobiConcrete.open_slope_fiber",
+            "JacobiConcrete.slope_level_moduli"
           ]
         }
       ]
@@ -2814,6 +2830,33 @@
       "dependency": "JacobiConcrete.upper_slope_deriv_pos",
       "path": "value/arg/body/body/arg/body/body/arg/body/body/body/value/arg/body/body/fn/fn/fn/fn/fn/fn",
       "scope": "Strict increase holds on the full open modulus interval, including comparisons across the critical modulus."
+    },
+    "JacobiConcrete.unique_slope_threshold": {
+      "module": "SE2Conjugate.SlopeLevels",
+      "article": "first_caustic_se2",
+      "claim": "thm:univalence",
+      "line": 810,
+      "dependency": "JacobiConcrete.upper_slope_strictMono",
+      "path": "value/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/body/arg/body/body/arg/body/body/arg/arg/body/body/fn/fn/fn/fn/fn/arg",
+      "scope": "Every positive slope occurs at exactly one upper-seam modulus, using the endpoint limits and strict increase."
+    },
+    "JacobiConcrete.open_slope_fiber": {
+      "module": "SE2Conjugate.SlopeLevels",
+      "article": "first_caustic_se2",
+      "claim": "thm:univalence",
+      "line": 811,
+      "dependency": "JacobiFull.patch_slope_range",
+      "path": "value/body/body/body/body/body/body/body/body/fn/arg/fn",
+      "scope": "Above that threshold each fixed modulus has exactly one interior source time at the prescribed slope."
+    },
+    "JacobiConcrete.slope_level_moduli": {
+      "module": "SE2Conjugate.SlopeLevels",
+      "article": "first_caustic_se2",
+      "claim": "thm:univalence",
+      "line": 810,
+      "dependency": "JacobiConcrete.open_slope_fiber",
+      "path": "value/body/body/body/body/body/arg/body/fn/arg/body/arg/body/body/arg/body/body/arg/body/body/body/body/body/fn/arg/fn/arg/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "The set of moduli with any interior source at that slope is the open interval from its unique threshold to one."
     }
   },
   "modules": {
@@ -2842,6 +2885,7 @@
     "SE2Conjugate.UpperEdgeBounds": "a27da1c2c56611235f3493c230d3db664b1fef50a3e819ec63aacecd7d246c93",
     "SE2Conjugate.MovingUpperEdge": "1167e6522466e695e176956a558ba392e3e6e48bfff4e730dc3dafc0bd2db65e",
     "SE2Conjugate.EdgeFactorRates": "3d5f38b10bf6ac06521e7c3afe3c28a23cc7f6f3eaee4a3d14ade984b5921977",
-    "SE2Conjugate.EdgeSignIdentity": "3b42c525749d19b12291bfee0454234e3a12340a2e1f8c3c75fbaa311ed48639"
+    "SE2Conjugate.EdgeSignIdentity": "3b42c525749d19b12291bfee0454234e3a12340a2e1f8c3c75fbaa311ed48639",
+    "SE2Conjugate.SlopeLevels": "58600a6144eaf7af7815132a987a70ebe26bf460833d0dc4170e477687a75ce5"
   }
 }

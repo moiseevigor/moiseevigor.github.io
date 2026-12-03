@@ -147,6 +147,8 @@ The three supercritical endpoint bounds in the first-caustic appendix now have L
 
 The upper endpoint is the maximum of the first-time function over the phase circle. This gives continuity across the critical modulus and identifies the supercritical endpoint with the local implicit branch. Lean now checks the derivative of the upper slope on that branch. Differentiating the product constraint on the endpoint gives the sign from the two positive factors in the manuscript. Lean now proves strict increase over the full modulus interval, completing the upper-slope lemma. [Inspect the sign calculation](/articles/se2-conjugate-locus/#upper-slope-monotonicity). [Read the derivative proof](/articles/se2-conjugate-locus/#moving-upper-slope).
 
+For the open-patch embedding theorem, Lean now gives the exact interval of moduli with a prescribed positive slope and a unique interior source time at each such modulus. [Read the level-set argument](/articles/se2-conjugate-locus/#slope-levels).
+
 </div>
 
 {% include se2-figure.html mode="ray" kicker="A count with explicit thresholds" title="How the rotating fiber grows along a ray" caption="The ray is q(R) = (R(sin α, −cos α), 2α), with α = 0.35. The diagram evaluates the manuscript's threshold formula using tabulated numerical thresholds. It shows values away from equality cases; purple guides identify Sₙ. The formula in Article C states the exact threshold values." %}
