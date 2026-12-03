@@ -583,7 +583,13 @@
           "id": "thm:every-sheet",
           "kind": "theorem",
           "line": 894,
-          "statement_sha256": "7f23401610948b2baadc5032d3e3821697079d2b483aceb15ea74989c54f5236"
+          "statement_sha256": "7f23401610948b2baadc5032d3e3821697079d2b483aceb15ea74989c54f5236",
+          "evidence": [
+            "JacobiConcrete.AmplitudeChart.paper_fixed_time_kernel_iff",
+            "JacobiConcrete.AmplitudeChart.period_edge_kernel_dimension",
+            "JacobiConcrete.AmplitudeChart.unique_corank_two_period_edge"
+          ],
+          "coverage": "In (i), vanishing of the reduced Jacobian at interior modulus gives a nonzero fixed-time kernel vector on any sheet. In (iii), for n=1 the kernel dimension at the period edge is two exactly when K=2E, and one otherwise. These declarations leave the exact kernel generator and fold identity on general sheets, the signs of Q, and the cusp, fold and hyperbolic umbilic classifications open for this theorem."
         },
         {
           "id": "prop:leading",
@@ -1307,6 +1313,16 @@
             "SE2Inverse.Trial.Chart.curve_strict_minimum",
             "SE2Inverse.Trial.Chart.curve_excludes_maximum",
             "SE2Inverse.Trial.Chart.component_modulus_bound"
+          ]
+        },
+        {
+          "id": "thm:every-sheet",
+          "line": 894,
+          "scope": "In (i), vanishing of the reduced Jacobian at interior modulus gives a nonzero fixed-time kernel vector on any sheet. In (iii), for n=1 the kernel dimension at the period edge is two exactly when K=2E, and one otherwise. These declarations leave the exact kernel generator and fold identity on general sheets, the signs of Q, and the cusp, fold and hyperbolic umbilic classifications open for this theorem.",
+          "terms": [
+            "JacobiConcrete.AmplitudeChart.paper_fixed_time_kernel_iff",
+            "JacobiConcrete.AmplitudeChart.period_edge_kernel_dimension",
+            "JacobiConcrete.AmplitudeChart.unique_corank_two_period_edge"
           ]
         }
       ]

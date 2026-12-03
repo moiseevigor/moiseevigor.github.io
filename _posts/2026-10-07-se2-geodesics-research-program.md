@@ -179,7 +179,7 @@ Lean now proves the exact count on the ray for both rotating signs and every pos
 
 Increasing the period moves the long-branch intersection to a smaller modulus and a larger radius. For radii above twice the sine of the half-heading, counting the eligible periods gives an exact ceiling formula. [Read the ordering proof](/articles/se2-geodesic-counts/#ordered-ray-thresholds) and [the ceiling formula](/articles/se2-geodesic-counts/#ray-center-level).
 
-At the half-period edge, the modulus column of the endpoint differential vanishes exactly at the critical modulus. Lean now checks the jump in kernel dimension and identifies the image in half-angle coordinates. [Edge differential](/articles/se2-conjugate-locus/#edge-differential) · [Critical image](/articles/se2-conjugate-locus/#critical-image-axis).
+At the half-period edge, the modulus column of the endpoint differential vanishes exactly at the critical modulus. Lean now checks the jump in kernel dimension and identifies the image in half-angle coordinates. [Edge differential](/articles/se2-conjugate-locus/#edge-differential) · [Critical image](/articles/se2-conjugate-locus/#critical-image-axis). The [every-sheet statement](/projects/proof-atlas/se2-articles/#statement-first_caustic_se2-thm-every-sheet) now links these edge results to the first-period case of clause (iii) and records the fixed-time kernel implication used in clause (i).
 
 The critical cubic printed in the manuscript now has a checked discriminant, polynomial Jacobi algebra and independent parameter classes. The physical coordinate derivatives are now checked separately. Smooth germ recognition remains open in Lean. [Read the polynomial proof](/articles/se2-conjugate-locus/#critical-cubic-algebra).
 

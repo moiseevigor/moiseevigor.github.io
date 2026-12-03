@@ -214,6 +214,8 @@ The later-cell seam statements require their own labels and conditions; they are
 
 The reviewed source statements for Morin and generating-family recognition are explicitly located in the manuscript. The literature record still contains full-text and edition gaps; the existence of an Obsidian note is not a substitute for a checked source theorem.
 
+**Lean coverage of the every-sheet theorem.** At any interior modulus, a zero of the reduced Jacobian gives a nonzero fixed-time variation in the endpoint kernel. At the first period edge, the kernel has dimension two precisely at $K=2E$. The higher-period edge and the singularity classification require separate arguments. [Every-sheet theorem and supporting proofs](/projects/proof-atlas/se2-articles/#statement-first_caustic_se2-thm-every-sheet).
+
 ## Embedding has a target-space boundary
 
 An explicit half-angle chart parametrizes the first caustic in eight patches. Within each open patch, a slope argument establishes injectivity of the spatial chart, and hence of the full endpoint chart.
