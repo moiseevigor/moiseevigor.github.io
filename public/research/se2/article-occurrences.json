@@ -337,7 +337,7 @@
           "kind": "theorem",
           "line": 378,
           "statement_sha256": "f4efa4188d706c49f61831f3b845fbd18652f545aa65820fb184375e8d7d3ed5",
-          "coverage": "Lean verifies the phase derivatives of the reduced Jacobian and physical endpoint heading, the two endpoint gamma identities, and the denominator identity on the zero sheet. It also proves all four fixed-argument Jacobi modulus derivatives and the physical heading derivative at fixed initial phase and flight time. Lean proves cancellation of midpoint gamma in the physical kernel derivative and gives its explicit rational form before restriction to the zero sheet. After extracting the signed Jacobi factor, the remaining function is affine in midpoint sine squared. Lean evaluates it on the open first zero sheet and reduces the last comparison with Q to a half-time scalar identity. Four further declarations verify cancellation of the half-time term in the amplitude rate and the algebraic reduction of both scaled coefficient rates to polynomials. The identification with Q is still checked separately by symbolic algebra.",
+          "coverage": "Lean verifies the phase and modulus derivatives, the affine phase formula, its value on the open first zero sheet, the cleared prefactor, and the scaled coefficient polynomial formulas. The new physical specialization identifies both polynomials with the actual fixed-flight-time modulus derivatives. The final scalar comparison with Q remains an independent exact symbolic check.",
           "evidence": [
             "JacobiCore.FoldMidpoint.phase_J2",
             "JacobiCore.FoldMidpoint.sheet_delta",
@@ -375,7 +375,8 @@
             "SE2Fold.scaled_amplitude_algebra",
             "SE2Fold.Scalar.scaled_rates",
             "SE2Fold.Scalar.scaled_products",
-            "SE2Fold.Scalar.scaled_coefficient_pair"
+            "SE2Fold.Scalar.scaled_coefficient_pair",
+            "JacobiConcrete.PhysicalFold.physical_coefficient_rates"
           ]
         },
         {
@@ -1115,6 +1116,14 @@
             "SE2Fold.Scalar.scaled_rates",
             "SE2Fold.Scalar.scaled_products",
             "SE2Fold.Scalar.scaled_coefficient_pair"
+          ]
+        },
+        {
+          "id": "thm:fold-identity",
+          "line": 426,
+          "scope": "Lean verifies the phase and modulus derivatives, the affine phase formula, its value on the open first zero sheet, the cleared prefactor, and the scaled coefficient polynomial formulas. The new physical specialization identifies both polynomials with the actual fixed-flight-time modulus derivatives. The final scalar comparison with Q remains an independent exact symbolic check.",
+          "terms": [
+            "JacobiConcrete.PhysicalFold.physical_coefficient_rates"
           ]
         }
       ]
@@ -6548,6 +6557,15 @@
       "dependency": "JacobiCore.Exceptional.exceptional_roots",
       "path": "value/body/body/body/body/value/fn/fn/fn/fn",
       "scope": "In each noncritical cell the ordered pair has ranks 2n−1 and 2n. At the critical modulus the coincident center is a single distinct root of rank n."
+    },
+    "JacobiConcrete.PhysicalFold.physical_coefficient_rates": {
+      "module": "SE2Conjugate.FoldPhysicalRates",
+      "article": "first_caustic_se2",
+      "claim": "thm:fold-identity",
+      "line": 426,
+      "dependency": "SE2Fold.Scalar.scaled_coefficient_pair",
+      "path": "value/body/body/body/body/body/body/body/fn/arg/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "At every fixed flight time and interior modulus, scaling the actual modulus derivatives of alpha and beta gives exactly the two half-time polynomials."
     }
   },
   "modules": {
@@ -6631,6 +6649,7 @@
     "SE2Conjugate.SeparatrixCurvature": "f7d456720056b69f99a58aae15fb73c82cf9c1c5f27f7717bbe8c183d728a160",
     "SE2Conjugate.FloquetProfile": "f830c866f18d68fd1b04a375018ada374adb60409b10ca5d058b7348d7091ed2",
     "SE2Conjugate.EndpointExpansion": "2a23717ea9d01a4f7db3b6aa7011ceba575e2d0b902223c2bbe7cbdb7e3ad26d",
-    "SE2Conjugate.ExceptionalPhase": "5c24f94442bc9d2fd76f040963a0fa6a983c134beb4d7a346c1018b0b67f1274"
+    "SE2Conjugate.ExceptionalPhase": "5c24f94442bc9d2fd76f040963a0fa6a983c134beb4d7a346c1018b0b67f1274",
+    "SE2Conjugate.FoldPhysicalRates": "fbdb1bfc0d99cdadf97d670bca69999d62bb2243bc59636793e3acec192faccb"
   }
 }

@@ -49,6 +49,17 @@ This holds throughout the rotating chart, including before imposing $J_2=0$.
 
 The proof differentiates both half-time coefficients along $p=t/(2k)$ and replaces the endpoint Jacobi triples by their signed addition formulas. The resulting expression uses only the modulus, half-time and Jacobi data at the half-time and midpoint. Its denominators stay regular at $\operatorname{cn}\tau=0$. The subsequent substitution of the zero-sheet relation and identification with the certified polynomial $Q$ still rely on the external symbolic calculation. [Half-time derivative](/projects/proof-atlas/se2-articles/#half_rate) · [Moving amplitude](/projects/proof-atlas/se2-articles/#amplitude_along) · [Physical reduced Jacobian](/projects/proof-atlas/se2-articles/#reduced_eq) · [Four half-time rates](/projects/proof-atlas/se2-articles/#half_jacobi_rates) · [Coefficient derivatives](/projects/proof-atlas/se2-articles/#coefficient_rates) · [Phase column](/projects/proof-atlas/se2-articles/#reduced_phase) · [Jacobian modulus column](/projects/proof-atlas/se2-articles/#jacobian_column) · [Endpoint gamma corrections](/projects/proof-atlas/se2-articles/#endpoint_corrections) · [Heading modulus column](/projects/proof-atlas/se2-articles/#heading_column) · [Cancellation](/projects/proof-atlas/se2-articles/#kernel_gamma_cancels) · [Signed endpoint triples](/projects/proof-atlas/se2-articles/#side_values) · [Physical rational form](/projects/proof-atlas/se2-articles/#kernel_normal_form).
 
+<span id="physical-coefficient-rates"></span>**Physical modulus derivatives of the two coefficients.** Hold the flight time $t$ fixed as $k$ varies. The half-time $p=t/(2k)$ moves, so differentiating the Jacobi functions at a fixed argument would omit one term. With $w=k(1-k^2)d$ and $q=p-e$, the chain rule gives the identities
+
+$$
+\begin{aligned}
+ w\,\partial_k\alpha(t,k)&=A_{\mathrm{sc}}(s,c,d,k^2,e,q),\\
+ w\,\partial_k\beta(t,k)&=B_{\mathrm{sc}}(s,c,d,k^2,e,q).
+\end{aligned}
+$$
+
+Here the right sides are the two polynomials obtained by substituting the five scaled rates below into the coefficient product rules. Lean verifies the identities for every real flight time and every $0<k<1$. The physical derivative theorem supplies the two derivatives, and the scalar coefficient theorem evaluates them. [Compiled physical coefficient proof](/projects/proof-atlas/se2-articles/#physical_coefficient_rates).
+
 <span id="fold-scaled-rates"></span>**Scaling the five half-time rates.** Write $p=t/(2k)$, $m=k^2$, and use $s,c,d,e$ for the Jacobi values at $p$. At fixed flight time the motion of the half-time contributes a term to the amplitude rate. Substitution of the definition of gamma cancels both terms containing $p$:
 
 $$
