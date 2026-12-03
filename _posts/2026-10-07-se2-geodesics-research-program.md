@@ -151,6 +151,8 @@ The conjugate-time and geodesic-count papers share a quotient derivative. Lean g
 
 At each Maxwell root the prescribed heading cuts out zero, one or two phases. Equality gives exactly one phase modulo a full period. [Read the phase-count proof](/articles/se2-geodesic-counts/#maxwell-heading-phases).
 
+Both Maxwell phases have the same radius at fixed modulus. The verified radius equation reduces the remaining ray count to a scalar condition in each period. [Read the radius identity and strict bound](/articles/se2-geodesic-counts/#maxwell-common-radius).
+
 For the open-patch embedding theorem, Lean now gives the exact interval of moduli with a prescribed positive slope and a unique interior source time at each such modulus. [Read the level-set argument](/articles/se2-conjugate-locus/#slope-levels).
 
 Lean verifies the first-caustic fold polynomial is positive throughout the open first sheet and at the supercritical upper edge. The same polynomial gives a strict sign for the spatial projection determinant. Each signed open patch is embedded. Lean also identifies the signed parametric map with the actual SE(2) endpoint at each on-sheet phase. [Read the half-angle calculation](/articles/se2-conjugate-locus/#physical-half-angle-endpoint). [Read the determinant proof](/articles/se2-conjugate-locus/#open-patch-determinant) and [the embedding argument](/articles/se2-conjugate-locus/#open-patch-embedding). [Read the certificate proof](/articles/se2-conjugate-locus/#fold-polynomial-certificate) and [the Rolle argument](/articles/se2-conjugate-locus/#projection-level-derivative).

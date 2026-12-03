@@ -138,6 +138,12 @@ $$
 $$
 Over one full period a line of constant cosine meets the unit phase circle twice, once at tangency, or never. Writing $w=k^2\mathrm{sn}^2(p)$ gives two phases for $w>\sin^2\alpha$, one for equality and none for $w<\sin^2\alpha$. Lean counts representatives in the half-open interval $[0,4K)$, so an endpoint phase occurs only once. The radius constraint still has to be imposed to count sources at a specified target. [Physical heading equation](/projects/proof-atlas/se2-articles/#heading_cosine_iff) · [Count on the phase circle](/projects/proof-atlas/se2-articles/#cosine_phase_count) · [Exact phase count](/projects/proof-atlas/se2-articles/#ray_heading_phase_count).
 
+<span id="maxwell-common-radius"></span>The two phases at a fixed Maxwell root have the same radius. Put $q=p-\epsilon(p)$ and $w=k^2\mathrm{sn}^2(p)$. Squaring the Maxwell equation gives $q^2\mathrm{cn}^2(p)=(1-w)\mathrm{sn}^2(p)$. This cancels the phase-dependent term in the squared spatial endpoint, leaving
+$$
+ R^2=4\bigl(q^2+\sin^2\alpha-w\bigr)>4\sin^2\alpha.
+$$
+The strict inequality follows from $(q^2-w)\mathrm{cn}^2(p)=(1-k^2)\mathrm{sn}^2(p)>0$ at a positive Maxwell root. This leaves a scalar radius equation in the modulus for each period. [Root identity](/projects/proof-atlas/se2-articles/#maxwell_root_square) · [Common radius](/projects/proof-atlas/se2-articles/#maxwell_radius_identity) · [Strict bound](/projects/proof-atlas/se2-articles/#maxwell_radius_strict).
+
 ## Large distance, fixed angles
 
 The far-field theorem fixes $a_0,b_0\in(-\pi/2,\pi/2)$ with $\theta=a_0-b_0\ne0$. Put
