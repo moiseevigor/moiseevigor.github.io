@@ -1918,7 +1918,14 @@
           "id": "lem:c3exclude",
           "kind": "lemma",
           "line": 1889,
-          "statement_sha256": "a0aa7ed6b7961cbb309726d547f8d8c9d9b03a5c94edd6fd2c503316da4f795a"
+          "statement_sha256": "a0aa7ed6b7961cbb309726d547f8d8c9d9b03a5c94edd6fd2c503316da4f795a",
+          "evidence": [
+            "SE2Inverse.Separatrix.profile_lt_time",
+            "SE2Inverse.Separatrix.height_below_cone",
+            "SE2Inverse.Separatrix.excludes_signed_source",
+            "SE2Inverse.Separatrix.ray_radius_excludes"
+          ],
+          "coverage": "Lean proves the radius exclusion for the explicit signed midpoint endpoint equations, including equality at the displayed threshold. Identification of those coordinates and equations with the C₃ Hamiltonian exponential map remains external."
         },
         {
           "id": "lem:separatrix-graph",
@@ -3136,6 +3143,25 @@
             "SE2Inverse.Separatrix.height_slope_bound"
           ],
           "scope": "At fixed positive w, the derivative of the height in V lies in [0,w) for every nonnegative V."
+        },
+        {
+          "id": "lem:c3exclude",
+          "line": 1889,
+          "terms": [
+            "SE2Inverse.Separatrix.profile_lt_time",
+            "SE2Inverse.Separatrix.height_below_cone",
+            "SE2Inverse.Separatrix.excludes_signed_source",
+            "SE2Inverse.Separatrix.ray_radius_excludes"
+          ],
+          "scope": "Lean proves the radius exclusion for the explicit signed midpoint endpoint equations, including equality at the displayed threshold. Identification of those coordinates and equations with the C₃ Hamiltonian exponential map remains external."
+        },
+        {
+          "id": "eq:c3radius",
+          "line": 1893,
+          "terms": [
+            "SE2Inverse.Separatrix.ray_radius_excludes"
+          ],
+          "scope": "For nonzero half-heading h and |β|+|h|<π/2, the signed midpoint equations have no solution on the stated ray once R≥2 sin²(h)/cos(|β|+|h|). The boundary radius is included."
         }
       ]
     }
@@ -9569,6 +9595,46 @@
       "dependency": "SE2Inverse.Separatrix.height_even",
       "path": "value/body/body/body/body/body/value/arg/body/fn/fn/fn",
       "scope": "At V=0 the graph has derivative zero. Joint analyticity gives differentiability, and reflection in V forces the slope to vanish."
+    },
+    "SE2Inverse.Separatrix.profile_lt_time": {
+      "module": "SE2Conjugate.SeparatrixExclusion",
+      "article": "inversion_counts_se2",
+      "claim": "lem:c3exclude",
+      "line": 1920,
+      "line_end": 1920,
+      "dependency": "Real.add_one_lt_exp",
+      "path": "value/body/body/value/fn/fn",
+      "scope": "For every positive half-time p, the height factor p coth p − 1 is strictly smaller than p. This follows from exp(2p)>1+2p."
+    },
+    "SE2Inverse.Separatrix.height_below_cone": {
+      "module": "SE2Conjugate.SeparatrixExclusion",
+      "article": "inversion_counts_se2",
+      "claim": "lem:c3exclude",
+      "line": 1916,
+      "line_end": 1922,
+      "dependency": "SE2Inverse.Separatrix.profile_lt_time",
+      "path": "value/body/body/body/body/body/body/body/value/fn/arg/fn/fn",
+      "scope": "At every real V and positive w the graph height is strictly below w|V|+w²."
+    },
+    "SE2Inverse.Separatrix.excludes_signed_source": {
+      "module": "SE2Conjugate.SeparatrixExclusion",
+      "article": "inversion_counts_se2",
+      "claim": "lem:c3exclude",
+      "line": 1920,
+      "line_end": 1922,
+      "dependency": "SE2Inverse.Separatrix.height_below_cone",
+      "path": "value/body/body/body/body/body/body/arg/body/body/fn/arg/fn/arg/fn/fn/fn",
+      "scope": "The closed region |U|≥|W||V|+W² has no solution of the signed midpoint endpoint equations when W is nonzero."
+    },
+    "SE2Inverse.Separatrix.ray_radius_excludes": {
+      "module": "SE2Conjugate.SeparatrixExclusion",
+      "article": "inversion_counts_se2",
+      "claim": "lem:c3exclude",
+      "line": 1889,
+      "line_end": 1896,
+      "dependency": "SE2Inverse.Separatrix.excludes_signed_source",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/fn/fn/fn/fn/fn",
+      "scope": "For nonzero half-heading h and |β|+|h|<π/2, the signed midpoint equations have no solution on the stated ray once R≥2 sin²(h)/cos(|β|+|h|). The boundary radius is included."
     }
   },
   "modules": {
@@ -9700,6 +9766,7 @@
     "SE2Conjugate.EveryLeftSign": "39b2dbd49f0abfb7c3ee7b3ad45536cceb8045879adb9b39ab8a51957a90ee51",
     "SE2Conjugate.SeparatrixGraph": "952c92fa8d5a04dc58e55152966a8a3f8e6d43c8c0e9ce4b63cc733175578ac4",
     "SE2Conjugate.SeparatrixSource": "f49043d5965c9406c28c9f25d456abf3fcab4c5ee289725e222f96902a17d344",
-    "SE2Conjugate.SeparatrixRegularity": "08a37bd713934cb843083e1179f1c9f41ff24baee4cecfa77f9e004c7e557057"
+    "SE2Conjugate.SeparatrixRegularity": "08a37bd713934cb843083e1179f1c9f41ff24baee4cecfa77f9e004c7e557057",
+    "SE2Conjugate.SeparatrixExclusion": "2e02f18a99a7968b7747f11f28ef70de695ec538b0f97fdaf27011cffe988bf9"
   }
 }

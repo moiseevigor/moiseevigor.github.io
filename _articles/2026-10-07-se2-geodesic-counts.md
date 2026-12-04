@@ -35,7 +35,7 @@ For example, nine rotating sources can reach the same target even when winding g
 <details markdown="1">
 <summary>How the separatrix determines a source</summary>
 
-<span id="separatrix-source"></span>On the separatrix, one positive scalar root determines the travel time. The target coordinates then fix both signs and the initial phase. This gives exactly one solution of the endpoint equations for each target on the graph. [See how the source is recovered](/projects/proof-atlas/se2-articles/#graph_iff_unique_source). At fixed $w>0$, the graph begins with a horizontal tangent and its slope stays below $w$ for $V\ge0$. [Proof of the slope bound](/projects/proof-atlas/se2-articles/#height_slope_bound).
+<span id="separatrix-source"></span>On the separatrix, one positive scalar root determines the travel time. The target coordinates then fix both signs and the initial phase. This gives exactly one solution of the endpoint equations for each target on the graph. [See how the source is recovered](/projects/proof-atlas/se2-articles/#graph_iff_unique_source). At fixed $w>0$, the graph begins with a horizontal tangent and its slope stays below $w$ for $V\ge0$. [Proof of the slope bound](/projects/proof-atlas/se2-articles/#height_slope_bound). For the rays covered by the [radius bound](/projects/proof-atlas/se2-articles/#ray_radius_excludes), equality already excludes a separatrix solution.
 
 <span id="separatrix-curvature-sign"></span>**A shorter proof of the curvature sign.** In the fixed-heading convexity lemma, the sign of the second derivative of the radial coordinate uses the inequality
 

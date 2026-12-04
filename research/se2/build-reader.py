@@ -16,6 +16,11 @@ PAPERS = {
     'inversion_counts_se2': ('Geodesic counts', 'se2-geodesic-counts'),
 }
 NAMES = {
+    'profile_lt_time': 'Why the height factor stays below the half-time',
+    'height_below_cone': 'An upper bound for the graph height',
+    'excludes_signed_source': 'Which targets lie above the graph?',
+    'ray_radius_excludes': 'At what radius is a separatrix source excluded?',
+
     'root_analytic': 'How the half-time depends on the target',
     'height_analytic': 'Why the graph height is analytic',
     'height_slope_bound': 'How steep can the separatrix graph be?',
@@ -70,6 +75,7 @@ NAMES = {
 }
 # Reader titles and inclusive excerpt ranges in the edition checked against the ledger.
 PASSAGES = {
+    'eq:c3radius': ('The radius that excludes a separatrix source', 1893, 1895, '667cf9797ea26d8c94220bf7d769b3091e82be075d2a2fb771e391cb1b15b751'),
     'eq:separatrix-slope': ('How steep can the graph be?', 2005, 2007, '444c8fb3d176f270b0ae34b77c3cb25c4896571e1766eb1c919aa2687d079cca'),
     'rem:coincident': ('When two bracket roots give one time', 657, 658, '990e2cd90a42d9ab1365e8566cdc20a2c2d1f68f0a5b708a9e4fefd709bd2cec'),
     'eq:zero-set': ('The phase condition for a zero', 352, 355, 'd292ca491f47a4252e7c347da083fe25f1d5e603b6d1cbba9d0555763f9e2e9b'),
