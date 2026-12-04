@@ -64,13 +64,12 @@
     const heading=node('h1',r.title);heading.tabIndex=-1;
     view.replaceChildren(nav,heading);
     if (key==='ray_cut_signed_cosines') {
-      view.append(node('p','A geodesic has a starting angle and an ending angle. The equations for their cosines involve squares, so those equations alone lose the signs. At a nonzero endpoint, the sideways displacement gives the difference of the two cosines and selects a unique signed pair.'));
-      view.append(node('h2','What Lean proves'));
-    }
-    if(r.scope) view.append(node('p',r.scope));
+      view.append(node('p','Squaring the starting and ending cosines loses their signs. The sideways displacement supplies one more piece of information: the difference of the two cosines. At a nonzero moving cut, that difference picks out one signed pair.'));
+      view.append(panel('Exact hypotheses and conclusion',node('p',r.scope)));
+    } else if(r.scope) view.append(node('p',r.scope));
     if(r.article) {
       const a=node('p');
-      a.append(link('Read the article',r.read || '/articles/'+r.article+'/'));
+      a.append(link(key==='ray_cut_signed_cosines'?'Read the endpoint argument in the article':'Read the article',r.read || '/articles/'+r.article+'/'));
       view.append(a);
     }
     if(r.items?.length) view.append(listView(r.items,r.kind==='paper'?'Manuscript statements':r.kind==='proof'?'Manuscript links':'Proof steps'));

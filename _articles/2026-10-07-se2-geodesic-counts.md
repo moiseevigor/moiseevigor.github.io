@@ -15,6 +15,7 @@ manuscript_status: "manuscript candidate; final proof and novelty review open"
 ---
 
 {% include se2-assets.html %}
+<script defer src="/public/js/se2/article-passages.js"></script>
 
 <div class="l-body" markdown="1">
 
@@ -23,13 +24,16 @@ manuscript_status: "manuscript candidate; final proof and novelty review open"
 <div class="se2-manuscript"><a href="/public/research/se2/inversion_counts_se2.pdf">Read the full manuscript · 75 pages</a><a href="/public/research/se2/inversion_counts_se2.tex">TeX snapshot</a><a href="/mathematics/2026/10/07/se2-geodesics-research-program/">The SE(2) program</a></div>
 
 
-## Declare the counted object first
+## What counts as a geodesic?
 
 A source is an initial normal covector of Hamiltonian energy $1/2$ and a positive travel time. We count distinct sources, retaining reflections and continuing trajectories beyond their cut time.
 
 For a strict heading $0<\lvert\theta\rvert<\pi$, distinguish the finite **rotating fiber** from the **full normal fiber**, which can be countably infinite because it also contains nonzero heading-winding classes. Neither is the count of minimizing paths. The latter uses the known optimal synthesis.
 
-These distinctions are part of the theorem statements. A browser drawing of nine rotating sources cannot establish that a target has only nine normal geodesics of every stratum and travel time.
+For example, nine rotating sources can reach the same target even when winding gives infinitely many other paths.
+
+<details markdown="1">
+<summary>How the separatrix determines a source</summary>
 
 <span id="separatrix-source"></span>On the separatrix, one positive scalar root determines the travel time. The target coordinates then fix both signs and the initial phase. This gives exactly one solution of the endpoint equations for each target on the graph. [See how the source is recovered](/projects/proof-atlas/se2-articles/#graph_iff_unique_source).
 
@@ -54,6 +58,11 @@ $$
 $$
 
 This proves the interior bracket sign used in the curvature calculation. The treatment of the origin and the assertions about the minimum slope are separate parts of the manuscript lemma. [Hyperbolic inequality](/projects/proof-atlas/se2-articles/#hyperbolic_deficit_pos) · [Radial bracket sign](/projects/proof-atlas/se2-articles/#radial_bracket_neg).
+
+</details>
+
+<details markdown="1">
+<summary>Why a return to the same point forces rotation</summary>
 
 <span id="pure-orientation-return"></span>**Why a return to the same spatial point forces pure rotation.** Let $a,b$ be the conserved spatial momenta and $u=a\cos\theta+b\sin\theta$ the translational control. The Hamilton equations give
 
@@ -99,6 +108,11 @@ $$
 
 Since the integrand is at least one, $W$ expands angle differences, is strictly increasing, and takes every real value. Its inverse is jointly continuous in momentum and time. Writing the sign of the angular velocity as $\sigma=\pm1$, the heading is $W^{-1}(\sigma t)$. Differentiating gives the angular velocity and its Hamilton equation. Integrating the two spatial velocities gives the position. Conversely, along any unit-energy solution with the same momenta and initial sign, the derivative of elapsed time with respect to flight time is $\sigma$. This recovers the same heading and position. Lean uses a positive extension of the square root outside the small-momentum neighborhood. Inside it the integrand above is exact. The determinant theorem now applies to this constructed endpoint for either pure rotation and every positive flight time. [Clock derivative](/projects/proof-atlas/se2-articles/#clock_derivative) · [Expansion](/projects/proof-atlas/se2-articles/#clock_expands) · [Bijection](/projects/proof-atlas/se2-articles/#clock_bijective) · [Joint continuity](/projects/proof-atlas/se2-articles/#inverse_joint_continuous) · [Inverse derivative](/projects/proof-atlas/se2-articles/#inverse_rate) · [Heading equation](/projects/proof-atlas/se2-articles/#flow_heading_rate) · [Unit energy](/projects/proof-atlas/se2-articles/#flow_energy) · [Angular acceleration](/projects/proof-atlas/se2-articles/#flow_angular_acceleration) · [Spatial equations](/projects/proof-atlas/se2-articles/#flow_spatial_rate) · [Heading uniqueness](/projects/proof-atlas/se2-articles/#flow_heading_unique) · [Spatial uniqueness](/projects/proof-atlas/se2-articles/#flow_spatial_unique) · [Endpoint regularity](/projects/proof-atlas/se2-articles/#pure_rotation_endpoint_det).
 
+</details>
+
+<details markdown="1">
+<summary>Travel times at half turns and full windings</summary>
+
 <span id="half-turn-time-spectrum"></span>**A secant proof for half-turn travel times.** For a positive radius $R$ and pair parameter $a=2n+1$, the equation $R=2aH(k_a)$ selects exactly one modulus. Here $H=(K-E)/k$, with the complete elliptic integrals written as functions of the modulus. The integral formula gives $H^{\prime}>0$, and the endpoint limits of $H$ are zero and infinity.
 
 The identity $E^{\prime}=-H$ makes $E$ strictly concave. The tangent line at $k_a$ has value $T_a/(2a)$ at zero, since $T_a=Rk_a+2aE(k_a)$. For $b>a$, evaluate the two tangent lines at the opposite points of contact. The strict tangent inequalities give
@@ -129,7 +143,14 @@ The separatrix has a different obstruction. The angle $\arcsin(\tanh u)$ increas
 
 Lean proofs: [integral half shift](/projects/proof-atlas/se2-articles/#integral_half_shift) · [amplitude half turns](/projects/proof-atlas/se2-articles/#amplitude_half_turns) · [lifted time iff](/projects/proof-atlas/se2-articles/#lifted_time_iff) · [canonical parameters](/projects/proof-atlas/se2-articles/#canonical_parameters) · [nonzero winding parameters](/projects/proof-atlas/se2-articles/#nonzero_winding_parameters) · [half turn parameters](/projects/proof-atlas/se2-articles/#half_turn_parameters) · [separatrix angle strictMono](/projects/proof-atlas/se2-articles/#separatrix_angle_strictMono) · [separatrix heading range](/projects/proof-atlas/se2-articles/#separatrix_heading_range) · [separatrix excludes full turn](/projects/proof-atlas/se2-articles/#separatrix_excludes_full_turn) · [zero heading chart](/projects/proof-atlas/se2-articles/#zero_heading_chart) · [chart target iff](/projects/proof-atlas/se2-articles/#chart_target_iff) · [windingSource iff](/projects/proof-atlas/se2-articles/#windingSource_iff) · [unique winding source](/projects/proof-atlas/se2-articles/#unique_winding_source) · [signed source iff](/projects/proof-atlas/se2-articles/#signed_source_iff) · [unique integer winding source](/projects/proof-atlas/se2-articles/#unique_integer_winding_source).
 
+</details>
+
 ## A three-variable inverse becomes a scalar equation
+
+Fix a target position and heading. Away from the seam, a trial slope determines two endpoint angles and a real number $N$. A slope gives a geodesic exactly when it is admissible and $N$ is a nonnegative integer. The integer counts complete periods.
+
+<details markdown="1">
+<summary>The inverse formula and its domain</summary>
 
 Fix $X=(x,y)\ne0$ and a strict heading. For spatial sign $\varepsilon=1$, let $z=\tan a$ and put
 
@@ -172,11 +193,16 @@ $$\left(\psi,\sqrt m,\sqrt m\,\delta+4n\sqrt m K(m),1\right).$$
 
 The source phase is taken modulo $4K$; phases separated by $2K$ generally represent different covectors. Equal travel time and modulus therefore do not identify two sources. These exhaust the sources of that sign with nonzero transverse seam coordinate. Apply the same construction to $-X$ for $\varepsilon=-1$. The zero-transverse seam requires separate formulas; omitting it would lose actual sources, especially on symmetric rays.
 
-### Why this is exact
+</details>
 
-The endpoint equations give $f-g=B$ and $f^2-g^2=d/H$. Both pairs satisfy $f^2+z^2/H=g^2+D^2/H=m$. Solving them yields the algebraic data above. The admissibility inequalities choose the correct principal angle, positive longitudinal coordinate and real modulus. The remaining longitudinal displacement separates into a residual piece $Q_0$ and an integer number of full-period drifts $nL$.
+### Why the inverse recovers the source
+
+In the notation of the inverse formula, the endpoint equations give $f-g=B$ and $f^2-g^2=d/H$. Both pairs satisfy $f^2+z^2/H=g^2+D^2/H=m$. Solving them yields the algebraic data above. The admissibility inequalities choose the correct principal angle, positive longitudinal coordinate and real modulus. The remaining longitudinal displacement separates into a residual piece $Q_0$ and an integer number of full-period drifts $nL$.
 
 Lean verifies the scalar inverse in both directions away from the seam. For each trial slope and integer cell, an intersection reconstructs exactly one rotating source. Conversely, each such source recovers its modulus, phase and actual period count. The proof includes phases where either cosine vanishes. [Inspect the equivalence and its hypotheses](/projects/proof-atlas/se2-articles/#intersection_iff_unique).
+
+<details markdown="1">
+<summary>How the inverse works at a seam</summary>
 
 <span id="seam-phase-count"></span>On the zero-transverse seam, fix the positive heading, modulus and actual period cell. Lean identifies the two possible initial phases and their travel times. At the smallest admissible modulus the phases coincide, giving one source at half a period of drift beyond the cell’s lower drift. [Inspect the phase classification](/projects/proof-atlas/se2-articles/#source_cases) and [the shared radius](/projects/proof-atlas/se2-articles/#collision_radius).
 
@@ -193,6 +219,8 @@ Lean verifies the scalar inverse in both directions away from the seam. For each
 For targets of radius greater than two, the endpoint bounds the possible periods before the inverse equation is solved. The longitudinal displacement lies between the drifts for consecutive whole periods, and its transverse component is at most twice the modulus. Lean verifies the resulting radial band, angular and modulus bounds, and integer period cutoff for both rotation signs. [Inspect the exact cell bounds and their hypotheses](/projects/proof-atlas/se2-articles/#radial_cell_estimate).
 
 No division by the endpoint cosines is required. Their zeros therefore do not disappear from the inverse chart. Local phase lifts handle the apparent jumps caused by the chosen amplitude representatives.
+
+</details>
 
 </div>
 
@@ -227,6 +255,9 @@ The sums are finite. The equality term at $S_n$ is essential: exactly at that th
 {% include se2-figure.html mode="ray" kicker="A theorem with boundary cases" title="Count changes along the half-heading ray" caption="This display substitutes tabulated thresholds at α = 0.35 into the count formula. Vertical connectors show neighboring values only. Exact equality values are supplied by the formula above, not by a tolerance around rounded data." %}
 
 <div class="l-body" markdown="1">
+
+<details markdown="1">
+<summary>Which periods contribute to the ray count?</summary>
 
 <span id="maxwell-period-root"></span>The ray-count proof first needs to know which Maxwell time belongs to each period. On the half-cell $((2n+1)K,(2n+2)K)$, the quotient $f_1/c$ decreases strictly and changes sign. At its unique zero $P_n$, the product rule gives $f_1^{\prime}(P_n)=-d(P_n)^2/c(P_n)\ne0$. Lean also checks the complementary half-period and the endpoints. Thus every positive zero is $P_n$ for its actual period $n=\lfloor p/(2K)\rfloor$. The heading determines the phase count below. [Shared quotient identity](/projects/proof-atlas/se2-articles/#hasDerivAt_f1_div_c) · [Simple root](/projects/proof-atlas/se2-articles/#simple_maxwell_root) · [Exact period](/projects/proof-atlas/se2-articles/#maxwell_period_iff).
 
@@ -286,6 +317,11 @@ Each eligible nonnegative integer contributes two sources away from the seam. Th
 
 <span id="signed-seam-finiteness"></span>On the target seam write the spatial point as $R(\sin\alpha,-\cos\alpha)$ and the heading as $2\alpha$. The canonical phase interval is $[0,4K)$. Interchanging its two halves sends $(x,y,\theta)$ to $(-x,y,-\theta)$, since the Jacobi sine and cosine change sign and the Jacobi function $\operatorname{dn}$ has period $2K$. Flipping the rotation sign negates both spatial coordinates. Each operation is an involution on sources. Thus all four sign choices have the same count, and the positive-ray formula proves finiteness whenever $R\ne0$ and $0<\lvert\alpha\rvert<\pi/2$. [Phase involution](/projects/proof-atlas/se2-articles/#halfTurn_phase) · [Reflected endpoint](/projects/proof-atlas/se2-articles/#halfTurn_endpoint) · [Heading reflection](/projects/proof-atlas/se2-articles/#ray_reflection_image) · [Spatial negation](/projects/proof-atlas/se2-articles/#ray_negation_image) · [Cardinality](/projects/proof-atlas/se2-articles/#ray_card_symmetries) · [Positive ray](/projects/proof-atlas/se2-articles/#positive_ray_finite) · [Both signs](/projects/proof-atlas/se2-articles/#signed_seam_finite).
 
+</details>
+
+<details markdown="1">
+<summary>Error bounds and the small-heading limit</summary>
+
 <span id="ray-count-error"></span>The ray count admits a bound at finite radius. Take $0<\alpha<\pi/2$, $s=\sin\alpha$, $Q=\operatorname{artanh}(s)-s$, and $R>\max(2s,2Q)$. In the paper’s squared-modulus convention let $m_c=s^2+4s^2\cos^2(\alpha)/R^2$ and $L_*=L(s^2)$. Then
 $$
 -4<N_{\mathrm{rot}}-2R/L_*-2R/L(m_c)<2.
@@ -301,6 +337,11 @@ $$
 0\leq \frac{1}{\pi m}-\frac{1}{L(m)}\leq\frac{1}{\pi}.
 $$
 Applying this bound to both drift terms and estimating the sine of the half-heading gives an absolute count error at most $4+10R/\pi$ whenever $0<\theta/2\leq1$ and the two radius thresholds above hold. For $R$ in any interval $[r,M]$ with $r>0$, one sufficiently small heading neighborhood works for every radius, with common error bound $4+10M/\pi$. The minimizing-source count uses the separate optimal-synthesis argument. [Reciprocal drift](/projects/proof-atlas/se2-articles/#reciprocal_drift) · [Explicit error](/projects/proof-atlas/se2-articles/#small_heading_remainder) · [Uniform estimate](/projects/proof-atlas/se2-articles/#small_heading_uniform) · [Asymptotic law](/projects/proof-atlas/se2-articles/#ray_small_heading_asymptotic).
+
+</details>
+
+<details markdown="1">
+<summary>Where the scalar equation is defined</summary>
 
 <span id="polynomial-domain-cuts"></span>Fix a target and vary the trial slope $z$. The three linear boundary tests and the two factors $U-2C$ and $U+2C$ give one polynomial of degree at most seven. Its value is nonzero at every admissible slope. If there is any admissible slope, the polynomial therefore has at most seven distinct real roots, including when a leading coefficient vanishes. On each complementary interval the factors retain their signs, so testing one slope decides admissibility throughout that interval. Counting sources within it still requires solving $N(z)=n$. [Modulus factorization](/projects/proof-atlas/se2-articles/#modulus_factor) · [Admissibility signs](/projects/proof-atlas/se2-articles/#admissible_factor_signs) · [Degree bound](/projects/proof-atlas/se2-articles/#cut_degree) · [Nonvanishing](/projects/proof-atlas/se2-articles/#admissible_not_cut) · [Distinct cut roots](/projects/proof-atlas/se2-articles/#finite_domain_cuts) · [Interval sign test](/projects/proof-atlas/se2-articles/#admissible_on_cut_interval).
 
@@ -336,6 +377,11 @@ The integrand is periodic, so simultaneous full turns of both endpoints preserve
 
 Lean consequently proves continuity of the physical level for any continuous family of admissible targets and slopes. For a fixed strict off-seam target, each positive superlevel is compact. It remains compact on each admissible component, since that component is closed relative to the admissible domain. In fact, for every positive threshold each component contains a slope below it. Otherwise the entire nonempty open component would be compact. Joint analyticity of the physical level is proved below. [Residual integral](/projects/proof-atlas/se2-articles/#arc_density) · [Full-turn invariance](/projects/proof-atlas/se2-articles/#arc_shift) · [Smooth primitive](/projects/proof-atlas/se2-articles/#arc_smooth) · [Local angle chart](/projects/proof-atlas/se2-articles/#localLift_spec) · [Continuity for families](/projects/proof-atlas/se2-articles/#continuous_physical_family) · [Slope continuity](/projects/proof-atlas/se2-articles/#continuous_slopeLevel) · [Compact superlevel](/projects/proof-atlas/se2-articles/#physical_superlevel_compact) · [Open domain](/projects/proof-atlas/se2-articles/#slopeDomain_open) · [Component compactness](/projects/proof-atlas/se2-articles/#physical_component_compact) · [Small levels on each component](/projects/proof-atlas/se2-articles/#component_not_constant_positive) · [Conditional finite level set](/projects/proof-atlas/se2-articles/#finite_component_of_analytic).
 
+</details>
+
+<details markdown="1">
+<summary>Why positive-period counts stay finite</summary>
+
 <span id="uniform-positive-period-fibers"></span>**Uniform finiteness of positive-period sources.** Fix a compact family of off-seam targets with strict nonzero heading. A single natural number bounds the number of canonical rotating sources reaching any one target in the family, across both rotation signs and all positive periods.
 
 The analytic step has a short fixed-interval proof. Substitute $t=au$ in the incomplete elliptic integrals, where $a$ is the signed amplitude. The path $u\mapsto-k^2\sin^2(au)$ has uniform norm at most $k^2<1$ on $[0,1]$. The binomial series therefore defines an analytic function of this path for either exponent $-1/2$ or $1/2$. The sine path itself depends analytically on $a$, by the exponential series. Integration is a continuous linear functional. Multiplying its value by $a$ recovers the oriented integral, including at zero and negative amplitudes. Both primitives are thus jointly analytic in modulus and amplitude. Local angle lifts carry this regularity across the apparent phase cuts to the physical period level.
@@ -364,6 +410,8 @@ To see this, set aside the zero-transverse contribution of period zero, which is
 
 On any compact family contained in the target seam with nonzero radius and strict nonzero heading, take the maximum radius and the positive minimum drift to obtain a single bound. Lean checks the signed count, the two threshold inequalities and the uniform positive-period bound on compact families off the seam. Lean now proves the [disjoint label count](/projects/proof-atlas/se2-articles/#period_label_capacity) and the [weighted bound](/projects/proof-atlas/se2-articles/#weighted_seam_bound) for a positive integer cutoff. The [finite period sets](/projects/proof-atlas/se2-articles/#period_set_bound) and [real thresholds](/projects/proof-atlas/se2-articles/#threshold_seam_ceiling) give the ceiling for the [actual rotating fiber](/projects/proof-atlas/se2-articles/#physical_seam_ceiling). The proof covers [both signs](/projects/proof-atlas/se2-articles/#signed_seam_ceiling) and [compact families contained in the seam](/projects/proof-atlas/se2-articles/#compact_seam_ceiling). Uniform control of the full fiber on families crossing the seam remains open in Lean. [Uniform-finiteness statement and proof records](/projects/proof-atlas/se2-articles/#statement-inversion_counts_se2-prop-uniform-finite)
 
+</details>
+
 ## Large distance, fixed angles
 
 The far-field theorem fixes $a_0,b_0\in(-\pi/2,\pi/2)$ with $\theta=a_0-b_0\ne0$. Put
@@ -378,6 +426,9 @@ $$\nu_2(q_R)=\frac{4R}{L_*}+O(1).$$
 The constants depend on the fixed angles. The onset radius is not given effectively, and no uniform estimate toward the angle boundaries is asserted. The generic off-symmetric case has an eventual floor formula in the two component maxima; the symmetric half-heading ray must include its seam fiber separately.
 
 For all fixed spatial directions at strict heading, the zero-winding fiber has three eventual regimes, depending on the direction: growth proportional to $R$, growth proportional to $R/\log R$, or a single source. These statements have explicit sign and boundary conditions in the manuscript. They should not be compressed into “the number grows linearly in every direction.”
+
+<details markdown="1">
+<summary>The limiting roots at large distance</summary>
 
 <span id="ray-profile"></span>**A quadratic for the limiting roots.** Write $u=\sin^2 a_0$, $v=\sin^2 b_0$, $d=\lvert v-u\rvert$ and $m_{\ast}=\max(u,v)$. On a generic ray $d>0$. At a nonzero transverse coordinate $B$, the limiting modulus has the exact deficit
 
@@ -396,6 +447,11 @@ $$
 Lean proves that the normalized physical levels converge uniformly in value to $1/L(m_0)$ on every compact subset of the regular limiting domain. The smooth extension below gives the same uniform convergence for every fixed order of transverse derivative.
 
 Lean proofs: [level quadratic](/projects/proof-atlas/se2-articles/#ray_level_quadratic) · [square deficit](/projects/proof-atlas/se2-articles/#ray_square_deficit) · [floor](/projects/proof-atlas/se2-articles/#ray_floor) · [radii](/projects/proof-atlas/se2-articles/#ray_radii) · [first derivative](/projects/proof-atlas/se2-articles/#ray_first_derivative) · [second derivative](/projects/proof-atlas/se2-articles/#ray_second_derivative) · [peak derivatives](/projects/proof-atlas/se2-articles/#ray_peak_derivatives) · [height maximum](/projects/proof-atlas/se2-articles/#ray_height_maximum) · [profile curvature](/projects/proof-atlas/se2-articles/#ray_profile_curvature) · [boundary equation](/projects/proof-atlas/se2-articles/#ray_boundary_equation) · [boundary unique](/projects/proof-atlas/se2-articles/#ray_boundary_unique) · [unit factor](/projects/proof-atlas/se2-articles/#ray_unit_factor) · [limiting intervals](/projects/proof-atlas/se2-articles/#ray_limiting_intervals) · [signed endpoint](/projects/proof-atlas/se2-articles/#ray_signed_endpoint) · [moving unit roots](/projects/proof-atlas/se2-articles/#ray_moving_unit_roots) · [endpoint sides](/projects/proof-atlas/se2-articles/#ray_endpoint_sides) · [two interval test](/projects/proof-atlas/se2-articles/#ray_two_interval_test) · [endpoint limit](/projects/proof-atlas/se2-articles/#ray_endpoint_limit) · [cut order](/projects/proof-atlas/se2-articles/#ray_cut_order) · [eventual domain](/projects/proof-atlas/se2-articles/#ray_eventual_domain) · [trial coordinates](/projects/proof-atlas/se2-articles/#ray_trial_coordinates) · [residual error](/projects/proof-atlas/se2-articles/#ray_residual_error) · [normalized limit](/projects/proof-atlas/se2-articles/#ray_normalized_limit) · [compact profile](/projects/proof-atlas/se2-articles/#ray_compact_profile) · [peak pair](/projects/proof-atlas/se2-articles/#ray_peak_pair).
+
+</details>
+
+<details markdown="1">
+<summary>How the two peaks vary with radius</summary>
 
 <span id="ray-derivatives"></span>**A smooth extension at infinite radius.** Fix the transverse coordinate $B$, heading and trial slope. Changing the longitudinal coordinate $A$ preserves the two recovered endpoint phases and their residual displacement $Q_0$. Let $P_1,P_2$ be the physical levels of two auxiliary trials with longitudinal coordinates one and two. Then $P_2-P_1=1/L(m)$. Set $s=1/R$ and evaluate the auxiliary trials at the moving angle $a_0-\arcsin(Bs)$. The function
 
@@ -416,6 +472,11 @@ $$
 The endpoint proof below applies this estimate to the physical numerator.
 
 Lean proofs: [longitudinal difference](/projects/proof-atlas/se2-articles/#longitudinal_difference) · [bounded coordinates](/projects/proof-atlas/se2-articles/#bounded_coordinates) · [bounded modulus](/projects/proof-atlas/se2-articles/#bounded_modulus) · [bounded admissible](/projects/proof-atlas/se2-articles/#bounded_admissible) · [extension smooth](/projects/proof-atlas/se2-articles/#ray_extension_smooth) · [bounded unit increment](/projects/proof-atlas/se2-articles/#bounded_unit_increment) · [extension zero](/projects/proof-atlas/se2-articles/#ray_extension_zero) · [extension slice](/projects/proof-atlas/se2-articles/#ray_extension_slice) · [jet continuous](/projects/proof-atlas/se2-articles/#ray_jet_continuous) · [derivative limit](/projects/proof-atlas/se2-articles/#ray_derivative_limit) · [compact derivatives](/projects/proof-atlas/se2-articles/#ray_compact_derivatives) · [stationary test](/projects/proof-atlas/se2-articles/#ray_stationary_test) · [interior exclusion](/projects/proof-atlas/se2-articles/#ray_interior_exclusion) · [peak branch](/projects/proof-atlas/se2-articles/#ray_peak_branch) · [finite peak](/projects/proof-atlas/se2-articles/#ray_finite_peak) · [drift ratio bound](/projects/proof-atlas/se2-articles/#ray_drift_ratio_bound) · [drift ratio limit](/projects/proof-atlas/se2-articles/#ray_drift_ratio_limit) · [tail slope](/projects/proof-atlas/se2-articles/#ray_tail_slope) · [tail neighborhood](/projects/proof-atlas/se2-articles/#ray_tail_neighborhood) · [four tail neighborhoods](/projects/proof-atlas/se2-articles/#ray_four_tail_neighborhoods).
+
+</details>
+
+<details markdown="1">
+<summary>Why the level is monotone near each endpoint</summary>
 
 <span id="tail-monotonicity"></span>**Why the physical level is monotone near each endpoint.** Use the squared modulus $m$ as a local coordinate. The four endpoint neighborhoods have $\lvert dm/dB\rvert\ge\gamma>0$, so $\lvert dB/dm\rvert\le1/\gamma$. The claim reduces to showing that the numerator grows with $R$ while its derivative with respect to $m$ stays bounded.
 
@@ -443,6 +504,8 @@ $$
 The prefactor is positive. The drift ratio is bounded by $\pi$, so the quantity in parentheses is negative once $P>\pi C$. Returning to $B$ gives $\operatorname{sgn}(dN_R/dB)=-\operatorname{sgn}(dm/dB)$ on all four tails for sufficiently large $R$. At fixed such $R$, the numerator stays positive and bounded while $L(m)\to\infty$ as $m\uparrow1$. Consequently $N_R$ tends to $-c$ from above.
 
 For a generic ray, Lean verifies the limit from above at all four endpoints with a common radius threshold. The uniform derivative sign in the adjacent neighborhoods still has a manuscript proof awaiting formal verification. [Read the endpoint result](/projects/proof-atlas/se2-articles/#ray_four_cut_level_limits) · [Inspect the lemma and its supporting proofs](/projects/proof-atlas/se2-articles/#statement-inversion_counts_se2-lem-tails).
+
+</details>
 
 ## Winding explains the infinite full fiber
 
