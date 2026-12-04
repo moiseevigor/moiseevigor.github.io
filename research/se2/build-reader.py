@@ -16,6 +16,12 @@ PAPERS = {
     'inversion_counts_se2': ('Geodesic counts', 'se2-geodesic-counts'),
 }
 NAMES = {
+    'graph_root_unique': 'Why the half-time is unique',
+    'height_even': 'Reflection preserves the graph height',
+    'height_strictMono': 'Why the graph rises',
+    'graph_source_unique': 'Recovering the time, phase and signs',
+    'graph_iff_unique_source': 'Which targets have a separatrix source?',
+
     'left_sheet_positive': 'Applying the positive certificate in every cell',
     'left_sheet_sign_chart': 'The left sheet and its endpoints',
     'physical_cell_bounds': 'Two bounds on a right half-cell',

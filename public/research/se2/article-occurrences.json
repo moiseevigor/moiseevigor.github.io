@@ -1924,7 +1924,15 @@
           "id": "lem:separatrix-graph",
           "kind": "lemma",
           "line": 1995,
-          "statement_sha256": "73cd877f1f55b0a65ad8b352f2aa5f04ff1c19c5feed928affacec05997a3206"
+          "statement_sha256": "73cd877f1f55b0a65ad8b352f2aa5f04ff1c19c5feed928affacec05997a3206",
+          "evidence": [
+            "SE2Inverse.Separatrix.graph_root_unique",
+            "SE2Inverse.Separatrix.height_even",
+            "SE2Inverse.Separatrix.height_strictMono",
+            "SE2Inverse.Separatrix.graph_source_unique",
+            "SE2Inverse.Separatrix.graph_iff_unique_source"
+          ],
+          "coverage": "Lean verifies the unique positive scalar root, evenness and strict increase of the graph height, and exact existence and uniqueness for the manuscript’s signed midpoint endpoint equations. The identification of those equations with the Hamiltonian exponential map, joint analyticity and the full height derivative bound remain outside these declarations."
         },
         {
           "id": "lem:rotating-barrier",
@@ -3100,6 +3108,18 @@
           "terms": [
             "JacobiConcrete.Winding.separatrix_heading_range"
           ]
+        },
+        {
+          "id": "lem:separatrix-graph",
+          "line": 1995,
+          "terms": [
+            "SE2Inverse.Separatrix.graph_root_unique",
+            "SE2Inverse.Separatrix.height_even",
+            "SE2Inverse.Separatrix.height_strictMono",
+            "SE2Inverse.Separatrix.graph_source_unique",
+            "SE2Inverse.Separatrix.graph_iff_unique_source"
+          ],
+          "scope": "Lean verifies the unique positive scalar root, evenness and strict increase of the graph height, and exact existence and uniqueness for the manuscript’s signed midpoint endpoint equations. The identification of those equations with the Hamiltonian exponential map, joint analyticity and the full height derivative bound remain outside these declarations."
         }
       ]
     }
@@ -9443,6 +9463,56 @@
       "dependency": "SE2Fold.RightFace.Sheet.left_sheet_positive",
       "path": "value/body/body/body/body/body/body/body/body/fn/arg/body/body/fn/fn/fn/fn/fn/fn",
       "scope": "In all cells Q is positive on the open left sheet. Above the critical modulus it is also positive at the alpha endpoint. At the critical modulus the two endpoints agree and Q vanishes there."
+    },
+    "SE2Inverse.Separatrix.graph_root_unique": {
+      "module": "SE2Conjugate.SeparatrixGraph",
+      "article": "inversion_counts_se2",
+      "claim": "lem:separatrix-graph",
+      "line": 1996,
+      "line_end": 2000,
+      "dependency": "SE2Inverse.Separatrix.level_decreases",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/arg/body/body/arg/body/body/arg/arg/body/body/fn/fn/fn/fn/fn/arg/fn/fn/fn",
+      "scope": "For each real V and positive w the defining scalar equation has exactly one positive root. The proof brackets it between arsinh(w) and the square root of V²+w²."
+    },
+    "SE2Inverse.Separatrix.height_even": {
+      "module": "SE2Conjugate.SeparatrixGraph",
+      "article": "inversion_counts_se2",
+      "claim": "lem:separatrix-graph",
+      "line": 2003,
+      "line_end": 2004,
+      "dependency": "SE2Inverse.Separatrix.parameter_even",
+      "path": "value/body/body/body/arg/fn/arg/arg/arg/fn/fn/fn",
+      "scope": "Changing the sign of V leaves the unique parameter and its graph height unchanged."
+    },
+    "SE2Inverse.Separatrix.height_strictMono": {
+      "module": "SE2Conjugate.SeparatrixGraph",
+      "article": "inversion_counts_se2",
+      "claim": "lem:separatrix-graph",
+      "line": 2003,
+      "line_end": 2004,
+      "dependency": "SE2Inverse.Separatrix.profile_rate",
+      "path": "value/body/body/value/fn/arg/body/body/arg/arg/arg/fn/fn",
+      "scope": "For fixed w>0 the graph height strictly increases on V≥0, including comparisons with V=0."
+    },
+    "SE2Inverse.Separatrix.graph_source_unique": {
+      "module": "SE2Conjugate.SeparatrixSource",
+      "article": "inversion_counts_se2",
+      "claim": "lem:separatrix-graph",
+      "line": 2013,
+      "line_end": 2021,
+      "dependency": "SE2Inverse.Separatrix.graph_root_unique",
+      "path": "value/body/body/body/body/body/body/body/body/type/fn/arg/arg/arg/fn/fn/fn",
+      "scope": "On the graph with W nonzero there is exactly one quadruple of signs, positive half-time and midpoint phase solving the three signed hyperbolic endpoint equations."
+    },
+    "SE2Inverse.Separatrix.graph_iff_unique_source": {
+      "module": "SE2Conjugate.SeparatrixSource",
+      "article": "inversion_counts_se2",
+      "claim": "lem:separatrix-graph",
+      "line": 2001,
+      "line_end": 2004,
+      "dependency": "SE2Inverse.Separatrix.graph_source_unique",
+      "path": "value/body/body/body/body/fn/arg/fn/fn/fn/fn",
+      "scope": "The scalar graph condition is equivalent to existence of a unique solution of the three endpoint equations. Every solution lies on the graph; every graph target has a solution."
     }
   },
   "modules": {
@@ -9571,6 +9641,8 @@
     "SE2Conjugate.RightCellRatio": "bc05ea81e3eb14a3c07e1445a59c3a1cb6967a05ab6e4b680000583bd3cc19d5",
     "SE2Conjugate.RightPhysicalMargins": "e8ffe60873b8e18d56de4aff4573d6bc218a054d291cad04acee891a916f362f",
     "SE2Conjugate.RightSheetSign": "789ac686a6831a8725b50c63c7ebd1a08ba83c445de6269e83cbe2599ad9f9fb",
-    "SE2Conjugate.EveryLeftSign": "39b2dbd49f0abfb7c3ee7b3ad45536cceb8045879adb9b39ab8a51957a90ee51"
+    "SE2Conjugate.EveryLeftSign": "39b2dbd49f0abfb7c3ee7b3ad45536cceb8045879adb9b39ab8a51957a90ee51",
+    "SE2Conjugate.SeparatrixGraph": "952c92fa8d5a04dc58e55152966a8a3f8e6d43c8c0e9ce4b63cc733175578ac4",
+    "SE2Conjugate.SeparatrixSource": "f49043d5965c9406c28c9f25d456abf3fcab4c5ee289725e222f96902a17d344"
   }
 }

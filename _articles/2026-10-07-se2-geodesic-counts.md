@@ -31,6 +31,8 @@ For a strict heading $0<\lvert\theta\rvert<\pi$, distinguish the finite **rotati
 
 These distinctions are part of the theorem statements. A browser drawing of nine rotating sources cannot establish that a target has only nine normal geodesics of every stratum and travel time.
 
+<span id="separatrix-source"></span>On the separatrix, one positive scalar root determines the travel time. The target coordinates then fix both signs and the initial phase. This gives exactly one solution of the endpoint equations for each target on the graph. [See how the source is recovered](/projects/proof-atlas/se2-articles/#graph_iff_unique_source).
+
 <span id="separatrix-curvature-sign"></span>**A shorter proof of the curvature sign.** In the fixed-heading convexity lemma, the sign of the second derivative of the radial coordinate uses the inequality
 
 $$
