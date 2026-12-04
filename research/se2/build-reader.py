@@ -16,6 +16,12 @@ PAPERS = {
     'inversion_counts_se2': ('Geodesic counts', 'se2-geodesic-counts'),
 }
 NAMES = {
+    'forward_increment_eq': 'The forward elliptic increment',
+    'canonical_level_smooth': 'Smoothness of the canonical level',
+    'canonical_physical_derivative': 'The physical derivative without cosine division',
+    'critical_second_rate': 'Differentiating the numerator at a stationary point',
+    'critical_curvature_sign': 'The sign of the physical curvature',
+
     'physical_level_local_lifts': 'Following the two endpoint angles locally',
     'physical_level_rate': 'Differentiating the physical level',
     'angle_modulus_rate': 'The physical modulus along the angle chart',
@@ -99,6 +105,7 @@ NAMES = {
 }
 # Reader titles and inclusive excerpt ranges in the edition checked against the ledger.
 PASSAGES = {
+    'caustic-critical-curvature-sign': ('Curvature at a stationary point', 2649, 2650, '20b8413a759cb64925b767d9133f6b75bca45f4d5a356c23bdd8a0ca20a74cdc'),
     'caustic-continuation-at-flips': ('Continuity at an endpoint flip', 2095, 2098, 'ab71f675cbbbf441da0e89373dc656e8934247224b476565d0ba1df623d7acc3'),
     'eq:N-prime': ('The derivative along the endpoint chart', 1239, 1242, 'a4d8685967efd41492cef3bacff4429cd3c8b2dad5d02b20ee9ec1cfd65d5a0d'),
     'caustic-critical-quadratic': ('The quadratic test for stationarity', 1243, 1248, '32f1f77b4b6fe9847f7f2b985d7d65347171fb1c122543dfc54ca0ed3222a969'),

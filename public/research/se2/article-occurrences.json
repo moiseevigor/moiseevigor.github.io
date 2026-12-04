@@ -707,9 +707,14 @@
             "SE2Inverse.Trial.Chart.physical_regular_off_flip",
             "SE2Inverse.Trial.Chart.physical_regular_rate",
             "SE2Inverse.Trial.Chart.physical_rate_at_stationary_modulus",
-            "SE2Inverse.Trial.Chart.physical_regular_critical_iff"
+            "SE2Inverse.Trial.Chart.physical_regular_critical_iff",
+            "SE2Inverse.Trial.Chart.forward_increment_eq",
+            "SE2Inverse.Trial.Chart.canonical_level_smooth",
+            "SE2Inverse.Trial.Chart.canonical_physical_derivative",
+            "SE2Inverse.Trial.Chart.critical_second_rate",
+            "SE2Inverse.Trial.Chart.critical_curvature_sign"
           ],
-          "coverage": "Lean proves the physical derivative, the sign at a stationary modulus and the physical quadratic criterion on the admissible principal chart. The printed divided expressions require two nonzero signed cosines. At strict heading, a denominator-free numerator gives the exact stationarity test even at the exceptional slopes."
+          "coverage": "Lean proves the physical derivative, the sign at a stationary modulus and the physical quadratic criterion on the admissible principal chart. The printed divided form requires nonzero endpoint cosines. At strict heading the canonical regular numerator detects stationarity everywhere on that chart, and its derivative determines the sign of the physical second derivative at each stationary point."
         },
         {
           "id": "prop:small-modulus-critical",
@@ -1460,9 +1465,14 @@
             "SE2Inverse.Trial.Chart.physical_regular_off_flip",
             "SE2Inverse.Trial.Chart.physical_regular_rate",
             "SE2Inverse.Trial.Chart.physical_rate_at_stationary_modulus",
-            "SE2Inverse.Trial.Chart.physical_regular_critical_iff"
+            "SE2Inverse.Trial.Chart.physical_regular_critical_iff",
+            "SE2Inverse.Trial.Chart.forward_increment_eq",
+            "SE2Inverse.Trial.Chart.canonical_level_smooth",
+            "SE2Inverse.Trial.Chart.canonical_physical_derivative",
+            "SE2Inverse.Trial.Chart.critical_second_rate",
+            "SE2Inverse.Trial.Chart.critical_curvature_sign"
           ],
-          "scope": "Lean proves the physical derivative, the sign at a stationary modulus and the physical quadratic criterion on the admissible principal chart. The printed divided expressions require two nonzero signed cosines. At strict heading, a denominator-free numerator gives the exact stationarity test even at the exceptional slopes."
+          "scope": "Lean proves the physical derivative, the sign at a stationary modulus and the physical quadratic criterion on the admissible principal chart. The printed divided form requires nonzero endpoint cosines. At strict heading the canonical regular numerator detects stationarity everywhere on that chart, and its derivative determines the sign of the physical second derivative at each stationary point."
         },
         {
           "id": "caustic-critical-quadratic",
@@ -1493,7 +1503,9 @@
             "SE2Inverse.Trial.Chart.unwrapped_level_rate",
             "SE2Inverse.Trial.Chart.physical_level_local_lifts",
             "SE2Inverse.Trial.Chart.physical_level_rate",
-            "SE2Inverse.Trial.Chart.second_increment_unique"
+            "SE2Inverse.Trial.Chart.second_increment_unique",
+            "SE2Inverse.Trial.Chart.forward_increment_eq",
+            "SE2Inverse.Trial.Chart.canonical_level_smooth"
           ],
           "scope": "In the principal axis chart, with both endpoint cosines nonzero, Lean proves the displayed derivative for the canonical physical level. The elliptic increment is evaluated on the ordered forward arc."
         },
@@ -1504,9 +1516,19 @@
             "SE2Inverse.Trial.Chart.at_most_four_flip_slopes",
             "SE2Inverse.Trial.Chart.extend_across_flip",
             "SE2Inverse.Trial.Chart.physical_regular_rate",
-            "SE2Inverse.Trial.Chart.physical_regular_critical_iff"
+            "SE2Inverse.Trial.Chart.physical_regular_critical_iff",
+            "SE2Inverse.Trial.Chart.canonical_physical_derivative"
           ],
-          "scope": "For an admissible principal chart at strict heading the regular numerator equals the scaled canonical physical derivative at every slope, including a zero of either signed endpoint cosine. Smoothness gives continuity, and there are at most four exceptional slopes."
+          "scope": "The canonical physical level has derivative Ψ divided by 2B(1−m)L, including at a cosine zero. The numerator uses the canonical elliptic increment; its value is independent of the chosen lifts."
+        },
+        {
+          "id": "caustic-critical-curvature-sign",
+          "line": 2650,
+          "terms": [
+            "SE2Inverse.Trial.Chart.critical_second_rate",
+            "SE2Inverse.Trial.Chart.critical_curvature_sign"
+          ],
+          "scope": "At a stationary point the derivative of the canonical numerator is exactly 2B(1−m)L times the second derivative of the physical level. This also applies at a cosine zero and at a degenerate stationary point. At every stationary point, the sign of the physical second derivative is the sign of B times the derivative of the canonical numerator. Both signs can be zero."
         }
       ]
     },
@@ -9946,6 +9968,56 @@
       "dependency": "SE2Inverse.Trial.Chart.physical_regular_rate",
       "path": "value/body/body/body/body/body/body/body/body/body/fn/arg/fn/fn/fn/fn/fn/fn",
       "scope": "At strict heading on the admissible principal chart, the physical level derivative vanishes exactly when the regular numerator vanishes, including at a cosine zero. The nonzero prefactor is established from admissibility."
+    },
+    "SE2Inverse.Trial.Chart.forward_increment_eq": {
+      "module": "SE2Conjugate.PhysicalCriticalOrder",
+      "article": "first_caustic_se2",
+      "claim": "prop:N-prime",
+      "line": 1232,
+      "line_end": 1235,
+      "dependency": "SE2Inverse.Trial.Chart.second_increment_unique",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/body/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "The increment of the incomplete elliptic integral of the second kind computed from the canonical forward arc equals that for every ordered pair of amplitude representatives matching both signed endpoints."
+    },
+    "SE2Inverse.Trial.Chart.canonical_level_smooth": {
+      "module": "SE2Conjugate.PhysicalCriticalOrder",
+      "article": "first_caustic_se2",
+      "claim": "prop:N-prime",
+      "line": 1235,
+      "line_end": 1238,
+      "dependency": "SE2Inverse.Trial.level_chart_regularity",
+      "path": "value/body/body/body/body/body/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "The physical level is infinitely differentiable at every admissible point of the principal angle chart, including a zero endpoint cosine."
+    },
+    "SE2Inverse.Trial.Chart.canonical_physical_derivative": {
+      "module": "SE2Conjugate.PhysicalCriticalOrder",
+      "article": "first_caustic_se2",
+      "claim": "prop:N-prime",
+      "line": 2095,
+      "line_end": 2098,
+      "dependency": "SE2Inverse.Trial.Chart.physical_regular_rate",
+      "path": "value/body/body/body/body/body/body/body/body/fn/arg/fn/fn/fn/fn/fn/fn",
+      "scope": "The canonical physical level has derivative Ψ divided by 2B(1−m)L, including at a cosine zero. The numerator uses the canonical elliptic increment; its value is independent of the chosen lifts."
+    },
+    "SE2Inverse.Trial.Chart.critical_second_rate": {
+      "module": "SE2Conjugate.PhysicalCriticalOrder",
+      "article": "first_caustic_se2",
+      "claim": "prop:N-prime",
+      "line": 2649,
+      "line_end": 2650,
+      "dependency": "SE2Inverse.Trial.Chart.canonical_physical_derivative",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/value/arg/arg/arg/arg/body/body/body/value/arg/fn/fn/fn/fn/fn/fn",
+      "scope": "At a stationary point the derivative of the canonical numerator is exactly 2B(1−m)L times the second derivative of the physical level. This also applies at a cosine zero and at a degenerate stationary point."
+    },
+    "SE2Inverse.Trial.Chart.critical_curvature_sign": {
+      "module": "SE2Conjugate.PhysicalCriticalOrder",
+      "article": "first_caustic_se2",
+      "claim": "prop:N-prime",
+      "line": 2649,
+      "line_end": 2650,
+      "dependency": "SE2Inverse.Trial.Chart.critical_second_rate",
+      "path": "value/body/body/body/body/body/body/body/body/value/arg/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "At every stationary point, the sign of the physical second derivative is the sign of B times the derivative of the canonical numerator. Both signs can be zero."
     }
   },
   "modules": {
@@ -10083,6 +10155,7 @@
     "SE2Conjugate.LevelIntegralRates": "ccd71e981e7a7d22206e1b4b2278622e28221ce40e0ca308bad2c8d16cfa26c6",
     "SE2Conjugate.EndpointFlipSlopes": "e2e4e7b7cd9fd13546e07410e6b74f6f8ae8c4a8546e1e049a25494a0c987698",
     "SE2Conjugate.PhysicalLevelLifts": "025e6861599f67e1e4bd8a80aa62a9ae38fb9c6466cb83886f562210fe1d21b7",
-    "SE2Conjugate.PhysicalFlipRate": "2105d107c91bd88d8a67c4fa9a78f86b3d0600da8c05596b00ffba3136246781"
+    "SE2Conjugate.PhysicalFlipRate": "2105d107c91bd88d8a67c4fa9a78f86b3d0600da8c05596b00ffba3136246781",
+    "SE2Conjugate.PhysicalCriticalOrder": "c64b3c1efb4f5ef79eb49c895ae1c05bf70e5b6e438547460fcb4ba5721a4ca4"
   }
 }
