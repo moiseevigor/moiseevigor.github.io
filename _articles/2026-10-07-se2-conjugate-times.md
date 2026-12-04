@@ -90,7 +90,7 @@ The lift can have unit slope at a tangency. The concrete counting theorem handle
 
 <span id="three-quotient-derivatives"></span>Lemma 3.1(ii) controls the signs of the derivatives of three quotients. Where their denominators are nonzero, the derivatives of $f_1/c$, $\beta_1/c$ and $\alpha_1/d$ are respectively $-d^2/c^2$, $-(1-k^2)s^2/c^2$ and $-\epsilon f_1/d^2$. The first is strictly negative. The geodesic-count paper uses that same identity to locate one simple Maxwell root per period. [First quotient](/projects/proof-atlas/se2-articles/#hasDerivAt_f1_div_c) · [Second quotient](/projects/proof-atlas/se2-articles/#hasDerivAt_β1_div_c) · [Third quotient](/projects/proof-atlas/se2-articles/#hasDerivAt_α1_div_d).
 
-<span id="riccati-deficit"></span>The excess of the absolute lifted slope over one is a positive weight times a square. Thus equality occurs exactly when the two square roots agree. [Exact deficit](/projects/proof-atlas/se2-articles/#squared_deficit) · [Equality and simplicity](/projects/proof-atlas/se2-articles/#article_slope).
+<span id="riccati-deficit"></span>The excess of the absolute lifted slope over one is a positive weight times a square. Thus equality occurs exactly when the two square roots agree. [The deficit formula and its proofs](/projects/proof-atlas/se2-articles/#passage-conjugate_times_se2-eq-slope) · [Equality and simplicity](/projects/proof-atlas/se2-articles/#passage-conjugate_times_se2-riccati-equality-simplicity).
 
 ## Every Maxwell cell, including the exceptional case
 

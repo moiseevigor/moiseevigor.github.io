@@ -286,6 +286,23 @@
             "JacobiCore.Exceptional.root_order",
             "JacobiCore.Exceptional.exceptional_ranks"
           ]
+        },
+        {
+          "id": "eq:slope",
+          "line": 366,
+          "terms": [
+            "JacobiCore.RiccatiDeficit.article_slope",
+            "JacobiCore.RiccatiDeficit.squared_deficit"
+          ],
+          "scope": "On the open bracket the lifted slope has absolute value at least one; its excess is a positive weight times a squared difference."
+        },
+        {
+          "id": "riccati-equality-simplicity",
+          "line": 371,
+          "terms": [
+            "JacobiCore.RiccatiDeficit.article_slope"
+          ],
+          "scope": "Equality is equivalent to equal magnitudes of the two Riccati terms, and each zero of their difference has nonzero derivative."
         }
       ]
     },
@@ -669,7 +686,14 @@
           "id": "prop:N-prime",
           "kind": "proposition",
           "line": 1231,
-          "statement_sha256": "df3f74d97ea00de4fca927bca68ef29b88181effbdf0c3aa690ddde96988c6fe"
+          "statement_sha256": "df3f74d97ea00de4fca927bca68ef29b88181effbdf0c3aa690ddde96988c6fe",
+          "evidence": [
+            "SE2Inverse.Trial.Chart.admissible_terminal_zero",
+            "SE2Inverse.Trial.Chart.level_critical_quadratic",
+            "SE2Inverse.Trial.Chart.critical_numerator_factor",
+            "SE2Inverse.Trial.Chart.chart_critical_test"
+          ],
+          "coverage": "Lean supplies the actual modulus rate on the nonvanishing chart and derives the quadratic equivalence assuming the level value and its derivative formula. An exact admissible point shows the printed rational formula needs c₀c₁≠0. The polynomial factorization is checked at all endpoint signs. The analytic rate identity and its continuation across flips remain open in this mapping."
         },
         {
           "id": "prop:small-modulus-critical",
@@ -1396,6 +1420,34 @@
             "SE2Fold.RightFace.Sheet.right_sheet_sign_chart"
           ],
           "scope": "All three sign clauses are verified for the physical fold polynomial in the manuscript coordinates f₁/q and −β₁/e, for every cell n≥1. The proof includes the subcritical α₁ endpoint (ab=1) and the critical period-center value."
+        },
+        {
+          "id": "prop:N-prime",
+          "line": 1231,
+          "terms": [
+            "SE2Inverse.Trial.Chart.admissible_terminal_zero",
+            "SE2Inverse.Trial.Chart.level_critical_quadratic",
+            "SE2Inverse.Trial.Chart.critical_numerator_factor",
+            "SE2Inverse.Trial.Chart.chart_critical_test"
+          ],
+          "scope": "Lean supplies the actual modulus rate on the nonvanishing chart and derives the quadratic equivalence assuming the level value and its derivative formula. An exact admissible point shows the printed rational formula needs c₀c₁≠0. The polynomial factorization is checked at all endpoint signs. The analytic rate identity and its continuation across flips remain open in this mapping."
+        },
+        {
+          "id": "caustic-critical-quadratic",
+          "line": 1243,
+          "terms": [
+            "SE2Inverse.Trial.Chart.level_critical_quadratic",
+            "SE2Inverse.Trial.Chart.chart_critical_test"
+          ],
+          "scope": "Given the two manuscript rate identities, the level equation, nonzero transverse displacement, nonzero cosine product and nonzero drift, stationarity is equivalent to the displayed quadratic at that chart point. Its coefficients depend on endpoint data."
+        },
+        {
+          "id": "caustic-flip-factor",
+          "line": 2638,
+          "terms": [
+            "SE2Inverse.Trial.Chart.critical_numerator_factor"
+          ],
+          "scope": "The two endpoint circle identities factor Γ²−m(1−m)B² as c₀c₁ times an explicit polynomial. That polynomial is defined even when either endpoint cosine vanishes. The factorization alone does not establish a derivative formula at such points."
         }
       ]
     },
@@ -9635,6 +9687,46 @@
       "dependency": "SE2Inverse.Separatrix.excludes_signed_source",
       "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/fn/fn/fn/fn/fn",
       "scope": "For nonzero half-heading h and |β|+|h|<π/2, the signed midpoint equations have no solution on the stated ray once R≥2 sin²(h)/cos(|β|+|h|). The boundary radius is included."
+    },
+    "SE2Inverse.Trial.Chart.admissible_terminal_zero": {
+      "module": "SE2Conjugate.LevelCriticalQuadratic",
+      "article": "first_caustic_se2",
+      "claim": "prop:N-prime",
+      "line": 1231,
+      "line_end": 1242,
+      "dependency": "Real.sin_pi_div_six",
+      "path": "value/arg/arg/fn/arg/fn/arg/fn/arg/arg/fn/arg/fn/arg/arg/fn/arg/fn/arg/fn/arg/arg/fn/arg/fn/arg/arg/fn/arg/arg/fn/arg/arg/fn/arg",
+      "scope": "For x=1/2, y=−1, heading π/6 and trial slope zero the chart is admissible, m=1/4, c₀=1/2 and c₁=0. Thus the divided formulas in this proposition need a nonvanishing hypothesis or a separate treatment at a flip."
+    },
+    "SE2Inverse.Trial.Chart.level_critical_quadratic": {
+      "module": "SE2Conjugate.LevelCriticalQuadratic",
+      "article": "first_caustic_se2",
+      "claim": "prop:N-prime",
+      "line": 1243,
+      "line_end": 1248,
+      "dependency": "mul_eq_zero",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/arg/body/fn/arg/fn/arg/fn/fn/fn/fn/fn",
+      "scope": "Given the two manuscript rate identities, the level equation, nonzero transverse displacement, nonzero cosine product and nonzero drift, stationarity is equivalent to the displayed quadratic at that chart point. Its coefficients depend on endpoint data."
+    },
+    "SE2Inverse.Trial.Chart.critical_numerator_factor": {
+      "module": "SE2Conjugate.LevelCriticalQuadratic",
+      "article": "first_caustic_se2",
+      "claim": "prop:N-prime",
+      "line": 2638,
+      "line_end": 2650,
+      "dependency": "SE2Inverse.Trial.Chart.endpoint_square_product",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/fn/arg/fn/arg/fn/arg/fn/fn/fn/fn/fn/fn",
+      "scope": "The two endpoint circle identities factor Γ²−m(1−m)B² as c₀c₁ times an explicit polynomial. That polynomial is defined even when either endpoint cosine vanishes. The factorization alone does not establish a derivative formula at such points."
+    },
+    "SE2Inverse.Trial.Chart.chart_critical_test": {
+      "module": "SE2Conjugate.LevelCriticalQuadratic",
+      "article": "first_caustic_se2",
+      "claim": "prop:N-prime",
+      "line": 1254,
+      "line_end": 1260,
+      "dependency": "SE2Inverse.Trial.Chart.curve_first_identity",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/fn/fn/arg/fn/arg/arg/arg/fn/fn/fn",
+      "scope": "On the actual axis chart the modulus derivative is supplied by its checked circle identity. Assuming the scalar level value and rate formulas, the quadratic is equivalent to vanishing of the level derivative wherever both endpoint cosines are nonzero."
     }
   },
   "modules": {
@@ -9767,6 +9859,7 @@
     "SE2Conjugate.SeparatrixGraph": "952c92fa8d5a04dc58e55152966a8a3f8e6d43c8c0e9ce4b63cc733175578ac4",
     "SE2Conjugate.SeparatrixSource": "f49043d5965c9406c28c9f25d456abf3fcab4c5ee289725e222f96902a17d344",
     "SE2Conjugate.SeparatrixRegularity": "08a37bd713934cb843083e1179f1c9f41ff24baee4cecfa77f9e004c7e557057",
-    "SE2Conjugate.SeparatrixExclusion": "2e02f18a99a7968b7747f11f28ef70de695ec538b0f97fdaf27011cffe988bf9"
+    "SE2Conjugate.SeparatrixExclusion": "2e02f18a99a7968b7747f11f28ef70de695ec538b0f97fdaf27011cffe988bf9",
+    "SE2Conjugate.LevelCriticalQuadratic": "f8d6e9d2d78a51842863b13fc4cdbb0449126f0f608717ab3d12b192644bf677"
   }
 }

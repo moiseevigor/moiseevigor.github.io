@@ -305,6 +305,8 @@ Lean proofs: [angle circles](/projects/proof-atlas/se2-articles/#angle_circles) 
 
 Article C reconstructs rotating sources from integer intersections of a target-dependent function $N$. A critical integer intersection is a singular source. This turns questions about incidences of conjugate sheets into questions about critical points and integer levels of $N$.
 
+<span id="critical-level-quadratic"></span>Fix the endpoint amplitudes and modulus. The stationarity test then becomes a quadratic in the along-axis displacement. Its coefficients vary along the chart, and its displayed form requires both endpoint cosines to be nonzero. An [exact admissible example](/projects/proof-atlas/se2-articles/#admissible_terminal_zero) has terminal cosine zero. The [polynomial factorization](/projects/proof-atlas/se2-articles/#critical_numerator_factor) removes this division from the numerator.
+
 Primes below differentiate along the scalar inverse chart. The useful conditional predicate at an interior critical point is
 
 $$N''<0\qquad\text{or}\qquad N<\tfrac12\ \text{ and }\ R<L(m),$$

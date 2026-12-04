@@ -16,6 +16,11 @@ PAPERS = {
     'inversion_counts_se2': ('Geodesic counts', 'se2-geodesic-counts'),
 }
 NAMES = {
+    'chart_critical_test': 'Applying the quadratic to the axis chart',
+    'admissible_terminal_zero': 'Can an endpoint cosine vanish inside the chart?',
+    'level_critical_quadratic': 'When does the quadratic detect stationarity?',
+    'critical_numerator_factor': 'Removing division at an endpoint flip',
+
     'profile_lt_time': 'Why the height factor stays below the half-time',
     'height_below_cone': 'An upper bound for the graph height',
     'excludes_signed_source': 'Which targets lie above the graph?',
@@ -75,6 +80,10 @@ NAMES = {
 }
 # Reader titles and inclusive excerpt ranges in the edition checked against the ledger.
 PASSAGES = {
+    'caustic-critical-quadratic': ('The quadratic test for stationarity', 1243, 1248, '32f1f77b4b6fe9847f7f2b985d7d65347171fb1c122543dfc54ca0ed3222a969'),
+    'caustic-flip-factor': ('Removing division by the endpoint cosines', 2638, 2650, '129ab590272cdd69bf6791b2ef4c187bbb385377ba64241efab2bdd371e9a050'),
+    'eq:slope': ('The slope bound and its exact deficit', 366, 370, '60c8c3a091e8187994ea80fe46a9befb341f02bc17a56738cbd7913ea4ed657d'),
+    'riccati-equality-simplicity': ('When the slope bound is sharp', 371, 372, '322aa2994a9d073a48316c94475a0985bdfe5fe4c763f47c7e44f1a4a7bf4493'),
     'eq:c3radius': ('The radius that excludes a separatrix source', 1893, 1895, '667cf9797ea26d8c94220bf7d769b3091e82be075d2a2fb771e391cb1b15b751'),
     'eq:separatrix-slope': ('How steep can the graph be?', 2005, 2007, '444c8fb3d176f270b0ae34b77c3cb25c4896571e1766eb1c919aa2687d079cca'),
     'rem:coincident': ('When two bracket roots give one time', 657, 658, '990e2cd90a42d9ab1365e8566cdc20a2c2d1f68f0a5b708a9e4fefd709bd2cec'),
