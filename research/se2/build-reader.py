@@ -16,6 +16,10 @@ PAPERS = {
     'inversion_counts_se2': ('Geodesic counts', 'se2-geodesic-counts'),
 }
 NAMES = {
+    'first_weight_sum_positive': 'Checking the 133 positive weights',
+    'first_control_positive': 'Why the first coefficient is positive',
+    'sign_of_two_controls': 'The two remaining interior coefficients',
+
     'cleared_face_cubic': 'How the fold test becomes a cubic',
     'cubic_controls': 'Four coefficients for a cubic',
     'last_control_positive': 'Why the last coefficient is positive',

@@ -828,9 +828,12 @@
             "SE2Fold.RightFace.cubic_controls",
             "SE2Fold.RightFace.last_control_positive",
             "SE2Fold.RightFace.second_face_sign_of_controls",
-            "SE2Fold.RightFace.second_face_lower_cut"
+            "SE2Fold.RightFace.second_face_lower_cut",
+            "SE2Fold.RightFace.FirstControl.first_weight_sum_positive",
+            "SE2Fold.RightFace.FirstControl.first_control_positive",
+            "SE2Fold.RightFace.FirstControl.sign_of_two_controls"
           ],
-          "coverage": "Lean verifies the sign symmetry, the common-end polynomial value and negativity on the entire normalized ab=1 face under the sheet margin. On the second face it verifies the cubic reduction, the lower interval cut, the Bernstein expansion and strict positivity of its last coefficient. Nonnegativity of the other three coefficients suffices. Their four rational certificates, the reduction from the physical sheet and the full open-sheet sign still need Lean proofs."
+          "coverage": "Lean verifies the sign symmetry, the common-end polynomial value and negativity on the entire normalized ab=1 face under the sheet margin. On the second face it verifies the cubic, the lower interval cut, its Bernstein expansion, and positivity of both endpoint coefficients. The lower endpoint uses the 133-term exact certificate. The two interior coefficients, the reduction from the physical sheet and the full open-sheet sign still need Lean proofs."
         }
       ],
       "mapped_step": {
@@ -1355,9 +1358,12 @@
             "SE2Fold.RightFace.cubic_controls",
             "SE2Fold.RightFace.last_control_positive",
             "SE2Fold.RightFace.second_face_sign_of_controls",
-            "SE2Fold.RightFace.second_face_lower_cut"
+            "SE2Fold.RightFace.second_face_lower_cut",
+            "SE2Fold.RightFace.FirstControl.first_weight_sum_positive",
+            "SE2Fold.RightFace.FirstControl.first_control_positive",
+            "SE2Fold.RightFace.FirstControl.sign_of_two_controls"
           ],
-          "scope": "Lean verifies the sign symmetry, the common-end polynomial value and negativity on the entire normalized ab=1 face under the sheet margin. On the second face it verifies the cubic reduction, the lower interval cut, the Bernstein expansion and strict positivity of its last coefficient. Nonnegativity of the other three coefficients suffices. Their four rational certificates, the reduction from the physical sheet and the full open-sheet sign still need Lean proofs."
+          "scope": "Lean verifies the sign symmetry, the common-end polynomial value and negativity on the entire normalized ab=1 face under the sheet margin. On the second face it verifies the cubic, the lower interval cut, its Bernstein expansion, and positivity of both endpoint coefficients. The lower endpoint uses the 133-term exact certificate. The two interior coefficients, the reduction from the physical sheet and the full open-sheet sign still need Lean proofs."
         }
       ]
     },
@@ -9225,6 +9231,36 @@
       "dependency": "SE2Fold.RightFace.lowerCut",
       "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/fn/fn/arg/body/expr/arg/arg/arg/fn/arg/fn/fn",
       "scope": "For b=g(1−c), the second-face equation gives both positive margins and makes the Step 1 ratio inequality equivalent to the explicit lower bound z₀<ab."
+    },
+    "SE2Fold.RightFace.FirstControl.first_weight_sum_positive": {
+      "module": "SE2Conjugate.RightFirstCertificate",
+      "article": "first_caustic_se2",
+      "claim": "prop:app-right",
+      "line": 3245,
+      "line_end": 3247,
+      "dependency": "SE2Fold.RightFace.FirstControl.normalizedTarget",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/fn/fn/fn/fn/arg/fn/fn",
+      "scope": "The 133 positive rational entries, expressed with one common denominator in positive projective coordinates, give a strictly positive normalized B₀ polynomial on the open unit square with M₀, M₁ and the cleared lower-cut margin positive."
+    },
+    "SE2Fold.RightFace.FirstControl.first_control_positive": {
+      "module": "SE2Conjugate.RightFirstControl",
+      "article": "first_caustic_se2",
+      "claim": "prop:app-right",
+      "line": 3244,
+      "line_end": 3247,
+      "dependency": "SE2Fold.RightFace.FirstControl.first_weight_sum_positive",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/value/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "At the manuscript lower cut z₀ the actual cubic value is strictly positive when 0<r,c<1, M₀,M₁>0 and z₀<1. An exact polynomial identity connects this value to the 133-term certificate."
+    },
+    "SE2Fold.RightFace.FirstControl.sign_of_two_controls": {
+      "module": "SE2Conjugate.RightFirstControl",
+      "article": "first_caustic_se2",
+      "claim": "prop:app-right",
+      "line": 3253,
+      "line_end": 3260,
+      "dependency": "SE2Fold.RightFace.FirstControl.first_control_positive",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/arg/body/body/arg/body/body/body/body/value/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "The sign on the second face follows from nonnegativity of its two interior Bernstein coefficients under the original ratio, face and coordinate hypotheses. The two endpoint coefficients are now proved strictly positive."
     }
   },
   "modules": {
@@ -9339,6 +9375,8 @@
     "SE2Conjugate.RayCutLimit": "71fc7b63bf09d14789c422724a41874a334bf40923e7adc95cbebaf3ee4aaf4f",
     "SE2Conjugate.RightFoldFace": "f3cb60b50276da6ab095780474290bb72647de34f88eb6198c63912720678feb",
     "SE2Conjugate.RightFaceComplete": "9f18c2fe5a63ec18f1c9b7c8a6671c5f386e10010ab042c673f9feb72bff2a25",
-    "SE2Conjugate.RightFaceCubic": "68ed7092a5cada9466085aa6e3ae3867a387c5312c558d4e3af07ae82ca1d92e"
+    "SE2Conjugate.RightFaceCubic": "68ed7092a5cada9466085aa6e3ae3867a387c5312c558d4e3af07ae82ca1d92e",
+    "SE2Conjugate.RightFirstCertificate": "1c3b665ccda87d827a3af63d124270c3eaea7a1c1b79b01d0b229c6f7db98a77",
+    "SE2Conjugate.RightFirstControl": "e02369839570111b77e144d9637b2f64e70a0f994b4b442ff5c3a201441505a1"
   }
 }
