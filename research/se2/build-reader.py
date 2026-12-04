@@ -16,6 +16,10 @@ PAPERS = {
     'inversion_counts_se2': ('Geodesic counts', 'se2-geodesic-counts'),
 }
 NAMES = {
+    'short_primitive_rate': 'How the two elliptic integrals vary',
+    'short_endpoint_rate': 'Eliminating the endpoint angle velocity',
+    'unwrapped_level_rate': 'Differentiating the level along a smooth endpoint chart',
+
     'chart_critical_test': 'Applying the quadratic to the axis chart',
     'admissible_terminal_zero': 'Can an endpoint cosine vanish inside the chart?',
     'level_critical_quadratic': 'When does the quadratic detect stationarity?',
@@ -80,6 +84,7 @@ NAMES = {
 }
 # Reader titles and inclusive excerpt ranges in the edition checked against the ledger.
 PASSAGES = {
+    'eq:N-prime': ('The derivative along the endpoint chart', 1239, 1242, 'a4d8685967efd41492cef3bacff4429cd3c8b2dad5d02b20ee9ec1cfd65d5a0d'),
     'caustic-critical-quadratic': ('The quadratic test for stationarity', 1243, 1248, '32f1f77b4b6fe9847f7f2b985d7d65347171fb1c122543dfc54ca0ed3222a969'),
     'caustic-flip-factor': ('Removing division by the endpoint cosines', 2638, 2650, '129ab590272cdd69bf6791b2ef4c187bbb385377ba64241efab2bdd371e9a050'),
     'eq:slope': ('The slope bound and its exact deficit', 366, 370, '60c8c3a091e8187994ea80fe46a9befb341f02bc17a56738cbd7913ea4ed657d'),
