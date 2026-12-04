@@ -837,9 +837,12 @@
             "SE2Fold.RightFace.ThirdControl.sign_of_one_control",
             "SE2Fold.RightFace.SecondControl.normalized_positive",
             "SE2Fold.RightFace.SecondControl.second_control_positive",
-            "SE2Fold.RightFace.SecondControl.second_face_negative"
+            "SE2Fold.RightFace.SecondControl.second_face_negative",
+            "JacobiConcrete.RightCell.drift_positive",
+            "SE2Fold.RightFace.Interior.boundary_above",
+            "SE2Fold.RightFace.Interior.normalized_sheet_negative"
           ],
-          "coverage": "Lean verifies the sign symmetry, common-end polynomial value and negativity on the normalized ab=1 face under the sheet margin. On the second face all four Bernstein controls are positive under the stated physical hypotheses, including the seam between the two cusp charts. The four exact certificates contain 655 positive rational terms. The physical-sheet reduction and the full open-sheet sign still need Lean proofs."
+          "coverage": "Lean verifies the sign throughout the normalized right-sheet domain under its coordinate, ratio and margin conditions. The proof uses a concave quadratic and independently checked signs on both boundary faces. Lean also verifies positivity of the complete elliptic drift. The remaining step is to derive all normalized hypotheses for the physical Jacobi sheet and identify its stated endpoint cases."
         }
       ],
       "mapped_step": {
@@ -1373,9 +1376,12 @@
             "SE2Fold.RightFace.ThirdControl.sign_of_one_control",
             "SE2Fold.RightFace.SecondControl.normalized_positive",
             "SE2Fold.RightFace.SecondControl.second_control_positive",
-            "SE2Fold.RightFace.SecondControl.second_face_negative"
+            "SE2Fold.RightFace.SecondControl.second_face_negative",
+            "JacobiConcrete.RightCell.drift_positive",
+            "SE2Fold.RightFace.Interior.boundary_above",
+            "SE2Fold.RightFace.Interior.normalized_sheet_negative"
           ],
-          "scope": "Lean verifies the sign symmetry, common-end polynomial value and negativity on the normalized ab=1 face under the sheet margin. On the second face all four Bernstein controls are positive under the stated physical hypotheses, including the seam between the two cusp charts. The four exact certificates contain 655 positive rational terms. The physical-sheet reduction and the full open-sheet sign still need Lean proofs."
+          "scope": "Lean verifies the sign throughout the normalized right-sheet domain under its coordinate, ratio and margin conditions. The proof uses a concave quadratic and independently checked signs on both boundary faces. Lean also verifies positivity of the complete elliptic drift. The remaining step is to derive all normalized hypotheses for the physical Jacobi sheet and identify its stated endpoint cases."
         }
       ]
     },
@@ -9333,6 +9339,36 @@
       "dependency": "SE2Fold.RightFace.SecondControl.second_control_positive",
       "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/arg/body/body/arg/body/body/value/fn/fn/fn/fn/fn/fn/fn/fn",
       "scope": "On the second boundary face, the two face and coordinate identities, physical parameter ranges, strict ratio inequality and upper bound ab≤1 imply Q<0. Both interior Bernstein controls have now been discharged."
+    },
+    "JacobiConcrete.RightCell.drift_positive": {
+      "module": "SE2Conjugate.RightCellDrift",
+      "article": "first_caustic_se2",
+      "claim": "prop:app-right",
+      "line": 3171,
+      "line_end": 3184,
+      "dependency": "JacobiConcrete.RightCell.drift_derivative",
+      "path": "value/body/body/body/body/body/value/fn/arg/body/body/arg/body/arg/arg/fn/fn/fn",
+      "scope": "For 0<k<1 the complete elliptic drift D is positive. Its derivative in k is 3k(K−E)>0, and D vanishes at k=0. This gives a shorter proof of the complete-period inequality in Step 1."
+    },
+    "SE2Fold.RightFace.Interior.boundary_above": {
+      "module": "SE2Conjugate.RightInterior",
+      "article": "first_caustic_se2",
+      "claim": "prop:app-right",
+      "line": 3187,
+      "line_end": 3196,
+      "dependency": "intermediate_value_Icc'",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/fn/arg/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "From any admissible y, continuity of the smaller of the two margins gives an upper point z<1 at which both constraints hold and at least one is an equality."
+    },
+    "SE2Fold.RightFace.Interior.normalized_sheet_negative": {
+      "module": "SE2Conjugate.RightInterior",
+      "article": "first_caustic_se2",
+      "claim": "prop:app-right",
+      "line": 3198,
+      "line_end": 3210,
+      "dependency": "SE2Fold.RightFace.Interior.positive_between",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/body/body/body/body/body/body/body/body/body/value/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "After division by g², −Q is a concave quadratic in y=g². The chord bound and the two proved boundary signs give Q<0 throughout the normalized domain, including equality in either margin. This requires the strict ratio inequality and the specified ranges of the normalized coordinates."
     }
   },
   "modules": {
@@ -9455,6 +9491,8 @@
     "SE2Conjugate.RightCuspCharts": "dfa55c747b7e777f5395809c8bae9e34f51b6a74d6694db15242bb56653bea2e",
     "SE2Conjugate.RightCuspHighCertificate": "8f538f527867d1e7326559c6423a71055f3ecb2d74e2c8de03bb182f4744c7e5",
     "SE2Conjugate.RightCuspLowCertificate": "dfe638a58c1063020d8493a65f7bc2b98fbb9ced602f27352c2cf84d00f8b545",
-    "SE2Conjugate.RightSecondControl": "1fc2b63b1167dba9a52baa803716d1901f5936b3a12b61547fa5d4b0b6dcaa92"
+    "SE2Conjugate.RightSecondControl": "1fc2b63b1167dba9a52baa803716d1901f5936b3a12b61547fa5d4b0b6dcaa92",
+    "SE2Conjugate.RightCellDrift": "e65c799dae56f911fbeeff399f2d869456992d9ed9c73eb556f43e19d366f69c",
+    "SE2Conjugate.RightInterior": "5510e3fbec1a45e5482b1dcac0848f9255555a6f7c944fd6a45471c806afd0f1"
   }
 }

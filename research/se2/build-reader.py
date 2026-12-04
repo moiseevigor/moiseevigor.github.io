@@ -16,6 +16,9 @@ PAPERS = {
     'inversion_counts_se2': ('Geodesic counts', 'se2-geodesic-counts'),
 }
 NAMES = {
+    'drift_positive': 'A shorter proof of positive drift',
+    'boundary_above': 'Which boundary is reached?',
+    'normalized_sheet_negative': 'Why the boundary signs settle the interior',
     'normalized_positive': 'Two charts for one coefficient',
     'second_control_positive': 'Why the second coefficient is positive',
     'second_face_negative': 'Why the second boundary has negative sign',
