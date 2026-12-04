@@ -157,7 +157,7 @@ $$P=S_0+\mathsf B S_B+\mathsf Z S_Z,$$
 
 with $\mathsf B>0$, $\mathsf Z\ge0$ and each $S$ a sum of positive Bernstein-basis products. The table contains **216 strictly positive rational coefficients**. Its identity and scaling are checked with exact fractions. Thus the positivity argument is algebraic, rather than an extrapolation from a color plot or a floating-point sample.
 
-<span id="right-sheet-face"></span>Why do the boundary signs settle the interior? In normalized coordinates, dividing $-Q$ by $g^2$ gives a concave quadratic in $y=g^2$. Its graph lies above the chord joining its positive endpoint values. The physical sheet must still be shown to satisfy the coordinate and margin conditions. [Follow the sign proof](/projects/proof-atlas/se2-articles/#normalized_sheet_negative).
+<span id="right-sheet-face"></span>On every open right sheet, the fold polynomial $Q$ is negative. The reason is that the scaled polynomial $-Q/g^2$ is a concave quadratic in $g^2$, so its two boundary signs control its interior. Below the critical modulus the sign stays negative at the endpoint $ab=1$. At the critical modulus that endpoint meets the period center, where $Q=0$. [Read the sign proof](/projects/proof-atlas/se2-articles/#right_sheet_sign_chart).
 
 </div>
 

@@ -587,9 +587,10 @@
           "evidence": [
             "JacobiConcrete.AmplitudeChart.paper_fixed_time_kernel_iff",
             "JacobiConcrete.AmplitudeChart.period_edge_kernel_dimension",
-            "JacobiConcrete.AmplitudeChart.unique_corank_two_period_edge"
+            "JacobiConcrete.AmplitudeChart.unique_corank_two_period_edge",
+            "SE2Fold.RightFace.Sheet.right_sheet_sign_chart"
           ],
-          "coverage": "In (i), vanishing of the reduced Jacobian at interior modulus gives a nonzero fixed-time kernel vector on any sheet. In (iii), for n=1 the kernel dimension at the period edge is two exactly when K=2E, and one otherwise. These declarations leave the exact kernel generator and fold identity on general sheets, the signs of Q, and the cusp, fold and hyperbolic umbilic classifications open for this theorem."
+          "coverage": "In (i), vanishing of the reduced Jacobian at interior modulus gives a nonzero fixed-time kernel vector. In (ii), Lean proves the sign of Q on every right sheet and at its subcritical α₁ endpoint, with zero at the critical common endpoint. In (iii), for n=1 the kernel dimension at the period edge is two exactly when K=2E, and one otherwise. Remaining clauses include the left-sheet sign, the general kernel generator and fold identity, and the geometric singularity classifications."
         },
         {
           "id": "prop:leading",
@@ -840,9 +841,13 @@
             "SE2Fold.RightFace.SecondControl.second_face_negative",
             "JacobiConcrete.RightCell.drift_positive",
             "SE2Fold.RightFace.Interior.boundary_above",
-            "SE2Fold.RightFace.Interior.normalized_sheet_negative"
+            "SE2Fold.RightFace.Interior.normalized_sheet_negative",
+            "JacobiConcrete.RightCell.physical_cell_bounds",
+            "SE2Fold.RightFace.Interior.physical_bracket_negative",
+            "SE2Fold.RightFace.Sheet.right_sheet_negative",
+            "SE2Fold.RightFace.Sheet.right_sheet_sign_chart"
           ],
-          "coverage": "Lean verifies the sign throughout the normalized right-sheet domain under its coordinate, ratio and margin conditions. The proof uses a concave quadratic and independently checked signs on both boundary faces. Lean also verifies positivity of the complete elliptic drift. The remaining step is to derive all normalized hypotheses for the physical Jacobi sheet and identify its stated endpoint cases."
+          "coverage": "All three sign clauses are verified for the physical fold polynomial in the manuscript coordinates f₁/q and −β₁/e, for every cell n≥1. The proof includes the subcritical α₁ endpoint (ab=1) and the critical period-center value."
         }
       ],
       "mapped_step": {
@@ -1345,11 +1350,12 @@
         {
           "id": "thm:every-sheet",
           "line": 894,
-          "scope": "In (i), vanishing of the reduced Jacobian at interior modulus gives a nonzero fixed-time kernel vector on any sheet. In (iii), for n=1 the kernel dimension at the period edge is two exactly when K=2E, and one otherwise. These declarations leave the exact kernel generator and fold identity on general sheets, the signs of Q, and the cusp, fold and hyperbolic umbilic classifications open for this theorem.",
+          "scope": "In (i), vanishing of the reduced Jacobian at interior modulus gives a nonzero fixed-time kernel vector. In (ii), Lean proves the sign of Q on every right sheet and at its subcritical α₁ endpoint, with zero at the critical common endpoint. In (iii), for n=1 the kernel dimension at the period edge is two exactly when K=2E, and one otherwise. Remaining clauses include the left-sheet sign, the general kernel generator and fold identity, and the geometric singularity classifications.",
           "terms": [
             "JacobiConcrete.AmplitudeChart.paper_fixed_time_kernel_iff",
             "JacobiConcrete.AmplitudeChart.period_edge_kernel_dimension",
-            "JacobiConcrete.AmplitudeChart.unique_corank_two_period_edge"
+            "JacobiConcrete.AmplitudeChart.unique_corank_two_period_edge",
+            "SE2Fold.RightFace.Sheet.right_sheet_sign_chart"
           ]
         },
         {
@@ -1379,9 +1385,13 @@
             "SE2Fold.RightFace.SecondControl.second_face_negative",
             "JacobiConcrete.RightCell.drift_positive",
             "SE2Fold.RightFace.Interior.boundary_above",
-            "SE2Fold.RightFace.Interior.normalized_sheet_negative"
+            "SE2Fold.RightFace.Interior.normalized_sheet_negative",
+            "JacobiConcrete.RightCell.physical_cell_bounds",
+            "SE2Fold.RightFace.Interior.physical_bracket_negative",
+            "SE2Fold.RightFace.Sheet.right_sheet_negative",
+            "SE2Fold.RightFace.Sheet.right_sheet_sign_chart"
           ],
-          "scope": "Lean verifies the sign throughout the normalized right-sheet domain under its coordinate, ratio and margin conditions. The proof uses a concave quadratic and independently checked signs on both boundary faces. Lean also verifies positivity of the complete elliptic drift. The remaining step is to derive all normalized hypotheses for the physical Jacobi sheet and identify its stated endpoint cases."
+          "scope": "All three sign clauses are verified for the physical fold polynomial in the manuscript coordinates f₁/q and −β₁/e, for every cell n≥1. The proof includes the subcritical α₁ endpoint (ab=1) and the critical period-center value."
         }
       ]
     },
@@ -9369,6 +9379,46 @@
       "dependency": "SE2Fold.RightFace.Interior.positive_between",
       "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/body/body/body/body/body/body/body/body/body/value/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
       "scope": "After division by g², −Q is a concave quadratic in y=g². The chord bound and the two proved boundary signs give Q<0 throughout the normalized domain, including equality in either margin. This requires the strict ratio inequality and the specified ranges of the normalized coordinates."
+    },
+    "JacobiConcrete.RightCell.physical_cell_bounds": {
+      "module": "SE2Conjugate.RightCellRatio",
+      "article": "first_caustic_se2",
+      "claim": "prop:app-right",
+      "line": 3161,
+      "line_end": 3169,
+      "dependency": "JacobiConcrete.RightCell.cell_residual_positive",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/arg/value/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "Every later open right half-cell satisfies e>2 and the strict ratio bound t<1/2 for the actual Jacobi epsilon function. The residual is concave on the first quarter period and increases by a positive amount each half-period."
+    },
+    "SE2Fold.RightFace.Interior.physical_bracket_negative": {
+      "module": "SE2Conjugate.RightPhysicalMargins",
+      "article": "first_caustic_se2",
+      "claim": "prop:app-right",
+      "line": 3158,
+      "line_end": 3165,
+      "dependency": "SE2Fold.RightFace.Interior.signed_coordinate_negative",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "For the physical Jacobi functions, positivity of the signed coordinate b and the inequality ab≤1 suffice for a negative fold polynomial in the normalized orientation."
+    },
+    "SE2Fold.RightFace.Sheet.right_sheet_negative": {
+      "module": "SE2Conjugate.RightSheetSign",
+      "article": "first_caustic_se2",
+      "claim": "prop:app-right",
+      "line": 3156,
+      "line_end": 3163,
+      "dependency": "SE2Fold.RightFace.Interior.physical_bracket_negative",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/value/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "Membership in the right bracket gives both required inequalities. The sign of β₁ controls b, and β=sn(p)α₁−eq controls the product ab. Simultaneous sign reversal returns the result to the original coordinates."
+    },
+    "SE2Fold.RightFace.Sheet.right_sheet_sign_chart": {
+      "module": "SE2Conjugate.RightSheetSign",
+      "article": "first_caustic_se2",
+      "claim": "prop:app-right",
+      "line": 3150,
+      "line_end": 3154,
+      "dependency": "SE2Fold.RightFace.Sheet.right_sheet_negative",
+      "path": "value/body/body/body/body/body/body/body/body/fn/arg/body/body/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "For every cell n≥1, Q is strictly negative on its open right bracket. Below the critical modulus the α₁ endpoint has ab=1 and Q<0. At the critical modulus this endpoint is the period center and Q=0."
     }
   },
   "modules": {
@@ -9493,6 +9543,9 @@
     "SE2Conjugate.RightCuspLowCertificate": "dfe638a58c1063020d8493a65f7bc2b98fbb9ced602f27352c2cf84d00f8b545",
     "SE2Conjugate.RightSecondControl": "1fc2b63b1167dba9a52baa803716d1901f5936b3a12b61547fa5d4b0b6dcaa92",
     "SE2Conjugate.RightCellDrift": "e65c799dae56f911fbeeff399f2d869456992d9ed9c73eb556f43e19d366f69c",
-    "SE2Conjugate.RightInterior": "5510e3fbec1a45e5482b1dcac0848f9255555a6f7c944fd6a45471c806afd0f1"
+    "SE2Conjugate.RightInterior": "5510e3fbec1a45e5482b1dcac0848f9255555a6f7c944fd6a45471c806afd0f1",
+    "SE2Conjugate.RightCellRatio": "bc05ea81e3eb14a3c07e1445a59c3a1cb6967a05ab6e4b680000583bd3cc19d5",
+    "SE2Conjugate.RightPhysicalMargins": "e8ffe60873b8e18d56de4aff4573d6bc218a054d291cad04acee891a916f362f",
+    "SE2Conjugate.RightSheetSign": "789ac686a6831a8725b50c63c7ebd1a08ba83c445de6269e83cbe2599ad9f9fb"
   }
 }

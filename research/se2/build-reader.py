@@ -16,6 +16,10 @@ PAPERS = {
     'inversion_counts_se2': ('Geodesic counts', 'se2-geodesic-counts'),
 }
 NAMES = {
+    'physical_cell_bounds': 'Two bounds on a right half-cell',
+    'physical_bracket_negative': 'From Jacobi coordinates to the fold test',
+    'right_sheet_negative': 'How bracket membership fixes the sign',
+    'right_sheet_sign_chart': 'The right sheet and its endpoints',
     'drift_positive': 'A shorter proof of positive drift',
     'boundary_above': 'Which boundary is reached?',
     'normalized_sheet_negative': 'Why the boundary signs settle the interior',
