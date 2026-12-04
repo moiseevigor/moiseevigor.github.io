@@ -1930,9 +1930,13 @@
             "SE2Inverse.Separatrix.height_even",
             "SE2Inverse.Separatrix.height_strictMono",
             "SE2Inverse.Separatrix.graph_source_unique",
-            "SE2Inverse.Separatrix.graph_iff_unique_source"
+            "SE2Inverse.Separatrix.graph_iff_unique_source",
+            "SE2Inverse.Separatrix.root_analytic",
+            "SE2Inverse.Separatrix.height_analytic",
+            "SE2Inverse.Separatrix.height_slope_bound",
+            "SE2Inverse.Separatrix.height_horizontal"
           ],
-          "coverage": "Lean verifies the unique positive scalar root, evenness and strict increase of the graph height, and exact existence and uniqueness for the manuscript’s signed midpoint endpoint equations. The identification of those equations with the Hamiltonian exponential map, joint analyticity and the full height derivative bound remain outside these declarations."
+          "coverage": "Lean verifies the unique positive root, joint real analyticity for w>0, evenness, strict increase on V≥0, the stated derivative bound and zero slope at the origin. Existence and uniqueness of the signed midpoint solution are proved. Identification of those endpoint equations with the Hamiltonian exponential map remains external."
         },
         {
           "id": "lem:rotating-barrier",
@@ -3117,9 +3121,21 @@
             "SE2Inverse.Separatrix.height_even",
             "SE2Inverse.Separatrix.height_strictMono",
             "SE2Inverse.Separatrix.graph_source_unique",
-            "SE2Inverse.Separatrix.graph_iff_unique_source"
+            "SE2Inverse.Separatrix.graph_iff_unique_source",
+            "SE2Inverse.Separatrix.root_analytic",
+            "SE2Inverse.Separatrix.height_analytic",
+            "SE2Inverse.Separatrix.height_slope_bound",
+            "SE2Inverse.Separatrix.height_horizontal"
           ],
-          "scope": "Lean verifies the unique positive scalar root, evenness and strict increase of the graph height, and exact existence and uniqueness for the manuscript’s signed midpoint endpoint equations. The identification of those equations with the Hamiltonian exponential map, joint analyticity and the full height derivative bound remain outside these declarations."
+          "scope": "Lean verifies the unique positive root, joint real analyticity for w>0, evenness, strict increase on V≥0, the stated derivative bound and zero slope at the origin. Existence and uniqueness of the signed midpoint solution are proved. Identification of those endpoint equations with the Hamiltonian exponential map remains external."
+        },
+        {
+          "id": "eq:separatrix-slope",
+          "line": 2005,
+          "terms": [
+            "SE2Inverse.Separatrix.height_slope_bound"
+          ],
+          "scope": "At fixed positive w, the derivative of the height in V lies in [0,w) for every nonnegative V."
         }
       ]
     }
@@ -9513,6 +9529,46 @@
       "dependency": "SE2Inverse.Separatrix.graph_source_unique",
       "path": "value/body/body/body/body/fn/arg/fn/fn/fn/fn",
       "scope": "The scalar graph condition is equivalent to existence of a unique solution of the three endpoint equations. Every solution lies on the graph; every graph target has a solution."
+    },
+    "SE2Inverse.Separatrix.root_analytic": {
+      "module": "SE2Conjugate.SeparatrixRegularity",
+      "article": "inversion_counts_se2",
+      "claim": "lem:separatrix-graph",
+      "line": 2010,
+      "line_end": 2012,
+      "dependency": "SE2Inverse.Separatrix.graph_root_unique",
+      "path": "value/body/body/body/body/type/fn/arg/arg/arg/fn/fn/fn",
+      "scope": "For real V and positive w the unique positive root P depends jointly real analytically on V and w. Its time derivative in the implicit equation is strictly negative."
+    },
+    "SE2Inverse.Separatrix.height_analytic": {
+      "module": "SE2Conjugate.SeparatrixRegularity",
+      "article": "inversion_counts_se2",
+      "claim": "lem:separatrix-graph",
+      "line": 2003,
+      "line_end": 2004,
+      "dependency": "SE2Inverse.Separatrix.root_analytic",
+      "path": "value/body/body/body/value/arg/fn/fn/fn",
+      "scope": "The height w(P coth P − 1) is jointly real analytic at every (V,w) with w positive."
+    },
+    "SE2Inverse.Separatrix.height_slope_bound": {
+      "module": "SE2Conjugate.SeparatrixRegularity",
+      "article": "inversion_counts_se2",
+      "claim": "lem:separatrix-graph",
+      "line": 2005,
+      "line_end": 2007,
+      "dependency": "SE2Inverse.Separatrix.profile_rate",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/value/fn/arg/arg/fn/fn",
+      "scope": "At fixed positive w, the derivative of the height in V lies in [0,w) for every nonnegative V."
+    },
+    "SE2Inverse.Separatrix.height_horizontal": {
+      "module": "SE2Conjugate.SeparatrixRegularity",
+      "article": "inversion_counts_se2",
+      "claim": "lem:separatrix-graph",
+      "line": 2030,
+      "line_end": 2031,
+      "dependency": "SE2Inverse.Separatrix.height_even",
+      "path": "value/body/body/body/body/body/value/arg/body/fn/fn/fn",
+      "scope": "At V=0 the graph has derivative zero. Joint analyticity gives differentiability, and reflection in V forces the slope to vanish."
     }
   },
   "modules": {
@@ -9643,6 +9699,7 @@
     "SE2Conjugate.RightSheetSign": "789ac686a6831a8725b50c63c7ebd1a08ba83c445de6269e83cbe2599ad9f9fb",
     "SE2Conjugate.EveryLeftSign": "39b2dbd49f0abfb7c3ee7b3ad45536cceb8045879adb9b39ab8a51957a90ee51",
     "SE2Conjugate.SeparatrixGraph": "952c92fa8d5a04dc58e55152966a8a3f8e6d43c8c0e9ce4b63cc733175578ac4",
-    "SE2Conjugate.SeparatrixSource": "f49043d5965c9406c28c9f25d456abf3fcab4c5ee289725e222f96902a17d344"
+    "SE2Conjugate.SeparatrixSource": "f49043d5965c9406c28c9f25d456abf3fcab4c5ee289725e222f96902a17d344",
+    "SE2Conjugate.SeparatrixRegularity": "08a37bd713934cb843083e1179f1c9f41ff24baee4cecfa77f9e004c7e557057"
   }
 }

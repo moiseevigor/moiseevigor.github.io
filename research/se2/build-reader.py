@@ -16,6 +16,11 @@ PAPERS = {
     'inversion_counts_se2': ('Geodesic counts', 'se2-geodesic-counts'),
 }
 NAMES = {
+    'root_analytic': 'How the half-time depends on the target',
+    'height_analytic': 'Why the graph height is analytic',
+    'height_slope_bound': 'How steep can the separatrix graph be?',
+    'height_horizontal': 'Why the tangent is horizontal at the origin',
+
     'graph_root_unique': 'Why the half-time is unique',
     'height_even': 'Reflection preserves the graph height',
     'height_strictMono': 'Why the graph rises',
@@ -65,6 +70,7 @@ NAMES = {
 }
 # Reader titles and inclusive excerpt ranges in the edition checked against the ledger.
 PASSAGES = {
+    'eq:separatrix-slope': ('How steep can the graph be?', 2005, 2007, '444c8fb3d176f270b0ae34b77c3cb25c4896571e1766eb1c919aa2687d079cca'),
     'rem:coincident': ('When two bracket roots give one time', 657, 658, '990e2cd90a42d9ab1365e8566cdc20a2c2d1f68f0a5b708a9e4fefd709bd2cec'),
     'eq:zero-set': ('The phase condition for a zero', 352, 355, 'd292ca491f47a4252e7c347da083fe25f1d5e603b6d1cbba9d0555763f9e2e9b'),
     'rem:exceptional-phase': ('Ordering the roots at the exceptional phase', 969, 1004, '02b4021e2377602aa062a4742f775ac7c92904c0c3c5644ed70fa7a71b3bb7b2'),
