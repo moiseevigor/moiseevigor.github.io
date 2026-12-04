@@ -834,9 +834,12 @@
             "SE2Fold.RightFace.FirstControl.sign_of_two_controls",
             "SE2Fold.RightFace.ThirdControl.third_weight_sum_positive",
             "SE2Fold.RightFace.ThirdControl.third_control_positive",
-            "SE2Fold.RightFace.ThirdControl.sign_of_one_control"
+            "SE2Fold.RightFace.ThirdControl.sign_of_one_control",
+            "SE2Fold.RightFace.SecondControl.normalized_positive",
+            "SE2Fold.RightFace.SecondControl.second_control_positive",
+            "SE2Fold.RightFace.SecondControl.second_face_negative"
           ],
-          "coverage": "Lean verifies the sign symmetry, common-end polynomial value and negativity on the normalized ab=1 face under the sheet margin. On the second face Lean verifies the cubic, lower interval cut, Bernstein expansion and positivity of B₀, B₂ and B₃. The certificates for B₀ and B₂ have 133 and 111 terms. The two chart certificates for B₁, the physical-sheet reduction and the full open-sheet sign still need Lean proofs."
+          "coverage": "Lean verifies the sign symmetry, common-end polynomial value and negativity on the normalized ab=1 face under the sheet margin. On the second face all four Bernstein controls are positive under the stated physical hypotheses, including the seam between the two cusp charts. The four exact certificates contain 655 positive rational terms. The physical-sheet reduction and the full open-sheet sign still need Lean proofs."
         }
       ],
       "mapped_step": {
@@ -1367,9 +1370,12 @@
             "SE2Fold.RightFace.FirstControl.sign_of_two_controls",
             "SE2Fold.RightFace.ThirdControl.third_weight_sum_positive",
             "SE2Fold.RightFace.ThirdControl.third_control_positive",
-            "SE2Fold.RightFace.ThirdControl.sign_of_one_control"
+            "SE2Fold.RightFace.ThirdControl.sign_of_one_control",
+            "SE2Fold.RightFace.SecondControl.normalized_positive",
+            "SE2Fold.RightFace.SecondControl.second_control_positive",
+            "SE2Fold.RightFace.SecondControl.second_face_negative"
           ],
-          "scope": "Lean verifies the sign symmetry, common-end polynomial value and negativity on the normalized ab=1 face under the sheet margin. On the second face Lean verifies the cubic, lower interval cut, Bernstein expansion and positivity of B₀, B₂ and B₃. The certificates for B₀ and B₂ have 133 and 111 terms. The two chart certificates for B₁, the physical-sheet reduction and the full open-sheet sign still need Lean proofs."
+          "scope": "Lean verifies the sign symmetry, common-end polynomial value and negativity on the normalized ab=1 face under the sheet margin. On the second face all four Bernstein controls are positive under the stated physical hypotheses, including the seam between the two cusp charts. The four exact certificates contain 655 positive rational terms. The physical-sheet reduction and the full open-sheet sign still need Lean proofs."
         }
       ]
     },
@@ -9297,6 +9303,36 @@
       "dependency": "SE2Fold.RightFace.ThirdControl.third_control_positive",
       "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/arg/body/body/arg/body/body/body/value/fn/fn/fn/fn/fn/fn/fn/fn/fn",
       "scope": "On the second face with the original ratio, face and coordinate hypotheses, nonnegativity of the first interior Bernstein coefficient B₁ alone implies the fold polynomial is strictly negative."
+    },
+    "SE2Fold.RightFace.SecondControl.normalized_positive": {
+      "module": "SE2Conjugate.RightSecondControl",
+      "article": "first_caustic_se2",
+      "claim": "prop:app-right",
+      "line": 3247,
+      "line_end": 3251,
+      "dependency": "SE2Fold.RightFace.Cusp.cover",
+      "path": "value/body/body/body/body/body/body/body/body/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "The lower and upper cusp charts cover the physical domain, including c=1/2. Their 246-term and 165-term Bernstein identities prove that the normalized first interior coefficient is strictly positive whenever the cleared cut margin is positive."
+    },
+    "SE2Fold.RightFace.SecondControl.second_control_positive": {
+      "module": "SE2Conjugate.RightSecondControl",
+      "article": "first_caustic_se2",
+      "claim": "prop:app-right",
+      "line": 3253,
+      "line_end": 3257,
+      "dependency": "SE2Fold.RightFace.SecondControl.normalized_positive",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/value/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "After restoring the positive scale factor, the cubic value at the lower cut plus one third of the interval length times its slope is strictly positive."
+    },
+    "SE2Fold.RightFace.SecondControl.second_face_negative": {
+      "module": "SE2Conjugate.RightSecondControl",
+      "article": "first_caustic_se2",
+      "claim": "prop:app-right",
+      "line": 3253,
+      "line_end": 3260,
+      "dependency": "SE2Fold.RightFace.SecondControl.second_control_positive",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/arg/body/body/arg/body/body/value/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "On the second boundary face, the two face and coordinate identities, physical parameter ranges, strict ratio inequality and upper bound ab≤1 imply Q<0. Both interior Bernstein controls have now been discharged."
     }
   },
   "modules": {
@@ -9415,6 +9451,10 @@
     "SE2Conjugate.RightFirstCertificate": "1c3b665ccda87d827a3af63d124270c3eaea7a1c1b79b01d0b229c6f7db98a77",
     "SE2Conjugate.RightFirstControl": "e02369839570111b77e144d9637b2f64e70a0f994b4b442ff5c3a201441505a1",
     "SE2Conjugate.RightThirdCertificate": "b663f6b353320b21e7e01ab3444fa81ec43bea30c9ea91dfd0a7826573aa8d28",
-    "SE2Conjugate.RightThirdControl": "4f1074392958f5cbb221741b687c94df3a5af3a17d185c116e6d0420f174fb74"
+    "SE2Conjugate.RightThirdControl": "4f1074392958f5cbb221741b687c94df3a5af3a17d185c116e6d0420f174fb74",
+    "SE2Conjugate.RightCuspCharts": "dfa55c747b7e777f5395809c8bae9e34f51b6a74d6694db15242bb56653bea2e",
+    "SE2Conjugate.RightCuspHighCertificate": "8f538f527867d1e7326559c6423a71055f3ecb2d74e2c8de03bb182f4744c7e5",
+    "SE2Conjugate.RightCuspLowCertificate": "dfe638a58c1063020d8493a65f7bc2b98fbb9ced602f27352c2cf84d00f8b545",
+    "SE2Conjugate.RightSecondControl": "1fc2b63b1167dba9a52baa803716d1901f5936b3a12b61547fa5d4b0b6dcaa92"
   }
 }
