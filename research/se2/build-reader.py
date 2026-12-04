@@ -16,6 +16,8 @@ PAPERS = {
     'inversion_counts_se2': ('Geodesic counts', 'se2-geodesic-counts'),
 }
 NAMES = {
+    'left_sheet_positive': 'Applying the positive certificate in every cell',
+    'left_sheet_sign_chart': 'The left sheet and its endpoints',
     'physical_cell_bounds': 'Two bounds on a right half-cell',
     'physical_bracket_negative': 'From Jacobi coordinates to the fold test',
     'right_sheet_negative': 'How bracket membership fixes the sign',

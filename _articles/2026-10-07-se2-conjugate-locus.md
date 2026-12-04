@@ -214,7 +214,7 @@ The later-cell seam statements require their own labels and conditions; they are
 
 The reviewed source statements for Morin and generating-family recognition are explicitly located in the manuscript. The literature record still contains full-text and edition gaps; the existence of an Obsidian note is not a substitute for a checked source theorem.
 
-**Lean coverage of the every-sheet theorem.** At any interior modulus, a zero of the reduced Jacobian gives a nonzero fixed-time variation in the endpoint kernel. At the first period edge, the kernel has dimension two precisely at $K=2E$. The higher-period edge and the singularity classification require separate arguments. [Every-sheet theorem and supporting proofs](/projects/proof-atlas/se2-articles/#statement-first_caustic_se2-thm-every-sheet).
+<span id="every-sheet-signs"></span>In every cell the fold polynomial is positive on the left sheet and negative on the right. At the critical modulus the sheets meet at the period center, where the polynomial vanishes. The geometric classification at these seams has its own proof obligations. [Left-sheet proof](/projects/proof-atlas/se2-articles/#left_sheet_sign_chart) · [Every-sheet theorem and coverage](/projects/proof-atlas/se2-articles/#statement-first_caustic_se2-thm-every-sheet).
 
 ## Embedding has a target-space boundary
 
