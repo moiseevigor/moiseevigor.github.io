@@ -16,6 +16,10 @@ PAPERS = {
     'inversion_counts_se2': ('Geodesic counts', 'se2-geodesic-counts'),
 }
 NAMES = {
+    'flip_polynomials': 'Two polynomials for the endpoint cosines',
+    'at_most_four_flip_slopes': 'How many slopes can have a zero endpoint cosine?',
+    'extend_across_flip': 'Why a continuous identity extends across isolated flips',
+
     'short_primitive_rate': 'How the two elliptic integrals vary',
     'short_endpoint_rate': 'Eliminating the endpoint angle velocity',
     'unwrapped_level_rate': 'Differentiating the level along a smooth endpoint chart',
@@ -84,6 +88,7 @@ NAMES = {
 }
 # Reader titles and inclusive excerpt ranges in the edition checked against the ledger.
 PASSAGES = {
+    'caustic-continuation-at-flips': ('Continuity at an endpoint flip', 2095, 2098, 'ab71f675cbbbf441da0e89373dc656e8934247224b476565d0ba1df623d7acc3'),
     'eq:N-prime': ('The derivative along the endpoint chart', 1239, 1242, 'a4d8685967efd41492cef3bacff4429cd3c8b2dad5d02b20ee9ec1cfd65d5a0d'),
     'caustic-critical-quadratic': ('The quadratic test for stationarity', 1243, 1248, '32f1f77b4b6fe9847f7f2b985d7d65347171fb1c122543dfc54ca0ed3222a969'),
     'caustic-flip-factor': ('Removing division by the endpoint cosines', 2638, 2650, '129ab590272cdd69bf6791b2ef4c187bbb385377ba64241efab2bdd371e9a050'),

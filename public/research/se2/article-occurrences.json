@@ -694,9 +694,12 @@
             "SE2Inverse.Trial.Chart.chart_critical_test",
             "SE2Inverse.Trial.Chart.short_primitive_rate",
             "SE2Inverse.Trial.Chart.short_endpoint_rate",
-            "SE2Inverse.Trial.Chart.unwrapped_level_rate"
+            "SE2Inverse.Trial.Chart.unwrapped_level_rate",
+            "SE2Inverse.Trial.Chart.flip_polynomials",
+            "SE2Inverse.Trial.Chart.at_most_four_flip_slopes",
+            "SE2Inverse.Trial.Chart.extend_across_flip"
           ],
-          "coverage": "Lean differentiates the elliptic quotient along smooth unwrapped endpoint amplitudes with the chart velocities and nonzero endpoint cosines. It checks the quadratic reduction and the polynomial cancellation. A concrete admissible cosine zero exhibits the domain restriction. Matching the local lifts to the canonical physical level everywhere and continuing the rate identity across flips remain open."
+          "coverage": "Lean differentiates the smooth unwrapped elliptic quotient off cosine zeros, checks the quadratic reduction and cancellation, and exhibits an admissible cosine zero. At fixed strict heading at most four off-seam slopes can be exceptional. The density argument for continuous formulas is proved. Matching the smooth local lifts to the canonical physical level and identifying its derivative with the regular numerator at a flip remain open."
         },
         {
           "id": "prop:small-modulus-critical",
@@ -1434,9 +1437,12 @@
             "SE2Inverse.Trial.Chart.chart_critical_test",
             "SE2Inverse.Trial.Chart.short_primitive_rate",
             "SE2Inverse.Trial.Chart.short_endpoint_rate",
-            "SE2Inverse.Trial.Chart.unwrapped_level_rate"
+            "SE2Inverse.Trial.Chart.unwrapped_level_rate",
+            "SE2Inverse.Trial.Chart.flip_polynomials",
+            "SE2Inverse.Trial.Chart.at_most_four_flip_slopes",
+            "SE2Inverse.Trial.Chart.extend_across_flip"
           ],
-          "scope": "Lean differentiates the elliptic quotient along smooth unwrapped endpoint amplitudes with the chart velocities and nonzero endpoint cosines. It checks the quadratic reduction and the polynomial cancellation. A concrete admissible cosine zero exhibits the domain restriction. Matching the local lifts to the canonical physical level everywhere and continuing the rate identity across flips remain open."
+          "scope": "Lean differentiates the smooth unwrapped elliptic quotient off cosine zeros, checks the quadratic reduction and cancellation, and exhibits an admissible cosine zero. At fixed strict heading at most four off-seam slopes can be exceptional. The density argument for continuous formulas is proved. Matching the smooth local lifts to the canonical physical level and identifying its derivative with the regular numerator at a flip remain open."
         },
         {
           "id": "caustic-critical-quadratic",
@@ -1462,6 +1468,15 @@
             "SE2Inverse.Trial.Chart.unwrapped_level_rate"
           ],
           "scope": "For two smooth unwrapped endpoint amplitudes with the stated signed sine velocities and along-axis velocity, Lean differentiates the quotient built from the actual incomplete elliptic integrals and complete drift. It gives the manuscript rate off cosine zeros. Identifying this local quotient with the canonical physical level on every chart is a separate step."
+        },
+        {
+          "id": "caustic-continuation-at-flips",
+          "line": 2098,
+          "terms": [
+            "SE2Inverse.Trial.Chart.at_most_four_flip_slopes",
+            "SE2Inverse.Trial.Chart.extend_across_flip"
+          ],
+          "scope": "The exceptional slopes form a finite set and a continuous identity extends across them. Continuity of the specific physical derivative and the off-flip identity are separate obligations."
         }
       ]
     },
@@ -9771,6 +9786,36 @@
       "dependency": "SE2Inverse.Trial.Chart.short_endpoint_rate",
       "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/value/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
       "scope": "For two smooth unwrapped endpoint amplitudes with the stated signed sine velocities and along-axis velocity, Lean differentiates the quotient built from the actual incomplete elliptic integrals and complete drift. It gives the manuscript rate off cosine zeros. Identifying this local quotient with the canonical physical level on every chart is a separate step."
+    },
+    "SE2Inverse.Trial.Chart.flip_polynomials": {
+      "module": "SE2Conjugate.EndpointFlipSlopes",
+      "article": "first_caustic_se2",
+      "claim": "prop:N-prime",
+      "line": 1231,
+      "line_end": 1242,
+      "dependency": "Real.sin_sq_add_cos_sq",
+      "path": "value/body/body/body/arg/fn/arg/fn/arg/fn/arg/fn",
+      "scope": "Clearing the denominator in each signed endpoint cosine gives a polynomial in the trial slope of degree at most two. The identities hold for every real trial slope."
+    },
+    "SE2Inverse.Trial.Chart.at_most_four_flip_slopes": {
+      "module": "SE2Conjugate.EndpointFlipSlopes",
+      "article": "first_caustic_se2",
+      "claim": "prop:N-prime",
+      "line": 1231,
+      "line_end": 1242,
+      "dependency": "SE2Inverse.Trial.Chart.flip_polynomials",
+      "path": "value/body/body/body/body/body/arg/arg/body/body/body/body/fn/arg/fn/fn",
+      "scope": "For a fixed target with sin θ nonzero there are at most four distinct slopes where an endpoint cosine vanishes off the seam. The initial polynomial has positive constant term and the terminal polynomial has negative quadratic coefficient."
+    },
+    "SE2Inverse.Trial.Chart.extend_across_flip": {
+      "module": "SE2Conjugate.EndpointFlipSlopes",
+      "article": "first_caustic_se2",
+      "claim": "prop:N-prime",
+      "line": 2095,
+      "line_end": 2098,
+      "dependency": "SE2Inverse.Trial.Chart.at_most_four_flip_slopes",
+      "path": "value/body/body/body/body/body/body/body/body/body/fn/arg/fn/fn",
+      "scope": "An identity between two functions continuous at an off-seam slope extends to that slope if it holds nearby wherever both endpoint cosines are nonzero. This supplies the density step; it requires continuity of both sides of any proposed regular formula."
     }
   },
   "modules": {
@@ -9905,6 +9950,7 @@
     "SE2Conjugate.SeparatrixRegularity": "08a37bd713934cb843083e1179f1c9f41ff24baee4cecfa77f9e004c7e557057",
     "SE2Conjugate.SeparatrixExclusion": "2e02f18a99a7968b7747f11f28ef70de695ec538b0f97fdaf27011cffe988bf9",
     "SE2Conjugate.LevelCriticalQuadratic": "f8d6e9d2d78a51842863b13fc4cdbb0449126f0f608717ab3d12b192644bf677",
-    "SE2Conjugate.LevelIntegralRates": "ccd71e981e7a7d22206e1b4b2278622e28221ce40e0ca308bad2c8d16cfa26c6"
+    "SE2Conjugate.LevelIntegralRates": "ccd71e981e7a7d22206e1b4b2278622e28221ce40e0ca308bad2c8d16cfa26c6",
+    "SE2Conjugate.EndpointFlipSlopes": "e2e4e7b7cd9fd13546e07410e6b74f6f8ae8c4a8546e1e049a25494a0c987698"
   }
 }
