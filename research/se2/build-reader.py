@@ -16,6 +16,9 @@ PAPERS = {
     'inversion_counts_se2': ('Geodesic counts', 'se2-geodesic-counts'),
 }
 NAMES = {
+    'third_weight_sum_positive': 'Checking the 111 positive weights',
+    'third_control_positive': 'Why the third coefficient is positive',
+    'sign_of_one_control': 'The one remaining coefficient',
     'first_weight_sum_positive': 'Checking the 133 positive weights',
     'first_control_positive': 'Why the first coefficient is positive',
     'sign_of_two_controls': 'The two remaining interior coefficients',
