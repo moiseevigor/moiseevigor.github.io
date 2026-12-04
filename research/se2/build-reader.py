@@ -16,6 +16,17 @@ PAPERS = {
     'inversion_counts_se2': ('Geodesic counts', 'se2-geodesic-counts'),
 }
 NAMES = {
+    'physical_level_local_lifts': 'Following the two endpoint angles locally',
+    'physical_level_rate': 'Differentiating the physical level',
+    'angle_modulus_rate': 'The physical modulus along the angle chart',
+    'physical_critical_quadratic': 'When does the physical level have a stationary point?',
+    'second_increment_unique': 'Why a full turn preserves the elliptic increment',
+    'regular_rate_algebra': 'Cancelling the endpoint denominators',
+    'physical_regular_off_flip': 'The regular numerator away from cosine zeros',
+    'physical_regular_rate': 'The physical derivative at a cosine zero',
+    'physical_rate_at_stationary_modulus': 'The sign at a stationary modulus',
+    'physical_regular_critical_iff': 'One stationarity test across cosine zeros',
+
     'flip_polynomials': 'Two polynomials for the endpoint cosines',
     'at_most_four_flip_slopes': 'How many slopes can have a zero endpoint cosine?',
     'extend_across_flip': 'Why a continuous identity extends across isolated flips',

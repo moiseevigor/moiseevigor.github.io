@@ -697,9 +697,19 @@
             "SE2Inverse.Trial.Chart.unwrapped_level_rate",
             "SE2Inverse.Trial.Chart.flip_polynomials",
             "SE2Inverse.Trial.Chart.at_most_four_flip_slopes",
-            "SE2Inverse.Trial.Chart.extend_across_flip"
+            "SE2Inverse.Trial.Chart.extend_across_flip",
+            "SE2Inverse.Trial.Chart.physical_level_local_lifts",
+            "SE2Inverse.Trial.Chart.physical_level_rate",
+            "SE2Inverse.Trial.Chart.angle_modulus_rate",
+            "SE2Inverse.Trial.Chart.physical_critical_quadratic",
+            "SE2Inverse.Trial.Chart.second_increment_unique",
+            "SE2Inverse.Trial.Chart.regular_rate_algebra",
+            "SE2Inverse.Trial.Chart.physical_regular_off_flip",
+            "SE2Inverse.Trial.Chart.physical_regular_rate",
+            "SE2Inverse.Trial.Chart.physical_rate_at_stationary_modulus",
+            "SE2Inverse.Trial.Chart.physical_regular_critical_iff"
           ],
-          "coverage": "Lean differentiates the smooth unwrapped elliptic quotient off cosine zeros, checks the quadratic reduction and cancellation, and exhibits an admissible cosine zero. At fixed strict heading at most four off-seam slopes can be exceptional. The density argument for continuous formulas is proved. Matching the smooth local lifts to the canonical physical level and identifying its derivative with the regular numerator at a flip remain open."
+          "coverage": "Lean proves the physical derivative, the sign at a stationary modulus and the physical quadratic criterion on the admissible principal chart. The printed divided expressions require two nonzero signed cosines. At strict heading, a denominator-free numerator gives the exact stationarity test even at the exceptional slopes."
         },
         {
           "id": "prop:small-modulus-critical",
@@ -1440,43 +1450,63 @@
             "SE2Inverse.Trial.Chart.unwrapped_level_rate",
             "SE2Inverse.Trial.Chart.flip_polynomials",
             "SE2Inverse.Trial.Chart.at_most_four_flip_slopes",
-            "SE2Inverse.Trial.Chart.extend_across_flip"
+            "SE2Inverse.Trial.Chart.extend_across_flip",
+            "SE2Inverse.Trial.Chart.physical_level_local_lifts",
+            "SE2Inverse.Trial.Chart.physical_level_rate",
+            "SE2Inverse.Trial.Chart.angle_modulus_rate",
+            "SE2Inverse.Trial.Chart.physical_critical_quadratic",
+            "SE2Inverse.Trial.Chart.second_increment_unique",
+            "SE2Inverse.Trial.Chart.regular_rate_algebra",
+            "SE2Inverse.Trial.Chart.physical_regular_off_flip",
+            "SE2Inverse.Trial.Chart.physical_regular_rate",
+            "SE2Inverse.Trial.Chart.physical_rate_at_stationary_modulus",
+            "SE2Inverse.Trial.Chart.physical_regular_critical_iff"
           ],
-          "scope": "Lean differentiates the smooth unwrapped elliptic quotient off cosine zeros, checks the quadratic reduction and cancellation, and exhibits an admissible cosine zero. At fixed strict heading at most four off-seam slopes can be exceptional. The density argument for continuous formulas is proved. Matching the smooth local lifts to the canonical physical level and identifying its derivative with the regular numerator at a flip remain open."
+          "scope": "Lean proves the physical derivative, the sign at a stationary modulus and the physical quadratic criterion on the admissible principal chart. The printed divided expressions require two nonzero signed cosines. At strict heading, a denominator-free numerator gives the exact stationarity test even at the exceptional slopes."
         },
         {
           "id": "caustic-critical-quadratic",
           "line": 1243,
           "terms": [
             "SE2Inverse.Trial.Chart.level_critical_quadratic",
-            "SE2Inverse.Trial.Chart.chart_critical_test"
+            "SE2Inverse.Trial.Chart.chart_critical_test",
+            "SE2Inverse.Trial.Chart.physical_critical_quadratic",
+            "SE2Inverse.Trial.Chart.physical_rate_at_stationary_modulus"
           ],
-          "scope": "Given the two manuscript rate identities, the level equation, nonzero transverse displacement, nonzero cosine product and nonzero drift, stationarity is equivalent to the displayed quadratic at that chart point. Its coefficients depend on endpoint data."
+          "scope": "Off the cosine zeros, stationarity of the canonical physical level is equivalent to the printed quadratic with the actual forward residual and elliptic increment. Its coefficients vary with the trial slope. At any stationary point of the physical squared modulus, neither cosine can vanish. The physical level derivative is nonzero and has the sign of minus the product of the transverse displacement and the two signed cosines."
         },
         {
           "id": "caustic-flip-factor",
           "line": 2638,
           "terms": [
-            "SE2Inverse.Trial.Chart.critical_numerator_factor"
+            "SE2Inverse.Trial.Chart.critical_numerator_factor",
+            "SE2Inverse.Trial.Chart.regular_rate_algebra",
+            "SE2Inverse.Trial.Chart.physical_regular_off_flip",
+            "SE2Inverse.Trial.Chart.physical_regular_critical_iff"
           ],
-          "scope": "The two endpoint circle identities factor Γ²−m(1−m)B² as c₀c₁ times an explicit polynomial. That polynomial is defined even when either endpoint cosine vanishes. The factorization alone does not establish a derivative formula at such points."
+          "scope": "Using both endpoint circles, multiplying the derivative by the transverse displacement, drift and modulus factor eliminates the two cosine divisions and yields the polynomial numerator. At strict heading on the admissible principal chart, the physical level derivative vanishes exactly when the regular numerator vanishes, including at a cosine zero. The nonzero prefactor is established from admissibility."
         },
         {
           "id": "eq:N-prime",
           "line": 1239,
           "terms": [
-            "SE2Inverse.Trial.Chart.unwrapped_level_rate"
+            "SE2Inverse.Trial.Chart.unwrapped_level_rate",
+            "SE2Inverse.Trial.Chart.physical_level_local_lifts",
+            "SE2Inverse.Trial.Chart.physical_level_rate",
+            "SE2Inverse.Trial.Chart.second_increment_unique"
           ],
-          "scope": "For two smooth unwrapped endpoint amplitudes with the stated signed sine velocities and along-axis velocity, Lean differentiates the quotient built from the actual incomplete elliptic integrals and complete drift. It gives the manuscript rate off cosine zeros. Identifying this local quotient with the canonical physical level on every chart is a separate step."
+          "scope": "In the principal axis chart, with both endpoint cosines nonzero, Lean proves the displayed derivative for the canonical physical level. The elliptic increment is evaluated on the ordered forward arc."
         },
         {
           "id": "caustic-continuation-at-flips",
           "line": 2098,
           "terms": [
             "SE2Inverse.Trial.Chart.at_most_four_flip_slopes",
-            "SE2Inverse.Trial.Chart.extend_across_flip"
+            "SE2Inverse.Trial.Chart.extend_across_flip",
+            "SE2Inverse.Trial.Chart.physical_regular_rate",
+            "SE2Inverse.Trial.Chart.physical_regular_critical_iff"
           ],
-          "scope": "The exceptional slopes form a finite set and a continuous identity extends across them. Continuity of the specific physical derivative and the off-flip identity are separate obligations."
+          "scope": "For an admissible principal chart at strict heading the regular numerator equals the scaled canonical physical derivative at every slope, including a zero of either signed endpoint cosine. Smoothness gives continuity, and there are at most four exceptional slopes."
         }
       ]
     },
@@ -9816,6 +9846,106 @@
       "dependency": "SE2Inverse.Trial.Chart.at_most_four_flip_slopes",
       "path": "value/body/body/body/body/body/body/body/body/body/fn/arg/fn/fn",
       "scope": "An identity between two functions continuous at an off-seam slope extends to that slope if it holds nearby wherever both endpoint cosines are nonzero. This supplies the density step; it requires continuity of both sides of any proposed regular formula."
+    },
+    "SE2Inverse.Trial.Chart.physical_level_local_lifts": {
+      "module": "SE2Conjugate.PhysicalLevelLifts",
+      "article": "first_caustic_se2",
+      "claim": "prop:N-prime",
+      "line": 1232,
+      "line_end": 1238,
+      "dependency": "SE2Inverse.Trial.residual_of_lifts",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/arg/arg/arg/arg/arg/arg/arg/arg/arg/arg/body/body/body/body/body/arg/body/body/arg/body/body/body/body/arg/body/body/arg/body/body/arg/arg/arg/arg/arg/arg/value/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "Every smooth admissible family of trials admits smooth local endpoint amplitudes with positive forward gap less than a full turn. They recover both signed endpoints and the canonical physical level, even at a cosine zero."
+    },
+    "SE2Inverse.Trial.Chart.physical_level_rate": {
+      "module": "SE2Conjugate.PhysicalLevelLifts",
+      "article": "first_caustic_se2",
+      "claim": "prop:N-prime",
+      "line": 1235,
+      "line_end": 1242,
+      "dependency": "SE2Inverse.Trial.Chart.unwrapped_level_rate",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/value/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "In the principal axis chart, with both endpoint cosines nonzero, Lean proves the displayed derivative for the canonical physical level. The elliptic increment is evaluated on the ordered forward arc."
+    },
+    "SE2Inverse.Trial.Chart.angle_modulus_rate": {
+      "module": "SE2Conjugate.PhysicalLevelLifts",
+      "article": "first_caustic_se2",
+      "claim": "prop:N-prime",
+      "line": 1199,
+      "line_end": 1205,
+      "dependency": "SE2Inverse.Trial.Chart.curve_first_identity",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/arg/body/body/arg/body/body/fn/arg/body/body/body/body/body/body/arg/arg/fn/arg/arg/arg/fn/fn/fn",
+      "scope": "The physical squared modulus has the stated derivative along the principal chart angle, with the actual transverse displacement and both signed endpoints."
+    },
+    "SE2Inverse.Trial.Chart.physical_critical_quadratic": {
+      "module": "SE2Conjugate.PhysicalLevelLifts",
+      "article": "first_caustic_se2",
+      "claim": "prop:N-prime",
+      "line": 1243,
+      "line_end": 1248,
+      "dependency": "SE2Inverse.Trial.Chart.physical_level_rate",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/fn/arg/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "Off the cosine zeros, stationarity of the canonical physical level is equivalent to the printed quadratic with the actual forward residual and elliptic increment. Its coefficients vary with the trial slope."
+    },
+    "SE2Inverse.Trial.Chart.second_increment_unique": {
+      "module": "SE2Conjugate.PhysicalFlipRate",
+      "article": "first_caustic_se2",
+      "claim": "prop:N-prime",
+      "line": 1232,
+      "line_end": 1235,
+      "dependency": "JacobiConcrete.speed_continuous",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/arg/body/body/body/body/body/value/body/body/value/fn/arg/fn/fn/arg/fn",
+      "scope": "The increment of the incomplete elliptic integral of the second kind is independent of the chosen amplitude representatives of the ordered forward arc."
+    },
+    "SE2Inverse.Trial.Chart.regular_rate_algebra": {
+      "module": "SE2Conjugate.PhysicalFlipRate",
+      "article": "first_caustic_se2",
+      "claim": "prop:N-prime",
+      "line": 2639,
+      "line_end": 2649,
+      "dependency": "SE2Inverse.Trial.Chart.critical_numerator_factor",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/value/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "Using both endpoint circles, multiplying the derivative by the transverse displacement, drift and modulus factor eliminates the two cosine divisions and yields the polynomial numerator."
+    },
+    "SE2Inverse.Trial.Chart.physical_regular_off_flip": {
+      "module": "SE2Conjugate.PhysicalFlipRate",
+      "article": "first_caustic_se2",
+      "claim": "prop:N-prime",
+      "line": 2647,
+      "line_end": 2650,
+      "dependency": "SE2Inverse.Trial.Chart.regular_rate_algebra",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/body/body/arg/arg/body/body/arg/body/body/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "Where both cosines are nonzero, the regular numerator equals the scaled canonical physical derivative for any representatives of the forward arc."
+    },
+    "SE2Inverse.Trial.Chart.physical_regular_rate": {
+      "module": "SE2Conjugate.PhysicalFlipRate",
+      "article": "first_caustic_se2",
+      "claim": "prop:N-prime",
+      "line": 2095,
+      "line_end": 2098,
+      "dependency": "SE2Inverse.Trial.Chart.at_most_four_flip_slopes",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/arg/arg/arg/arg/arg/arg/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/arg/arg/body/fn/arg/fn/fn",
+      "scope": "For an admissible principal chart at strict heading the regular numerator equals the scaled canonical physical derivative at every slope, including a zero of either signed endpoint cosine. Smoothness gives continuity, and there are at most four exceptional slopes."
+    },
+    "SE2Inverse.Trial.Chart.physical_rate_at_stationary_modulus": {
+      "module": "SE2Conjugate.PhysicalFlipRate",
+      "article": "first_caustic_se2",
+      "claim": "prop:N-prime",
+      "line": 1243,
+      "line_end": 1244,
+      "dependency": "SE2Inverse.Trial.Chart.physical_level_rate",
+      "path": "value/body/body/body/body/body/body/body/body/body/arg/body/body/arg/body/body/fn/arg/body/fn/arg/body/body/body/body/fn/arg/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "At any stationary point of the physical squared modulus, neither cosine can vanish. The physical level derivative is nonzero and has the sign of minus the product of the transverse displacement and the two signed cosines."
+    },
+    "SE2Inverse.Trial.Chart.physical_regular_critical_iff": {
+      "module": "SE2Conjugate.PhysicalFlipRate",
+      "article": "first_caustic_se2",
+      "claim": "prop:N-prime",
+      "line": 2649,
+      "line_end": 2653,
+      "dependency": "SE2Inverse.Trial.Chart.physical_regular_rate",
+      "path": "value/body/body/body/body/body/body/body/body/body/fn/arg/fn/fn/fn/fn/fn/fn",
+      "scope": "At strict heading on the admissible principal chart, the physical level derivative vanishes exactly when the regular numerator vanishes, including at a cosine zero. The nonzero prefactor is established from admissibility."
     }
   },
   "modules": {
@@ -9951,6 +10081,8 @@
     "SE2Conjugate.SeparatrixExclusion": "2e02f18a99a7968b7747f11f28ef70de695ec538b0f97fdaf27011cffe988bf9",
     "SE2Conjugate.LevelCriticalQuadratic": "f8d6e9d2d78a51842863b13fc4cdbb0449126f0f608717ab3d12b192644bf677",
     "SE2Conjugate.LevelIntegralRates": "ccd71e981e7a7d22206e1b4b2278622e28221ce40e0ca308bad2c8d16cfa26c6",
-    "SE2Conjugate.EndpointFlipSlopes": "e2e4e7b7cd9fd13546e07410e6b74f6f8ae8c4a8546e1e049a25494a0c987698"
+    "SE2Conjugate.EndpointFlipSlopes": "e2e4e7b7cd9fd13546e07410e6b74f6f8ae8c4a8546e1e049a25494a0c987698",
+    "SE2Conjugate.PhysicalLevelLifts": "025e6861599f67e1e4bd8a80aa62a9ae38fb9c6466cb83886f562210fe1d21b7",
+    "SE2Conjugate.PhysicalFlipRate": "2105d107c91bd88d8a67c4fa9a78f86b3d0600da8c05596b00ffba3136246781"
   }
 }
