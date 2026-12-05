@@ -22,13 +22,13 @@ description: >
 
 A car pulls into a parking space. There are two ways to specify where it should finish. You can give it a position and an arrow: face this way. Or you can give it a position and a painted line: face along this line, either way. The car, its steering law, and the cost of driving have not changed. But the answer to *when does this trip stop being shortest?* has.
 
-The figure follows one trip long enough to see three different events. The first is caused by forgetting the arrow. The other two were already there.
+The figure follows **one reference trip**, but it shows **two shortest routes** at each slider setting. The reference trip moves the target position and supplies its heading. From the same fixed start, the blue route aims at that heading and the orange route aims at the opposite heading. The first cut below is caused by forgetting the arrow. The oriented cut and the conjugate point were already there.
 
 </div>
 
 <figure class="l-middle" id="projective-cut-figure" style="margin-top:1.75rem;margin-bottom:1.75rem;scroll-margin-top:65px">
   <iframe id="projective-cut-interactive" title="Interactive Figure 1: one slider controls the two routes and both distances" src="/public/research/se2-projective-cut/one-shot-three-events.html?v=synchronized#embed" loading="lazy" style="display:block;width:100%;height:590px;border:0;border-radius:12px"></iframe>
-  <figcaption style="margin-top:.65rem"><strong>Figure 1.</strong> The slider moves the target, both shortest routes, and both distance markers together. Blue goes to the shot’s heading; orange goes to the opposite heading at the same position. Their smaller cost is the distance to the unoriented line. After the oriented cut, the dashed route in panel A is the continued original shot, not the blue minimizing route. At a cut, the chosen shortest route can change without changing the selected view.
+  <figcaption style="margin-top:.65rem"><strong>Figure 1.</strong> Scrub to move the target, the two routes in A, and the distance markers in B. In A the arrows are headings, not velocities. After the oriented cut, the dashed route in A is the continued original shot. The dashed line in B gives that shot’s length, not another shortest distance.
   <a href="/public/research/se2-projective-cut/one-shot-three-events.html">Open the interactive figure in its own tab</a> · <a href="/public/img/posts/one-shot-three-events.svg">Timeline (SVG)</a> · <a href="/public/research/se2-projective-cut/first-tie-two-paths.svg">Two paths at the tie (SVG)</a>.</figcaption>
 </figure>
 <script>
@@ -65,17 +65,30 @@ $$
  F(t)=d(q_0,q(t)),\qquad G(t)=d(q_0,Aq(t)).
 $$
 
-The blue curve is $F$; the orange curve is $G$. Neither should be confused with the length $t$ of the shot itself, shown as a dashed line. If you only specify a line, either arrow is acceptable, so your distance is $\min(F,G)$. This is an exact identity: a path in the line space, lifted from the fixed starting arrow, must finish at one of the two arrows. Lifting preserves its length.
+Here is what the four readouts above the plots measure. Each number is a cost for driving **and turning** in the metric above, not the length of the trace you see in the plane.
 
-## Read the figure from left to right
+- **To its arrow (blue), $F(t)$.** The cheapest way from the fixed start to the moving target, facing the way the original shot faces there.
+- **To opposite (orange), $G(t)$.** The cheapest way to the same position, facing the other way.
+- **To the line (green), $\min(F(t),G(t))$.** Either heading is acceptable. Green must always equal at least one of the other two distances: a path to the line lifts to a path to one of the two arrows with no change in cost.
+- **Shot length, $t$.** The cost already traveled along the original shot. We run it at unit speed in this metric, so this length equals the slider time. Blue equals the shot length up to and **including** the oriented cut; after that, blue is shorter.
 
-**1. First opposite-arrow tie, $t\approx1.755$.** Until here the shot minimizes for both the arrow and the line. At the tie, a different path reaches the reversed arrow for the same cost. Just after it, orange is below blue. The car still has a shortest route to its *own* arrow, but that route is no longer shortest to the *line*.
+## Read the numbers at the marked events
+{: #read-the-figure-from-left-to-right}
 
-**2. Oriented cut, $t\approx4.947$.** Now a rival can reach the same arrow. The blue curve peels away from the length of the original shot. From here on, continuing that shot is no longer shortest even when you insist on its heading.
+| Event | Arrow | Opposite | Line | Shot |
+| :--- | ---: | ---: | ---: | ---: |
+| 1 · First tie | 1.75532 | 1.75532 | 1.75532 | 1.75532 |
+| 2 · Oriented cut | 4.94677 | 4.00026 | 4.00026 | 4.94677 |
+| Later lift switch | 4.44871 | 4.44871 | 4.44871 | 5.47769 |
+| 3 · First conjugate time | 4.10606 | 5.02009 | 4.10606 | 6.59773 |
 
-**3. First conjugate time, $t\approx6.598$.** Nudge the initial momentum and look at the endpoint at the same time. At this instant one direction of perturbation makes no first-order change in the endpoint. That is a loss of rank of the endpoint map of the original shot. It says nothing about whether that shot still wins; here it has already lost. Forgetting the arrow does not change this rank test, since locally the map from arrows to lines is invertible.
+**At the first tie**, blue takes the lower route in panel A and orange the upper one. They start with the same heading and finish at the same position with opposite headings. Each costs $1.75532$. Because blue is still the original shot, all four numbers agree. Just after the tie, orange is cheaper to the line, even though blue still minimizes to its own arrow.
 
-There is one more crossing to notice. At $t\approx5.478$, blue becomes cheaper than orange again. Both distances there are about $4.449$, below the length $5.478$ already traveled by the shot. The preferred arrow switches back; the old route does not become optimal again.
+**At the oriented cut**, blue still costs exactly what the original shot has traveled, $4.94677$. A rival to the *same* heading can now match it. Only after the cut does the blue curve fall below the dashed line. Green is already orange at this event.
+
+**At the later lift switch**, the two shortest routes tie again, this time at $4.44871$. The original shot has already traveled $5.47769$, so neither of those arrivals is the original shot. Switching the preferred heading back to blue does not restore the old route’s optimality.
+
+**At the conjugate time**, we are testing the original shot, not the two currently shortest routes. Vary its initial momentum while holding travel time fixed: some nonzero variation makes no first-order change in the endpoint. The rank loss belongs to the dashed shot; it need not show up as either colored distance losing smoothness. Forgetting the arrival arrow does not change this local rank test.
 
 ## Why the first crossing counts
 
@@ -112,6 +125,8 @@ The plots below use the unit-weight reversible models, with no roll in three dim
   <figcaption style="margin-top:.55rem"><strong>Figure 2.</strong> The blue and orange arcs are the two minimizing arrivals. In the gap plot, solid blue is the computed distance difference and dashed orange is the cubic prediction.</figcaption>
 </figure>
 
+**How to read Figure 2.** On the left I draw the two paths starting at opposite arrows and ending at one common lifted state. Flipping every heading on the orange path gives the equivalent experiment with one starting arrow and two target arrows, without changing its spatial trace. On the right, zero on the horizontal axis is the tie at $T\approx2.35823$. The vertical value is the orange cost **minus** the blue cost. It is positive just before zero and negative just after; the winner switches even though the slope at zero is flat. The dashed curve is the cubic prediction, not a second distance.
+
 Here is how to obtain the flat crossing without fitting a curve to the plot. Run the paths backwards from an upward arrow with spatial momentum $(b,1)$, where $0<b<1$. During a quarter-turn towards the left, write $u(\beta)=\cos\beta-b\sin\beta$ for the signed forward speed. The horizontal displacement is
 
 $$
@@ -135,6 +150,8 @@ In a common oriented lift, the derivative of the gap is minus half the squared d
   <figcaption style="margin-top:.55rem"><strong>Figure 3.</strong> The purple marker identifies the computed contact on the rotating branch.</figcaption>
 </figure>
 
+**How to read Figure 3.** Each point on the left comes from a *different* reference shot, stopped at its own oriented cut–conjugate endpoint. On the right, the horizontal coordinate is that shot’s cut radius $R$, not elapsed time along one trajectory. The vertical value is the cost to the opposite arrow minus $R$. At the purple zero, both arrows cost $R$; to its right on this branch the opposite arrow is cheaper.
+
 The scan finds a root at $k\approx0.5011754$, radius $R\approx2.96044$, on that branch. The other arrow is reached strictly before its own oriented cut. [Bekkers et al., Proposition 3](https://arxiv.org/abs/1704.04192) report four symmetry-related conjugate contacts near $17\pi/18$. The scan checks one branch; it does not exclude an earlier collision elsewhere.
 
 ### C3. The first spatial opposite-arrow section is a sphere
@@ -149,7 +166,9 @@ The scan finds a root at $k\approx0.5011754$, radius $R\approx2.96044$, on that 
   <figcaption style="margin-top:.55rem"><strong>Figure 4.</strong> The blue line is the in-plane distance excess. The orange band brackets the transverse distance excess; the upper curve is the cost of a feasible path.</figcaption>
 </figure>
 
-Both rays in the diagram give exact two-arrow ties by reflection. The in-plane excess distance is quadratic to leading order, whereas the transverse excess is bounded above and below by positive multiples of the displacement near zero. The blue curve gives computed distances. The shaded band uses an analytic lower bound and feasible path costs above it. These are two slices, not a reconstruction of the sphere.
+**How to read Figure 4.** The left sketch shows two different ways of displacing the target, not two geodesics: along a ray in the turning plane and along a ray perpendicular to it. On either ray, the two arrival arrows have exactly the same cost by reflection. So the right plot compares **two target displacements**, not the price of one arrow against the other. The vertical axis subtracts the in-place quarter-turn cost, $\pi/2$, and both axes are logarithmic.
+
+For a displacement of $0.008$, the computed in-plane excess is about $0.000069$. At the same displacement out of plane, the excess is bracketed between $0.01380$ and $0.03899$. The orange region is a bound, not an estimated distance curve. Near zero, the in-plane excess scales quadratically, while the transverse excess is bounded above and below by positive multiples of displacement. Those are two slices, not a reconstruction of the sphere.
 
 ### C4. The first simple spatial cusp precedes the first conjugate point
 
@@ -162,6 +181,8 @@ Both rays in the diagram give exact two-arrow ties by reflection. The in-plane e
   </div>
   <figcaption style="margin-top:.55rem"><strong>Figure 5.</strong> The purple line on both plots marks the cusp. The positive singular value there shows full rank for this shot.</figcaption>
 </figure>
+
+**How to read Figure 5.** The horizontal axis is Hamiltonian time for the same nonplanar shot in both panels. The left panel measures signed forward speed: zero means that the spatial trace stalls and then reverses along its heading. The right panel asks a different question: how much the full endpoint moves when we vary the initial momentum at fixed time. It plots the smallest singular value on a log scale. A positive value means no nonzero variation disappears to first order.
 
 For the computed shot, the cusp is at $t\approx0.8323515$ and the smallest singular value of the five-dimensional endpoint derivative there is about $0.011377$ in the stated input units. An independent finite-difference calculation agrees with the integrated derivative. This checks one shot at the cusp itself, where spatial arclength ceases to be a regular parameter. [Duits et al., §5.1](https://arxiv.org/html/1305.6061#S5.SS1) give numerical evidence on the forward branch.
 
