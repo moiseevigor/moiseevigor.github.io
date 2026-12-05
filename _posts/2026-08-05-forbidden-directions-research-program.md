@@ -21,6 +21,8 @@ comments: true
 
 **Results and scope.** Holonomy lifts yield the growth identity $Q=d+k+2$ under the stated finite-order assumptions. Exact magnetic identities and tested profile corrections hold under their stated assumptions; growth-vector null confirmation has not outperformed standard detection or classification.
 
+[Research timeline](#research-timeline) · Published chapters in order.
+
 **Admissible motion.** Sub-Riemannian geometry models directions that cannot be followed directly but can be reached by combining allowed motions. Anisotropic coefficients alone, including slow cross-field diffusion, define a Riemannian model. The [selection rule](#the-selection-rule) distinguishes these cases.
 
 **Scope of the construction.**
@@ -242,6 +244,9 @@ The exact period-average identity for the exponential profile is a positive anal
 - **Magnetic null** — a point where $\mathbf B = 0$; a *candidate* reconnection site in plasma
   physics (reconnection itself requires localized non-ideal evolution, and can occur without a
   null — Pontin & Priest 2022).
+
+{% include research-program-timeline.html %}
+
 
 ## References
 

@@ -31,7 +31,7 @@ A cold dust clump can hide an accreting protostar. Finding one requires connecti
 
 **Our research question is whether a general cross-survey representation can make that search more comprehensive and efficient.** Specialized physical methods provide interpretation and refinement. Learned integration must show useful retrieval, coverage, transfer or review-cost gains against simple joins using the same data. A richer embedding alone is not a result.
 
-<nav class="sb-jump" aria-label="On this page"><a href="#results">Results</a><a href="#program">Research question</a><a href="#physics">The physics</a><a href="#star-formation">Explore formation</a><a href="#comparison">Why controls matter</a><a href="#week">Detailed studies</a><a href="#sources">Sources &amp; evidence</a></nav>
+<nav class="sb-jump" aria-label="On this page"><a href="#results">Results</a><a href="#program">Research question</a><a href="#physics">The physics</a><a href="#star-formation">Explore formation</a><a href="#comparison">Why controls matter</a><a href="#week">Detailed studies</a><a href="#research-timeline">Timeline</a><a href="#sources">Sources &amp; evidence</a></nav>
 
 {% include starbirth-results.html %}
 
@@ -138,6 +138,9 @@ The frozen study drew 1,000 clumps without reading the infrared outcome. Profile
 <h2 id="birth">What the findings do not establish</h2>
 
 A positional counterpart is not automatically the source of the measured emission, a clump member or a young star. Chemistry-proxy ranking is not physical classification. No observed temporal transition has been shown to exclude an already-existing protostar, an accretion burst, extinction or an instrumental change. Consequently these results establish no new star, confirmed stellar birth or independently validated birth detector.
+
+{% include research-program-timeline.html %}
+
 
 <h2 id="sources">Sources and reproducibility</h2>
 

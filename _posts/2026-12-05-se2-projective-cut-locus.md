@@ -123,7 +123,7 @@ The next question is how this picture changes in three dimensions. There the tan
 ## Conjectures and computed tests
 {: #conjectures-to-test}
 
-The plots below use the unit-weight reversible models, with no roll in three dimensions. The [research timeline](#research-timeline) traces which results came from which papers and compares the two possible cut orders. You can also [open the interactive companion](/public/research/se2-projective-cut/experiments/four-cut-locus-experiments.html) or [download the numerical samples](/public/research/se2-projective-cut/experiments/conjecture-samples.txt).
+The plots below use the unit-weight reversible models, with no roll in three dimensions. The [SE(2) program timeline](/mathematics/2026/10/07/se2-geodesics-research-program/#research-timeline) traces the papers behind these questions. You can also [open the interactive companion](/public/research/se2-projective-cut/experiments/four-cut-locus-experiments.html) or [download the numerical samples](/public/research/se2-projective-cut/experiments/conjecture-samples.txt).
 
 ### C1. A smooth first planar tie can be cubic
 
@@ -198,37 +198,10 @@ For a displacement of $0.008$, the computed in-plane excess is about $0.000069$.
 
 For the computed shot, the cusp is at $t\approx0.8323515$ and the smallest singular value of the five-dimensional endpoint derivative there is about $0.011377$ in the stated input units. An independent finite-difference calculation agrees with the integrated derivative. This checks one shot at the cusp itself, where spatial arclength ceases to be a regular parameter. [Duits et al., §5.1](https://arxiv.org/html/1305.6061#S5.SS1) give numerical evidence on the forward branch.
 
-</div>
+## Where this fits in the research program
+{: #research-timeline}
 
-<section class="l-middle" id="research-timeline" style="scroll-margin-top:65px;margin-top:1.75rem;margin-bottom:1.75rem">
-  <h2>Research timeline: how the cut-locus problem developed</h2>
-  <p>Compare a cut created by forgetting the arrow with a cut that was already present. Then follow the research from the oriented planar synthesis to the three open steps above.</p>
-  <p><a href="/public/research/se2-projective-cut/cut-locus-research-timeline.html">Open the timeline on its own</a> · <a href="/public/research/se2-projective-cut/cut-locus-research-timeline.pdf">Read the PDF</a></p>
-  <iframe id="cut-locus-research-timeline" title="Research timeline: published theorems, numerical evidence, and open steps" src="/public/research/se2-projective-cut/cut-locus-research-timeline.html?v=source-links#embed" loading="lazy" style="display:block;width:100%;height:800px;border:0;border-radius:12px"></iframe>
-</section>
-<script>
-(function () {
-  var frame = document.getElementById('cut-locus-research-timeline');
-  var observer;
-  function fit() {
-    var content = frame.contentDocument && frame.contentDocument.querySelector('main');
-    if (!content) return;
-    if (observer) observer.disconnect();
-    function resize() {
-      frame.style.height = Math.ceil(content.getBoundingClientRect().height + 4) + 'px';
-    }
-    resize();
-    if (window.ResizeObserver) {
-      observer = new ResizeObserver(resize);
-      observer.observe(content);
-    }
-  }
-  frame.addEventListener('load', fit);
-  fit();
-}());
-</script>
-
-<div class="l-body" markdown="1">
+The [SE(2) program timeline](/mathematics/2026/10/07/se2-geodesics-research-program/#research-timeline) puts the oriented synthesis, projective Maxwell strata, and these examples in order. The [Lab timeline index](/lab/#research-timelines) links to the other programs.
 
 ## Reproducing Figure 1
 

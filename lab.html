@@ -14,6 +14,18 @@ comments: false
   <p class="lab-legend"><span><b class="v-ok">✓</b>confirmed</span><span><b class="v-no">✗</b>refuted</span><span><b class="v-part">△</b>partial</span><span><b class="v-open">○</b>pending</span></p>
 </section>
 
+<section class="lab-head" aria-labelledby="research-timelines">
+  <h2 id="research-timelines" style="scroll-margin-top:65px">Program timelines</h2>
+  <p>Each program keeps its own timeline with dated milestones and sources. Chapters and formal articles stay in the program’s contents.</p>
+  <nav class="lab-links" aria-label="Program timelines">
+  {% for id in site.data.research.order %}
+    {% assign program = site.data.series | where: 'id', id | first %}
+    {% assign program_home = program.posts | where: 'status', 'published' | first %}
+    {% if program_home %}<a href="{{ program_home.url }}#research-timeline">{{ program.title | escape }}</a>{% endif %}
+  {% endfor %}
+  </nav>
+</section>
+
 <div class="hc-list">
 {% for id in site.data.research.order %}
 {%- assign p = site.data.series | where: 'id', id | first -%}
@@ -40,6 +52,8 @@ comments: false
     {% endif %}
     <div class="lab-links">
       <a href="{{ first.url }}">Read Part 1 →</a>
+      {% assign program_home = p.posts | where: 'status', 'published' | first %}
+      {% if program_home %}<a href="{{ program_home.url }}#research-timeline" aria-label="Timeline for {{ p.title | escape }}">Program timeline</a>{% endif %}
       {% if p.overview and p.overview != first.url %}<a href="{{ p.overview }}">Overview</a>{% endif %}
       {% if p.code %}<a href="{{ site.github_repo_url }}/tree/master/{{ p.code }}">Code &amp; data</a>{% endif %}
     </div>

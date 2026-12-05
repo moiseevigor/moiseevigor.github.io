@@ -85,7 +85,7 @@ There is a particularly simple piece of algebra for distant targets on a generic
 ## Research timeline
 {: #research-timeline}
 
-The timeline distinguishes journal theorems, numerical evidence, and results stated in the program manuscripts. Each link goes to the source behind that entry.
+The timeline distinguishes journal theorems, numerical evidence, and results stated in the program manuscripts. Each link goes to the source behind that entry. [Browse the other program timelines in Lab](/lab/#research-timelines).
 
 ### 2010–2011 · The oriented planar baseline
 

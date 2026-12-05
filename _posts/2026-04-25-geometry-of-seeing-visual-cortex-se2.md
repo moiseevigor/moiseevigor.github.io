@@ -33,6 +33,8 @@ one pendulum reduction, while the elastica curvature is parametrised by Jacobi e
 functions and has period $4K(k^2)$.
 </div>
 
+[Research timeline](#research-timeline) · Published chapters in order.
+
 ## The Illusion That Started Everything
 
 Look at the figure below. You see a bright white equilateral triangle floating above
@@ -657,6 +659,9 @@ The four parts of this series develop the full story:
    tie computed exactly on the elastica family, and the SR cut value $2K(k^2)$.
 4. **Part&nbsp;4** (The Exact Cut Time on SE(2) — and the Open Problem Beyond It): Sachkov's cut-time theorem — what is proved for
    SE(2) — and the general Maxwell-equals-cut question that remains open beyond it.
+
+{% include research-program-timeline.html %}
+
 
 </div><!-- /.l-body -->
 

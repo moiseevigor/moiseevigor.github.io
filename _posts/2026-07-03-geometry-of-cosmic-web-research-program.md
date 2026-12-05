@@ -36,6 +36,8 @@ the narrative version, with interactive figures built from that data, is
 | **H4** · matter *travels* along the geometry's shortest paths | geodesics can't beat a straight line | **✗ Refuted in the bulk.** Filaments *grow* by matter falling across them; the along-spine drainage toward nodes is real but weak in our measurements (⟨\|v̂·e₃\|⟩ ≈ 0.54–0.57, and our 1 h⁻¹Mpc grid under-resolves it). |
 | **T1** · *(theory)* the flow obeys a shortest-path (Jacobi-metric) variational principle | a derivation showing no such metric exists | **✗ Refuted, with a derivation.** In growth-factor time the Zel'dovich flow is free straight-line motion, and the adhesion model's variational principle is optimal transport with quadratic cost (Hopf–Lax), not geodesic flow of a potential-weighted metric: filaments are pile-ups of the flow, not paths of it ([Appendix B1](/mathematics/2026/07/06/cosmic-web-B1-transport-models/)). |
 
+[Research timeline](#research-timeline) · Published chapters in order.
+
 **The full series.**
 
 - **Results** — **Part 1** *(this page)* the tested hypotheses and conclusions · **[Part 2](/mathematics/2026/07/04/cosmic-web-two-models/)** the results for a general reader, with interactive figures from the real data · **[Part 3](/mathematics/2026/07/11/cosmic-web-spacetime-geometry/)** *From Cosmic Filaments to Curved Spacetime* — the same geometry, carried up to gravity itself.
@@ -360,6 +362,9 @@ The adhesion model instead uses quadratic-cost optimal transport through the Hop
 ## Limits of the results
 
 The detector comparison measures an instrument, not a law of structure formation. Hot-gas stacks are dominated by tracer halos; the approximately 2σ bridge signals do not establish a strong inter-halo detection. The transport verdict applies to the sampled models and their resolution. The measured transverse-damping coefficient remains empirical, rather than derived from gravitational dynamics. Detailed matched scoring, uncertainty and source data are in [the results article]({% post_url 2026-07-04-cosmic-web-two-models %}) and [the experiment reports](https://github.com/moiseevigor/moiseevigor.github.io/tree/master/research/cosmic-web/docs).
+
+{% include research-program-timeline.html %}
+
 
 ## Glossary
 

@@ -11,6 +11,19 @@ series_title: "Proof Atlas"
 series_part: 1
 permalink: /mathematics/2026/10/11/proof-atlas-research-program/
 published: true
+research_timeline_milestones:
+  - anchor: complete-compiled-proof-inventories
+    title: Complete compiled proof inventories
+    scope: two finite Lean snapshots with their counts kept separate
+  - anchor: a-worked-crossing-proof
+    title: A worked crossing proof
+    scope: a human-readable path from the argument to the compiled proof
+  - anchor: what-the-article-correspondence-establishes
+    title: Article correspondence
+    scope: partial coverage, not a complete formalization
+  - anchor: structure-does-not-yet-explain-the-proof
+    title: What structural evidence cannot yet explain
+    scope: interpretation and reader benefit remain unmeasured
 last_modified_at: 2026-10-14
 image: /public/img/posts/proof-atlas-1.svg
 result: '739 + 1,359 declarations · 1,277,896 shared nodes'
@@ -23,7 +36,7 @@ description: >
 
 **Measured result · 12 October 2026.** Proof Atlas represents every owned declaration in two finite Lean corpora, including complete compiled theorem bodies and local dependency links. This establishes structural coverage of the extracted formal objects. It does not establish complete formalization of the accompanying article or automatic discovery of its mathematical argument.
 
-[Read the article with synchronized proof views](/projects/proof-atlas/article/) · [Coverage and evidence](/projects/proof-atlas/coverage/)
+[Read the article with synchronized proof views](/projects/proof-atlas/article/) · [Coverage and evidence](/projects/proof-atlas/coverage/) · [Research timeline](#research-timeline)
 
 Lean checks a proof term against a proposition. In a context of assumptions $\Gamma$,
 
@@ -96,6 +109,9 @@ Intermediate-value reasoning supplies existence. Strict branch monotonicity and 
 **Not established:** that graph clusters isolate mathematical ideas, that repeated subtrees admit certified semantic compression, or that the diagrams improve reader comprehension. No reader-comparison result or automatic explanation result is reported.
 
 The kernel and source language also remain distinct. The pinned Lean 4.33.1 reference covers all **12 `Expr`**, **6 `Level`** and **4 `Syntax`** constructors. Surface terms, tactics, commands, macros and elaborator structures are curated families, not an exhaustive inventory of Lean extensions. A final compiled term does not recover the original tactic script or source-to-term trace. The [language reference](/projects/proof-atlas/grammar/) and [methodology record](https://github.com/moiseevigor/moiseevigor.github.io/tree/master/research/proof-atlas) document that scope.
+
+{% include research-program-timeline.html %}
+
 
 ## References and nearby work
 

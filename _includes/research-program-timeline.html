@@ -1,0 +1,23 @@
+{%- assign timeline_program = site.data.series | where: 'id', page.series | first -%}
+{%- assign timeline_parts = timeline_program.posts | where: 'status', 'published' -%}
+{%- if timeline_parts.size > 0 -%}
+<h2 id="research-timeline">Research timeline</h2>
+<p>Published chapters in the order they appeared. The dates track publication, not independent validation of the results.</p>
+<ol class="research-timeline-list">
+{% for timeline_part in timeline_parts %}
+  {% assign timeline_post = site.posts | where: 'url', timeline_part.url | first %}
+  <li>
+    {% if timeline_post.date %}<time datetime="{{ timeline_post.date | date: '%Y-%m-%d' }}">{{ timeline_post.date | date: '%-d %B %Y' }}</time> · {% endif %}
+    {% if timeline_part.url == page.url %}{{ timeline_part.title | escape }} <span>(this page)</span>{% else %}<a href="{{ timeline_part.url | relative_url }}">{{ timeline_part.title | escape }}</a>{% endif %}
+  </li>
+{% endfor %}
+</ol>
+{% if page.research_timeline_milestones %}
+<p>The milestones below are sections of the same overview, not separately dated publications.</p>
+<ul>
+{% for milestone in page.research_timeline_milestones %}
+  <li><a href="#{{ milestone.anchor }}">{{ milestone.title | escape }}</a>: {{ milestone.scope | escape }}</li>
+{% endfor %}
+</ul>
+{% endif %}
+{%- endif %}
