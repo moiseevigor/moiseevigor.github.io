@@ -20,6 +20,12 @@ description: >
 
 {% include se2-assets.html %}
 
+<style>
+#one-crossing-in-each-bracket,
+#from-times-to-a-caustic,
+#turning-the-map-around { scroll-margin-top: 56px; }
+</style>
+
 <div class="l-body" markdown="1">
 
 Imagine a vehicle that can drive forward or backward and turn, but cannot move sideways. To park it, you must specify both its position and its heading. Mathematicians call the space of these states **SE(2)**, the group of motions of the plane.
