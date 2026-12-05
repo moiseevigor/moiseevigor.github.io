@@ -26,7 +26,7 @@ Imagine a vehicle that can drive forward or backward and turn, but cannot move s
 
 Suppose the vehicle follows a shortest path and then keeps going according to the same steering law. The continued path is still a *geodesic*. Two vehicles that set off with slightly different steering can draw close again. Two quite different trips can even finish in the same parking spot, facing the same way. These observations lead to three questions about the same motion.
 
-[Follow the research timeline](#research-timeline) for the papers behind these three questions and the remaining proof steps.
+The program has three tracks: [conjugate times](#one-crossing-in-each-bracket), [caustic geometry](#from-times-to-a-caustic), and [geodesic counts](#turning-the-map-around). The [research timeline](#research-timeline) puts the results behind all three in order.
 
 ## A pendulum behind every path
 
@@ -40,75 +40,70 @@ The figure follows one trip. Change the starting phase to see how its shape chan
 
 <div class="l-body" markdown="1">
 
-## One crossing in each bracket
+## Three subprograms
+{: #subprograms}
+
+They all study the same endpoint map. The first asks **when** it loses rank, the second asks **where** those singular endpoints lie, and the third asks **how many** shots reach a given endpoint. Each article includes its manuscript PDF.
+
+### 1. Conjugate times: when do paths focus?
+{: #one-crossing-in-each-bracket}
 
 **When do neighboring paths focus?** Imagine nudging the initial steering and comparing the endpoints after the same time. At a *conjugate time*, some change of the source leaves the endpoint unchanged to first order.
 
 The first paper turns the condition into a crossing of two curves. Each of two prescribed time intervals in a later period contains exactly one bracket root. At one special modulus and phase, the two brackets share a root. As the modulus moves away from that value along the exceptional phase, the separation grows like the cube root of the change in modulus. This explains why a small change in the input can visibly split the roots. [See the crossing and the critical case](/articles/se2-conjugate-times/#how-the-two-times-separate).
 
-## From times to a caustic
+**What is checked.** The rotating cell count includes the critical collision. The comparison with the cut time uses Sachkov’s published formula, not a new cut-time proof.[^cut]
+
+### 2. Caustic geometry: where does focusing happen?
+{: #from-times-to-a-caustic}
 
 **Where does the focusing happen?** Mark the vehicle’s position *and heading* at a conjugate time. Repeat for neighboring starting conditions. The resulting set is the **conjugate locus**, also called a *caustic*. It is the analogue of the bright curves formed when neighboring light rays focus.
 
 For the first sheet, the research connects its shape to the sign of a polynomial. A fold describes a local doubling back of the endpoint map. Determining how many sheets pass through a target is a separate, global question and is still open in general. [Explore the caustic and its proof boundaries](/articles/se2-conjugate-locus/).
 
-## Turning the map around
+**What remains open.** At the first period edge, the kernel has dimension two precisely at the critical modulus. Local sheet geometry does not yet give a global count of how many sheets pass through a target.
+
+### 3. Geodesic counts: how many shots reach a target?
+{: #turning-the-map-around}
 
 **How many trips finish at the same target?** Fix a position and heading and work backward. For rotating paths, the target lets us express the unknowns in terms of one variable. A path is recovered when a function of that variable reaches an admissible integer. That integer counts complete pendulum periods. [Read the scalar inversion argument](/articles/se2-geodesic-counts/).
 
-### Which count?
+#### Which count?
 
 Counting all geodesics gives a different answer from counting just the rotating family. In the stated domains at strict nonzero heading, the rotating count is finite. Including oscillating geodesics and their winding can give countably many trips to the same target.
 
 There is a particularly simple piece of algebra for distant targets on a generic ray. The equation for a limiting modulus level becomes a quadratic in the **square** of the transverse coordinate. Its roots locate the levels of the limiting profile. At finite radius there is a further question about what happens at the ends of the allowed intervals. Lean now checks which value is approached at each of the four ends and that the approach is from above. [See the quadratic](/projects/proof-atlas/se2-articles/#ray_level_quadratic) · [Read the endpoint proof](/projects/proof-atlas/se2-articles/#ray_four_cut_level_limits).
 
-## What is proved and what remains open
+**What remains open.** One large-radius threshold controls the limits at all four ends of a generic ray. The manuscript’s uniform derivative estimate near those ends still awaits Lean verification.
 
-| Paper | A checked result | A boundary to keep in mind |
-|---|---|---|
-| Conjugate times | The cell count includes the critical collision. | The cut-time comparison uses the published geometric formula. |
-| Conjugate locus | At the first period edge, the kernel has dimension two precisely at the critical modulus. | The global incidence count remains open. |
-| Geodesic counts | One large-radius threshold gives the endpoint limits at all four ends of a generic ray. | Uniform control of the derivative near those ends still has a manuscript proof awaiting Lean verification. |
+## Research timeline
+{: #research-timeline}
 
-## The three articles
+The timeline distinguishes journal theorems, numerical evidence, and results stated in the program manuscripts. Each link goes to the source behind that entry.
 
-Start with [Conjugate times](/articles/se2-conjugate-times/) for the crossing argument, [The conjugate locus](/articles/se2-conjugate-locus/) for the geometry, or [Geodesic counts](/articles/se2-geodesic-counts/) for the inverse problem. Each companion includes the manuscript PDF.
+### 2010–2011 · The oriented planar baseline
+
+- **2010 · Maxwell strata.** [Moiseev and Sachkov](https://www.numdam.org/item/COCV_2010__16_2_380_0/) used Jacobi elliptic functions to parameterize the planar extremals. Reflections generate equal-cost competitors and give an upper bound on when a shot ceases to minimize.
+- **2010 · Conjugate and cut times.** [Sachkov](https://www.numdam.org/item/COCV_2010__16_4_1018_0/) separated the global cut from rank loss of the endpoint map and gave explicit first conjugate-time bounds for rotating shots. A bracket for the first zero does not count the later zeros.
+- **2011 · Optimal synthesis.** [Sachkov](https://www.numdam.org/item/10.1051/cocv/2010005.pdf) classified the oriented planar cut locus and its minimizing routes. That answers who wins, not how many extremals continue to the same target after their cuts.
+
+### 2016–2017 · What changes with the state space?
+
+- **2016 · Spatial reconstruction.** [Duits and colleagues](https://link.springer.com/article/10.1007/s10883-016-9329-4) derived explicit formulas for cuspless spatial paths in the three-dimensional position-and-direction model associated with SE(3). The formulas reconstruct the forward branch, not the full spatial cut locus.
+- **2016 · Numerical evidence.** The [Jacobian experiments in §5.1](https://arxiv.org/html/1305.6061#S5.SS1) found no conjugate points in the sampled cuspless domain. Sampling before the cusp is not a rank proof at the cusp.
+- **2017 · Projective Maxwell strata.** [Bekkers, Duits, Mashtakov and Sachkov](https://arxiv.org/abs/1704.04192) separated the inherited planar ties, where two routes reach the same arrow, from new ties between routes to opposite arrows. Forgetting the arrow changes who competes for the same target.
+
+### 2026 · Beyond the first cut
+
+- **Conjugate times.** The [rotating-times manuscript](/articles/se2-conjugate-times/) counts roots in later elliptic brackets and studies their splitting near a critical collision.
+- **Caustic geometry.** The [caustic manuscript](/articles/se2-conjugate-locus/) classifies local features of the first sheet. The global incidence count remains a separate problem.
+- **Geodesic counts.** The [inverse-map manuscript](/articles/se2-geodesic-counts/) reduces the rotating inverse problem to a scalar condition in its stated chart. It does not claim that the count across all geodesic families is finite.
+- **Projective comparison.** [The December companion](/mathematics/2026/12/05/se2-projective-cut-locus/) follows a shot whose opposite-arrow tie, oriented cut, and first conjugate time occur at different times. It also constructs a cubic tie, refuting the conjecture that every smooth first tie crosses with nonzero slope.
 
 ## A companion experiment: forget the arrow
+{: #a-companion-experiment-forget-the-arrow}
 
-[The Same Line, a Different Cut Locus](/mathematics/2026/12/05/se2-projective-cut-locus/) follows a single shot and compares the distance to its heading with the distance to the opposite heading. The figure separates the new projective cut from the oriented cut and the first conjugate point.
-
-</div>
-
-<section class="l-middle" id="research-timeline" style="scroll-margin-top:65px;margin-top:1.75rem;margin-bottom:1.75rem">
-  <h2>Research timeline: beyond the shortest path</h2>
-  <p>Follow the oriented planar results into the three research tracks: conjugate times, caustic geometry, and the count of geodesics. The timeline separates published theorems, numerical evidence, and program work.</p>
-  <p><a href="/public/research/se2-geodesics/se2-research-program-timeline.html">Open the program timeline on its own</a> · <a href="/mathematics/2026/12/05/se2-projective-cut-locus/#research-timeline">Compare with the focused cut-locus timeline</a></p>
-  <iframe id="se2-program-research-timeline" title="Research milestones for the SE(2) geodesics program" src="/public/research/se2-geodesics/se2-research-program-timeline.html?v=source-links#embed" loading="lazy" style="display:block;width:100%;height:800px;border:0;border-radius:12px"></iframe>
-</section>
-<script>
-(function () {
-  var frame = document.getElementById('se2-program-research-timeline');
-  var observer;
-  function fit() {
-    var content = frame.contentDocument && frame.contentDocument.querySelector('main');
-    if (!content) return;
-    if (observer) observer.disconnect();
-    function resize() {
-      frame.style.height = Math.ceil(content.getBoundingClientRect().height + 4) + 'px';
-    }
-    resize();
-    if (window.ResizeObserver) {
-      observer = new ResizeObserver(resize);
-      observer.observe(content);
-    }
-  }
-  frame.addEventListener('load', fit);
-  fit();
-}());
-</script>
-
-<div class="l-body" markdown="1">
+[The Same Line, a Different Cut Locus](/mathematics/2026/12/05/se2-projective-cut-locus/#projective-cut-figure) lets you scrub the two routes and their distances together. Its [focused timeline](/mathematics/2026/12/05/se2-projective-cut-locus/#research-timeline) compares a cut created by forgetting the arrow with a cut that was already present.
 
 ## Sources and reproducibility
 
