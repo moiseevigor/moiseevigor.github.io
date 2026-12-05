@@ -27,9 +27,9 @@ The figure follows one trip long enough to see three different events. The first
 </div>
 
 <figure class="l-middle" id="projective-cut-figure" style="margin-top:1.75rem;margin-bottom:1.75rem">
-  <iframe id="projective-cut-interactive" title="Interactive Figure 1: one shot, three events" src="/public/research/se2-projective-cut/one-shot-three-events.html#embed" loading="lazy" style="display:block;width:100%;height:780px;border:0;border-radius:12px"></iframe>
-  <figcaption style="margin-top:.65rem"><strong>Figure 1.</strong> The top panel follows the spatial trace; the bottom compares the two oriented distances. Use the buttons to jump to each event.
-  <a href="/public/research/se2-projective-cut/one-shot-three-events.html">Open the interactive figure in its own tab</a> · <a href="/public/img/posts/one-shot-three-events.svg">Static figure (SVG)</a>.</figcaption>
+  <iframe id="projective-cut-interactive" title="Interactive Figure 1: compare both paths or follow one shot" src="/public/research/se2-projective-cut/one-shot-three-events.html?v=two-paths#embed" loading="lazy" style="display:block;width:100%;height:780px;border:0;border-radius:12px"></iframe>
+  <figcaption style="margin-top:.65rem"><strong>Figure 1.</strong> The default view shows the two actual paths at the first tie: same start and finish position, opposite arrival headings. Switch to <strong>Follow the original shot</strong> to see how its target moves. In that view, orange marks the alternate target heading, not its trajectory. The lower plot shows the cost of each arrival.
+  <a href="/public/research/se2-projective-cut/one-shot-three-events.html">Open the interactive figure in its own tab</a> · <a href="/public/img/posts/one-shot-three-events.svg">Timeline (SVG)</a> · <a href="/public/research/se2-projective-cut/first-tie-two-paths.svg">Two paths at the tie (SVG)</a>.</figcaption>
 </figure>
 <script>
 (function () {
