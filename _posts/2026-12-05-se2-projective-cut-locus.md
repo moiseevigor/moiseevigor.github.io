@@ -95,17 +95,75 @@ The planar projective Maxwell strata are not new: [Bekkers, Duits, Mashtakov and
 
 The next question is how this picture changes in three dimensions. There the tangent can be an arrow on $S^2$ or an unoriented line in $\mathbb{RP}^2$. The same two-lift comparison still works. It tells us what to measure, not what the new Maxwell set looks like: follow a spatial shot, identify when the other lift first catches it, and track the rank of the original endpoint map independently. Only then ask where different pairs of minimizing paths meet.
 
-## Conjectures to test
+## Conjectures and computed tests
+{: #conjectures-to-test}
 
-The figure gives one example, not a classification. Here are four statements I would try to prove or break. Throughout, the controls are reversible, the weights are one, and in three dimensions the state includes the direction but not roll.
+The plots below use the unit-weight reversible models, with no roll in three dimensions. You can also [open the interactive companion](/public/research/se2-projective-cut/experiments/four-cut-locus-experiments.html) or [download the numerical samples](/public/research/se2-projective-cut/experiments/conjecture-samples.txt).
 
-**C1. A smooth first tie in the plane is a sharp crossing.** If the opposite arrow catches the original shot strictly before its oriented cut, and both oriented distances are smooth at the tie, then the gap $G-F$ has strictly negative derivative there. The proposed test is simple: compare the terminal unit controls of the two minimizers after putting them in the same oriented lift. The derivative is minus half their squared difference. In Figure 1 it is about $-1.822$; a minimizing pair with identical terminal controls would refute the conjecture. The claim excludes ties on the oriented cut locus, where a distance need not be smooth.
+### C1. A smooth first planar tie can be cubic
 
-**C2. The first planar collision with the old cut locus has a unique analytic threshold.** On the opposite-arrow Maxwell set, minimize the common arrival distance over endpoints that are also on an oriented cut locus of either lift. I conjecture that, up to planar symmetries, the minimizing collision is isolated and occurs on the rotating cut–conjugate branch. The goal is to characterize that threshold by a unique admissible elliptic root and rule out any earlier collision. [Bekkers et al., Proposition 3](https://arxiv.org/abs/1704.04192) report the four symmetry-related conjugate contacts near $17\pi/18$; the conjecture asks for an analytic characterization, not a new numerical value.
+**The original conjecture is false.** I conjectured that every smooth first tie strictly before the oriented cut was a sharp crossing. The two planar arcs below start from opposite arrows at the same position, arrive at the very same lifted state, and have identical terminal driving and turning controls. The signed distance gap still changes sign, but it does so cubically. Figure 1 remains an example of a sharp crossing.
 
-**C3. The first spatial opposite-arrow section is a sphere.** In $\mathbb R^3\times\mathbb{RP}^2$, fix the initial arrow and restrict the final line to a chosen turning plane through it, near the perpendicular line. For each common distance $R$ just above $\pi/2$, I conjecture that the opposite-arrow tie section near the in-place quarter-turn is an embedded topological $S^2$, with one point for each displacement ray from the source. Its radius need not scale the same way in every direction: the expected displacement scale is $\sqrt{R-\pi/2}$ within the turning plane and $R-\pi/2$ perpendicular to it. The question is whether these two regimes join into one section without extra branches.
+<figure id="conjecture-figure-1" style="margin:1rem 0 1.65rem">
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:.6rem">
+    <img src="/public/research/se2-projective-cut/experiments/c1-a.svg" width="445" height="279" loading="lazy" decoding="async" style="width:100%;height:auto" alt="Mirror-image minimizing paths from opposite initial arrows to the same target">
+    <img src="/public/research/se2-projective-cut/experiments/c1-b.svg" width="445" height="279" loading="lazy" decoding="async" style="width:100%;height:auto" alt="Computed distance gap and its cubic approximation cross with zero slope">
+  </div>
+  <figcaption style="margin-top:.55rem"><strong>Figure 2.</strong> The blue and orange arcs are the two minimizing arrivals. In the gap plot, solid blue is the computed distance difference and dashed orange is the cubic prediction.</figcaption>
+</figure>
 
-**C4. The first spatial cusp is not a conjugate point.** For a genuinely nonplanar shot in $\mathbb R^3\times S^2$ that starts with positive forward speed and reaches a finite, simple first zero of that speed, I conjecture that the endpoint map in Hamiltonian time has full rank up to and including that zero. Equivalently, if there is a first conjugate point, it occurs strictly after the spatial cusp. [Duits et al., §5.1](https://arxiv.org/html/1305.6061#S5.SS1) give numerical evidence on the forward branch; the test here includes the endpoint where spatial arclength stops being a regular parameter. This is a rank conjecture, not a claim that the shot stays shortest.
+Here is how to obtain the flat crossing without fitting a curve to the plot. Run the paths backwards from an upward arrow with spatial momentum $(b,1)$, where $0<b<1$. During a quarter-turn towards the left, write $u(\beta)=\cos\beta-b\sin\beta$ for the signed forward speed. The horizontal displacement is
+
+$
+ X(b)=-\int_0^{\pi/2}
+ \frac{u(\beta)\sin\beta}{\sqrt{1-u(\beta)^2}}\,d\beta .
+$
+
+This is strictly increasing in $b$, with $X(0)=-1$ and $X(1)>0$ (pair $\beta$ with $\pi/2-\beta$). At the unique zero $b\approx0.6776722$, reflection gives the second arc. Reversing the paths gives the two arrivals in the figure. Their duration $T$ is less than $2kK(k)$ in the [elliptic parametrization](https://arxiv.org/abs/0807.4731), with $k=(1+b^2)^{-1/2}$, so both are strictly before their [oriented cut](https://www.numdam.org/item/COCV_2010__16_4_1018_0/) and their distances are smooth at the tie.
+
+In a common oriented lift, the derivative of the gap is minus half the squared difference of the two unit control vectors. Here those vectors agree at $T$ but their first derivatives differ by $2b$ in the angular component. Thus the leading term of the gap is $-(2b^2/3)(t-T)^3$. Since the gap is positive just before $T$ and is nonincreasing while the original shot minimizes, this is its first tie. **The next question is which initial shots give a cubic tie.**
+
+### C2. The first planar collision with the old cut locus has a unique analytic threshold
+
+**Still open as stated.** On the opposite-arrow Maxwell set, minimize the common arrival distance over endpoints that are also on an oriented cut locus of either lift. The conjecture is that, up to planar symmetries, the minimizing collision is isolated and is characterized by a unique admissible elliptic root on the rotating cut–conjugate branch.
+
+<figure id="conjecture-figure-2" style="margin:1rem 0 1.65rem">
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:.6rem">
+    <img src="/public/research/se2-projective-cut/experiments/c2-a.svg" width="445" height="279" loading="lazy" decoding="async" style="width:100%;height:auto" alt="Spatial endpoints of the rotating cut–conjugate branch">
+    <img src="/public/research/se2-projective-cut/experiments/c2-b.svg" width="445" height="279" loading="lazy" decoding="async" style="width:100%;height:auto" alt="Opposite-arrow distance minus oriented cut radius crosses zero at about 2.96044">
+  </div>
+  <figcaption style="margin-top:.55rem"><strong>Figure 3.</strong> The purple marker identifies the computed contact on the rotating branch.</figcaption>
+</figure>
+
+The scan finds a root at $k\approx0.5011754$, radius $R\approx2.96044$, on that branch. The other arrow is reached strictly before its own oriented cut. [Bekkers et al., Proposition 3](https://arxiv.org/abs/1704.04192) report four symmetry-related conjugate contacts near $17\pi/18$. The scan checks one branch; it does not exclude an earlier collision elsewhere.
+
+### C3. The first spatial opposite-arrow section is a sphere
+
+**Still open.** In $\mathbb R^3\times\mathbb{RP}^2$, fix the initial arrow and restrict the final line to a chosen turning plane through it, near the perpendicular line. For each common distance $R$ just above $\pi/2$, the conjecture is that the nearby opposite-arrow tie section is an embedded topological $S^2$, with one point for each displacement ray from the source.
+
+<figure id="conjecture-figure-3" style="margin:1rem 0 1.65rem">
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:.6rem">
+    <img src="/public/research/se2-projective-cut/experiments/c3-a.svg" width="445" height="279" loading="lazy" decoding="async" style="width:100%;height:auto" alt="Schematic of the two displacement rays in and perpendicular to the turning plane">
+    <img src="/public/research/se2-projective-cut/experiments/c3-b.svg" width="445" height="279" loading="lazy" decoding="async" style="width:100%;height:auto" alt="On log axes the in-plane excess grows quadratically while the transverse bounds grow approximately linearly">
+  </div>
+  <figcaption style="margin-top:.55rem"><strong>Figure 4.</strong> The blue line is the in-plane distance excess. The orange band brackets the transverse distance excess; the upper curve is the cost of a feasible path.</figcaption>
+</figure>
+
+Both rays in the diagram give exact two-arrow ties by reflection. The in-plane excess distance is quadratic to leading order, whereas the transverse excess is bounded above and below by positive multiples of the displacement near zero. The blue curve gives computed distances. The shaded band uses an analytic lower bound and feasible path costs above it. These are two slices, not a reconstruction of the sphere.
+
+### C4. The first simple spatial cusp precedes the first conjugate point
+
+**Still open.** For a genuinely nonplanar shot in $\mathbb R^3\times S^2$ that starts with positive forward speed and reaches a finite, simple first zero of that speed, the conjecture is that the endpoint map in Hamiltonian time has full rank up to and including that zero.
+
+<figure id="conjecture-figure-4" style="margin:1rem 0 1.65rem">
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:.6rem">
+    <img src="/public/research/se2-projective-cut/experiments/c4-a.svg" width="445" height="279" loading="lazy" decoding="async" style="width:100%;height:auto" alt="Signed forward speed passes through zero at time 0.8323515">
+    <img src="/public/research/se2-projective-cut/experiments/c4-b.svg" width="445" height="279" loading="lazy" decoding="async" style="width:100%;height:auto" alt="The smallest singular value remains positive at the first spatial cusp">
+  </div>
+  <figcaption style="margin-top:.55rem"><strong>Figure 5.</strong> The purple line on both plots marks the cusp. The positive singular value there shows full rank for this shot.</figcaption>
+</figure>
+
+For the computed shot, the cusp is at $t\approx0.8323515$ and the smallest singular value of the five-dimensional endpoint derivative there is about $0.011377$ in the stated input units. An independent finite-difference calculation agrees with the integrated derivative. This checks one shot at the cusp itself, where spatial arclength ceases to be a regular parameter. [Duits et al., §5.1](https://arxiv.org/html/1305.6061#S5.SS1) give numerical evidence on the forward branch.
 
 ## Reproducing Figure 1
 
@@ -114,4 +172,5 @@ This is a rotating $C_2$ shot with elliptic modulus $k=0.86$ and initial phase $
 [Download the numerical samples (CSV)](/public/research/se2-projective-cut/one-shot-data.csv) · [Event data and competing branches](/public/research/se2-projective-cut/event-witnesses.txt).
 
 </div>
+
 
