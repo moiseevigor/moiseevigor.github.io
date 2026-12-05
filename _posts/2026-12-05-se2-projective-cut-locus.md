@@ -26,9 +26,9 @@ The figure follows one trip long enough to see three different events. The first
 
 </div>
 
-<figure class="l-middle" id="projective-cut-figure" style="margin-top:1.75rem;margin-bottom:1.75rem">
-  <iframe id="projective-cut-interactive" title="Interactive Figure 1: compare both paths or follow one shot" src="/public/research/se2-projective-cut/one-shot-three-events.html?v=two-paths#embed" loading="lazy" style="display:block;width:100%;height:780px;border:0;border-radius:12px"></iframe>
-  <figcaption style="margin-top:.65rem"><strong>Figure 1.</strong> The default view shows the two actual paths at the first tie: same start and finish position, opposite arrival headings. Switch to <strong>Follow the original shot</strong> to see how its target moves. In that view, orange marks the alternate target heading, not its trajectory. The lower plot shows the cost of each arrival.
+<figure class="l-middle" id="projective-cut-figure" style="margin-top:1.75rem;margin-bottom:1.75rem;scroll-margin-top:65px">
+  <iframe id="projective-cut-interactive" title="Interactive Figure 1: one slider controls the two routes and both distances" src="/public/research/se2-projective-cut/one-shot-three-events.html?v=synchronized#embed" loading="lazy" style="display:block;width:100%;height:590px;border:0;border-radius:12px"></iframe>
+  <figcaption style="margin-top:.65rem"><strong>Figure 1.</strong> The slider moves the target, both shortest routes, and both distance markers together. Blue goes to the shot’s heading; orange goes to the opposite heading at the same position. Their smaller cost is the distance to the unoriented line. After the oriented cut, the dashed route in panel A is the continued original shot, not the blue minimizing route. At a cut, the chosen shortest route can change without changing the selected view.
   <a href="/public/research/se2-projective-cut/one-shot-three-events.html">Open the interactive figure in its own tab</a> · <a href="/public/img/posts/one-shot-three-events.svg">Timeline (SVG)</a> · <a href="/public/research/se2-projective-cut/first-tie-two-paths.svg">Two paths at the tie (SVG)</a>.</figcaption>
 </figure>
 <script>
@@ -172,4 +172,5 @@ This is a rotating $C_2$ shot with elliptic modulus $k=0.86$ and initial phase $
 [Download the numerical samples (CSV)](/public/research/se2-projective-cut/one-shot-data.csv) · [Event data and competing branches](/public/research/se2-projective-cut/event-witnesses.txt).
 
 </div>
+
 
