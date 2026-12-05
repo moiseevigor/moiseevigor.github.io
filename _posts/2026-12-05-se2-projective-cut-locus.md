@@ -75,12 +75,24 @@ Here is what the four readouts above the plots measure. Each number is a cost fo
 ## Read the numbers at the marked events
 {: #read-the-figure-from-left-to-right}
 
+<style>
+#four-cost-table table { font-variant-numeric: tabular-nums; }
+@media (max-width: 600px) {
+  #four-cost-table table { font-size: .79rem; }
+  #four-cost-table td, #four-cost-table th { padding: .38rem .34rem; }
+}
+</style>
+
+<div id="four-cost-table" role="region" aria-label="Four costs at the marked events" markdown="1">
+
 | Event | Arrow | Opposite | Line | Shot |
 | :--- | ---: | ---: | ---: | ---: |
 | 1 · First tie | 1.75532 | 1.75532 | 1.75532 | 1.75532 |
 | 2 · Oriented cut | 4.94677 | 4.00026 | 4.00026 | 4.94677 |
 | Later lift switch | 4.44871 | 4.44871 | 4.44871 | 5.47769 |
 | 3 · First conjugate time | 4.10606 | 5.02009 | 4.10606 | 6.59773 |
+
+</div>
 
 **At the first tie**, blue takes the lower route in panel A and orange the upper one. They start with the same heading and finish at the same position with opposite headings. Each costs $1.75532$. Because blue is still the original shot, all four numbers agree. Just after the tie, orange is cheaper to the line, even though blue still minimizes to its own arrow.
 
