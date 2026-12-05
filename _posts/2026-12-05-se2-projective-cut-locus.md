@@ -114,10 +114,10 @@ The plots below use the unit-weight reversible models, with no roll in three dim
 
 Here is how to obtain the flat crossing without fitting a curve to the plot. Run the paths backwards from an upward arrow with spatial momentum $(b,1)$, where $0<b<1$. During a quarter-turn towards the left, write $u(\beta)=\cos\beta-b\sin\beta$ for the signed forward speed. The horizontal displacement is
 
-$
+$$
  X(b)=-\int_0^{\pi/2}
  \frac{u(\beta)\sin\beta}{\sqrt{1-u(\beta)^2}}\,d\beta .
-$
+$$
 
 This is strictly increasing in $b$, with $X(0)=-1$ and $X(1)>0$ (pair $\beta$ with $\pi/2-\beta$). At the unique zero $b\approx0.6776722$, reflection gives the second arc. Reversing the paths gives the two arrivals in the figure. Their duration $T$ is less than $2kK(k)$ in the [elliptic parametrization](https://arxiv.org/abs/0807.4731), with $k=(1+b^2)^{-1/2}$, so both are strictly before their [oriented cut](https://www.numdam.org/item/COCV_2010__16_4_1018_0/) and their distances are smooth at the tie.
 
@@ -172,5 +172,4 @@ This is a rotating $C_2$ shot with elliptic modulus $k=0.86$ and initial phase $
 [Download the numerical samples (CSV)](/public/research/se2-projective-cut/one-shot-data.csv) · [Event data and competing branches](/public/research/se2-projective-cut/event-witnesses.txt).
 
 </div>
-
 
