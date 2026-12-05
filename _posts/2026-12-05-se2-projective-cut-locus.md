@@ -123,7 +123,7 @@ The next question is how this picture changes in three dimensions. There the tan
 ## Conjectures and computed tests
 {: #conjectures-to-test}
 
-The plots below use the unit-weight reversible models, with no roll in three dimensions. You can also [open the interactive companion](/public/research/se2-projective-cut/experiments/four-cut-locus-experiments.html) or [download the numerical samples](/public/research/se2-projective-cut/experiments/conjecture-samples.txt).
+The plots below use the unit-weight reversible models, with no roll in three dimensions. The [research timeline](#research-timeline) traces which results came from which papers and compares the two possible cut orders. You can also [open the interactive companion](/public/research/se2-projective-cut/experiments/four-cut-locus-experiments.html) or [download the numerical samples](/public/research/se2-projective-cut/experiments/conjecture-samples.txt).
 
 ### C1. A smooth first planar tie can be cubic
 
@@ -198,6 +198,38 @@ For a displacement of $0.008$, the computed in-plane excess is about $0.000069$.
 
 For the computed shot, the cusp is at $t\approx0.8323515$ and the smallest singular value of the five-dimensional endpoint derivative there is about $0.011377$ in the stated input units. An independent finite-difference calculation agrees with the integrated derivative. This checks one shot at the cusp itself, where spatial arclength ceases to be a regular parameter. [Duits et al., §5.1](https://arxiv.org/html/1305.6061#S5.SS1) give numerical evidence on the forward branch.
 
+</div>
+
+<section class="l-middle" id="research-timeline" style="scroll-margin-top:65px;margin-top:1.75rem;margin-bottom:1.75rem">
+  <h2>Research timeline: how the cut-locus problem developed</h2>
+  <p>Compare a cut created by forgetting the arrow with a cut that was already present. Then follow the research from the oriented planar synthesis to the three open steps above.</p>
+  <p><a href="/public/research/se2-projective-cut/cut-locus-research-timeline.html">Open the timeline on its own</a> · <a href="/public/research/se2-projective-cut/cut-locus-research-timeline.pdf">Read the PDF</a></p>
+  <iframe id="cut-locus-research-timeline" title="Research timeline: published theorems, numerical evidence, and open steps" src="/public/research/se2-projective-cut/cut-locus-research-timeline.html#embed" loading="lazy" style="display:block;width:100%;height:800px;border:0;border-radius:12px"></iframe>
+</section>
+<script>
+(function () {
+  var frame = document.getElementById('cut-locus-research-timeline');
+  var observer;
+  function fit() {
+    var content = frame.contentDocument && frame.contentDocument.querySelector('main');
+    if (!content) return;
+    if (observer) observer.disconnect();
+    function resize() {
+      frame.style.height = Math.ceil(content.getBoundingClientRect().height + 4) + 'px';
+    }
+    resize();
+    if (window.ResizeObserver) {
+      observer = new ResizeObserver(resize);
+      observer.observe(content);
+    }
+  }
+  frame.addEventListener('load', fit);
+  fit();
+}());
+</script>
+
+<div class="l-body" markdown="1">
+
 ## Reproducing Figure 1
 
 This is a rotating $C_2$ shot with elliptic modulus $k=0.86$ and initial phase $\psi=-0.55K(k)$, in the normalization above. The oriented cut uses [Sachkov’s cut-time formula](https://www.numdam.org/item/COCV_2010__16_4_1018_0/). To plot the two distances, I inverted the planar exponential map at each target lift, retaining a branch only if its length was at or before **its own** oriented cut. The largest numerical endpoint residual in the plotted samples was less than $8\times10^{-12}$. I located the conjugate point in the [first conjugate bracket](/projects/proof-atlas/article/) and checked the rank loss by independently integrating the linearized Hamiltonian equations. The curves between samples are interpolated.
@@ -205,5 +237,6 @@ This is a rotating $C_2$ shot with elliptic modulus $k=0.86$ and initial phase $
 [Download the numerical samples (CSV)](/public/research/se2-projective-cut/one-shot-data.csv) · [Event data and competing branches](/public/research/se2-projective-cut/event-witnesses.txt).
 
 </div>
+
 
 

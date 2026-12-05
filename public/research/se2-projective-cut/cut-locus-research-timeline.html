@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>The cut-locus problem · Research timeline</title>
+<style>
+:root{--ink:#172e35;--muted:#4b6269;--paper:#f0f5f3;--line:#d5e0dc;--green:#126157;--orange:#915227;--violet:#684382;--blue:#245d87}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.53 system-ui,sans-serif}
+main{width:min(1020px,calc(100% - 24px));margin:22px auto 55px}a{color:var(--blue)}a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #287a9f;outline-offset:3px}
+.hero{background:#11333b;color:#f8fffc;border-radius:20px;padding:clamp(20px,5vw,47px);overflow:hidden}
+.eyebrow,.badge,.key{font-size:.76rem;letter-spacing:.085em;text-transform:uppercase;font-weight:780}.hero .eyebrow{color:#a8e1d3}
+h1,h2,h3{line-height:1.08}h1{font:700 clamp(38px,7vw,72px)/.98 Georgia,serif;letter-spacing:-.043em;margin:.2em 0;max-width:16ch}
+h2{font:700 clamp(27px,4.4vw,40px)/1.08 Georgia,serif;letter-spacing:-.022em;margin:0 0 .45em}
+h3{font-size:1.12rem;margin:.5em 0 .35em}.hero p{color:#e0efed;margin:.7em 0 1em;max-width:57ch}
+.hero a{color:#d8fff2}.nav{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}.nav a{font-size:.88rem;text-decoration:none;padding:6px 9px;border:1px solid #659089;border-radius:7px}
+section.block{border-radius:16px;background:#fff;border:1px solid var(--line);margin-top:16px;padding:clamp(14px,3.8vw,31px);scroll-margin-top:14px}
+section.block>p{max-width:74ch;margin:0 0 13px;color:var(--muted)}
+.story-grid,.cases,.tasks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.story-grid>div,.case,.task{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:#f8fbfa;min-width:0}
+.story-grid p,.case p,.task p{margin:.35em 0;color:var(--muted)}.scope{font-size:.86rem}
+.case .key{color:var(--green)} .case.late .key{color:var(--orange)}
+.case>output{display:block;color:var(--muted);font-size:.9rem;min-height:1.5em}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:0;margin:8px 0}
+.metrics div{background:#eaf1f1;padding:4px;border-radius:5px;text-align:center}.metrics dt{font-size:.7rem;line-height:1.2;color:#435c63}.metrics dd{font-weight:730;font-variant-numeric:tabular-nums;margin:0;font-size:.88rem}
+.controls{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0 12px}
+button{border:1px solid #b0c5c0;background:#fff;color:var(--ink);border-radius:7px;padding:6px 9px;min-height:34px;font:700 .88rem/1.1 system-ui;cursor:pointer}
+button[aria-pressed=true]{background:#e7f2ef;border-color:#1d6e65}
+#count{min-height:1.4em;font-size:.85rem;color:var(--muted);margin:0 0 8px}
+.timeline{list-style:none;padding:0;margin:0;display:grid;gap:7px}
+.entry{display:grid;grid-template-columns:108px minmax(0,1fr);gap:10px}.entry[hidden]{display:none}
+.date{border-right:2px solid var(--line);position:relative;font-size:.9rem;padding:13px 10px 0 4px;font-weight:750;color:#355961}
+.date:after{content:"";position:absolute;right:-5px;top:21px;width:8px;height:8px;background:#46837d;border:1px solid white;border-radius:50%}
+.card{border:1px solid var(--line);border-radius:10px;padding:10px 13px;background:#fbfdfc}.card>p{margin:.4em 0}
+.badge{display:inline-block;padding:3px 6px;border-radius:5px;color:var(--green);background:#e8f4ef}
+.badge[data-kind=numeric]{color:var(--orange);background:#fcf1e7}.badge[data-kind=note]{color:var(--violet);background:#f1eaf7}
+.badge[data-kind=open]{color:#68451e;background:#f3e7d4}
+.scope-line{color:var(--muted);font-size:.88rem}.source{font-size:.85rem;font-weight:690}
+.tasks{grid-template-columns:repeat(3,minmax(0,1fr))}.task h3{line-height:1.2;margin:.55em 0 .4em}
+.task a{font-size:.84rem}
+.foot{margin:18px 4px;color:var(--muted);font-size:.84rem}
+@media(max-width:700px){.tasks{grid-template-columns:1fr}}
+@media(max-width:560px){main{width:calc(100% - 16px);margin-top:9px}.story-grid,.cases{grid-template-columns:1fr}.entry{grid-template-columns:1fr;gap:2px}.date{border-right:0;border-left:2px solid var(--line);padding:3px 0 3px 8px}.date:after{display:none}.card{padding:9px 10px}}
+@media print{body{background:white;font-size:14px}main{width:100%;margin:0}.hero,section.block{border-radius:8px;padding:15px}.hero h1{font-size:52px}h2{font-size:28px}article,.task,li.entry,#try,#next{break-inside:avoid}.controls,.nav{display:none}.entry{grid-template-columns:63px 1fr}.foot{break-inside:avoid}}
+
+html.embed body{background:transparent}
+html.embed main{width:100%;margin:0}
+html.embed .hero{display:none}
+html.embed main>section:first-of-type{margin-top:0}
+</style><script>if(location.hash==="#embed")document.documentElement.classList.add("embed")</script></head>
+<body><main>
+<header class="hero"><div class="eyebrow">Research problem · Geodesics on SE(2) and beyond</div>
+<h1>What changes when we forget the arrow?</h1>
+<p>Two paths can finish at the same place facing opposite ways. If only the line matters, they now compete. The research question is which cuts that extra competition creates, which cuts were already there, and how the picture changes in three dimensions.</p>
+<nav class="nav" aria-label="On this page"><a href="#rule">The rule</a><a href="#try">Try the two cases</a><a href="#timeline">Article timeline</a><a href="#next">Open steps</a></nav></header>
+
+<section class="block" id="rule"><h2>Start with the exact rule</h2>
+<p>Fix the starting position and arrow. In the reversible model, a path to the target line lifts to a path to one of its two arrows. Lifting does not change the cost. So the distance to the line is the smaller of the two oriented distances.</p>
+<div class="story-grid">
+<div><strong>Global competition changes.</strong><p>An opposite-arrow arrival can cut the original shot short. An earlier same-arrow cut can also survive unchanged. Neither order is universal.</p></div>
+<div><strong>The local rank test does not.</strong><p>Identifying opposite arrows is locally invertible. It cannot change whether nearby initial conditions fail to separate at the endpoint of a fixed shot.</p></div>
+</div></section>
+
+<section class="block" id="try"><h2>Try two cuts that look similar</h2>
+<p>In both examples the two competing routes have exactly equal cost at the cut. What differs is whether they arrive at <em>the same arrow</em> or <em>opposite arrows</em>. The four values below are driving-and-turning costs from the same start, not planar lengths.</p>
+<div class="controls" aria-label="When to compare the examples"><button type="button" class="time" data-time="event" aria-pressed="true">At each cut</button><button type="button" class="time" data-time="after" aria-pressed="false">0.10 later</button></div>
+<div class="cases">
+<article class="case" id="opposite-case"><div class="key">Case A · New cut</div><h3>Two routes, opposite arrows</h3>
+<output class="case-time" aria-live="polite">Reference time: 1.75532</output>
+<dl class="metrics"><div><dt>Arrow</dt><dd>1.75532</dd></div><div><dt>Opposite</dt><dd>1.75532</dd></div><div><dt>Line</dt><dd>1.75532</dd></div><div><dt>Shot</dt><dd>1.75532</dd></div></dl>
+<p class="case-text">The orange route ties the blue one for the line. The original shot is still shortest to its own arrow.</p>
+<a class="source" href="https://moiseevigor.github.io/mathematics/2026/12/05/se2-projective-cut-locus/#projective-cut-figure">See the two routes in Figure 1</a></article>
+<article class="case late" id="same-case"><div class="key">Case B · Inherited cut</div><h3>Two routes, same arrow</h3>
+<output class="case-time" aria-live="polite">Reference time: 1.24401</output>
+<dl class="metrics"><div><dt>Arrow</dt><dd>1.24401</dd></div><div><dt>Opposite</dt><dd>3.14497</dd></div><div><dt>Line</dt><dd>1.24401</dd></div><div><dt>Shot</dt><dd>1.24401</dd></div></dl>
+<p class="case-text">Two different routes tie inside the Arrow column. The Opposite column is not one of those two competitors.</p>
+<details><summary>Computed comparison and exact check</summary><p class="scope">Start at the origin pointing right, with unit speed, zero initial angular rate and spatial momentum (1, −√24). The rotating modulus is 0.2. Sachkov’s cut formula gives a cut before π/2; before that, the opposite distance is at least π−t &gt; t. The reported opposite distance is from a minimizing inverse shot.</p><a class="source" href="https://www.numdam.org/item/10.1051/cocv/2010005.pdf">Oriented cut formula and synthesis</a></details></article>
+</div></section>
+
+<section class="block" id="timeline"><h2>How the problem developed</h2>
+<p>Each milestone gives one claim, its scope and a direct source. A theorem and a numerical observation can appear in the same paper; they get separate entries here.</p>
+<div class="controls" aria-label="Filter research milestones"><button type="button" data-filter="all" aria-pressed="true">All milestones</button><button type="button" data-filter="theorem" aria-pressed="false">Theorems</button><button type="button" data-filter="numeric" aria-pressed="false">Numerical evidence</button><button type="button" data-filter="note" aria-pressed="false">Research notes</button></div>
+<p id="count" aria-live="polite">10 milestones shown</p>
+<ol class="timeline"><li class="entry" data-kind="theorem"><div class="date">2010</div><article class="card"><span class="badge" data-kind="theorem">Published theorem</span><h3>Reflections give competing planar routes</h3><p>Jacobi elliptic functions parameterize the planar extremals. Reflections generate Maxwell points and an upper bound on when a path stops minimizing.</p><p class="scope-line"><strong>Scope:</strong> An upper bound is not yet a complete optimal synthesis.</p><a class="source" href="https://www.numdam.org/item/COCV_2010__16_2_380_0/">Moiseev &amp; Sachkov · Maxwell strata, ESAIM 16(2)</a></article></li>
+<li class="entry" data-kind="theorem"><div class="date">2010</div><article class="card"><span class="badge" data-kind="theorem">Published theorem</span><h3>First cut and first conjugate times separate</h3><p>The first oriented cut is determined by the reflection-based cut bound. In the rotating family, the first conjugate time lies in an explicit elliptic bracket.</p><p class="scope-line"><strong>Scope:</strong> This is a fixed-arrow result. A conjugate time is rank loss of the endpoint map, not a second shortest path.</p><a class="source" href="https://www.numdam.org/item/COCV_2010__16_4_1018_0/">Sachkov · Conjugate and cut time, ESAIM 16(4)</a></article></li>
+<li class="entry" data-kind="theorem"><div class="date">2011</div><article class="card"><span class="badge" data-kind="theorem">Published theorem</span><h3>The oriented planar synthesis identifies the minimizers</h3><p>The paper classifies the cut locus and the minimizing branches for the standard left-invariant planar problem. Inverting the exponential on its minimizing domain gives the distance.</p><p class="scope-line"><strong>Scope:</strong> This is the reference against which to compare the two arrival arrows. An inverse shot beyond its own cut is not a distance witness.</p><a class="source" href="https://www.numdam.org/item/10.1051/cocv/2010005.pdf">Sachkov · Cut locus and optimal synthesis, ESAIM 17(2)</a></article></li>
+<li class="entry" data-kind="theorem"><div class="date">2016</div><article class="card"><span class="badge" data-kind="theorem">Published theorem</span><h3>Spatial paths can be solved on the cuspless branch</h3><p>Explicit formulas describe spatial position-and-direction paths before their first spatial cusp. The branch is reconstructed using spatial arclength.</p><p class="scope-line"><strong>Scope:</strong> A spatial cusp is zero signed forward speed. The formulas for one forward branch do not classify global competing paths.</p><a class="source" href="https://link.springer.com/article/10.1007/s10883-016-9329-4">Duits et al. · Cuspless SE(3) geodesics, published online 2016</a></article></li>
+<li class="entry" data-kind="numeric"><div class="date">2016</div><article class="card"><span class="badge" data-kind="numeric">Numerical result</span><h3>The spatial endpoint map was tested before the cusp</h3><p>The authors sampled the Jacobian on the cuspless domain and reported no observed conjugate points there.</p><p class="scope-line"><strong>Scope:</strong> Evidence from sampled determinants is not a proof of full rank at the first cusp in Hamiltonian time.</p><a class="source" href="https://arxiv.org/html/1305.6061#S5.SS1">Duits et al. · Same paper, §5.1</a></article></li>
+<li class="entry" data-kind="theorem"><div class="date">2017</div><article class="card"><span class="badge" data-kind="theorem">Published theorem</span><h3>Forgetting the arrow creates a new planar Maxwell component</h3><p>The projective Maxwell set separates into inherited same-arrow competitions and a new equality of distances to opposite arrows.</p><p class="scope-line"><strong>Scope:</strong> This classifies the kinds of tie. Keep their constant-radius pictures distinct from the first tie along an individual shot.</p><a class="source" href="https://arxiv.org/abs/1704.04192">Bekkers, Duits, Mashtakov &amp; Sachkov · Vessel tracking on the planar projective bundle, Proposition 2</a></article></li>
+<li class="entry" data-kind="numeric"><div class="date">2017</div><article class="card"><span class="badge" data-kind="numeric">Numerical result</span><h3>The projective sections suggest collision thresholds</h3><p>Constant-radius sections exhibit contacts between inherited and opposite-arrow components. The first conjugate contact is reported near 17π/18.</p><p class="scope-line"><strong>Scope:</strong> The approximate contact informs C2; it is not the analytic uniqueness and global exclusion asked for there.</p><a class="source" href="https://arxiv.org/pdf/1704.04192">Bekkers et al. · Proposition 3 and Figure 2</a></article></li>
+<li class="entry" data-kind="numeric"><div class="date">2018</div><article class="card"><span class="badge" data-kind="numeric">Numerical result</span><h3>Distance solvers compare reversible and forward-only models</h3><p>The paper computes paths in planar and spatial variants and tests image-tracking behavior.</p><p class="scope-line"><strong>Scope:</strong> A computed first-arrival distance or one optimal path does not by itself enumerate the rival minimizers at a Maxwell point.</p><a class="source" href="https://link.springer.com/article/10.1007/s10851-018-0795-z">Duits, Meesters, Mirebeau &amp; Portegies · Optimal paths for Reeds–Shepp variants</a></article></li>
+<li class="entry" data-kind="note"><div class="date">2026</div><article class="card"><span class="badge" data-kind="note">Research note</span><h3>The rotating conjugate-time brackets become a root-count problem</h3><p>The program manuscript identifies one first conjugate root in the rotating bracket and studies the subsequent roots by phase and elliptic modulus.</p><p class="scope-line"><strong>Scope:</strong> This result concerns the oriented rotating endpoint map. It does not identify a projective cut or settle the spatial problem.</p><a class="source" href="https://moiseevigor.github.io/projects/proof-atlas/article/">Moiseev · All conjugate times of the rotating geodesics</a></article></li>
+<li class="entry" data-kind="note"><div class="date">2026</div><article class="card"><span class="badge" data-kind="note">Research note</span><h3>One shot separates the events; another refutes universal sharpness</h3><p>The companion follows a shot whose opposite-arrow tie, oriented cut, and first conjugate time are distinct. Its second construction gives a genuine cubic crossing between smooth distances.</p><p class="scope-line"><strong>Scope:</strong> These are specific cases: the cubic example refutes universal sharpness but does not classify all flat ties.</p><a class="source" href="https://moiseevigor.github.io/mathematics/2026/12/05/se2-projective-cut-locus/">Moiseev · The Same Line, a Different Cut Locus</a></article></li></ol>
+</section>
+<section class="block" id="next"><h2>Three next steps</h2>
+<p>These are the questions left open in the public research post. Each has a concrete stopping point for a proof or counterexample.</p>
+<div class="tasks">
+<article class="task"><span class="badge" data-kind="open">Open · C2</span><h3>Locate the first planar collision</h3><p>Prove that the candidate near 2.96044 is the earliest same-arrow/oriented-cut contact on the opposite-arrow tie set, or find an admissible earlier one.</p><p class="scope"><strong>Start from:</strong> oriented synthesis and the 2017 projective strata.</p><a href="https://moiseevigor.github.io/mathematics/2026/12/05/se2-projective-cut-locus/#conjecture-figure-2">See the branch calculation</a></article>
+<article class="task"><span class="badge" data-kind="open">Open · C3</span><h3>Build the whole spatial tie section</h3><p>For radii just above π/2, show existence and uniqueness on every displacement ray, plus continuous dependence on the ray, or exhibit a missing or doubled branch.</p><p class="scope"><strong>Start from:</strong> the two exact reflection slices, not an extrapolation of their slopes.</p><a href="https://moiseevigor.github.io/mathematics/2026/12/05/se2-projective-cut-locus/#conjecture-figure-3">See the two slices</a></article>
+<article class="task"><span class="badge" data-kind="open">Open in the post · C4</span><h3>Test rank at the cusp, not just before it</h3><p>In Hamiltonian time, prove full endpoint rank through the first simple cusp for the stated spatial model, or find a genuine nonplanar rank-loss example.</p><p class="scope"><strong>Start from:</strong> the published cuspless equations and the five-dimensional endpoint derivative.</p><a href="https://moiseevigor.github.io/mathematics/2026/12/05/se2-projective-cut-locus/#conjecture-figure-4">See the nonplanar fixture</a></article>
+</div></section>
+<p class="foot">Evidence and next-step structure inspired by <a href="https://bistroresearch.com/gallery/riemann">Bistro Research’s Riemann problem page</a>. See the <a href="https://moiseevigor.github.io/mathematics/2026/10/07/se2-geodesics-research-program/">SE(2) research program</a> and the <a href="https://moiseevigor.github.io/mathematics/2026/12/05/se2-projective-cut-locus/">cut-locus companion</a> for definitions and figures.</p>
+</main><script>
+const b=[...document.querySelectorAll('button[data-filter]')], cards=[...document.querySelectorAll('.entry')];
+b.forEach(x=>x.addEventListener('click',()=>{
+ const f=x.dataset.filter;
+ b.forEach(y=>y.setAttribute('aria-pressed',String(x===y)));
+ cards.forEach(c=>c.hidden=f!=='all'&&f!==c.dataset.kind);
+ const n=cards.filter(c=>!c.hidden).length;
+ document.getElementById('count').textContent=n+(n===1?' milestone shown':' milestones shown');
+}));
+const d={
+ event:[
+ ['1.75532',['1.75532','1.75532','1.75532','1.75532'],'The orange route ties the blue one for the line. The original shot is still shortest to its own arrow.'],
+ ['1.24401',['1.24401','3.14497','1.24401','1.24401'],'Two different routes tie inside the Arrow column. The Opposite column is not one of those two competitors.']],
+ after:[
+ ['1.85532',['1.85532','1.68087','1.68087','1.85532'],'The orange route now wins for the line. The original shot is still shortest to its own arrow.'],
+ ['1.34401',['1.14923','3.13618','1.14923','1.34401'],'The original shot is now longer than the best blue route. The opposite arrow still never wins in this displayed window.']]
+};
+const bt=[...document.querySelectorAll('button[data-time]')];
+bt.forEach(x=>x.addEventListener('click',()=>{
+ bt.forEach(y=>y.setAttribute('aria-pressed',String(x===y)));
+ ['opposite-case','same-case'].forEach((id,i)=>{
+  const e=document.getElementById(id),[t,vals,msg]=d[x.dataset.time][i];
+  e.querySelector('.case-time').textContent='Reference time: '+t;
+  [...e.querySelectorAll('dd')].forEach((v,j)=>v.textContent=vals[j]);
+  e.querySelector('.case-text').textContent=msg;
+ });
+}));
+</script></body></html>

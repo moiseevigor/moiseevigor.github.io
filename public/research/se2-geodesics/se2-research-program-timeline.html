@@ -1,0 +1,77 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Beyond the Shortest Path · Research timeline</title><style>
+:root{--ink:#172e35;--muted:#4b6269;--paper:#f0f5f3;--line:#d5e0dc;--green:#126157;--orange:#915227;--violet:#684382;--blue:#245d87}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.53 system-ui,sans-serif}
+main{width:min(1020px,calc(100% - 24px));margin:22px auto 55px}a{color:var(--blue)}a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #287a9f;outline-offset:3px}
+.hero{background:#11333b;color:#f8fffc;border-radius:20px;padding:clamp(20px,5vw,47px);overflow:hidden}
+.eyebrow,.badge,.key{font-size:.76rem;letter-spacing:.085em;text-transform:uppercase;font-weight:780}.hero .eyebrow{color:#a8e1d3}
+h1,h2,h3{line-height:1.08}h1{font:700 clamp(38px,7vw,72px)/.98 Georgia,serif;letter-spacing:-.043em;margin:.2em 0;max-width:16ch}
+h2{font:700 clamp(27px,4.4vw,40px)/1.08 Georgia,serif;letter-spacing:-.022em;margin:0 0 .45em}
+h3{font-size:1.12rem;margin:.5em 0 .35em}.hero p{color:#e0efed;margin:.7em 0 1em;max-width:57ch}
+.hero a{color:#d8fff2}.nav{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}.nav a{font-size:.88rem;text-decoration:none;padding:6px 9px;border:1px solid #659089;border-radius:7px}
+section.block{border-radius:16px;background:#fff;border:1px solid var(--line);margin-top:16px;padding:clamp(14px,3.8vw,31px);scroll-margin-top:14px}
+section.block>p{max-width:74ch;margin:0 0 13px;color:var(--muted)}
+.story-grid,.cases,.tasks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.story-grid>div,.case,.task{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:#f8fbfa;min-width:0}
+.story-grid p,.case p,.task p{margin:.35em 0;color:var(--muted)}.scope{font-size:.86rem}
+.case .key{color:var(--green)} .case.late .key{color:var(--orange)}
+.case>output{display:block;color:var(--muted);font-size:.9rem;min-height:1.5em}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:0;margin:8px 0}
+.metrics div{background:#eaf1f1;padding:4px;border-radius:5px;text-align:center}.metrics dt{font-size:.7rem;line-height:1.2;color:#435c63}.metrics dd{font-weight:730;font-variant-numeric:tabular-nums;margin:0;font-size:.88rem}
+.controls{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0 12px}
+button{border:1px solid #b0c5c0;background:#fff;color:var(--ink);border-radius:7px;padding:6px 9px;min-height:34px;font:700 .88rem/1.1 system-ui;cursor:pointer}
+button[aria-pressed=true]{background:#e7f2ef;border-color:#1d6e65}
+#count{min-height:1.4em;font-size:.85rem;color:var(--muted);margin:0 0 8px}
+.timeline{list-style:none;padding:0;margin:0;display:grid;gap:7px}
+.entry{display:grid;grid-template-columns:108px minmax(0,1fr);gap:10px}.entry[hidden]{display:none}
+.date{border-right:2px solid var(--line);position:relative;font-size:.9rem;padding:13px 10px 0 4px;font-weight:750;color:#355961}
+.date:after{content:"";position:absolute;right:-5px;top:21px;width:8px;height:8px;background:#46837d;border:1px solid white;border-radius:50%}
+.card{border:1px solid var(--line);border-radius:10px;padding:10px 13px;background:#fbfdfc}.card>p{margin:.4em 0}
+.badge{display:inline-block;padding:3px 6px;border-radius:5px;color:var(--green);background:#e8f4ef}
+.badge[data-kind=numeric]{color:var(--orange);background:#fcf1e7}.badge[data-kind=note]{color:var(--violet);background:#f1eaf7}
+.badge[data-kind=open]{color:#68451e;background:#f3e7d4}
+.scope-line{color:var(--muted);font-size:.88rem}.source{font-size:.85rem;font-weight:690}
+.tasks{grid-template-columns:repeat(3,minmax(0,1fr))}.task h3{line-height:1.2;margin:.55em 0 .4em}
+.task a{font-size:.84rem}
+.foot{margin:18px 4px;color:var(--muted);font-size:.84rem}
+@media(max-width:700px){.tasks{grid-template-columns:1fr}}
+@media(max-width:560px){main{width:calc(100% - 16px);margin-top:9px}.story-grid,.cases{grid-template-columns:1fr}.entry{grid-template-columns:1fr;gap:2px}.date{border-right:0;border-left:2px solid var(--line);padding:3px 0 3px 8px}.date:after{display:none}.card{padding:9px 10px}}
+@media print{body{background:white;font-size:14px}main{width:100%;margin:0}.hero,section.block{border-radius:8px;padding:15px}.hero h1{font-size:52px}h2{font-size:28px}article,.task,li.entry,#try,#next{break-inside:avoid}.controls,.nav{display:none}.entry{grid-template-columns:63px 1fr}.foot{break-inside:avoid}}
+
+html.embed body{background:transparent}
+html.embed main{width:100%;margin:0}
+html.embed .hero{display:none}
+html.embed main>section:first-of-type{margin-top:0}
+</style><script>if(location.hash==="#embed")document.documentElement.classList.add("embed")</script></head><body><main>
+<header class="hero"><div class="eyebrow">Research program · Geodesics on SE(2)</div><h1>Beyond the shortest path</h1><p>When does a geodesic stop winning? When do nearby geodesics focus? How many paths can reach the same endpoint after you keep following them?</p><nav class="nav" aria-label="On this page"><a href="#tracks">Three questions</a><a href="#timeline">Article timeline</a><a href="#frontier">Open work</a></nav></header>
+<section class="block" id="tracks"><h2>Three questions about the same endpoint map</h2><p>The 2010–2011 papers establish the oriented planar baseline. The 2026 program then asks what the same equations can tell us beyond the first cut.</p>
+<div class="tasks"><article class="task"><div class="key">When?</div><h3>Conjugate times</h3><p>Vary the starting momentum and find the times at which an endpoint stops changing to first order in some direction.</p><a href="https://moiseevigor.github.io/articles/se2-conjugate-times/">Read the times article</a></article>
+<article class="task"><div class="key">Where?</div><h3>Caustics</h3><p>Collect those singular endpoints in position-and-heading space. A local fold is a statement about one sheet, not a count of all sheets through a target.</p><a href="https://moiseevigor.github.io/articles/se2-conjugate-locus/">Read the caustic article</a></article>
+<article class="task"><div class="key">How many?</div><h3>Geodesic counts</h3><p>Fix an endpoint and invert the map. Count all allowed shots, not just shortest ones, and say which family and chart you are counting.</p><a href="https://moiseevigor.github.io/articles/se2-geodesic-counts/">Read the counting article</a></article></div></section>
+<section class="block" id="timeline"><h2>Research milestones</h2><p>One claim at a time: its source, status, and where the claim stops. “Program manuscript” is distinct from a journal theorem or numerical evidence.</p>
+<div class="controls" aria-label="Filter research milestones"><button type="button" data-filter="all" aria-pressed="true">All milestones</button><button type="button" data-filter="theorem" aria-pressed="false">Published theorems</button><button type="button" data-filter="numeric" aria-pressed="false">Numerical evidence</button><button type="button" data-filter="note" aria-pressed="false">Program work</button></div>
+<p id="count" aria-live="polite">10 milestones shown</p><ol class="timeline"><li class="entry" data-kind="theorem"><div class="date">2010</div><article class="card"><span class="badge" data-kind="theorem">Published theorem</span><h3>Elliptic formulas and the reflection mechanism</h3><p>Moiseev and Sachkov parameterize the planar extremals by Jacobi functions and construct equal-cost competitors by reflection.</p><p class="scope-line"><strong>Scope:</strong> The construction gives a bound on global optimality; it is not an inverse for all post-cut shots.</p><a class="source" href="https://www.numdam.org/item/COCV_2010__16_2_380_0/">Moiseev &amp; Sachkov · Maxwell strata</a></article></li>
+<li class="entry" data-kind="theorem"><div class="date">2010</div><article class="card"><span class="badge" data-kind="theorem">Published theorem</span><h3>The first conjugate-time bracket</h3><p>Sachkov separates first cut from first rank loss and bounds the first conjugate time in the rotating family by explicit elliptic times.</p><p class="scope-line"><strong>Scope:</strong> A bracket for the first zero does not count the later zeros.</p><a class="source" href="https://www.numdam.org/item/COCV_2010__16_4_1018_0/">Sachkov · Conjugate and cut time</a></article></li>
+<li class="entry" data-kind="theorem"><div class="date">2011</div><article class="card"><span class="badge" data-kind="theorem">Published theorem</span><h3>The complete oriented minimizing synthesis</h3><p>Sachkov describes the planar cut locus and the minimizing branches to a fixed position and heading.</p><p class="scope-line"><strong>Scope:</strong> This counts minimizers, not every extremal that persists past its cut.</p><a class="source" href="https://www.numdam.org/item/10.1051/cocv/2010005.pdf">Sachkov · Cut locus and optimal synthesis</a></article></li>
+<li class="entry" data-kind="theorem"><div class="date">2016</div><article class="card"><span class="badge" data-kind="theorem">Published theorem</span><h3>A spatial bridge before the first cusp</h3><p>Duits and colleagues give explicit formulas for cuspless spatial projections in the position-and-direction model associated with SE(3).</p><p class="scope-line"><strong>Scope:</strong> It is a reconstruction on the forward branch, not a global spatial optimal synthesis.</p><a class="source" href="https://link.springer.com/article/10.1007/s10883-016-9329-4">Duits et al. · Cuspless geodesics (online 2016)</a></article></li>
+<li class="entry" data-kind="numeric"><div class="date">2016</div><article class="card"><span class="badge" data-kind="numeric">Numerical evidence</span><h3>No spatial rank loss in the reported samples</h3><p>The same paper samples the cuspless endpoint Jacobian without observing a conjugate point in the tested region.</p><p class="scope-line"><strong>Scope:</strong> A sampled determinant check and a proof at the first cusp in Hamiltonian time are different claims.</p><a class="source" href="https://arxiv.org/html/1305.6061#S5.SS1">Duits et al. · §5.1</a></article></li>
+<li class="entry" data-kind="theorem"><div class="date">2017</div><article class="card"><span class="badge" data-kind="theorem">Published theorem</span><h3>What happens when the final arrow is forgotten</h3><p>Bekkers and colleagues separate inherited Maxwell competitions from the new component where opposite oriented arrivals tie.</p><p class="scope-line"><strong>Scope:</strong> This planar projective problem changes the global competitors, not the local rank of an existing shot.</p><a class="source" href="https://arxiv.org/abs/1704.04192">Bekkers et al. · Projective Maxwell set, Proposition 2</a></article></li>
+<li class="entry" data-kind="note"><div class="date">2026</div><article class="card"><span class="badge" data-kind="note">Program manuscript / note</span><h3>Times: count roots beyond the first bracket</h3><p>The rotating-times manuscript counts roots in later elliptic brackets and studies their splitting near a critical collision.</p><p class="scope-line"><strong>Scope:</strong> The claims concern the rotating family; the published cut formula is a separate input.</p><a class="source" href="https://moiseevigor.github.io/articles/se2-conjugate-times/">Moiseev · All conjugate times of the rotating geodesics</a></article></li>
+<li class="entry" data-kind="note"><div class="date">2026</div><article class="card"><span class="badge" data-kind="note">Program manuscript / note</span><h3>Where: classify pieces of the first caustic</h3><p>The caustic manuscript relates local sheet geometry to fold conditions and records exceptional critical cases.</p><p class="scope-line"><strong>Scope:</strong> Local singularity type does not determine the global number of sheets through an endpoint.</p><a class="source" href="https://moiseevigor.github.io/articles/se2-conjugate-locus/">Moiseev · The conjugate locus</a></article></li>
+<li class="entry" data-kind="note"><div class="date">2026</div><article class="card"><span class="badge" data-kind="note">Program manuscript / note</span><h3>How many: reduce the inverse to one scalar variable</h3><p>In the rotating chart, candidate shots can be recovered by finding values where a scalar function reaches an allowed integer.</p><p class="scope-line"><strong>Scope:</strong> The statement is chart- and family-specific. The count of all geodesics need not be finite.</p><a class="source" href="https://moiseevigor.github.io/articles/se2-geodesic-counts/">Moiseev · Geodesic counts</a></article></li>
+<li class="entry" data-kind="note"><div class="date">2026</div><article class="card"><span class="badge" data-kind="note">Program manuscript / note</span><h3>Follow the proof boundaries, then compare the cuts</h3><p>The proof reader links selected claims to Lean and records which hypotheses and open regions remain. The projective companion follows a computed shot and exhibits a cubic opposite-arrow tie.</p><p class="scope-line"><strong>Scope:</strong> Check individual Lean clauses and distinguish the blog construction from journal results and numerical tests.</p><a class="source" href="https://moiseevigor.github.io/projects/proof-atlas/se2-articles/">Proof reader and December companion</a></article></li>
+</ol></section>
+<section class="block" id="frontier"><h2>Where to work next</h2><div class="tasks">
+<article class="task"><span class="badge" data-kind="open">Caustic</span><h3>Count incidences globally</h3><p>Connect the verified local sheets with a global accounting of how many meet a target, including the excluded regimes.</p></article>
+<article class="task"><span class="badge" data-kind="open">Inverse</span><h3>Finish the endpoint control</h3><p>Separate the proven endpoint limits from the uniform derivative control still needed for the finite-radius counting argument.</p></article>
+<article class="task"><span class="badge" data-kind="open">Projective and spatial</span><h3>Track which cuts survive</h3><p>Compare the two arrival arrows and keep spatial cusp time separate from loss of endpoint rank.</p><a href="https://moiseevigor.github.io/mathematics/2026/12/05/se2-projective-cut-locus/#research-timeline">Open the focused cut-locus timeline</a></article></div></section>
+<p class="foot">Evidence and scope labels inspired by <a href="https://bistroresearch.com/gallery/riemann">Bistro Research’s problem timeline</a>. See the <a href="https://moiseevigor.github.io/projects/proof-atlas/se2-articles/">SE(2) proof reader</a> for clause-level proof status.</p>
+</main><script>
+const b=[...document.querySelectorAll('button[data-filter]')], cards=[...document.querySelectorAll('.entry')];
+b.forEach(x=>x.addEventListener('click',()=>{
+ const f=x.dataset.filter;
+ b.forEach(y=>y.setAttribute('aria-pressed',String(x===y)));
+ cards.forEach(c=>c.hidden=f!=='all'&&f!==c.dataset.kind);
+ const n=cards.filter(c=>!c.hidden).length;
+ document.getElementById('count').textContent=n+(n===1?' milestone shown':' milestones shown');
+}));
+</script></body></html>

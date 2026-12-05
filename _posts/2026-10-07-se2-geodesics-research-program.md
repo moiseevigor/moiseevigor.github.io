@@ -26,6 +26,8 @@ Imagine a vehicle that can drive forward or backward and turn, but cannot move s
 
 Suppose the vehicle follows a shortest path and then keeps going according to the same steering law. The continued path is still a *geodesic*. Two vehicles that set off with slightly different steering can draw close again. Two quite different trips can even finish in the same parking spot, facing the same way. These observations lead to three questions about the same motion.
 
+[Follow the research timeline](#research-timeline) for the papers behind these three questions and the remaining proof steps.
+
 ## A pendulum behind every path
 
 The steering equations reduce to those of a pendulum. The pendulum can swing back and forth or turn all the way around. Its motion determines how the vehicle drives and turns. In the standard metric, only the rotating family has conjugate points.[^conjugate]
@@ -76,6 +78,38 @@ Start with [Conjugate times](/articles/se2-conjugate-times/) for the crossing ar
 
 [The Same Line, a Different Cut Locus](/mathematics/2026/12/05/se2-projective-cut-locus/) follows a single shot and compares the distance to its heading with the distance to the opposite heading. The figure separates the new projective cut from the oriented cut and the first conjugate point.
 
+</div>
+
+<section class="l-middle" id="research-timeline" style="scroll-margin-top:65px;margin-top:1.75rem;margin-bottom:1.75rem">
+  <h2>Research timeline: beyond the shortest path</h2>
+  <p>Follow the oriented planar results into the three research tracks: conjugate times, caustic geometry, and the count of geodesics. The timeline separates published theorems, numerical evidence, and program work.</p>
+  <p><a href="/public/research/se2-geodesics/se2-research-program-timeline.html">Open the program timeline on its own</a> · <a href="/mathematics/2026/12/05/se2-projective-cut-locus/#research-timeline">Compare with the focused cut-locus timeline</a></p>
+  <iframe id="se2-program-research-timeline" title="Research milestones for the SE(2) geodesics program" src="/public/research/se2-geodesics/se2-research-program-timeline.html#embed" loading="lazy" style="display:block;width:100%;height:800px;border:0;border-radius:12px"></iframe>
+</section>
+<script>
+(function () {
+  var frame = document.getElementById('se2-program-research-timeline');
+  var observer;
+  function fit() {
+    var content = frame.contentDocument && frame.contentDocument.querySelector('main');
+    if (!content) return;
+    if (observer) observer.disconnect();
+    function resize() {
+      frame.style.height = Math.ceil(content.getBoundingClientRect().height + 4) + 'px';
+    }
+    resize();
+    if (window.ResizeObserver) {
+      observer = new ResizeObserver(resize);
+      observer.observe(content);
+    }
+  }
+  frame.addEventListener('load', fit);
+  fit();
+}());
+</script>
+
+<div class="l-body" markdown="1">
+
 ## Sources and reproducibility
 
 The [SE(2) proof reader](/projects/proof-atlas/se2-articles/) follows individual statements into their Lean proofs and records which clauses are still open. The [downloadable proof archive](/public/research/se2/se2-article-bridges.zip) identifies the manuscript editions used for those links. The figures and October PDFs have their own [snapshot manifest](/public/research/se2/se2-provenance.json).
@@ -87,3 +121,4 @@ The [SE(2) proof reader](/projects/proof-atlas/se2-articles/) follows individual
 [^cut]: Y. L. Sachkov, *Cut locus and optimal synthesis in the sub-Riemannian problem on the group of motions of a plane*, ESAIM: COCV 17 (2011). [DOI](https://doi.org/10.1051/cocv/2010005). The complete minimizing synthesis is an established source result, distinct from post-cut counts.
 
 </div>
+
