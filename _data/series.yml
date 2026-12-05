@@ -261,6 +261,10 @@
       title: "Beyond the Shortest Path: Geodesics on SE(2)"
       url: /mathematics/2026/10/07/se2-geodesics-research-program/
       status: published
+    - part: 2
+      title: "The Same Line, a Different Cut Locus"
+      url: /mathematics/2026/12/05/se2-projective-cut-locus/
+      status: published
 - id: hidden-protostars
   title: "Hidden protostars"
   subtitle: "Embedded activity in apparently prestellar Hi-GAL clumps: reviewed evidence, multiple survey views, and the limits of birth detection."

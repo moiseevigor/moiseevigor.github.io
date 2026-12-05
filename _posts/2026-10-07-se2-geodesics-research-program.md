@@ -72,6 +72,10 @@ There is a particularly simple piece of algebra for distant targets on a generic
 
 Start with [Conjugate times](/articles/se2-conjugate-times/) for the crossing argument, [The conjugate locus](/articles/se2-conjugate-locus/) for the geometry, or [Geodesic counts](/articles/se2-geodesic-counts/) for the inverse problem. Each companion includes the manuscript PDF.
 
+## A companion experiment: forget the arrow
+
+[The Same Line, a Different Cut Locus](/mathematics/2026/12/05/se2-projective-cut-locus/) follows a single shot and compares the distance to its heading with the distance to the opposite heading. The figure separates the new projective cut from the oriented cut and the first conjugate point.
+
 ## Sources and reproducibility
 
 The [SE(2) proof reader](/projects/proof-atlas/se2-articles/) follows individual statements into their Lean proofs and records which clauses are still open. The [downloadable proof archive](/public/research/se2/se2-article-bridges.zip) identifies the manuscript editions used for those links. The figures and October PDFs have their own [snapshot manifest](/public/research/se2/se2-provenance.json).
