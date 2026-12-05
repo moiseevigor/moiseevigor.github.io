@@ -84,7 +84,7 @@ Start with [Conjugate times](/articles/se2-conjugate-times/) for the crossing ar
   <h2>Research timeline: beyond the shortest path</h2>
   <p>Follow the oriented planar results into the three research tracks: conjugate times, caustic geometry, and the count of geodesics. The timeline separates published theorems, numerical evidence, and program work.</p>
   <p><a href="/public/research/se2-geodesics/se2-research-program-timeline.html">Open the program timeline on its own</a> · <a href="/mathematics/2026/12/05/se2-projective-cut-locus/#research-timeline">Compare with the focused cut-locus timeline</a></p>
-  <iframe id="se2-program-research-timeline" title="Research milestones for the SE(2) geodesics program" src="/public/research/se2-geodesics/se2-research-program-timeline.html#embed" loading="lazy" style="display:block;width:100%;height:800px;border:0;border-radius:12px"></iframe>
+  <iframe id="se2-program-research-timeline" title="Research milestones for the SE(2) geodesics program" src="/public/research/se2-geodesics/se2-research-program-timeline.html?v=source-links#embed" loading="lazy" style="display:block;width:100%;height:800px;border:0;border-radius:12px"></iframe>
 </section>
 <script>
 (function () {

@@ -204,7 +204,7 @@ For the computed shot, the cusp is at $t\approx0.8323515$ and the smallest singu
   <h2>Research timeline: how the cut-locus problem developed</h2>
   <p>Compare a cut created by forgetting the arrow with a cut that was already present. Then follow the research from the oriented planar synthesis to the three open steps above.</p>
   <p><a href="/public/research/se2-projective-cut/cut-locus-research-timeline.html">Open the timeline on its own</a> · <a href="/public/research/se2-projective-cut/cut-locus-research-timeline.pdf">Read the PDF</a></p>
-  <iframe id="cut-locus-research-timeline" title="Research timeline: published theorems, numerical evidence, and open steps" src="/public/research/se2-projective-cut/cut-locus-research-timeline.html#embed" loading="lazy" style="display:block;width:100%;height:800px;border:0;border-radius:12px"></iframe>
+  <iframe id="cut-locus-research-timeline" title="Research timeline: published theorems, numerical evidence, and open steps" src="/public/research/se2-projective-cut/cut-locus-research-timeline.html?v=source-links#embed" loading="lazy" style="display:block;width:100%;height:800px;border:0;border-radius:12px"></iframe>
 </section>
 <script>
 (function () {
