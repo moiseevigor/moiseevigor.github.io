@@ -85,21 +85,32 @@ There is a particularly simple piece of algebra for distant targets on a generic
 ## Research timeline
 {: #research-timeline}
 
-The timeline distinguishes journal theorems, numerical evidence, and results stated in the program manuscripts. Each link goes to the source behind that entry. [Browse the other program timelines in Lab](/lab/#research-timelines).
+Earlier and related work is listed separately from the current program. The entries distinguish journal theorems, numerical evidence, and results stated in the program manuscripts. Each link goes to the source behind that entry. [Browse the other program timelines in Lab](/lab/#research-timelines).
 
-### 2010–2011 · The oriented planar baseline
+### Earlier and related research
+
+**1990–1996 · Models and local singularities**
+
+- **1990 · A car that can reverse.** [Reeds and Shepp](https://msp.org/pjm/1990/145-2/pjm-v145-n2-p06-p.pdf) classified shortest paths for a car with bounded turning radius. The pose variables are the same, but the cost and allowed motions are different.
+- **1996 · Local singularities.** [Agrachev](https://people.sissa.it/~agrachev/agrachev_files/expon.pdf) studied generic cut- and conjugate-locus singularities in three-dimensional contact structures. This is a local baseline for the caustic track, not a global count of SE(2) paths.
+
+**2010–2011 · The oriented planar baseline**
 
 - **2010 · Maxwell strata.** [Moiseev and Sachkov](https://www.numdam.org/item/COCV_2010__16_2_380_0/) used Jacobi elliptic functions to parameterize the planar extremals. Reflections generate equal-cost competitors and give an upper bound on when a shot ceases to minimize.
 - **2010 · Conjugate and cut times.** [Sachkov](https://www.numdam.org/item/COCV_2010__16_4_1018_0/) separated the global cut from rank loss of the endpoint map and gave explicit first conjugate-time bounds for rotating shots. A bracket for the first zero does not count the later zeros.
 - **2011 · Optimal synthesis.** [Sachkov](https://www.numdam.org/item/10.1051/cocv/2010005.pdf) classified the oriented planar cut locus and its minimizing routes. That answers who wins, not how many extremals continue to the same target after their cuts.
 
-### 2016–2017 · What changes with the state space?
+**2014–2017 · What changes with the state space?**
+
+- **2014 · When the smooth curve model applies.** [Boscain, Duits, Rossi and Sachkov](https://www.numdam.org/articles/10.1051/cocv/2013082/) identified boundary data for which a globally minimizing cuspless SE(2) geodesic solves the planar curve problem. This distinguishes the smooth-curve question from finding the entire cut locus.
 
 - **2016 · Spatial reconstruction.** [Duits and colleagues](https://link.springer.com/article/10.1007/s10883-016-9329-4) derived explicit formulas for cuspless spatial paths in the three-dimensional position-and-direction model associated with SE(3). The formulas reconstruct the forward branch, not the full spatial cut locus.
 - **2016 · Numerical evidence.** The [Jacobian experiments in §5.1](https://arxiv.org/html/1305.6061#S5.SS1) found no conjugate points in the sampled cuspless domain. Sampling before the cusp is not a rank proof at the cusp.
 - **2017 · Projective Maxwell strata.** [Bekkers, Duits, Mashtakov and Sachkov](https://arxiv.org/abs/1704.04192) separated the inherited planar ties, where two routes reach the same arrow, from new ties between routes to opposite arrows. Forgetting the arrow changes who competes for the same target.
 
-### 2026 · Beyond the first cut
+- **2026 · A related three-dimensional synthesis.** [Albert, Borza and Gordina, §§7–8](https://arxiv.org/pdf/2509.03411#page=26) proved their symmetry-based cut candidate at regular starts in a three-dimensional Grushin model and extended it to singular starts by continuity and a separate upper bound. This suggests a proof strategy, not an SE(3) result.
+
+### This program · Beyond the first cut (2026)
 
 - **Conjugate times.** The [rotating-times manuscript](/articles/se2-conjugate-times/) counts roots in later elliptic brackets and studies their splitting near a critical collision.
 - **Caustic geometry.** The [caustic manuscript](/articles/se2-conjugate-locus/) classifies local features of the first sheet. The global incidence count remains a separate problem.
@@ -109,7 +120,7 @@ The timeline distinguishes journal theorems, numerical evidence, and results sta
 ## A companion experiment: forget the arrow
 {: #a-companion-experiment-forget-the-arrow}
 
-[The Same Line, a Different Cut Locus](/mathematics/2026/12/05/se2-projective-cut-locus/#projective-cut-figure) lets you scrub the two routes and their distances together. Its [focused timeline](/mathematics/2026/12/05/se2-projective-cut-locus/#research-timeline) compares a cut created by forgetting the arrow with a cut that was already present.
+[The Same Line, a Different Cut Locus](/mathematics/2026/12/05/se2-projective-cut-locus/#projective-cut-figure) lets you scrub the two routes and their distances together. It compares a cut created by forgetting the arrow with a cut that was already present.
 
 ## Sources and reproducibility
 

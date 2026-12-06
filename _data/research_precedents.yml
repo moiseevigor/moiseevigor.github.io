@@ -1,0 +1,135 @@
+proof-atlas:
+  - year: 1987
+    authors: Jean-Yves Girard
+    title: Linear logic and proof nets
+    url: https://girard.perso.math.cnrs.fr/linear.pdf
+    result: Proof nets represented proofs of linear logic by their connections rather than a fixed sequence of rule applications. They are a structural precedent, not a representation of Lean’s dependent proof terms.
+  - year: 2020
+    authors: The mathlib Community
+    title: The Lean Mathematical Library
+    url: https://leanprover-community.github.io/papers/mathlib-paper.pdf
+    result: The paper documented a shared library of machine-checked mathematics. Reusing declarations does not by itself tell us how a formal proof corresponds to a prose argument.
+  - year: 2021
+    authors: Leonardo de Moura and Sebastian Ullrich
+    title: The Lean 4 Theorem Prover and Programming Language
+    url: https://lean-lang.org/papers/lean4.pdf
+    result: Lean 4 provided an extensible elaborator and tactic framework. Its checked proof terms, rather than the tactic source that produced them, are the objects compiled in Proof Atlas.
+  - year: 2023
+    authors: Kaiyu Yang and colleagues
+    title: LeanDojo
+    url: https://proceedings.neurips.cc/paper_files/paper/2023/hash/4441469427094f8873d0fecb0c4e1cee-Abstract-Datasets_and_Benchmarks.html
+    result: LeanDojo extracted proof states, tactics, and premises for machine-learning benchmarks. Proof Atlas asks a different question about sharing and structure in the checked proof bodies.
+  - year: 2025
+    authors: Paperproof contributors
+    title: Paperproof v2.7.0
+    url: https://github.com/Paper-Proof/paperproof/releases/tag/v2.7.0
+    result: Shareable snapshots let readers follow the changing goals and hypotheses of a Lean proof. That view follows tactic execution; the Atlas traces the resulting proof term and its links to the article.
+preferred-directions:
+  - year: 2001
+    authors: Frédéric Jean
+    title: Uniform Estimation of Sub-Riemannian Balls
+    url: https://perso.ensta.fr/~fjean/jdcs03_07_01.pdf
+    result: Uniform ball-box estimates relate coordinate weights to the geometry of small balls. They motivate reading scaling from a growth vector without identifying the weights for this magnetic model.
+  - year: 2002
+    authors: Richard Montgomery
+    title: A Tour of Subriemannian Geometries
+    url: https://doi.org/10.1090/surv/091
+    result: The book recasts the planar isoperimetric problem as sub-Riemannian geodesics. Its area formulation is the baseline for the uniform-field Heisenberg model.
+  - year: 2005
+    authors: Dana W. Longcope
+    title: Topological Methods for the Analysis of Solar Magnetic Fields
+    url: https://link.springer.com/article/10.12942/lrsp-2005-7
+    result: This review organizes nulls, spines, fans, and separatrices as tools for interpreting solar magnetic field models.
+  - year: 2007
+    authors: Andrew L. Haynes and Clare E. Parnell
+    title: A trilinear method for finding null points in a three-dimensional vector space
+    url: https://doi.org/10.1063/1.2756751
+    result: Trilinear interpolation located magnetic nulls within grid cells and was compared with a Poincaré-index method. It gives a reference method for testing the growth-vector approach.
+  - year: 2022
+    authors: John E. P. Connerney and colleagues
+    title: JRM33 from Juno’s prime mission
+    url: https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2021JE007055
+    result: Juno magnetometer measurements supplied the coefficients of the JRM33 field model. Part 8 extrapolates those coefficients; its proposed buried topology was not directly observed.
+geometry-of-cosmic-web:
+  - year: 1970
+    authors: Yakov B. Zel’dovich
+    title: Gravitational instability in an expanding universe
+    url: https://www.giss.nasa.gov/staff/mway/cluster/zeldovich.pdf
+    result: First-order Lagrangian displacement gave a tractable model of gravitational collapse. It is a baseline for matter transport, not a filament finder.
+  - year: 1989
+    authors: Sergei N. Gurbatov, Anatoly I. Saichev, and Sergei F. Shandarin
+    title: Non-linear diffusion and large-scale structure
+    url: https://doi.org/10.1093/mnras/236.2.385
+    result: The adhesion model added a small viscosity to organize multistream collapse into shocks. Where matter accumulates and the path it took are separate questions.
+  - year: 1996
+    authors: J. Richard Bond, Lev Kofman, and Dmitry Pogosyan
+    title: How filaments are woven into the cosmic web
+    url: https://www.nature.com/articles/380603a0
+    result: The paper connected filaments to the initial tidal geometry around proto-clusters. It motivates testing a tidal frame without assuming that tidal weighting improves detection.
+  - year: 2016
+    authors: Mark C. Neyrinck
+    title: MUSCLE, a multiscale approximation to cosmic structure formation
+    url: https://arxiv.org/abs/1503.07534
+    result: This approximation applied spherical-collapse criteria on multiple scales. The program uses it as a transport comparator for its transverse-damping experiment.
+  - year: 2018
+    authors: Noam I. Libeskind and colleagues
+    title: Tracing the cosmic web
+    url: https://doi.org/10.1093/mnras/stx1976
+    result: Twelve finders applied to the same simulation yielded different classifications. The comparison motivates keeping data and thresholds matched when comparing detectors.
+  - year: 2019
+    authors: Anna de Graaff, Yan-Chuan Cai, Catherine Heymans, and John A. Peacock
+    title: Gas between galaxy pairs
+    url: https://doi.org/10.1051/0004-6361/201935159
+    result: Stacking Planck measurements around galaxy pairs and modeling the halos isolated a residual signal consistent with filament gas. It is an observational comparison for the program’s halo-masked tests.
+geometry-of-seeing:
+  - year: 1962
+    authors: David H. Hubel and Torsten N. Wiesel
+    title: Receptive fields and functional architecture in cat visual cortex
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC1359523/
+    result: Cortical recordings found orientation-selective responses. They motivate keeping orientation alongside position without choosing a particular geometric model.
+  - year: 1993
+    authors: David J. Field, Anthony Hayes, and Robert F. Hess
+    title: The association-field experiment
+    url: https://www.sciencedirect.com/science/article/pii/004269899390156Q
+    result: People linked suitably aligned Gabor patches into contours, giving a psychophysical basis for testing local continuation rules.
+  - year: 1997
+    authors: William H. Bosking, Ying Zhang, Brett Schofield, and David Fitzpatrick
+    title: Orientation selectivity and horizontal connections in tree shrew V1
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC6793759/
+    result: Long-range horizontal connections preferentially linked co-oriented, co-axially aligned sites. The anatomical result is distinct from the human contour-detection experiment.
+  - year: 2003
+    authors: Jean Petitot
+    title: The neurogeometry of pinwheels
+    url: https://jeanpetitot.com/ArticlesPDF/Petitot_JPhysio_2003.pdf
+    result: Petitot proposed a contact structure on the position-and-orientation space as a model for V1 connectivity. This is a geometric hypothesis, not proof that the cortex minimizes a metric.
+  - year: 2006
+    authors: Giovanna Citti and Alessandro Sarti
+    title: Cortical completion in the roto-translation space
+    url: https://link.springer.com/article/10.1007/s10851-005-3630-2
+    result: The model used orientation lifting and diffusion-driven curvature motion to complete contours. It does not identify free sub-Riemannian geodesics with classical elastica.
+hidden-protostars:
+  - year: 1969
+    authors: Richard B. Larson
+    title: Numerical collapse to a stellar core
+    url: https://academic.oup.com/mnras/article/145/3/271/2602795
+    result: A numerical collapse model formed a central stellar core before most of its envelope accreted. Physical formation and the first infrared appearance are different events.
+  - year: 2017
+    authors: Alessio Traficante and colleagues
+    title: Faint sources in clumps quiet at 70 μm
+    url: https://doi.org/10.1093/mnras/stx1375
+    result: Faint 24 μm sources appeared in half of a selected sample of 18 massive clumps. This is a reason for follow-up, not a population-wide fraction.
+  - year: 2017
+    authors: Kenneth A. Marsh and colleagues
+    title: Hi-GAL dust column density and temperature with PPMAP
+    url: https://doi.org/10.1093/mnras/stx1723
+    result: Temperature-resolved maps provide dust-column estimates and uncertainties for matching sightlines. They do not guarantee that the program has enough matched examples to draw a conclusion.
+  - year: 2021
+    authors: Davide Elia and colleagues
+    title: The all-longitude Hi-GAL clump catalogue
+    url: https://academic.oup.com/mnras/article/504/2/2742/6228892
+    result: Hi-GAL extended its clump catalogue and 70 μm-based classification to all Galactic longitudes. It supplies the parent catalogue, not ground truth about physical birth.
+  - year: 2021
+    authors: Michael A. Kuhn and colleagues
+    title: SPICY candidate young stars
+    url: https://authors.library.caltech.edu/records/afsgs-35t81
+    result: The survey catalogued about 120,000 infrared-selected young-stellar-object candidates. A positional match can support enrichment, but by itself does not establish clump membership or birth.

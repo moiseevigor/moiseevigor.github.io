@@ -16,7 +16,7 @@ comments: false
 
 <section class="lab-head" aria-labelledby="research-timelines">
   <h2 id="research-timelines" style="scroll-margin-top:65px">Program timelines</h2>
-  <p>Each program keeps its own timeline with dated milestones and sources. Chapters and formal articles stay in the program’s contents.</p>
+  <p>Each timeline pairs source-linked milestones from the field with this program’s own work, so you can see what was already known and where the program picks up.</p>
   <nav class="lab-links" aria-label="Program timelines">
   {% for id in site.data.research.order %}
     {% assign program = site.data.series | where: 'id', id | first %}

@@ -2,7 +2,18 @@
 {%- assign timeline_parts = timeline_program.posts | where: 'status', 'published' -%}
 {%- if timeline_parts.size > 0 -%}
 <h2 id="research-timeline">Research timeline</h2>
-<p>Published chapters in the order they appeared. The dates track publication, not independent validation of the results.</p>
+<p>Selected milestones from the field, followed by this program’s publications. Each source link explains where the result comes from.</p>
+{% assign timeline_precedents = site.data.research_precedents[page.series] %}
+{% if timeline_precedents.size > 0 %}
+<h3>Earlier research</h3>
+<ol class="research-timeline-list research-timeline-precedents">
+{% for precedent in timeline_precedents %}
+  <li><time datetime="{{ precedent.year }}">{{ precedent.year }}</time> · {{ precedent.authors | escape }}. <a href="{{ precedent.url | escape }}">{{ precedent.title | escape }}</a>. {{ precedent.result | escape }}</li>
+{% endfor %}
+</ol>
+{% endif %}
+<h3>This program</h3>
+<p>Chapter dates mark publication, not independent validation.</p>
 <ol class="research-timeline-list">
 {% for timeline_part in timeline_parts %}
   {% assign timeline_post = site.posts | where: 'url', timeline_part.url | first %}
