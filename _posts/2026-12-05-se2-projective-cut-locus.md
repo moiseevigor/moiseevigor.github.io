@@ -22,17 +22,23 @@ description: >
 
 A car pulls into a parking space. There are two ways to specify where it should finish. You can give it a position and an arrow: face this way. Or you can give it a position and a painted line: face along this line, either way. The car, its steering law, and the cost of driving have not changed. But a route that is shortest when the arrival arrow is fixed can lose as soon as the opposite arrow is allowed.
 
-**The goal is to establish a full theory of motion with line targets and relate it to motion with arrow targets.** Given a start and a target position and line, I want to be able to give the shortest cost, list all minimizing routes (or describe a continuous family), and say how that answer changes as the target moves. Follow any one shot and the same theory should tell us when it stops being shortest, and whether it lost to a route arriving with the same arrow or with the opposite one. I want to do this first in the plane, then in space with position and heading but no roll.
+**The goal is to establish a full theory of motion with line targets and relate it to motion with arrow targets.** Given a start and a target position and line, I want to be able to give the shortest cost, list all minimizing routes (or describe a continuous family), and say how that answer changes as the target moves. Follow any one shot and the same theory should tell us where its oriented cut is and whether admitting the opposite arrow moves that cut earlier. I want to do this first in the plane, then in space with position and heading but no roll.
 
 **Why compare the two?** Forgetting the arrow changes only what counts as an arrival. The steering law, the cost along each path, and the local focusing of nearby shots all stay the same. If a route stops winning sooner, the cause is not a new force or a new singularity along that route. It is an extra competitor. That makes this a clean way to study how a small change in what we ask for can change the global answer. [What a complete theory must explain](#projected-motion-program).
 
-The figure follows **one reference trip** and compares the shortest costs to its arrow and to the opposite arrow. Start with **1 · First tie**: blue and orange reach the same position with opposite arrows. Then select **2 · Oriented cut**: the map now shows blue and teal reaching the same position **with the same arrow**. The orange cost stays in the chart to show why these are different events.
+### Three paths, two different targets
+
+- **Blue: the reference shot.** The slider follows one trajectory. Its current position and heading define the target. Blue does not become a different trajectory after either cut.
+- **Purple: the same-arrow rival.** At the oriented cut, a reflected, time-reversed route arrives at the very same position and arrow as blue, with the same cost. Before that cut there is no separate purple minimizer in this example. After it, purple shows a shortest replacement to the same arrow, not the continuation of that reflection.
+- **Orange: the opposite-arrow rival.** It starts at the same oriented state and reaches the same position, but faces the other way. It is not a rival for the oriented target. It becomes a rival in the projective space, where the two arrival arrows represent the same line. Orange is drawn using its oriented lift, not by flipping blue in place.
+
+Start at **1 · Projective cut** in the projective view. Blue and orange reach the same line for the same cost. Switch to **Oriented** without moving the slider: orange now faces the wrong way. Then jump to **2 · Oriented cut** and hide orange to isolate the same-arrow tie between blue and purple. The three path toggles work in either view and do not change the costs.
 
 </div>
 
 <figure class="l-middle" id="projective-cut-figure" style="margin-top:1.75rem;margin-bottom:1.75rem;scroll-margin-top:65px">
-  <iframe id="projective-cut-interactive" title="Interactive Figure 1: routes, oriented distances, and the Maxwell pair" src="/public/research/se2-projective-cut/one-shot-three-events.html?v=same-arrow#embed" loading="lazy" style="display:block;width:100%;height:590px;border:0;border-radius:12px"></iframe>
-  <figcaption style="margin-top:.65rem"><strong>Figure 1.</strong> Scrub to move the target and the distance cursor together. A normally compares two target arrows. At marker 2 it shows the two shortest paths to one arrow; B still compares the costs of both arrows. The arrows in A describe heading, not velocity. After the oriented cut, the dashed route is the continued original shot; the dashed line in B measures its traveled length.
+  <iframe id="projective-cut-interactive" title="Interactive Figure 1: three path layers with oriented and projective views" src="/public/research/se2-projective-cut/one-shot-three-events.html?v=three-routes#embed" loading="lazy" style="display:block;width:100%;height:590px;border:0;border-radius:12px"></iframe>
+  <figcaption style="margin-top:.65rem"><strong>Figure 1.</strong> Scrub to move the target, paths, and cost cursor together. In A, an arrow specifies the oriented target; a bar specifies the projective target. The arrows show headings, not velocities. Dashed blue in A is still the reference shot, now past the cut for the selected geometry. Dashed orange in the oriented view is visible for comparison only. B keeps the two lift costs and the reference cost visible even when paths are hidden. The green marks in the projective view trace the lower of the two lift costs.
   <a href="/public/research/se2-projective-cut/one-shot-three-events.html">Open the interactive figure in its own tab</a> · <a href="/public/img/posts/one-shot-three-events.svg">Timeline (SVG)</a> · <a href="/public/research/se2-projective-cut/first-tie-two-paths.svg">Two paths at the tie (SVG)</a>.</figcaption>
 </figure>
 <script>
@@ -54,7 +60,7 @@ The figure follows **one reference trip** and compares the shortest costs to its
 
 <div class="l-body" markdown="1">
 
-## One trip, two target arrows
+## What the two geometries ask for
 
 The car can move forward or backward and turn, but it cannot slide sideways. Its state is a position and heading, $q=(x,y,\theta)$, in $SE(2)$. With the same weight for driving and turning, the motion and its cost are
 
@@ -63,7 +69,7 @@ $$
  L=\int \sqrt{u^2+\omega^2}\,dt.
 $$
 
-Start the car at the origin pointing along the positive $x$-axis. Let $q(t)$ be the shot in the figure, run at unit speed, and let $Aq(t)$ be the same position with the heading reversed. The lower panel plots two **shortest distances** from the same start $q_0$:
+Start the car at the origin pointing along the positive $x$-axis. Let $q(t)$ be the shot in the figure, run at unit speed, and let $Aq(t)$ be the same position with the heading reversed. Panel B plots two **shortest distances** from the same start $q_0$:
 
 $$
  F(t)=d(q_0,q(t)),\qquad G(t)=d(q_0,Aq(t)).
@@ -71,10 +77,10 @@ $$
 
 Here is what the four readouts above the plots measure. Each number is a cost for driving **and turning** in the metric above, not the length of the trace you see in the plane.
 
-- **To its arrow (blue), $F(t)$.** The cheapest way from the fixed start to the moving target, facing the way the original shot faces there.
-- **To opposite (orange), $G(t)$.** The cheapest way to the same position, facing the other way.
+- **To its arrow (purple), $F(t)$.** The cheapest cost to the blue shot’s current position and heading. Blue itself attains it before the oriented cut, blue and purple both attain it at the cut, and a shorter route (purple) attains it afterward.
+- **To opposite (orange), $G(t)$.** The shortest cost to the same position, facing the other way. It is the cost of the orange route, which is admissible for the line, not for the blue arrow.
 - **To the line (green), $\min(F(t),G(t))$.** Either heading is acceptable. Green must always equal at least one of the other two distances: a path to the line lifts to a path to one of the two arrows with no change in cost.
-- **Shot length, $t$.** The cost already traveled along the original shot. We run it at unit speed in this metric, so this length equals the slider time. Blue equals the shot length up to and **including** the oriented cut; after that, blue is shorter.
+- **Shot length (blue), $t$.** The cost already traveled along the reference shot. We run it at unit speed, so its cost equals the slider time. The purple cost equals $t$ through the oriented cut; the green cost equals $t$ only through the earlier projective cut.
 
 ## Read the numbers at the marked events
 {: #read-the-figure-from-left-to-right}
@@ -91,18 +97,18 @@ Here is what the four readouts above the plots measure. Each number is a cost fo
 
 | Event | Arrow | Opposite | Line | Shot |
 | :--- | ---: | ---: | ---: | ---: |
-| 1 · First tie | 1.75532 | 1.75532 | 1.75532 | 1.75532 |
+| 1 · Projective cut | 1.75532 | 1.75532 | 1.75532 | 1.75532 |
 | 2 · Oriented cut | 4.94677 | 4.00026 | 4.00026 | 4.94677 |
 | Later lift switch | 4.44871 | 4.44871 | 4.44871 | 5.47769 |
 | 3 · First conjugate time | 4.10606 | 5.02009 | 4.10606 | 6.59773 |
 
 </div>
 
-**At the first tie**, blue takes the lower route in panel A and orange the upper one. They start with the same heading and finish at the same position with opposite headings. Each costs $1.75532$. Because blue is still the original shot, all four numbers agree. Just after the tie, orange is cheaper to the line, even though blue still minimizes to its own arrow.
+**At the projective cut**, blue takes the lower route in A and orange the upper one. Both start with the same heading and finish at the same position with opposite headings. Both minimize to the line and cost $1.75532$, so all four numbers agree. There is no separate purple minimizer here. Just after the tie, orange is cheaper to the line; blue remains shortest to its own arrow.
 
-**At the oriented cut**, the map shows the original shot in blue and its rival in teal. Both start at the same oriented state and end at the same oriented state. Each costs $4.94677$, so B does not need a third distance curve: both routes are represented by the single blue value. The orange cost, $4.00026$, is smaller but buys the *opposite* arrival arrow. It cannot compete in the oriented problem. Only after the oriented cut does the blue cost in B fall below the dashed shot-length line. This particular cut is a Maxwell tie; an oriented cut can also occur at a conjugate point without a distinct minimizing rival.
+**At the oriented cut**, blue and purple start and finish with the same respective positions and arrows. Both cost $4.94677$, so the purple distance and the blue shot-length curve agree. Orange costs only $4.00026$ and is the shortest route to the line, but it does not reach the prescribed arrow. Just past this marker, the purple cost falls below the blue shot length. This cut is a Maxwell tie; an oriented cut can also occur at a conjugate point without a distinct minimizing rival at the cut.
 
-**At the later lift switch**, the two shortest routes tie again, this time at $4.44871$. The original shot has already traveled $5.47769$, so neither of those arrivals is the original shot. Switching the preferred heading back to blue does not restore the old route’s optimality.
+**At the later lift switch**, purple and orange tie to the line at $4.44871$. Blue has already traveled $5.47769$, so neither of the minimizing routes is blue. The cheapest arrival heading switches back to the reference’s heading, but the reference itself is not shortest again.
 
 **At the conjugate time**, we are testing the original shot, not the two currently shortest routes. In the fixed-time exponential map, some nonzero variation of the initial covector makes no first-order change in the endpoint. Equivalently, on the unit-energy shell we vary both the initial shot and its duration. The rank loss belongs to the dashed shot; it need not show up as either colored distance losing smoothness. Forgetting the arrival arrow does not change this local rank test.
 
@@ -114,7 +120,7 @@ $$
  G(t)-t\ \le\ G(s)-s \qquad (s\le t).
 $$
 
-Before the oriented cut, $F(t)=t$. So while the original shot is shortest to its arrow, the orange curve can catch up but cannot fall behind again. For this shot the first tie is a genuine crossing, not a touch; its distance gap has slope about $-1.822$. The later crossing is possible precisely because blue no longer follows the dashed line.
+Before the oriented cut, $F(t)=t$. So while the original shot is shortest to its arrow, the orange curve can catch up but cannot fall behind again. For this shot the first tie is a genuine crossing, not a touch; its distance gap has slope about $-1.822$. At the later crossing, it is the purple same-arrow cost that ties orange, not the blue reference cost $t$.
 
 This distinction also tells us what *not* to conjecture. Forgetting the arrow can make a given shot lose minimality earlier, but it can never delay that event. For instance, before time $\pi/2$ no opposite-arrow tie is possible in this normalization: the two starting arrows are distance $\pi$ apart, so $G(t)\ge\pi-t>t$. Any oriented cut earlier than that is therefore unchanged.
 
@@ -239,7 +245,7 @@ This is a rotating $C_2$ shot with elliptic modulus $k=0.86$ and initial phase $
 
 [Download the numerical samples (CSV)](/public/research/se2-projective-cut/one-shot-data.csv) · [Event data and competing branches](/public/research/se2-projective-cut/event-witnesses.txt).
 
-The same-arrow rival at marker 2 comes from the [planar Maxwell reflection](https://arxiv.org/pdf/0807.4731#page=19). Run the original shot backward and reflect it in the bisector of the start and arrival headings, then translate it back to the same start. At this cut the endpoint displacement is perpendicular to that bisector, so the transformation preserves the endpoint as well as both arrows. Time reversal and reflection preserve cost. Thus the teal trace is a different minimizing path, not an interpolation between arrow targets.
+The same-arrow rival at marker 2 comes from the [planar Maxwell reflection](https://arxiv.org/pdf/0807.4731#page=19). Run the original shot backward and reflect it in the bisector of the start and arrival headings, then translate it back to the same start. At this cut the endpoint displacement is perpendicular to that bisector, so the transformation preserves the endpoint as well as both arrows. Time reversal and reflection preserve cost. Thus the purple trace at marker 2 is a different minimizing path with the same arrow, not an interpolation between targets. The orange path solves the separate opposite-arrow boundary-value problem.
 
 </div>
 
