@@ -116,7 +116,7 @@ Earlier and related work is listed separately from the current program. The entr
 - **Conjugate times.** The [rotating-times manuscript](/articles/se2-conjugate-times/) counts roots in later elliptic brackets and studies their splitting near a critical collision.
 - **Caustic geometry.** The [caustic manuscript](/articles/se2-conjugate-locus/) classifies local features of the first sheet. The global incidence count remains a separate problem.
 - **Geodesic counts.** The [inverse-map manuscript](/articles/se2-geodesic-counts/) reduces the rotating inverse problem to a scalar condition in its stated chart. It does not claim that the count across all geodesic families is finite.
-- **Projective comparison.** [The December companion](/mathematics/2026/12/05/se2-projective-cut-locus/) follows a shot whose opposite-arrow tie, oriented cut, and first conjugate time occur at different times. It also constructs a cubic tie, refuting the conjecture that every smooth first tie crosses with nonzero slope.
+- **Projected motion geometry.** [The December companion](/mathematics/2026/12/05/se2-projective-cut-locus/#projected-motion-program) sets the goal of a shortest-path synthesis for line-valued headings and relates it to the oriented case. Its planar example separates the opposite-arrow tie, oriented cut, and first conjugate time. A second example refutes the conjecture that every smooth first tie crosses with nonzero slope.
 - **Planar-to-spatial singularities.** [The Shape of Focusing](/mathematics/2026/12/06/se2-se3-singularity-program/) proves transverse regularity at complete planar rotating periods and opens a separate normal-form classification program.
 
 ## A new subprogram: The Shape of Focusing
@@ -124,10 +124,10 @@ Earlier and related work is listed separately from the current program. The entr
 
 [The Shape of Focusing](/mathematics/2026/12/06/se2-se3-singularity-program/) puts Whitney’s normal forms and Agrachev’s contact geometry next to an actual geodesic. One interactive figure shows how fold and cusp preimages merge. The other perturbs the critical planar shot out of its plane and shows which endpoint directions still separate.
 
-## A companion experiment: forget the arrow
+## A companion program: forget the arrow
 {: #a-companion-experiment-forget-the-arrow}
 
-[The Same Line, a Different Cut Locus](/mathematics/2026/12/05/se2-projective-cut-locus/#projective-cut-figure) lets you scrub the two routes and their distances together. It compares a cut created by forgetting the arrow with a cut that was already present.
+[The Same Line, a Different Cut Locus](/mathematics/2026/12/05/se2-projective-cut-locus/#projected-motion-program) asks for a full theory of line-valued motion: shortest paths, cut and Maxwell strata, and their relation to the conjugate locus of the arrow-preserving geometry. [The planar explorer](/mathematics/2026/12/05/se2-projective-cut-locus/#projective-cut-figure) shows the defining contrast: two opposite-arrow arrivals at the new projective tie, and two same-arrow arrivals at an inherited oriented cut.
 
 ## Sources and reproducibility
 

@@ -2,7 +2,7 @@
 layout: distill
 title: "The Same Line, a Different Cut Locus"
 subtitle: >
-  Follow one planar geodesic through a projective cut, an oriented cut, and a conjugate point.
+  What survives when a heading becomes a line? A program for relating the two geometries, starting with one planar geodesic.
 date: 2026-12-05 19:00:00 +0100
 categories: [mathematics]
 tags: [SE2, sub-riemannian, geodesics, cut-locus, Maxwell-strata]
@@ -15,20 +15,22 @@ math: true
 published: true
 comments: false
 description: >
-  When a heading is a line rather than an arrow, a geodesic can lose optimality sooner. One shot shows which event changes and which does not.
+  A research program for the geometry of unoriented lines and its relation to oriented motion: distances, shortest paths, cut loci, Maxwell strata, and conjugate points.
 ---
 
 <div class="l-body" markdown="1">
 
 A car pulls into a parking space. There are two ways to specify where it should finish. You can give it a position and an arrow: face this way. Or you can give it a position and a painted line: face along this line, either way. The car, its steering law, and the cost of driving have not changed. But the answer to *when does this trip stop being shortest?* has.
 
-The figure follows **one reference trip**, but it shows **two shortest routes** at each slider setting. The reference trip moves the target position and supplies its heading. From the same fixed start, the blue route aims at that heading and the orange route aims at the opposite heading. The first cut below is caused by forgetting the arrow. The oriented cut and the conjugate point were already there.
+**The goal is a full theory of projected motion geometry and its relation to the arrow-preserving case.** For a line target, we want to know the distance, find and count *all* shortest paths, and identify where they first stop minimizing. We also want to know which ties and singularities are inherited from the oriented problem and which are created by forgetting the arrow. The plane is the test case; the next step is spatial motion without roll.
+
+The figure follows **one reference trip** and compares the shortest costs to its arrow and to the opposite arrow. Start with **1 · First tie**: blue and orange reach the same position with opposite arrows. Then select **2 · Oriented cut**: the map now shows blue and teal reaching the same position **with the same arrow**. The orange cost stays in the chart to show why these are different events.
 
 </div>
 
 <figure class="l-middle" id="projective-cut-figure" style="margin-top:1.75rem;margin-bottom:1.75rem;scroll-margin-top:65px">
-  <iframe id="projective-cut-interactive" title="Interactive Figure 1: one slider controls the two routes and both distances" src="/public/research/se2-projective-cut/one-shot-three-events.html?v=synchronized#embed" loading="lazy" style="display:block;width:100%;height:590px;border:0;border-radius:12px"></iframe>
-  <figcaption style="margin-top:.65rem"><strong>Figure 1.</strong> Scrub to move the target, the two routes in A, and the distance markers in B. In A the arrows are headings, not velocities. After the oriented cut, the dashed route in A is the continued original shot. The dashed line in B gives that shot’s length, not another shortest distance.
+  <iframe id="projective-cut-interactive" title="Interactive Figure 1: routes, oriented distances, and the Maxwell pair" src="/public/research/se2-projective-cut/one-shot-three-events.html?v=same-arrow#embed" loading="lazy" style="display:block;width:100%;height:590px;border:0;border-radius:12px"></iframe>
+  <figcaption style="margin-top:.65rem"><strong>Figure 1.</strong> Scrub to move the target and the distance cursor together. A normally compares two target arrows. At marker 2 it shows the two shortest paths to one arrow; B still compares the costs of both arrows. The arrows in A describe heading, not velocity. After the oriented cut, the dashed route is the continued original shot; the dashed line in B measures its traveled length.
   <a href="/public/research/se2-projective-cut/one-shot-three-events.html">Open the interactive figure in its own tab</a> · <a href="/public/img/posts/one-shot-three-events.svg">Timeline (SVG)</a> · <a href="/public/research/se2-projective-cut/first-tie-two-paths.svg">Two paths at the tie (SVG)</a>.</figcaption>
 </figure>
 <script>
@@ -50,7 +52,7 @@ The figure follows **one reference trip**, but it shows **two shortest routes** 
 
 <div class="l-body" markdown="1">
 
-## One trip, two distances
+## One trip, two target arrows
 
 The car can move forward or backward and turn, but it cannot slide sideways. Its state is a position and heading, $q=(x,y,\theta)$, in $SE(2)$. With the same weight for driving and turning, the motion and its cost are
 
@@ -96,11 +98,11 @@ Here is what the four readouts above the plots measure. Each number is a cost fo
 
 **At the first tie**, blue takes the lower route in panel A and orange the upper one. They start with the same heading and finish at the same position with opposite headings. Each costs $1.75532$. Because blue is still the original shot, all four numbers agree. Just after the tie, orange is cheaper to the line, even though blue still minimizes to its own arrow.
 
-**At the oriented cut**, blue still costs exactly what the original shot has traveled, $4.94677$. A rival to the *same* heading can now match it. Only after the cut does the blue curve fall below the dashed line. Green is already orange at this event.
+**At the oriented cut**, the map shows the original shot in blue and its rival in teal. Both start at the same oriented state and end at the same oriented state. Each costs $4.94677$, so B does not need a third distance curve: both routes are represented by the single blue value. The orange cost, $4.00026$, is smaller but buys the *opposite* arrival arrow. It cannot compete in the oriented problem. Only after the oriented cut does the blue cost in B fall below the dashed shot-length line. This particular cut is a Maxwell tie; an oriented cut can also occur at a conjugate point without a distinct minimizing rival.
 
 **At the later lift switch**, the two shortest routes tie again, this time at $4.44871$. The original shot has already traveled $5.47769$, so neither of those arrivals is the original shot. Switching the preferred heading back to blue does not restore the old route’s optimality.
 
-**At the conjugate time**, we are testing the original shot, not the two currently shortest routes. Vary its initial momentum while holding travel time fixed: some nonzero variation makes no first-order change in the endpoint. The rank loss belongs to the dashed shot; it need not show up as either colored distance losing smoothness. Forgetting the arrival arrow does not change this local rank test.
+**At the conjugate time**, we are testing the original shot, not the two currently shortest routes. In the fixed-time exponential map, some nonzero variation of the initial covector makes no first-order change in the endpoint. Equivalently, on the unit-energy shell we vary both the initial shot and its duration. The rank loss belongs to the dashed shot; it need not show up as either colored distance losing smoothness. Forgetting the arrival arrow does not change this local rank test.
 
 ## Why the first crossing counts
 
@@ -112,13 +114,33 @@ $$
 
 Before the oriented cut, $F(t)=t$. So while the original shot is shortest to its arrow, the orange curve can catch up but cannot fall behind again. For this shot the first tie is a genuine crossing, not a touch; its distance gap has slope about $-1.822$. The later crossing is possible precisely because blue no longer follows the dashed line.
 
-This distinction also tells us what *not* to conjecture. Forgetting the arrow cannot make a minimizing segment of the same shot longer. It can make it strictly shorter, as it does here, but it need not do so on every shot. For instance, before time $\pi/2$ no opposite-arrow tie is possible in this normalization: the two starting arrows are distance $\pi$ apart, so $G(t)\ge\pi-t>t$. Any oriented cut earlier than that is therefore unchanged.
+This distinction also tells us what *not* to conjecture. Forgetting the arrow can make a given shot lose minimality earlier, but it can never delay that event. For instance, before time $\pi/2$ no opposite-arrow tie is possible in this normalization: the two starting arrows are distance $\pi$ apart, so $G(t)\ge\pi-t>t$. Any oriented cut earlier than that is therefore unchanged.
 
-## From the figure to the research question
+## From the figure to a theory of projected motion
+{: #projected-motion-program}
+
+In spatial dimension $d$, the arrow-preserving model is $M_d=\mathbb R^d\times S^{d-1}$ and the projected model is $P_d=\mathbb R^d\times\mathbb {RP}^{d-1}$. Here **projected** means forgetting the sign of the heading, not drawing the path in physical space. With a fixed starting arrow, every admissible path in $P_d$ lifts uniquely to $M_d$. Its final arrow is one of the two allowed lifts, and its cost is unchanged. For the reversible metric this gives an exact relation:
+
+$$
+\begin{gathered}
+D_+=d_{M_d}(q_0,q),\qquad D_-=d_{M_d}(q_0,Aq),\\
+d_{P_d}([q_0],[q])=\min(D_+,D_-).
+\end{gathered}
+$$
+
+The same rule applies to the **set of minimizers**: keep just the winning lift if one is cheaper, or take the minimizing paths from both lifts when their costs tie. An oriented Maxwell pair only survives in the projected shortest-path problem if its lift still wins or ties. An opposite-arrow tie contributes a new pair, and at a mixed event one or both lifts already have multiple minimizing paths of their own.
+
+For a unit-speed shot, define $\tau_{\rm opp}$ as the infimum of times with $G(t)<t$, or infinity if there are none. Then the projected cut time is the smaller of the oriented cut time and $\tau_{\rm opp}$. Using **strictly cheaper** in the definition matters: equality establishes coexistence while the original shot is shortest to its arrow; strict inequality establishes loss of minimality. Figure 1 has a crossing at its first equality. The quotient map is locally invertible, so it leaves the differential rank of each lifted shot unchanged at every time. It can still identify distinct critical images, or make a critical arrival irrelevant to shortest-path geometry if another lift is already cheaper.
 
 The planar projective Maxwell strata are not new: [Bekkers, Duits, Mashtakov and Sachkov](https://arxiv.org/abs/1704.04192) describe the competing kinds of ties and plot their constant-distance sections. Figure 1 looks at that geometry from a different angle: instead of holding the distance fixed and drawing a section, it follows a single shot and lets the distance vary.
 
-The next question is how this picture changes in three dimensions. There the tangent can be an arrow on $S^2$ or an unoriented line in $\mathbb{RP}^2$. The same two-lift comparison still works. It tells us what to measure, not what the new Maxwell set looks like: follow a spatial shot, identify when the other lift first catches it, and track the rank of the original endpoint map independently. Only then ask where different pairs of minimizing paths meet.
+The program is to turn the two-lift rule into a **complete description of which routes minimize, where, and how many there are**:
+
+1. **Finish the planar comparison.** Start from the oriented synthesis and the known projective strata. Locate opposite-arrow ties along shots, including tangencies, and determine where they first meet the surviving oriented cut strata.
+2. **Build the spatial synthesis.** In $\mathbb R^3\times S^2$ versus $\mathbb R^3\times\mathbb {RP}^2$, identify the winning lifts and classify the inherited, opposite-arrow, and mixed parts of the projected cut locus. Record how many minimizers reach each endpoint, including continuous families when they occur.
+3. **Track the caustic separately, then test higher dimensions.** Mark rank loss along lifted shots whether or not they still minimize. Ask which features persist with dimension and which require new analysis. [The Shape of Focusing](/mathematics/2026/12/06/se2-se3-singularity-program/#axial-meridian-lab) gives a spatial example where two planar minimizers become a circle of same-arrow minimizers.
+
+The quotient identity tells us how to compare two lifts, but it does not calculate the full spatial oriented synthesis, or the topology of the projected strata. Those are targets of the program, not conclusions of this article.
 
 ## Conjectures and computed tests
 {: #conjectures-to-test}
@@ -152,7 +174,7 @@ In a common oriented lift, the derivative of the gap is minus half the squared d
 
 ### C2. The first planar collision with the old cut locus has a unique analytic threshold
 
-**Still open as stated.** On the opposite-arrow Maxwell set, minimize the common arrival distance over endpoints that are also on an oriented cut locus of either lift. The conjecture is that, up to planar symmetries, the minimizing collision is isolated and is characterized by a unique admissible elliptic root on the rotating cut–conjugate branch.
+**Still open as stated.** Among projected endpoints with equal shortest costs to both arrows, look for the smallest common cost at which at least one of the lifted endpoints also belongs to the oriented cut locus. The conjecture is that, up to planar symmetries, the first collision is isolated and is characterized by a unique admissible elliptic root on the rotating branch where oriented cut and conjugate time coincide.
 
 <figure id="conjecture-figure-2" style="margin:1rem 0 1.65rem">
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:.6rem">
@@ -168,7 +190,7 @@ The scan finds a root at $k\approx0.5011754$, radius $R\approx2.96044$, on that 
 
 ### C3. The first spatial opposite-arrow section is a sphere
 
-**Still open.** In $\mathbb R^3\times\mathbb{RP}^2$, fix the initial arrow and restrict the final line to a chosen turning plane through it, near the perpendicular line. For each common distance $R$ just above $\pi/2$, the conjecture is that the nearby opposite-arrow tie section is an embedded topological $S^2$, with one point for each displacement ray from the source.
+**Conjecture for this restricted section.** In $\mathbb R^3\times\mathbb{RP}^2$, fix the initial arrow and restrict the final line to a chosen turning plane through it, near the perpendicular line. The displacement can still point anywhere in three dimensions. For each common distance $R$ just above $\pi/2$, the conjecture is that this opposite-arrow tie section is an embedded topological $S^2$, with one point for each displacement ray from the source. It is not a claim about all final lines at that distance.
 
 <figure id="conjecture-figure-3" style="margin:1rem 0 1.65rem">
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:.6rem">
@@ -178,11 +200,11 @@ The scan finds a root at $k\approx0.5011754$, radius $R\approx2.96044$, on that 
   <figcaption style="margin-top:.55rem"><strong>Figure 4.</strong> The blue line is the in-plane distance excess. The orange band brackets the transverse distance excess; the upper curve is the cost of a feasible path.</figcaption>
 </figure>
 
-**How to read Figure 4.** The left sketch shows two different ways of displacing the target, not two geodesics: along a ray in the turning plane and along a ray perpendicular to it. On either ray, the two arrival arrows have exactly the same cost by reflection. So the right plot compares **two target displacements**, not the price of one arrow against the other. The vertical axis subtracts the in-place quarter-turn cost, $\pi/2$, and both axes are logarithmic.
+**How to read Figure 4.** The left sketch shows two different ways of displacing the target, not two geodesics: along the initial axis in the turning plane and along a ray perpendicular to that plane. In both tests the final line is the quarter-turn line. Reflection keeps each displayed displacement fixed and exchanges the two arrival arrows, so they cost exactly the same. The right plot compares **two target displacements**, not the price of one arrow against the other. The vertical axis subtracts the in-place quarter-turn cost, $\pi/2$, and both axes are logarithmic.
 
 For a displacement of $0.008$, the computed in-plane excess is about $0.000069$. At the same displacement out of plane, the excess is bracketed between $0.01380$ and $0.03899$. The orange region is a bound, not an estimated distance curve. Near zero, the in-plane excess scales quadratically, while the transverse excess is bounded above and below by positive multiples of displacement. Those are two slices, not a reconstruction of the sphere.
 
-### C4. The first simple spatial cusp precedes the first conjugate point
+### C4. Is a first simple spatial cusp regular for the endpoint map?
 
 **Still open.** For a genuinely nonplanar shot in $\mathbb R^3\times S^2$ that starts with positive forward speed and reaches a finite, simple first zero of that speed, the conjecture is that the endpoint map in Hamiltonian time has full rank up to and including that zero.
 
@@ -191,7 +213,7 @@ For a displacement of $0.008$, the computed in-plane excess is about $0.000069$.
     <img src="/public/research/se2-projective-cut/experiments/c4-a.svg" width="445" height="279" loading="lazy" decoding="async" style="width:100%;height:auto" alt="Signed forward speed passes through zero at time 0.8323515">
     <img src="/public/research/se2-projective-cut/experiments/c4-b.svg" width="445" height="279" loading="lazy" decoding="async" style="width:100%;height:auto" alt="The smallest singular value remains positive at the first spatial cusp">
   </div>
-  <figcaption style="margin-top:.55rem"><strong>Figure 5.</strong> The purple line on both plots marks the cusp. The positive singular value there shows full rank for this shot.</figcaption>
+  <figcaption style="margin-top:.55rem"><strong>Figure 5.</strong> The purple line on both plots marks the spatial cusp. The computed singular value there is positive; this checks one shot numerically, not the general conjecture.</figcaption>
 </figure>
 
 **How to read Figure 5.** The horizontal axis is Hamiltonian time for the same nonplanar shot in both panels. The left panel measures signed forward speed: zero means that the spatial trace stalls and then reverses along its heading. The right panel asks a different question: how much the full endpoint moves when we vary the initial momentum at fixed time. It plots the smallest singular value on a log scale. A positive value means no nonzero variation disappears to first order.
@@ -208,6 +230,8 @@ The [SE(2) program timeline](/mathematics/2026/10/07/se2-geodesics-research-prog
 This is a rotating $C_2$ shot with elliptic modulus $k=0.86$ and initial phase $\psi=-0.55K(k)$, in the normalization above. The oriented cut uses [Sachkov’s cut-time formula](https://www.numdam.org/item/COCV_2010__16_4_1018_0/). To plot the two distances, I inverted the planar exponential map at each target lift, retaining a branch only if its length was at or before **its own** oriented cut. The largest numerical endpoint residual in the plotted samples was less than $8\times10^{-12}$. I located the conjugate point in the [first conjugate bracket](/projects/proof-atlas/article/) and checked the rank loss by independently integrating the linearized Hamiltonian equations. The curves between samples are interpolated.
 
 [Download the numerical samples (CSV)](/public/research/se2-projective-cut/one-shot-data.csv) · [Event data and competing branches](/public/research/se2-projective-cut/event-witnesses.txt).
+
+The same-arrow rival at marker 2 comes from the [planar Maxwell reflection](https://arxiv.org/pdf/0807.4731#page=19). Run the original shot backward and reflect it in the bisector of the start and arrival headings, then translate it back to the same start. At this cut the endpoint displacement is perpendicular to that bisector, so the transformation preserves the endpoint as well as both arrows. Time reversal and reflection preserve cost. Thus the teal trace is a different minimizing path, not an interpolation between arrow targets.
 
 </div>
 
