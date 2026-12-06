@@ -49,7 +49,7 @@ Here “projected motion” means **forgetting the sign of the arrow**, not drop
 ### A model before a geodesic
 {: #normal-forms-lab}
 
-The first explorer is deliberately not a geodesic simulation. Its maps are exact local models of how preimages merge. Cross the fold to go from two local solutions to none. In the cusp model, choose a negative unfolding parameter and move the target across either edge of the three-solution region. On that edge, the merging pair counts as one distinct solution; the third stays separate. These counts describe the local model, not the total number of geodesics or minimizers for a physical target.
+The first explorer is deliberately not a geodesic simulation. Its maps are exact local models of how preimages merge. Cross the fold to go from two local solutions to none. In the cusp model, start at **Inside: three**. The slider moves the target vertically on the slice $a=-1$. Move across either edge of the three-solution region or use **On a fold edge** to land exactly on it. There the merging pair counts as one distinct solution; the third stays separate. **At the cusp tip** switches to $a=0$, where all three roots coincide at the marked target. These counts describe the local model, not the total number of geodesics or minimizers for a physical target.
 
 </div>
 
@@ -64,7 +64,7 @@ For a corank-one smooth map let $J=\det D\operatorname{Exp}$ and choose a smooth
 ## What survives when the shot leaves the plane?
 {: #transverse-lab}
 
-The second explorer uses an actual normal extremal. Start with the critical planar rotating shot at $\psi=-K$ and $k\approx0.90890856$, where $K(k)=2E(k)$, using the modulus convention. After one Hamiltonian period $T=4kK\approx8.43849$, the planar differential has a two-dimensional kernel. Choose either out-of-plane perturbation and scrub time. Read the two outputs separately: transverse displacement is how far the endpoint moves out of the plane to first order; final tilt is how much the arrival heading moves out of the plane to first order. These are responses to infinitesimal inputs, not extra routes or a shortest-path comparison. At the marked period, one input moves only the endpoint position and the other moves only the heading. The planar rank loss survives because the two extra spatial directions remain independent.
+The second explorer uses an actual normal extremal. Start with the critical planar rotating shot at $\psi=-K$ and $k\approx0.90890856$, where $K(k)=2E(k)$, using the modulus convention. After one Hamiltonian period $T=4kK\approx8.43849$, the planar differential has a two-dimensional kernel. Scrub time to update both out-of-plane responses at once, or jump to **Complete period**. Read the two rows of the matrix separately: transverse displacement is how far the endpoint moves out of the plane to first order; final tilt is how much the arrival heading moves out of the plane to first order. These are responses to infinitesimal inputs, not extra routes or a shortest-path comparison. At the marked period, one input moves only the endpoint position and the other moves only the heading. The planar rank loss survives because the two extra spatial directions remain independent.
 
 </div>
 
