@@ -1,0 +1,58 @@
+<style>
+  .axial-lab { border: 1px solid var(--border); border-radius: 12px; padding: clamp(12px, 2.4vw, 22px); margin: 20px 0; color: var(--text); font-family: var(--sans); }
+  .axial-lab [hidden] { display: none !important; }
+  .axial-lab .ax-controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px 22px; }
+  .axial-lab label { display: flex; justify-content: space-between; gap: .5em; font-weight: 600; font-size: .88rem; }
+  .axial-lab output { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .axial-lab input[type="range"] { box-sizing: border-box; display: block; width: 100%; margin: 0; height: 32px; accent-color: var(--accent); }
+  .axial-lab .ax-events { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 12px; }
+  .axial-lab button { font: 600 .8rem/1.2 var(--sans); min-height: 36px; border-radius: 6px; padding: 5px 9px; color: var(--text); border: 1px solid var(--border); background: var(--bg); cursor: pointer; }
+  .axial-lab button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); background: var(--accent-light); }
+  .axial-lab :is(button,input):focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .axial-lab .ax-panels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .axial-lab .ax-panel { border: 1px solid var(--border); border-radius: 8px; padding: 8px; min-width: 0; }
+  .axial-lab .ax-label { font-weight: 600; font-size: .86rem; margin: 0 2px 3px; }
+  .axial-lab svg { display: block; width: 100%; height: auto; overflow: hidden; }
+  .axial-lab svg text { fill: var(--text-light); font: 12px var(--sans); }
+  .axial-lab .ax-status { min-height: 3.2em; font-size: .9rem; margin: 0 0 10px; line-height: 1.5; }
+  .axial-lab .ax-note { color: var(--text-light); font-size: .82rem; margin: 9px 0 0; }
+  @media (max-width: 640px) {
+    .axial-lab .ax-panels, .axial-lab .ax-controls { grid-template-columns: minmax(0, 1fr); }
+    .axial-lab button { min-height: 40px; }
+  }
+</style>
+<div class="axial-lab" id="axial-meridian-app">
+  <p data-ax-fallback>The explorer needs JavaScript. For this shot, the projected cusp is at 1.640, the projective cut near 1.736, and the first spatial conjugate time and oriented cut at 3.280. Later spatial conjugate times occur at 6.560 and 9.840.</p>
+  <div data-ax-ui hidden>
+    <div class="ax-controls">
+      <div>
+        <label for="axial-time">Hamiltonian time <output id="axial-time-value" for="axial-time">3.280</output></label>
+        <input id="axial-time" type="range" min="0" max="9.84" step="any" value="3.28">
+      </div>
+      <div>
+        <label for="axial-roll">Angle of the turning plane <output id="axial-roll-value" for="axial-roll">0°</output></label>
+        <input id="axial-roll" type="range" min="0" max="360" step="1" value="0">
+      </div>
+    </div>
+    <div class="ax-events" role="group" aria-label="Jump to an event">
+      <button type="button" data-ax-event="cusp">Projected cusp</button>
+      <button type="button" data-ax-event="tie">Opposite-arrow tie</button>
+      <button type="button" data-ax-event="first">Half-turn 1</button>
+      <button type="button" data-ax-event="second">Half-turn 2</button>
+      <button type="button" data-ax-event="third">Half-turn 3</button>
+    </div>
+    <p class="ax-status" data-ax-status></p>
+    <div class="ax-panels">
+      <div class="ax-panel">
+        <p class="ax-label">A · Rotate the routes</p>
+        <svg data-ax-paths viewBox="0 0 352 176" role="img" aria-label="Oblique view of the spatial routes, arrival position, and heading arrows"></svg>
+      </div>
+      <div class="ax-panel">
+        <p class="ax-label">B · Transverse determinant</p>
+        <svg data-ax-det viewBox="0 0 352 176" role="img" aria-label="The transverse determinant over time, with its zero line and half-turn markers"></svg>
+      </div>
+    </div>
+    <p class="ax-note">Blue is the selected meridian; faint curves are other rotated copies. Orange shows the separately computed shortest arrival to the opposite arrow at the projective tie only. Dashed blue continues the selected extremal beyond its oriented cut.</p>
+  </div>
+</div>
+<script defer src="{{ '/public/js/singularity-axial.js' | relative_url }}"></script>

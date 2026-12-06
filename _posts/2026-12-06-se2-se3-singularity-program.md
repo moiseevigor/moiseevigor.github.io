@@ -17,7 +17,7 @@ description: "A new subprogram of Beyond the Shortest Path. Learn Whitney’s mo
 ---
 
 <style>
-#normal-forms-lab, #transverse-lab, #research-timeline { scroll-margin-top: 68px; }
+#normal-forms-lab, #transverse-lab, #axial-meridian-lab, #research-timeline { scroll-margin-top: 68px; }
 </style>
 
 <div class="l-body" markdown="1">
@@ -28,7 +28,7 @@ Two cars set off from the same place. Turn the steering of one a little and, for
 
 We use two meanings of dimension carefully. Planar motion has two spatial coordinates but its configuration manifold is the **3D** space $SE(2)$. Spatial motion with no roll has the **5D** state $(x,n)\in\mathbb R^3\times S^2\simeq SE(3)/SO(2)$. A two-dimensional plot of either endpoint map can hide a regular direction or make unrelated branches appear to cross.
 
-[Explore the model singularities](#normal-forms-lab) · [Perturb the spatial shot](#transverse-lab) · [Research timeline](#research-timeline)
+[Explore the model singularities](#normal-forms-lab) · [Perturb the rotating shot](#transverse-lab) · [Rotate a circle of arrivals](#axial-meridian-lab) · [Research timeline](#research-timeline)
 
 ## What is singular?
 
@@ -79,13 +79,71 @@ There is an exact reason the block is invertible at a complete period of a plana
 
 For the figure’s shot, the two diagonal responses are about **4.21924**, the two off-diagonal responses vanish at the return, and the transverse determinant is about **17.80202**. The determinant is computed in the coordinates above; it is its **nonvanishing**, not its size, that has invariant meaning here. The planar point retains corank two in the spatial endpoint map. That is a rank statement, not a classification of the full spatial germ.
 
+In fact, the same regularity holds at **every positive time on a planar rotating shot**. If both transverse outputs vanish, multiply the tilt equation by $b$ and integrate by parts. The zero final tilt and zero transverse displacement give
+
+$$
+0=\int_0^T \bigl(b'^2+(u^2-\omega^2)b^2\bigr)\,dt
+ =\int_0^T f^2\bigl((b/f)'\bigr)^2\,dt .
+$$
+
+The second identity uses $f''=(u^2-\omega^2)f$ and $b=0$ at the endpoints. Because $f$ never vanishes in the rotating regime, $b=0$ and both inputs vanish. Adding the third spatial dimension therefore preserves the planar conjugate times and coranks on this family, even after a projected cusp.
+
+## A half-turn that focuses only in space
+{: #axial-meridian-lab}
+
+Now reverse the comparison. Take an **oscillating-pendulum** shot whose conserved momentum points along its initial heading. The physical heading turns monotonically, despite the name of the pendulum regime. In the plane the endpoint map never loses rank, by [Sachkov’s theorem](https://www.numdam.org/item/10.1051/cocv/2009031.pdf#page=6). In space, rotate the entire turning plane around the initial heading. Normally the endpoint moves. At a half-turn, both the position and the arrival arrow lie on that axis, so the endpoint stays put as the path rotates.
+
+The explorer uses unit weights and momentum magnitude $c=0.4$. Start at **Half-turn 1** and move the turning-plane control: the blue curve changes while its endpoint and arrow stay fixed. The faint curves are a sample of a whole circle of arrivals, not extra segments of the blue path. Then try **Opposite-arrow tie**: two different routes reach the same point with different arrows, and neither event should be confused with the earlier **Projected cusp**.
+
+</div>
+
+<div class="l-middle">
+{% include singularity-axial-app.html %}
+</div>
+
+<div class="l-body" markdown="1">
+
+### Three events, two kinds of tie
+
+- **At 1.640, the path has a spatial cusp.** The translation speed passes through zero at a quarter-turn. The endpoint map is still regular.
+- **At about 1.736, forgetting the arrow changes the winner.** The blue and orange curves in the explorer have equal cost and opposite terminal arrows. Each is shortest to its own arrow in the full spatial model. The cut time for a line target is this first tie.
+- **At 3.280, the oriented problem cuts and the spatial endpoint map loses a rank.** Here all the rotated copies arrive with the *same* arrow, opposite the starting arrow, and all are shortest. There are exactly two minimizing meridians if motion is constrained to one plane, but a circle of them in space.
+
+The third event is **neither a fold nor a cusp of the endpoint map**: an arc of initial conditions reaches the very same endpoint. The determinant crosses zero as time advances, but that time derivative does not test the map along its kernel. The later half-turns at **6.560** and **9.840** also lose one spatial rank; their routes are no longer shortest.
+
+### Why the half-turns and the shortest paths are exact
+
+Let $P=c n_0$, $0<c<1$, with unit weights and unit Hamiltonian speed. In a meridian with transverse unit vector $e$, write $n=\cos\theta\,n_0+\sin\theta\,e$. Then $\dot\theta=w(\theta)=\sqrt{1-c^2\cos^2\theta}$, and the displacement perpendicular to $n_0$ is $(w(\theta)-w(0))e/c$. It vanishes at every half-turn. The transverse determinant in the coordinates of the earlier explorer factors as
+
+$$
+\Delta_\perp(\theta)=
+\frac{\sin\theta}{w(0)}
+\int_0^\theta\frac{c^2\sin^2 a}{w(a)\bigl(w(a)+w(0)\bigr)^2}\,da .
+$$
+
+The integral is strictly positive for $\theta>0$. Thus the full list of spatial conjugate times on this slice is $2mK(c)$ for positive integers $m$, with one missing rank in 3D. In $\mathbb R^d\times S^{d-1}$, the meridian directions form a sphere $S^{d-2}$ and there are $d-2$ missing ranks at the same times. This does not classify the singularity germ or cover general oscillating phases and nonplanar shots.
+
+To obtain the factorization, use $f=\sin\theta$, $g=\cos\theta$ and $I(t)=\int_0^t f^2\,ds$. The two response columns are $b_\eta=f/w(0)$ and $b_p=(g-A)/c$ with $A=(wg+c^2 fI)/w(0)$. Here $f$ and $A$ solve the homogeneous tilt equation, with $A(0)=1$, $A'(0)=0$. Substitution and integration by parts give $\Delta_\perp=(f/w(0))S(\theta)$, where $S=\int_0^\theta\cos(2a)/w(a)\,da-2fg/(w+w(0))$. Differentiating $S$ gives the positive integrand above.
+
+For shortestness up to the first half-turn, let $\alpha=\arccos(n_0\cdot n)$ along any competitor. The pointwise bound
+
+$$
+\sqrt{u^2+|\dot n|^2}\ \ge\ u(c n_0\cdot n)+w(\alpha)|\dot\alpha|
+$$
+
+integrates to $c\, n_0\cdot x+\int_0^{\alpha_{\rm end}} w(a)\,da$ from the common start $x=0$. The reference meridian attains it. At an antipodal arrival, equality forces a monotone great-circle meridian, and every such meridian has the same displacement $2(K(c)-E(c))n_0/c$. This certifies the entire minimizing circle, not just the two routes in the planar slice.
+
+The reference cannot stay minimizing past the half-turn: replacing its minimizing prefix with a different meridian would give a minimizing continuation with a corner in the heading velocity. For this nonzero displacement every minimizer is normal and smooth; the abnormal equations force zero translation. For the projective comparison, the opposite-arrow distance minus the shot length is nonincreasing by the triangle inequality. If a tie persisted over an interval, the opposite-arrow minimizer joined to the flipped tail would have to be a smooth normal geodesic. Analytic continuation of that tail would start at the opposite initial arrow, not the prescribed one. Thus the bracket below isolates the first tie.
+
+The explorer uses $c=0.4$ so the **opposite-arrow** route at the first tie can also be certified. Its matching planar shot has momentum $Q\approx(0.836905,0.839092)$ in the displayed meridian. On the fixed interval $[0,1]$ its speed is $L$ and its momentum is $LQ$; the exact energy difference, completed in the longitudinal control and bounded by the Dirichlet Poincaré inequality in the heading variation, is strictly positive for any distinct competitor when $L^2(1+|Q|^2)<\pi^2$. The margin here is about $2.625$. A shooting solve and independent quadrature put the opposite-minus-original cost on opposite sides of zero at reference times $1.735827$ and $1.735867$. The tie marker is numerical, not a closed-form time. The cusp and conjugate markers use the exact elliptic times $K(c)$ and $2mK(c)$.
+
 ## Three problems to work on
 
 1. **Certify the planar atlas.** Start on the open rotating sheets, then check the cusp seams and the corank-two period center. The [planar manuscript](/articles/se2-conjugate-locus/#edges-and-the-critical-point) identifies a $D_4^+$ germ. The Lean record covers the physical coordinate derivatives and several algebraic steps; the full smooth classification is not yet a Lean theorem.
-2. **Transfer the type, then find new types.** Use the two regular transverse coordinates in a mixed generating family and check that its planar restriction retains the unfolding parameters. The first target is a stabilized $D_4^+$ germ. Then look for zeros of the transverse block away from period centers, coincidences between the two blocks, and genuinely nonplanar germs. Treat pure turns separately, since many normal covectors that differ by momentum perpendicular to the turning plane can generate the same turn.
+2. **Transfer the type, then classify new types.** Use the two regular transverse coordinates in a mixed generating family and check that its planar restriction retains the unfolding parameters. The first target is a stabilized $D_4^+$ germ. The axial meridian gives a different, non-discrete fiber; classify its germ before going on to general oscillating phases, coincidences between blocks, and genuinely nonplanar shots. Treat pure turns separately, since many normal covectors that differ by momentum perpendicular to the turning plane can generate the same turn.
 3. **Overlay the global events.** Keep rank loss, equal-cost routes, and loss of minimality on separate layers. Compare the oriented model with the antipodal quotient, which adds competitors but leaves the local endpoint-map germ of a single lifted shot unchanged. [The same-line experiment](/mathematics/2026/12/05/se2-projective-cut-locus/#projective-cut-figure) is a test case for this distinction.
 
-The first paper should be narrow: **transverse regularity at period centers and one spatial normal-form transfer**. A complete spatial cut locus or a general classification of all 5D caustics is not a prerequisite, and neither is claimed here.
+The first paper should be narrow: **the rotating rank transfer, the axial half-turn sequence, and one spatial normal-form transfer**. A complete spatial cut locus or a general classification of all 5D caustics is not a prerequisite, and neither is claimed here.
 
 ## Research timeline
 {: #research-timeline}
@@ -102,7 +160,8 @@ The first paper should be narrow: **transverse regularity at period centers and 
 ### This program
 
 - **2026 · Planar input.** The [rotating caustic manuscript](/articles/se2-conjugate-locus/) supplies the period-center differential and the planar generating-family calculation.
-- **2026 · Spatial rank transfer.** At a complete rotating period the transverse block is analytically invertible. The numerical figure shows its two independent responses for one shot. The spatial normal form and the off-plane atlas are separate next steps.
+- **2026 · Spatial rank transfer.** The transverse block is invertible throughout the planar rotating family. The period explorer shows its two independent responses for one shot.
+- **2026 · Spatial-only focusing.** [The axial meridian](#axial-meridian-lab) loses a transverse rank at each half-turn, and the first event gives a circle of oriented minimizers. Its local normal form and the general nonplanar atlas remain open here.
 
 [Back to Beyond the Shortest Path](/mathematics/2026/10/07/se2-geodesics-research-program/#singularity-subprogram) · [Browse timelines in Lab](/lab/#research-timelines)
 
