@@ -2,10 +2,7 @@
 layout: distill
 title: "The Magnetic Contact Geometry: Larmor Motion Is Heisenberg"
 subtitle: >
-  A charged particle circling in a magnetic field is not just <em>like</em> a sub-Riemannian
-  geodesic — it <em>is</em> one, and the group is Heisenberg. This post builds the magnetic
-  contact geometry from that fact, then measures the law Q = d + k + 2 directly: the flux
-  coordinate is area-like (weight 2), and near a magnetic null it costs even more (weight k+2).
+  The circular orbit of a charge in a uniform magnetic field comes from the same equations as a path in Heisenberg geometry. Following that link shows why changing magnetic flux is harder near a zero of the field.
 date: 2026-08-08 09:00:00
 categories: [mathematics]
 tags: [sub-riemannian, magnetic-fields, heisenberg, larmor, holonomy, ball-box]
@@ -22,6 +19,8 @@ comments: true
 ---
 
 <div class="l-body" markdown="1">
+
+**Goal.** Derive the paths of the position-and-flux model and compare them with the familiar circular motion of a charge in a uniform field (Larmor motion). If they match, the same equations can explain how much flux a short path can sweep, both in a uniform field and near a **magnetic null**, where the field vanishes.
 
 <div class="callout">
 <div class="callout-title">Where we are</div>
@@ -44,33 +43,29 @@ X_1 = \partial_x + A_x\,\partial_\varphi,\qquad X_2 = \partial_y + A_y\,\partial
 $$
 
 You may drive along $X_1$ and $X_2$; you may **not** drive along $\partial_\varphi$ directly.
-But you reach it anyway, because the bracket of the two allowed moves is
+But you reach it anyway, because the **bracket** (the leading difference between doing the two moves in opposite orders) is
 
 $$
 [X_1, X_2] \;=\; (\partial_x A_y - \partial_y A_x)\,\partial_\varphi \;=\; B(x,y)\,\partial_\varphi.
 $$
 
 Wherever $B\neq0$, one bracket reaches the forbidden flux direction: the structure is
-**contact**, growth vector $(2,3)$, and — as [Part 1](/mathematics/2026/08/05/forbidden-directions-research-program/)
+**contact**: two directly allowed directions become all three directions after one bracket. The resulting direction count, or growth vector, is $(2,3)$, and — as [Part 1](/mathematics/2026/08/05/forbidden-directions-research-program/)
 promised — $Q = d + 2 = 4$.
 
 ## Larmor motion is Heisenberg — exactly
 
-Now solve for the geodesics. The sub-Riemannian geodesics of this structure are unit-speed
-curves whose velocity direction $\theta$ turns at a rate set by the field:
+Now solve for the geodesics: the paths given by the length-minimizing equations for these constrained moves. Here they are unit-speed curves whose velocity direction $\theta$ turns at a rate set by the field:
 
 $$
 \dot x = \cos\theta,\qquad \dot y = \sin\theta,\qquad \dot\theta = B(x,y)\,w,
 $$
 
-for a conserved momentum $w$. A curve of constant curvature $B\,w$ — a **circle**. This is
-precisely the **Larmor orbit** of a charged particle in a magnetic field: the shortest paths of
-the magnetic contact geometry are the trajectories the Lorentz force already draws. And the
-flux swept as the particle goes around is the area it encloses — the third coordinate.
+for a conserved momentum $w$. When $B$ is uniform, the turning rate $B\,w$ is constant, so the path in the plane is a circle: the **Larmor orbit** drawn by the Lorentz force. The third coordinate records the flux swept around the circle, proportional to its signed area. The geodesic equations can continue after a path ceases to minimize.
 
 For a *uniform* field $B_0$ in the symmetric gauge $\mathbf A = \tfrac{B_0}{2}(-y, x)$, write
 this out and it is, letter for letter, the **Heisenberg group**: the frame is the Heisenberg
-frame, the geodesics close at
+frame, the planar projections make a full turn at
 
 $$
 t_c = \frac{2\pi}{B_0\,|w|}\qquad(\text{the Larmor period}),
@@ -96,11 +91,11 @@ has slope 2. The figure shows the real measurement.
 
 <figure class="l-middle" id="fig-reach2d">
   <div style="text-align:center;margin-bottom:0.3em;">
-    <span style="font-size:0.85rem;color:var(--text-light);">how far each coordinate reaches vs. path length — log–log, measured</span>
+    <span style="font-size:0.85rem;color:var(--text-light);">Measured coordinate reach versus path length (both axes logarithmic)</span>
   </div>
   <div id="fd-reach2d" style="text-align:center;"></div>
   <figcaption>
-    <strong>The law $Q = d + k + 2$, measured.</strong> Each line is a coordinate's reach (98th
+    <strong>How reach scales with the path-length budget.</strong> Each line shows how far one coordinate typically changes (its 98th
     percentile of $\lvert\cdot\rvert$ across a fan of geodesics) versus path length $r$, both axes
     logarithmic; slope = weight. The two spatial coordinates (slope&nbsp;1) are drivable
     directly. The <em>flux</em> coordinate has slope&nbsp;2 in an ordinary field ($k=0$) — it is

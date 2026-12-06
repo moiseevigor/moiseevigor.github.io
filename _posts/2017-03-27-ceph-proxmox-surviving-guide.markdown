@@ -12,15 +12,13 @@ tags:
 comments: true
 ---
 
-After you've followed the familiar [Proxmox Ceph Server](https://pve.proxmox.com/wiki/Ceph_Server)
-manual you'll have a brand new Ceph cluster up and running. Here I'm collecting the basic tasks
-and commands you'll need to manage a Ceph cluster.
+After working through the [Proxmox Ceph Server manual](https://pve.proxmox.com/wiki/Ceph_Server), I wanted quick answers to two operational questions: which Linux device corresponds to a virtual machine's disk, and how fast can the storage service handle a particular write workload? Proxmox runs the virtual machines; Ceph spreads their storage across a group of machines, called a cluster. These are examples from my 2017 setup.
 
 ## Ceph structure info
 
 ### Disk structure
 
-[Ceph](/tag/ceph) automatically configures and creates the block device in `/dev/rbd/<pool-name>/`
+In this setup, a mapped [Ceph](/tag/ceph) RADOS Block Device (RBD) appears as a Linux disk. A **pool** is a named grouping of stored data. The directory `/dev/rbd/<pool-name>/` links the familiar virtual-machine disk names to those devices:
 
 ```bash
 root@node1:~# ls -la /dev/rbd/<pool-name>/
@@ -33,7 +31,7 @@ lrwxrwxrwx 1 root root  11 mar 23 19:34 vm-103-disk-1 -> ../../rbd2
 lrwxrwxrwx 1 root root  11 mar 24 08:31 vm-103-disk-2 -> ../../rbd3
 ```
 
-It is a normal block device that can be mounted in a regular way
+Here `vm-101-disk-1` points to `/dev/rbd0`. Use the disk listing to identify its partitions before deciding which one contains the filesystem.
 
 ```bash
 root@node1:~# fdisk -l /dev/rbd0
@@ -51,7 +49,7 @@ Device      Boot    Start      End  Sectors   Size Id Type
 /dev/rbd0p5      41110398 41913584   803187 392,2M 82 Linux swap
 ```
 
-so
+This isolated example mounts the first partition at `/media` to inspect its files. Do not mount a guest disk this way while a running virtual machine can write to the same filesystem.
 
 ```bash
 root@node1:~# mount /dev/rbd0p1 /media
@@ -74,7 +72,9 @@ drwxr-xr-x   2 root root 4,0K ott 26  2009 initrd
 
 ## Benchmarking
 
-### BLOCK WRITE 4KB
+### 4 KiB write benchmark
+
+This test writes 4,096-byte objects directly to Ceph's storage service. The output separates throughput (megabytes written per second), IOPS (write operations per second), and latency (time per operation). It describes one workload, not the speed an application inside a virtual machine will necessarily see. Use a test pool or confirm there is space for the output: `--no-cleanup` keeps the test objects.
 
 ```bash
 root@node1:~# /usr/bin/rados -p rbd bench -b 4096 300 write -t 32 \

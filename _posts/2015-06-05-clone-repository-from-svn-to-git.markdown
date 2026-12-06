@@ -14,10 +14,7 @@ tags:
 comments: true
 ---
 
-Here we discuss how to migrate a Subversion repository into a new Git repository. 
-We'll do it with a handy `git svn` utility. We will refer to Gitlab/Github as the destination Git server.
-
-Create a new project on Gitlab: `https://<gitlab-address>/projects/new` and clone it onto your local machine
+The goal of this migration is to carry over the Subversion (SVN) commit history, not just the current files. The `git svn` bridge reads that history into a Git repository; `origin` is the name used here for the destination server. Create an empty project on GitLab (`https://<gitlab-address>/projects/new`) or GitHub, then import locally and push to it. Replace the server and project placeholders in the transcript with your own.
 
 ```bash
 git svn clone https://<svn-address>/<projectname>
@@ -26,34 +23,34 @@ git remote add origin git@gitlab.newentity.it:newentity-sas/<projectname>.git
 git push -u origin master
 ```
 
-Now backup your `SVN` project folder 
+The remaining commands are notes for cleaning up an old local working copy. They are separate from the history import above; if the history has already been imported and pushed, do not reinitialize it. Back up the old folder before changing it:
 
 
 ```bash
 cp -raux <projectname> <projectname>.`date +'%Y%m%d'`
 ```
 
-And remove `.svn` folders
+The `.svn` folders hold Subversion’s local tracking data. Delete them only from the copy you intend to detach, not from your only working copy. This historical command assumes directory names contain no spaces.
 
 ```bash
 cd <projectname>
 rm -rf `find . -type d -name .svn`
 ```
 
-Init `GIT`
+This command initializes Git in the detached copy; by itself it cannot recover Subversion history:
 
 ```bash
 git init
 ```
 
-Config `GIT`
+Set the author name and email for future commits. The global options affect every repository on this account.
 
 ```bash
 git config --global user.name "Full Name"
 git config --global user.email "Email@example.com"
 ```
 
-Check the remote `url`
+Inspect the remote address, if one is configured:
 
 ```bash
 git config remote.origin.url
@@ -84,13 +81,13 @@ git commit -m "init <projectname>"
 [master 820fe97] init <projectname>
 ```
 
-Pull and merge from remote
+The original transcript then pulls changes from the destination. Do this only when the repository and remote already share compatible history.
 
 ```bash
 git pull
 ```
 
-Push into `remote`
+Publish the commits to the configured remote server:
 
 ```bash
 git push -u origin master

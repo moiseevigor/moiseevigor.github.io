@@ -3,13 +3,7 @@ layout: distill
 last_modified_at: 2026-10-13
 title: "Jupiter's Buried Skeleton: The Polar Patch as a Combination of Separatrices"
 subtitle: >
-  Juno's magnetic model shows a patch of reversed flux near Jupiter's north pole — but only
-  beneath the clouds. We take the series' null-and-separatrix machinery to a fourth world and
-  ask the question directly: is the patch a combination of separatrices? In the degree-18
-  JRM33 continuation the answer is yes — a null point floats over the patch, its fan separatrix closes into
-  a dome whose footprint traces the patch boundary, and its spine completes the skeleton —
-  all of it hidden nine thousand kilometres below the visible surface. Then we run our own
-  robustness protocol on the claim, and report the truncation and stress-test results.
+  A model based on Juno’s measurements shows a patch of reversed magnetic field below Jupiter’s north pole. In one version of the model, a dome of field lines encloses the patch. Change how much fine detail the model retains, and the dome disappears.
 date: 2026-09-02 09:00:00
 categories: [mathematics]
 tags: [sub-riemannian, magnetic-nulls, separatrix, jupiter, juno, real-data]
@@ -28,12 +22,14 @@ comments: true
 
 <div class="l-body" markdown="1">
 
+**Goal.** Ask whether the modelled patch of reversed magnetic field near Jupiter’s north pole is bounded by a surface that separates differently connected field lines. Then test whether that interpretation survives changes to the field model. This matters because the patch and its boundary are inferred below the clouds; the spacecraft does not observe the inferred structure directly.
+
 ## A question about a patch
 
 The Juno spacecraft, in polar orbit around Jupiter since 2016, produced the first sharp
 map of a giant planet's magnetic field. The reference model distilled from its prime
 mission — [JRM33](https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2021JE007055)
-(Connerney et al. 2022), a degree-30 spherical-harmonic fit to 32 polar orbits — revealed
+(Connerney et al. 2022), a fit to 32 polar orbits using patterns on the sphere up to degree 30 (higher degrees describe finer detail) — revealed
 a planet magnetically unlike Earth: nearly all the northern flux funnels through a narrow
 intense band, an isolated patch of inward flux (the **Great Blue Spot**) sits almost on
 the equator, the southern hemisphere is smooth and diffuse — the *hemispheric dichotomy*
@@ -43,9 +39,7 @@ the north pole**.
 
 A patch of reversed polarity embedded in a dominant cap is a configuration this series
 has met before. On the Sun it is called a *parasitic polarity*, and it generically comes
-with a complete topological skeleton: a **magnetic null point** floating above the patch,
-whose **fan separatrix** closes down around the parasite as a *dome* footprinted on the
-polarity-inversion line, and whose **spine** threads the dome — one foot inside the
+with a complete topological skeleton: a **magnetic null point**, where the field is zero, floating above the patch. The null’s **fan separatrix** is the sheet of field lines dividing regions with different connections. It closes down around the patch as a dome whose footprint follows the boundary between inward and outward field. The null’s **spine**, its other characteristic direction, threads the dome — one foot inside the
 patch, the other connecting far away. So the question for Jupiter is precise: **is the
 polar patch a combination of separatrices** — dome plus spine, the solar anatomy on a
 giant planet? Nobody hands us the answer: separatrix analyses at Jupiter exist at
@@ -55,9 +49,8 @@ giant planet? Nobody hands us the answer: separatrix analyses at Jupiter exist a
 
 Everything below runs on the real coefficients (via the open
 [planetmagfields](https://github.com/AnkitBarik/planetMagFields) package), turned into a
-vector field by our own Schmidt-normalised evaluator — golden-checked against the
-package's maps to $5\times10^{-16}$ relative error and against an analytic dipole
-exactly.
+vector field by our own evaluator, which uses the same convention for the scale of the spherical harmonics (Schmidt normalisation). We checked it against the
+package's maps to $5\times10^{-16}$ relative error and matched an analytic dipole exactly.
 
 ## The field, and where the patch actually lives
 
@@ -70,7 +63,7 @@ exactly.
       style="max-width:min(100%,980px);width:100%;height:auto;border-radius:3px;">
   </div>
   <figcaption>
-    <strong>The JRM33 model field (Juno-derived), at two depths.</strong> <em>A:</em> the radial field
+    <strong>The model has no polar reversal at the clouds, but has one below.</strong> <em>A:</em> the radial field, the part directed into or out of the planet,
     $B_r$ of JRM33 truncated at degree 18 (the model itself carries coefficients to
     degree 30; $l \le 18$ is the useful-information cut, $l \le 13$ the well-determined
     core — see the robustness section) at the 1-bar surface ($r = 1\,R_J$; red/blue = field
@@ -222,13 +215,13 @@ flux before it can reach daylight**.
       style="max-width:min(100%,940px);width:100%;height:auto;border-radius:3px;">
   </div>
   <figcaption>
-    <strong>The dome footprint against the patch boundary — the answer, drawn.</strong>
+    <strong>Where the model’s dome meets the patch boundary.</strong>
     $B_r$ at the dynamo surface (red/blue; dashed black = the $B_r = 0$
     polarity-inversion lines). <em>A:</em> the north polar cap: the 72 fan-line
     footprints (orange) of the polar null (gold ★) trace the boundary of the reversed
     patch — median footprint-to-boundary distance 2.3°, maximum 3.9° — and the inner
     spine footpoint (green) roots inside it. <em>B:</em> the low-latitude null over its
-    own small parasite (footprint-to-boundary median 1.5°) amid the equatorial band of
+    own small reversed patch (footprint-to-boundary median 1.5°) amid the equatorial band of
     reversed patches. Artifacts: <code>artifacts/j1_jupiter.json</code>,
     <code>j1b_dome.json</code>; pipeline <code>scripts/run_j1_jupiter.py</code> +
     <code>run_j1b_dome.py</code>.
@@ -242,8 +235,7 @@ flux before it can reach daylight**.
       style="max-width:min(100%,880px);width:100%;height:auto;border-radius:3px;">
   </div>
   <figcaption>
-    <strong>The two seeded nulls, dissected</strong> (the third, census-found null is
-    profiled in the text, not in this sheet). The standard null-frame anatomy sheet
+    <strong>The two nulls found from targeted starting points</strong> (the third came from the wider grid search and is described in the text). The standard null-frame anatomy sheet
     (as for the Sun and the magnetosphere in Part 6; colour = topological role, after
     Pontin &amp; Priest 2022): a 3D skeleton with the translucent ideal fan disc, a
     view <em>down the spine</em> where the real fan lines (blue) radiate, and a side
@@ -305,7 +297,7 @@ skeleton is what the $l \le 18$ JRM33 continuation says lies beneath Jupiter's n
 pole — the patch is a combination of separatrices in that modelled field — but the
 structure rides on the degree-14–18 coefficients**, the least-determined tail of the
 model. The inferred structure depends on model resolution, as do the low windowed nulls in Part 6. For the uncertainty test, formal JRM33 covariances are not
-distributed with the coefficients, so the pipeline builds a **stress ensemble** —
+distributed with the coefficients, so the test uses a **stress ensemble**: a set of deliberately perturbed versions of the model, with
 per-degree Gaussian perturbations scaled by the JRM33−JRM09 per-degree
 coefficient change (1.3% at $l = 2$, 23% at $l = 10$, log-linearly extrapolated to
 essentially unconstrained at $l \ge 14$). This is a deliberately constructed stress

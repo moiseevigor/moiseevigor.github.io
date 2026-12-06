@@ -2,11 +2,9 @@
 layout: post
 title:  "Find all tables without primary key in PostgreSQL"
 subtitle: >
-  A single LEFT JOIN against information_schema.table_constraints exposes every
-  BASE TABLE missing a PRIMARY KEY — the silent latency tax that creeps in
-  through schema migrations and ad-hoc DDL. Audit the whole cluster, then narrow
-  to a single schema with one extra WHERE clause.
-description: "Query that helps to find tables without primary key, simple and efficient way to find performance bottlenecks"
+  Audit the tables in a PostgreSQL database for a declared primary key, then
+  narrow the search to one schema if needed.
+description: "Use PostgreSQL’s catalog views to find tables without a primary key in the current database."
 date:   2022-12-09 06:05:45
 categories:
 - programming
@@ -17,9 +15,11 @@ tags:
 comments: true
 ---
 
-## Search across all databases (schemas) for tables without primary key
+A **primary key** is the column or set of columns declared to identify each row uniquely. Finding tables without one is a useful schema audit: those tables may need a stable row identity for updates or integrations. The list alone does not establish a performance problem, and some tables deliberately use a different design.
 
-The following query obtains the list of tables without primary key, those that destroy database performance
+## Search schemas in the current database
+
+This query looks across the schemas, or named groups of tables, in the database you are connected to. It only reports objects visible to your account.
 
 ```sql
 SELECT
@@ -37,11 +37,11 @@ AND t.table_schema not in ('pg_catalog', 'information_schema')
 AND tc.constraint_name is NULL
 ```
 
-In this example, the table `tables` is used to find all tables registered in PostgreSQL and `LEFT JOIN` with `table_constraints` is used to select the related constraints.
+The two views under `information_schema` expose table names and declared rules, called constraints. The `LEFT JOIN` keeps each table even if no matching primary-key declaration exists. The filter keeps physical tables rather than views, excludes the named system schemas, and retains only rows with no matching constraint. Check the schema as well as the table name if the same name is used more than once.
 
-The `WHERE` clause is used to filter out the system-related schemas and filter the tables that do not have a primary key.
+## Restrict the search to one schema
 
-## Restrict search for tables without primary key to a specific database (schema)
+In the second query, replace the placeholder string with the schema name, not a database name.
 
 ```sql
 SELECT
@@ -60,7 +60,7 @@ AND t.table_schema = '<database name>' -- put database name here
 AND tc.constraint_name is NULL
 ```
 
-A friendly piece of advice: the result list of these queries should be an `Empty set`. 
+If your policy requires a primary key on every table, an empty result is what you want. Otherwise, check each result against the table’s intended role before changing it. 
 
 Happy querying!
 

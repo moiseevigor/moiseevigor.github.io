@@ -12,19 +12,19 @@ tags:
 comments: true
 ---
 
-The following will encode your string to `HTML` entities 
+If you want text like `<div>` to appear literally on a page, the browser must not read it as markup. This example uses jQuery to write the string as text, then read the element’s HTML. The result uses character references such as `&lt;` to represent a literal less-than sign rather than an opening tag.
 
 ```javascript
 jQuery('<div />').text('Some text with <div>html</div>').html()
 ```
 
-and the output will look like
+The returned string contains these references:
 
 ```javascript
 "Some text with &lt;div&gt;html&lt;/div&gt;"
 ```
 
-To decode we just switch methods
+To decode the trusted example, read it as markup and then ask for the element’s text. The reverse operation is not a way to sanitize untrusted HTML.
 
 ```javascript
 jQuery('<div />').html('Some text with &lt;div&gt;html&lt;/div&gt;').text()
@@ -36,4 +36,4 @@ produces
 "Some text with <div>html</div>"
 ```
 
-The [jQuery](/tag/jquery) magic!
+The two [jQuery](/tag/jquery) methods do different jobs: `.text()` works with displayed text; `.html()` works with markup.

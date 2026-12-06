@@ -11,7 +11,9 @@ tags:
 comments: true
 ---
 
-First you may need to install the dependency packages
+This is the build recipe I used in 2018 when I needed exactly OpenCV 3.4.1, the computer-vision library, plus its optional contributed modules. Building from source lets you choose which features to include; this recipe enables several image, video, and display options but switches off NVIDIA's CUDA support.
+
+The package names below are from that Linux setup, including Python 3.5. Treat this as a historical recipe for an isolated environment, not as instructions to install a current OpenCV release on your main machine. Start by installing the tools and libraries needed to build it.
 
 ```bash
 apt-get update && apt-get install -y --no-install-recommends \
@@ -36,7 +38,7 @@ apt-get update && apt-get install -y --no-install-recommends \
     python3-tk
 ```
 
-And here is the shorthand command to run in the shell
+The build command downloads both source repositories, selects the same release in each, and uses CMake to configure the build before compiling and installing. Review the system-wide install and cleanup at the end before running it: `rm -rf opencv*` runs from `/` and removes every matching entry there.
 
 ```bash
 git clone https://github.com/opencv/opencv.git && \
@@ -59,6 +61,6 @@ ldconfig && \
 cd / && rm -rf opencv*
 ```
 
-The handy `Dockerfile` with Tensorflow 1.5 + OpenCV 3.4.1 + Python 3 is at your disposal: [https://gist.github.com/moiseevigor/3e9b00066842c20229be47bd5429f6b1](https://gist.github.com/moiseevigor/3e9b00066842c20229be47bd5429f6b1)
+The companion `Dockerfile`, a recipe for a container image, combines TensorFlow 1.5, OpenCV 3.4.1, and Python 3: [https://gist.github.com/moiseevigor/3e9b00066842c20229be47bd5429f6b1](https://gist.github.com/moiseevigor/3e9b00066842c20229be47bd5429f6b1)
 
 

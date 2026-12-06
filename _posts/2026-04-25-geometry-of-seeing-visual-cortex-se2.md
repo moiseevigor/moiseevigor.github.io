@@ -4,9 +4,9 @@ image: /public/img/posts/geometry-seeing-1.svg
 result: '$\dot x=u_1\cos\theta,\quad \dot y=u_1\sin\theta,\quad \dot\theta=u_2$'
 title: "The Visual Cortex as a Contact Manifold"
 subtitle: >
-  Your brain fills in contours that do not exist. Petitot's neurogeometry models
-  oriented cortical states by a contact bundle; this article separates the free
-  sub-Riemannian geodesics from their smooth Euler-elastica siblings.
+  How can short, disconnected edges suggest a continuous contour? A geometric
+  model of early vision makes that question precise and gives two different rules
+  for completing a curve.
 date: 2026-04-25 09:00:00
 categories: [mathematics]
 tags: [sub-riemannian, SE2, visual-cortex, elliptic-functions, optimal-control]
@@ -24,13 +24,19 @@ comments: true
 <div class="l-body" markdown="1">
 
 <div class="callout">
-<div class="callout-title">What this article covers</div>
-How a neurogeometric model represents orientation-selective cortical architecture by
-a non-Euclidean contact geometry. We proceed from the illusion that motivates the model
-to the sub-Riemannian structure on SE(2), then separate its free, generically cuspidal
-geodesics from the smooth pinned Euler elastica. The <strong>payoff</strong>: both share
-one pendulum reduction, while the elastica curvature is parametrised by Jacobi elliptic
-functions and has period $4K(k^2)$.
+<div class="callout-title">Why model a missing edge?</div>
+Our visual system can see a boundary where the image supplies only fragments.
+This article asks which continuous curves could connect those fragments while
+respecting their local directions. Petitot's model attaches a direction to each
+position. Its <strong>contact geometry</strong> lets a path move along its
+current heading or turn, but not slide sideways. That makes two different
+completion rules comparable: one lets forward speed vary and can produce a
+sharp reversal, or cusp; the other fixes forward speed and gives smooth
+bending curves called <strong>Euler elastica</strong>. Both reduce to the same
+pendulum equation, but they do not produce the same curves. In the smooth
+oscillating case the curvature is given by Jacobi elliptic functions and repeats
+after arc length $4K(k^2)$. This is a mathematical model of contour completion,
+not a claim that the brain explicitly solves either optimisation problem.
 </div>
 
 [Research timeline](#research-timeline) · Published chapters in order.
@@ -76,8 +82,8 @@ None of that is actually printed on the page.
     Three "Pac-Man" shapes arranged so their open mouths point inward.
     Your visual system perceives a bright equilateral triangle with sharp edges —
     a <em>modal completion</em> of contours that are absent in the image.
-    This is not a trick or an error; it is a fundamental feature of how V1 processes
-    local orientation information into global contour structure.
+    The illusion motivates a model of how local edge directions can imply a whole contour;
+    the figure alone does not establish a neural mechanism.
   </figcaption>
 </figure>
 
@@ -98,7 +104,7 @@ measurably lighter than the background (Cornsweet 1970), and the effect survives
 rotation, scaling, and partial occlusion.
 
 The question is: *what is the computational rule that produces this completion?*
-A satisfying answer did not arrive until 2003.
+Petitot's 2003 model offers one geometric answer, which we can analyse independently of the biology.
 
 ## Orientation Columns in V1
 
@@ -173,8 +179,7 @@ Colours encode the orientation angle on a $[0, \pi)$ hue wheel.
     preferred angle $\theta$ (colour encodes $\theta$ via a hue wheel); the
     orientation field is smooth almost everywhere, with a pinwheel singularity
     near the centre of the patch.
-    Tick the boxes to overlay <strong>pinned Euler-elastica candidates</strong>,
-    integrated from $(\dot x, \dot y, \dot\theta) =
+    Tick the boxes to overlay <strong>pinned Euler-elastica candidates</strong> (smooth bending curves computed at fixed forward speed), integrated from $(\dot x, \dot y, \dot\theta) =
     (\cos\theta, \sin\theta, \kappa(s))$. These smooth curves solve the
     pinned-forward-speed problem; they are not the generically cuspidal planar
     projections of free SR geodesics. Each solves a tangent-matching boundary-value
@@ -243,7 +248,7 @@ $(x,y,\theta)\in\mathbb{R}^2\times S^1\cong\mathrm{SE}(2)$, where opposite
 headings remain distinct.
 It carries a **contact structure** $\xi = \ker(\sin\theta\,dx - \cos\theta\,dy)$:
 the constraint that a curve $(x(t), y(t), \theta(t))$ can only move *horizontally*
-(forward in direction $\theta$, or rotate in place) — it cannot slide sideways.
+(move along the given heading in either sense, or rotate in place) — it cannot slide sideways.
 
 This constraint is satisfied by any curve whose position $(x,y)$ moves in the
 direction the neuron prefers:
@@ -398,10 +403,9 @@ direction the two horizontal moves cannot reach on their own.
     </div>
   </div>
   <figcaption>
-    <strong>Figure&nbsp;3.</strong> The moving Frenet–Serret frame along a
-    pinned Euler-elastica candidate. Drag the slider to advance the
-    arc-length parameter $s \in [0, L]$ along one of the BVP-solved
-    trajectories (use the dropdown to switch). At every $s$ the figure shows
+    <strong>Figure&nbsp;3.</strong> The moving tangent and normal arrows (the Frenet frame) along a pinned Euler-elastica candidate. Drag the slider to advance the
+    arc-length parameter $s \in [0, L]$ along one of the trajectories computed to match prescribed endpoint data
+    (use the dropdown to switch). At every $s$ the figure shows
     the planar position $(x(s), y(s))$ on the orientation field and the
     moving frame $\{T(s), N(s)\}$ — both arrows always labelled:
     $T = (\cos\theta(s), \sin\theta(s)) = X_1\!\restriction_{\gamma(s)}$,

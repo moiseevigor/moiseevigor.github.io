@@ -11,9 +11,7 @@ tags:
 comments: true
 ---
 
-When you install `git` on your computer, you may find a new variable available in the environment: `$(__git_ps1)`.
-This variable contains the branch name of the current repository. The only thing you need is to edit `~/.bashrc`
-and add `$(__git_ps1)` to the `PS1` definition in this way
+When switching between Git branches, it helps to see the current branch before running a command. Bash builds the prompt from the `PS1` variable. In the example, `$(__git_ps1)` runs Git’s prompt helper to obtain a short branch label. Add it to the prompt definition in `~/.bashrc`, Bash’s startup file for interactive shells.
 
 ```
 if [ "$color_prompt" = yes ]; then
@@ -23,15 +21,14 @@ else
 fi
 ```
 
-*N.B.* the `$(__git_ps1)` is available by default for Ubuntu >= 14.04, you may check if it works by just going to any git
-repository and running `echo $(__git_ps1)`
+Check the helper inside a Git working folder. The original Ubuntu 14.04 setup returned the branch name in parentheses:
 
 ```
 ~/Work/moiseevigor.github.io $ echo $(__git_ps1);
 (master)
 ```
 
-If you see an empty string, just source it from `/etc/bash_completion.d/git`, and in this case the `~/.bashrc` will look like 
+An empty result outside a Git working folder is normal. If Bash reports the helper is missing, it must load the script that defines it. The example uses the helper path from that Ubuntu installation; check that it exists before using it.
 
 
 ```
@@ -44,7 +41,7 @@ else
 fi
 ```
 
-This is it, now you have a gorgeous prompt
+With the helper loaded, the prompt shows the working folder followed by the branch:
 
 ```
 :~/moiseevigor.github.io (master)$ 

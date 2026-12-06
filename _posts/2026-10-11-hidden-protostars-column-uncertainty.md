@@ -3,7 +3,7 @@ layout: distill
 last_modified_at: 2026-10-13
 title: "Why matching dust clouds needs an error model"
 subtitle: >
-  Only 333 of 1,000 clumps pass the required 800-control uncertainty gate. Covariance scenarios and an exact counterexample show why marginal errors are insufficient.
+  Only 333 of 1,000 dust clumps have a comparison region with sufficiently precise measurements. We needed 800 to go ahead.
 date: 2026-10-11 20:00:00 +0200
 categories: [astrophysics]
 tags: [star-formation, infrared, Hi-GAL, uncertainty]
@@ -25,17 +25,17 @@ description: >
 
 <div class="l-body sb-program" markdown="1">
 
-<div class="sb-status"><strong>Verified result · 11 October 2026.</strong> The registered uncertainty gate failed: 333 of 1,000 clumps qualify, against a required 800. The infrared occurrence comparison remains unmeasured. No stellar birth or validated detector is established.</div>
+<div class="sb-status"><strong>Verified result · 11 October 2026.</strong> Only 333 of 1,000 dust clumps had a possible comparison region where dust measurements at both positions met our preset uncertainty limit. We needed 800. We stopped before comparing infrared source counts; this is not evidence that the counts are equal.</div>
 
-Before counting young stars inside dark clouds, we need a credible background comparison. Our [research program](/astrophysics/2026/10/11/hidden-protostars-research-program/) asks whether apparently prestellar Hi-GAL clumps contain more compact mid-infrared sources than dusty sightlines with comparable observing conditions. Today's result concerns **whether we can build those controls**, rather than the source excess itself.
+Before counting young stars inside dark clouds, we need a credible background comparison. Our [research program](/astrophysics/2026/10/11/hidden-protostars-research-program/) asks whether apparently prestellar Hi-GAL clumps contain more compact mid-infrared sources than dusty sightlines with comparable observing conditions. Hi-GAL is a Herschel survey of the Milky Way's plane. A sightline is a particular direction in the sky; a control is a comparison sightline chosen to be similar to the clump rather than simply nearby. **Can we find enough such controls with reliable dust measurements?** Without them, extra infrared sources could reflect different observing conditions rather than stars inside clumps.
 
-The study froze a nearby parent of **19,328 clumps**, a buffered survey domain of **10,136**, and an outcome-blind draw of **1,000**. These are new-study denominators; the historical 19,219-clump result remains a separate cohort. Every requested identity and failure is retained in the [1,000-row support table](/public/data/starbirth/matched-control/profile-support.csv). [Frozen protocol](/public/data/starbirth/matched-control/protocol.md), [registration](/public/data/starbirth/matched-control/starbirth-mc-registration.json).
+We fixed the eligible populations before examining the infrared outcomes: **19,328** nearby clumps in the full group, **10,136** within the survey area after allowing a margin at the boundary, and **1,000** drawn for this test. These are new-study denominators; the historical 19,219-clump result remains a separate cohort. Every requested identity and failure is retained in the [1,000-row support table](/public/data/starbirth/matched-control/profile-support.csv). [Frozen protocol](/public/data/starbirth/matched-control/protocol.md), [registration](/public/data/starbirth/matched-control/starbirth-mc-registration.json).
 
 <nav class="sb-jump" aria-label="On this page"><a href="#gates">The measured gates</a><a href="#errors">Why errors add differently</a><a href="#scenarios">The diagnosis</a><a href="#cache-audit">The cache audit</a><a href="#next">Interpretation limits</a><a href="#evidence">Evidence</a></nav>
 
 <h2 id="gates">The controls mostly match. Their uncertainty does not.</h2>
 
-The column maps supply a way to compare dust along both sightlines. Matching only the central pixel is insufficient: the study also compares thirteen-point profile summaries. Independently replaying the native pixels gave the following results. These are possible controls; sensitivity, crowding and final balance have not been certified.
+A dust column estimates the amount of material along a line of sight per unit area. We match not only the central map pixel but also a summary of the dust at thirteen sampling points. An independent recomputation from the original map pixels gave these counts. These are possible controls; sensitivity, crowding and final balance have not been certified.
 
 <div class="sb-ledger" role="region" aria-label="Measured control gates" tabindex="0" markdown="1">
 
@@ -43,7 +43,7 @@ The column maps supply a way to compare dust along both sightlines. Matching onl
 |:--|--:|:--|
 | Central dust column | **941 / 1,000** | A central-pixel match is usually available. |
 | Central column and profile summaries | **939 / 1,000** | Matching the local profile removes two more targets; 12,648 possible pairs remain. |
-| Both arms satisfy the frozen uncertainty bound | **333 / 1,000** | Fails the minimum of **800**. The primary source comparison must stop. |
+| Both the clump and the control meet the preset error limit | **333 / 1,000** | Fails the minimum of **800**. The primary source comparison must stop. |
 
 </div>
 
@@ -53,7 +53,7 @@ This is an **insufficient-evidence result**, not a measured null. We have not op
 
 <h2 id="errors">A dust column is a sum—with correlated errors</h2>
 
-PPMAP separates the inferred column into twelve temperature bins. Their columns add to a total, but their errors need not behave independently. The published method obtains marginal posterior uncertainties from the diagonal of an inverse curvature matrix; an independent prior does not establish independent posterior bins. The Hi-GAL release describes uncertainty cubes for differential columns and distinguishes random errors from systematic calibration and opacity errors. [Marsh et al. (2015), equations 15–16](https://arxiv.org/html/1509.08699v1), [Marsh et al. (2017)](https://arxiv.org/html/1707.03808v1).
+PPMAP, the method used to make these maps, estimates contributions to the dust column in twelve temperature ranges. Their columns add to a total, but their errors need not behave independently. The published method obtains a separate uncertainty for each range after fitting the data, using the diagonal of an inverse curvature matrix. An assumption of independence before fitting does not imply the resulting errors are independent. The Hi-GAL release describes uncertainty cubes for differential columns and distinguishes random errors from systematic calibration and opacity errors. [Marsh et al. (2015), equations 15–16](https://arxiv.org/html/1509.08699v1), [Marsh et al. (2017)](https://arxiv.org/html/1707.03808v1).
 
 Think of adding twelve measurements. If their errors vary independently, some fluctuations cancel. If the errors move together, adding the measurements also adds their errors. Marginal standard deviations alone do not tell us which situation applies. We need the correlations to compute the uncertainty of the total.
 
@@ -63,11 +63,11 @@ The frozen gate used the conservative bound **sum of bin standard deviations / t
 
 After seeing the failed gate, we froze a distinct offline diagnosis: keep the same targets, profile pairs and 0.30 threshold, but examine five hypothetical common correlations between temperature-bin errors. This is explicitly a **post-read diagnostic**, not the preregistered primary comparison and not an estimate of the actual correlations.
 
-For bin standard deviations σ and common correlation ρ, the illustrative model gives
+Let N be the total column, σᵢ the standard deviation for temperature range i, and ρ the common correlation between pairs of errors. The model gives the variance of that total:
 
 $$\operatorname{Var}(N)= (1-\rho)\sum_i\sigma_i^2 + \rho\left(\sum_i\sigma_i\right)^2.$$
 
-The independent check used full positive-semidefinite 12 × 12 covariance matrices and the quadratic form for the summed column, rather than this reduced formula.
+The independent check used full 12 × 12 covariance matrices, which record how the twelve errors vary together, and computed the variance of the sum directly, rather than this reduced formula.
 
 <div class="sb-ledger" role="region" aria-label="Hypothetical covariance scenarios" tabindex="0" markdown="1">
 
@@ -89,7 +89,7 @@ The useful finding is that **control support depends strongly on the error model
 
 A subsequent, separately frozen offline audit verified **125 distinct cached native files**: 65 integrated-column headers and 60 uncertainty-cube headers. The uncertainty headers contain a dilution parameter (`ETA=10`), but the inspected products do not provide a full temperature-bin covariance or the response/noise information needed to validate it. This describes the inspected cache, not every possible archive product. [Audit report](/public/data/starbirth/covariance-audit/results.md), [frozen scope](/public/data/starbirth/covariance-audit/protocol.md).
 
-We also checked a narrower mathematical shortcut: does a nonnegative emission response alone guarantee that errors added in quadrature overestimate the error of the sum? **No.** A preconstructed positive-definite three-variable example has summed variance 182/101 and diagonal-only variance 152/101. Independent exact-rational methods agree. This is a generic linear-model counterexample, not an actual Herschel response, a measured correction for these clumps, or a failure of PPMAP.
+We also checked a narrower mathematical shortcut: does a nonnegative emission response alone guarantee that adding the individual variances overestimates the variance of the sum? **No.** A preconstructed positive-definite three-variable example has summed variance 182/101 and diagonal-only variance 152/101. Independent exact-rational methods agree. This is a generic linear-model counterexample, not an actual Herschel response, a measured correction for these clumps, or a failure of PPMAP.
 
 The result strengthens the need for a validated integrated-column uncertainty product or a source-bound covariance calculation reproducing the released marginal errors. Neither the known prior metadata nor the hypothetical 814 count unlocks the primary readout. [Exact certificate and cache inventory](/public/data/starbirth/covariance-audit/starbirth-covariance-audit.json), [independent verification](/public/data/starbirth/covariance-audit/starbirth-covariance-verification.json), [source bindings](/public/data/starbirth/covariance-audit/source-inventory.csv).
 

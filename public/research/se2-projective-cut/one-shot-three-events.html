@@ -32,8 +32,8 @@ footer{padding:8px 4px;color:#405965;font-size:.86rem}footer p{margin:.5em 0}foo
 .line.r{border-color:#674a93}.line.g{border-color:#08786a;border-top-style:dashed}.line.c{border-color:#175e9c}
 @media(max-width:375px){.layers label{font-size:.68rem;gap:3px;padding:4px 3px}.layers input{width:13px;height:13px}.mode-row button{font-size:.73rem}}
 
-@media(max-width:670px){.jumps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}.jumps button{padding:5px 3px;white-space:nowrap;min-height:34px;font-size:.75rem}.jumps .long{display:none}.jumps .short{display:inline}#status{min-height:2.45em;line-height:1.22}.dist svg,.panel svg{height:auto}}
-@media(max-width:375px){.metric small{font-size:.67rem}}
+@media(max-width:670px){.jumps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}.jumps button{padding:5px 3px;min-width:0;white-space:normal;min-height:34px;font-size:.75rem}.jumps .long{display:none}.jumps .short{display:inline}#status{min-height:2.45em;line-height:1.22}.dist svg,.panel svg{height:auto}}
+@media(max-width:375px){.metric small{font-size:.67rem;white-space:normal}}
 </style><script>if(location.hash==="#embed")document.documentElement.classList.add("embed")</script></head>
 <body><main>
 <header><h1>One path, two rivals</h1><p>Compare a fixed arrival arrow with an arrival line. The time and path layers stay put when you switch geometry.</p></header>
@@ -45,7 +45,7 @@ footer{padding:8px 4px;color:#405965;font-size:.86rem}footer p{margin:.5em 0}foo
       <button type="button" data-event="tie" title="The opposite-arrow rival ties the original path" aria-label="1 · Projective cut"><span class="long">1 · Projective cut</span><span class="short">1 · Line cut</span></button>
       <button type="button" data-event="cut" aria-label="2 · Oriented cut"><span class="long">2 · Oriented cut</span><span class="short">2 · Arrow cut</span></button>
       <button type="button" data-event="conj" aria-label="3 · Paths focus"><span class="long">3 · Paths focus</span><span class="short">3 · Focus</span></button>
-      <button type="button" data-event="later">Arrow switch</button>
+      <button type="button" data-event="later" aria-label="Arrow switch"><span class="long">Arrow switch</span><span class="short">Switch</span></button>
     </div>
     <div class="mode-row" role="group" aria-label="Target geometry"><strong>Target:</strong>
       <button type="button" data-geometry="oriented" aria-pressed="false">Oriented · ℝ² × S¹</button>

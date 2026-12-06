@@ -3,12 +3,7 @@ layout: distill
 last_modified_at: 2026-10-13
 title: "Finding Magnetic Nulls with a Growth Vector"
 subtitle: >
-  A magnetic null — where the field vanishes, and a candidate site for reconnection —
-  announces itself as a jump in a sub-Riemannian invariant. This post (the fourth of eight)
-  takes the growth-vector estimator to an analytic ABC-like test field (a solenoidal
-  dynamo-style model, not data) and then to one real solar magnetogram, checks it against the standard
-  eigenvalue finder as a tangent-cone consistency check, and is honest about exactly where
-  it agrees and where it stops.
+  A magnetic null is a point where the field vanishes. Can a change in how much flux a short path sweeps confirm such a point? We test the idea on a field with known zeros and on a field reconstructed from one solar observation.
 date: 2026-08-14 09:00:00
 categories: [mathematics]
 tags: [sub-riemannian, magnetic-nulls, reconnection, dynamo-fields, growth-vector, validation]
@@ -27,6 +22,8 @@ comments: true
 
 <div class="l-body" markdown="1">
 
+**Goal.** Test whether a change in the amount of magnetic flux a short path can sweep confirms a **magnetic null**, a point at which the field is zero. We compare that geometric check with a standard locator on a field with known zeros, then on a solar field reconstructed from measurements. The practical question is whether the geometric check adds information the established method does not already give.
+
 <div class="callout">
 <div class="callout-title">Where we are</div>
 <a href="{% post_url 2026-08-08-forbidden-directions-magnetic-contact %}">Part 2</a> built the
@@ -39,16 +36,14 @@ tool plasma physicists already use.
 
 ## Nulls as a jump in dimension
 
-Recall the law, $Q = d + k + 2$: the homogeneous dimension sits at its floor $d+2$ wherever the
-field is healthy, and rises by the vanishing order $k$ where the field fails. In three dimensions
+Recall the law, $Q = d + k + 2$: the **homogeneous dimension** $Q$ is the sum of the powers that govern how the position and flux coordinates scale. It equals $d+2$ wherever the field is nonzero and rises by the field’s order of vanishing $k$ at an isolated finite-order zero. In three dimensions
 that means
 
 $$
 Q = 5 \ \text{almost everywhere},\qquad Q = 6 \ \text{at a generic (linear) null}.
 $$
 
-A magnetic null is a **candidate site for reconnection** — where the field direction is
-undefined and field lines can most easily break and reconnect, releasing the energy behind solar
+A magnetic null is a **candidate site for reconnection**, a physical process in which field lines change which regions they connect. The field direction is undefined at a null; reconnection can release the energy behind solar
 flares and magnetospheric substorms. (A null does not by itself make reconnection happen:
 three-dimensional reconnection requires *non-ideal* evolution in a localized region, and can
 also occur with no null at all — see Pontin & Priest 2022.) Finding and classifying nulls is a
@@ -79,7 +74,7 @@ computations on it:
 <figure class="l-body" id="fig-nulls">
   <div id="fd-nulls" style="text-align:center;"></div>
   <figcaption>
-    <strong>Two finders on the ABC-like field (experiment P2).</strong> The eight magnetic nulls, at
+    <strong>Two ways to check the zeros of a test field (experiment P2).</strong> “ABC-like” means a test field related to the Arnold–Beltrami–Childress model; its zeros are known exactly. The eight magnetic nulls, at
     the vertices of a cube in the periodic box. The <strong>standard finder</strong> colours each
     by the eigenvalue type it computes — spiral-A (blue) and spiral-B (orange), alternating like a
     checkerboard. The <strong>sub-Riemannian detector</strong> labels each with the homogeneous
@@ -195,13 +190,12 @@ give, and Part 5 races the honest version.
   </div>
   <figcaption>
     <strong>A real solar magnetic null, end to end.</strong>
-    <em>Left (A):</em> a line-of-sight <strong>SDO/HMI</strong> magnetogram of a solar active
-    region (2011 June 7; red / blue = field out of / into the photosphere, up to $\sim\!10^3$ G;
+    <em>Left (A):</em> a <strong>magnetogram</strong> of a solar active region, showing the field component along the line of sight. The Helioseismic and Magnetic Imager aboard NASA’s Solar Dynamics Observatory (SDO/HMI) made this measurement on 2011 June 7 ( red / blue = field out of / into the photosphere, up to $\sim\!10^3$ G;
     the opposite polarities anchor the null's field lines).
     The dashed line marks the vertical plane drawn at right; the gold star is the null's footpoint.
-    <em>Right (B):</em> the potential-field–extrapolated coronal $\lvert\mathbf B\rvert$ on that plane
+    <em>Right (B):</em> the strength $\lvert\mathbf B\rvert$ of the field above the surface on that plane, reconstructed from the surface measurement assuming no current
     (log scale, bright = strong), with in-plane field lines in white. The field
-    <strong>collapses to zero</strong> at the null $h = 38$ grid px $\approx 90$ Mm up (cyan star; axes in Mm, linear, at $2.38$ Mm per extrapolation-grid pixel — a plane-of-sky scale with no foreshortening correction) and the streamlines
+    <strong>collapses to zero</strong> at the null $h = 38$ grid px about 90 megametres (Mm) up (cyan star; axes in Mm, linear, at $2.38$ Mm per extrapolation-grid pixel — a plane-of-sky scale with no foreshortening correction) and the streamlines
     fan through it in the characteristic X-type topology — a <em>radial</em> null by its
     $\nabla\mathbf B$ eigenvalues $(-0.76,\,-0.24,\,+1.00)$ (dimensionless: divided by the
     largest $\lvert\lambda_i\rvert$). There the sub-Riemannian growth vector

@@ -3,14 +3,7 @@ layout: distill
 last_modified_at: 2026-10-13
 title: "The Litmus Tests: What Survived Our Own Review"
 subtitle: >
-  Before claiming new science, attack it yourself. This part — the series' review
-  gauntlet, with Part 8 carrying the program on to Jupiter — runs the referee's
-  checks on the series' three novelty candidates and reports the outcomes without
-  cosmetics: one claim hardened into an exact period-average law with a critical gradient
-  (a complete elliptic integral; its caustic reading rides on one verified-but-open
-  identification); one was demoted by our own pre-registered race; one was
-  downgraded by the literature; and the hunt for a fold on the real Sun came back honestly
-  empty-handed.
+  An exact result for the average period survives the audit, with one step still open for refocusing. A proposed estimator loses to a simpler fit, and the solar search does not certify a collision between magnetic zeros.
 date: 2026-08-30 09:00:00
 categories: [mathematics]
 tags: [sub-riemannian, elliptic-integrals, magnetic-nulls, pre-registration, replication, real-data]
@@ -32,6 +25,8 @@ comments: true
 
 <div class="l-body" markdown="1">
 
+**Goal.** Decide which claims about magnetic geometry should survive a harder test. An exact identity, an estimator that wins against a strong baseline, and a pattern seen in one model are three different outcomes. This review sets out the evidence for each, so a failed estimator does not get mistaken for a failed mathematical law, or a successful calculation for an observation.
+
 <div class="callout">
 <div class="callout-title">Where we are</div>
 <a href="{% post_url 2026-08-27-forbidden-directions-transition-state %}">Part 6</a> ended
@@ -40,8 +35,7 @@ the attacks a referee would mount — so this part mounts them ourselves: a lite
 audit, a pre-registered race (in the series' self-registered sense — hypotheses and
 losing conditions committed to the repo before the run; no external registry) against
 the strongest statistical rival, a precision
-derivation, and a real-data hunt. Everything below, including the losses, was decided by
-rules written down before the experiments ran.
+derivation, and a real-data hunt. The verdict rules for the numerical comparisons were written down before the experiments ran.
 </div>
 
 ## The audit, first
@@ -54,11 +48,11 @@ rules written down before the experiments ran.
 
 ## The claim that hardened: the refocusing average is an elliptic integral
 
-Part 3 measured how a magnetic-field gradient delays the refocusing of Larmor orbits
+Part 3 measured how a magnetic-field gradient delays the refocusing of Larmor orbits (paths of charges circling in a magnetic field)
 on the exponential profile (general one-dimensional profiles carry the $1-\tfrac34\beta$
 calibration, and past $\beta = \tfrac43$ the leading-order effect flips sign):
 $\delta = -\varepsilon^2 - c_4\varepsilon^4 - \cdots$ with
-$\varepsilon = \lvert\nabla\ln B\rvert\,r_L$. Chasing $c_4$ to precision
+$\varepsilon = \lvert\nabla\ln B\rvert\,r_L$. Estimating the fourth-power coefficient $c_4$ more precisely
 ($2.2497 \pm 0.0009 = 9/4$, refuting the $5/2$ a coarse fit once suggested) exposed a
 coefficient pattern — squared normalised central binomials — that is the fingerprint of
 one classical function. The whole series collapses into two symbols:
@@ -67,8 +61,7 @@ $$
 \boxed{\;\delta(\varepsilon) \;=\; 1 - \frac{2}{\pi}\,K(2\varepsilon)\;}
 $$
 
-with $K$ the complete elliptic integral of the first kind (modulus convention). Nothing
-here is asymptotic hand-waving; every link is checked at referee grade:
+with $K$ the complete elliptic integral of the first kind, the function defined in the glossary (modulus convention). The average-period identity is exact. Applying it to refocusing requires a further identification that the numerical tests support but do not prove:
 
 - **The mechanism is a one-line integral of motion.** Along a geodesic,
   $\dot\theta = e^{\varepsilon x}$ and $\dot x = \cos\theta$ give
@@ -151,7 +144,7 @@ noise levels.
       style="max-width:min(100%,700px);width:100%;height:auto;border-radius:3px;">
   </div>
   <figcaption>
-    <strong>The race, lost.</strong> Median relative error of the estimated pair
+    <strong>Which method best estimates the separation?</strong> The vertical axis is median relative error of the estimated pair
     separation (log scale) versus noise, for the scale crossover (orange) and the
     divergence-free quadratic fit + root-finding (blue). <em>A:</em> the pure fold —
     the fit's exact model. <em>B:</em> contaminated with a 25% non-polynomial

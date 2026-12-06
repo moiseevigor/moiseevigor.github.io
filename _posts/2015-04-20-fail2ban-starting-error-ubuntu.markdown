@@ -12,6 +12,8 @@ tags:
 comments: true
 ---
 
+Fail2ban watches logs and applies firewall rules when a configured pattern repeats. On this older Ubuntu installation, it could start watching a log while failing to create the block rule. This note shows how to recognize that particular failure so a running service is not mistaken for working protection.
+
 If you get this sudden error in the `fail2ban.log`
 
 ```bash
@@ -21,12 +23,9 @@ iptables -A fail2ban-apache-honeypot -j RETURN
 iptables -I INPUT -p tcp -m multiport --dports apache-honeypot -j fail2ban-apache-honeypot returned 200
 ```
 
-most likely you have spotted the character length limitation on the chain name. 
+the error can come from the name of the firewall chain, a named group of rules in `iptables`. My setup failed at this name length: [Fail2Ban](/tag/fail2ban) added the nine-character `fail2ban-` prefix to the action name. Shortening that name fixed the failure in the example. 
 
-I've discovered that the limit is `16` for the chain name length, but [Fail2Ban](/tag/fail2ban) prefixes it with the `fail2ban-` string 
-which eats `9` precious characters, so only `7` remain. 
-
-To solve this issue you need to rename the `iptables` action to something like `name=HONEY`  
+In the historical configuration the jail, a group that links a filter to an action, keeps its old name. Only the name passed to the firewall action changes:
 
 ```bash
 $ cat /etc/fail2ban/jail.conf
@@ -40,4 +39,4 @@ maxretry = 3
 bantime  = 600
 ```
 
-That's it! The issue is observed on [Fail2Ban](/tag/fail2ban) ver. `0.8` or older. 
+This was observed with [Fail2Ban](/tag/fail2ban) 0.8 or earlier. When diagnosing a similar error, verify that the firewall chain was actually created; a “Jail started” message alone is not enough.

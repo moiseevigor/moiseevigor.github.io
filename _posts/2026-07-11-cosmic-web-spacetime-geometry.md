@@ -3,10 +3,8 @@ layout: distill
 last_modified_at: 2026-10-13
 title: "From Cosmic Filaments to Curved Spacetime"
 subtitle: >
-  The same geometry that lifts a filament — a direction attached to every point,
-  shortest paths under a constraint — is the geometry underneath gravity. Make the
-  symmetries of space local and spacetime bends; the cosmic web's tidal frame and
-  Einstein's gravitational field turn out to be the same tensor read twice.
+  What connects the directions gravity stretches or compresses to the geometry
+  of spacetime? Following nearby falling particles reveals the link, and its limits.
 date: 2026-07-11 09:00:00
 categories: [mathematics]
 tags: [cosmic-web, general-relativity, cartan-geometry, gauge-gravity, sub-riemannian, spacetime, zeldovich, caustics]
@@ -28,27 +26,31 @@ comments: true
 <div class="l-body" markdown="1">
 
 <div class="callout">
-<div class="callout-title">Where this sits — and what it is</div>
-This is the series' capstone: a step back from filaments to the geometry of
-<em>spacetime itself</em>. The empirical posts asked whether a position-plus-orientation
-lift finds and shapes the cosmic web
+<div class="callout-title">Why study gravity after studying filaments?</div>
+The earlier posts measured how matter moves around filaments
 (<a href="{% post_url 2026-07-03-geometry-of-cosmic-web-research-program %}">Part&nbsp;1</a>,
-<a href="{% post_url 2026-07-04-cosmic-web-two-models %}">Part&nbsp;2</a>). This one is
-<em>theoretical</em>, not a data study — its figures are interactive diagrams, not
-measurements — and it develops, with the actual machinery, the claim the whole program
-kept circling: the geometry we used for filaments is the geometry Einstein used for
-gravity. Both are what you get when you take the symmetries of flat space and make them
-<em>local</em>. The route: the Euclidean group done properly (§2), Cartan's recipe for
-curving a symmetry (§3), gravity as the gauged version (§4), what curvature does to
-falling matter (§5) — and then back down to Earth, or rather to the web: filament theory
-as the caustics of free fall, in the eigenframe of the very tensor that ran the whole
-series (§6).
+<a href="{% post_url 2026-07-04-cosmic-web-two-models %}">Part&nbsp;2</a>).
+Here the question is what geometry can explain about those motions. A
+<strong>tidal effect</strong> is the difference in acceleration felt by
+nearby falling bodies. Watching it stretch or squeeze a cloud lets us
+compare the Newtonian description used in the simulations with the way
+spacetime curvature affects nearby paths in relativity. The link is the
+relative acceleration of those paths, not an identity between a filament
+detector and Einstein's equations.
+
+We start with translations and rotations in flat space (§2), then show how
+Cartan's construction compares nearby frames, or local coordinate axes,
+in curved space (§3). That prepares the symmetry description of gravity
+(§4) and the relative motion of nearby falling particles (§5). We return to
+the web in §6, where sheets and filaments can form when many particle paths
+converge. This article is theoretical; its interactive diagrams illustrate
+the equations rather than report new measurements.
 </div>
 
 ## The thread the series kept pulling
 
-Every post here has been about **frames and directions**. The tidal eigenframe picks
-the filament axis — the direction gravity squeezes last
+Every post here has been about **frames and directions**. The tidal eigenframe, the set of perpendicular axes along which gravity stretches or squeezes, points
+along the filament on the axis that is squeezed last
 ([Appendix B2](/mathematics/2026/07/07/cosmic-web-B2-tidal-frame/)). The orientation
 lift carries a full direction at every point,
 $$\mathbb{R}^3 \times S^2 \cong \mathrm{SE}(3)/\mathrm{SO}(2)$$. The
@@ -458,7 +460,7 @@ theory**.
   <div id="cw-tidal" style="text-align:center;"></div>
   <div id="td-readout" style="text-align:center; font-family:'Source Sans 3', sans-serif; font-size:13.5px; color:var(--text); margin-top:8px; min-height:2.6em;"></div>
   <figcaption>
-    <strong>The tidal ellipsoid — geodesic deviation as web morphology.</strong> A ring
+    <strong>How a tide reshapes a cloud of falling particles.</strong> A ring
     of freely falling test particles (grey circle: initial; blue: now) deforms under the
     tidal tensor: each principal axis scales by $$1 - D\lambda_i$$, where $$D$$ is the
     growth factor playing the role of time and $$\lambda_1 \ge \lambda_2$$ are the
@@ -677,8 +679,7 @@ completely — the geometry of a black-hole horizon. Each corner, gauged by the 
     (<em>c</em> → ∞) it opens flat: you can reach anywhere <em>now</em>, time is absolute,
     and space is the Euclidean group $$\mathrm{SE}(3)$$ — the geometry this series used.
     In the middle (finite <em>c</em>) it is the 45° Minkowski cone of special relativity,
-    symmetry group Poincaré. At right (<em>c</em> → 0) it closes onto the time axis — the
-    <em>Carroll</em> limit, the intrinsic geometry of a black-hole horizon. Gauging each
+    symmetry group Poincaré. At right (<em>c</em> → 0) it closes onto the time axis — the <em>Carroll</em> limit, in which the pictured cone closes and no signal moves sideways. This degeneracy also describes the intrinsic geometry of a null horizon. Gauging each
     corner gives a theory of gravity: Newton–Cartan (strictly, one gauges the
     <em>Bargmann</em> central extension of the Galilei group), Einstein(–Cartan), and
     Carrollian respectively. Your Euclidean symmetries are the <em>c</em> → ∞ face of the same object

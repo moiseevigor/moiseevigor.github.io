@@ -3,12 +3,9 @@ layout: distill
 image: /public/img/posts/foundation-models.svg
 title:  "Foundation Models, The AI Frontier"
 subtitle: >
-  A four-year-old child processes roughly one petabyte of visual information —
-  fifty times more than GPT-4 has ever read — and learns effortlessly. Closing
-  that gap is what's pushing AI past sequential token prediction toward predictive
-  world models, retrieval-augmented memory, and Karpathy's Software 3.0 paradigm:
-  the LLM as operating system.
-description: "Artificial Intelligence has evolved rapidly. Central to this evolution are Foundation Models — advanced AI systems trained on vast datasets, capable of adapting to numerous tasks without extensive retraining."
+  What would help a model learn from fewer examples, plan before acting,
+  and check its answers? A 2025 talk on foundation models and Software 3.0.
+description: "Why general-purpose models still struggle to learn efficiently, plan, and use external evidence, and what those limits mean for software."
 date:   2025-06-27 10:05:45
 categories:
 - software
@@ -20,12 +17,7 @@ comments: true
 
 <div class="l-body" markdown="1">
 
-Artificial Intelligence has evolved rapidly, reshaping industries and redefining
-how we interact with technology. Central to this evolution are
-**Foundation Models** — advanced AI systems trained on vast datasets, capable of
-adapting to numerous tasks without extensive retraining. In this article we
-dive into the heart of Foundation Models, examining their current limitations,
-future potential, and the transformative concept of *Software 3.0*.
+A **foundation model** is trained broadly and reused across multiple tasks rather than built for just one. In this 2025 talk I ask what that reuse makes possible and where the models still struggle. I look at three practical questions: how to learn from less data, how to test possible actions before taking them, and how to use evidence the model did not memorize during training. I then use Andrej Karpathy's term **Software 3.0** for a way of building applications around models that take instructions in ordinary language.
 
 </div><!-- /.l-body -->
 
@@ -37,7 +29,7 @@ future potential, and the transformative concept of *Software 3.0*.
   </div>
   <figcaption>
     <strong class="figure-label"></strong>
-    Companion deck — covers the same material as the sections below.
+    Slides from the talk, covering the limitations of foundation models and proposals for addressing them.
     Use the arrow keys to navigate, or expand to full screen.
   </figcaption>
 </figure>
@@ -46,64 +38,38 @@ future potential, and the transformative concept of *Software 3.0*.
 
 ## The Problem Landscape
 
-### Humans vs LLMs: The Sample Efficiency Gap
+### How much experience does learning take?
 
-Humans learn incredibly efficiently. A four-year-old child processes roughly
-1 petabyte ($10^{15}$ bytes) of visual information — about fifty times more
-than GPT-4 has ever seen — yet generalises effortlessly and robustly. Current
-AI models, by contrast, exhibit significant inefficiencies, requiring massive
-amounts of data and compute for every new capability they acquire.
+**Sample efficiency** asks how much experience a learner needs to acquire a capability. A child learns from continuous sensory experience, while a large language model (LLM) is often measured in discrete pieces of text. The talk uses a rough estimate of one petabyte ($10^{15}$ bytes) of childhood visual input to show how much information that experience could contain. It is not a like-for-like comparison with GPT-4 training data: the two kinds of input are measured differently, and the [GPT-4 report](https://arxiv.org/abs/2303.08774) does not give a training-data total from which to compute a ratio.
 
 ### Data Availability Ceiling
 
-We are quickly approaching a ceiling of available high-quality text data,
-predicted to be exhausted within this decade. This limitation pushes research
-toward **multimodal models** — systems that integrate diverse data sources
-(images, audio, sensor streams) into a shared representation, promising richer
-learning signal per token.
+If the supply of useful human-written text grows more slowly than demand for it in model training, adding more text alone has limits. **Multimodal models** learn from more than one type of input, such as text, images, and audio. The question is whether those extra sources help a model learn relationships it would not see in text alone.
 
 ### Autoregressive Limits: Error Cascades
 
-Traditional autoregressive models predict sequentially, token by token,
-which lets small errors compound exponentially over long horizons. Yann LeCun
-has argued repeatedly that this approach is inherently limited for AGI, and
-that future models must integrate **predictive world-modeling** — simulating
-outcomes before committing to actions.
+An **autoregressive** model generates one token, or piece of a sequence, at a time, using its own previous outputs as context. An early mistake can pull later predictions off course. Yann LeCun argues that extending this strategy does not by itself provide the kind of planning needed for general intelligence. A proposed alternative is to predict the consequences of candidate actions before choosing one.
 
 <aside>
 LeCun's <em>JEPA</em> family (Joint-Embedding Predictive Architecture) is a
-concrete proposal in this direction: predict in a latent space rather than in
-the input space, and let the model learn its own abstractions of the world.
+concrete proposal in this direction: predict learned features (a latent representation) rather than reconstructing each raw detail of the input, such as every pixel.
 </aside>
 
-## Predictive World Models: The New Standard
+## Predictive world models: testing an action before taking it
 
-Future AI must adopt internal predictive *world models*, continuously simulating
-outcomes before acting. This enables strategic planning, counterfactual
-reasoning, and the ability to **imagine** before deciding — moving beyond
-reactive prediction to deliberate cognition.
+A **world model** is an internal predictor of how a situation may change. One proposed use is to compare possible outcomes before acting. That makes planning testable: does predicting a consequence actually improve the choice, or does it merely produce a plausible story about what might happen?
 
-## Variable Computation: Adaptive "Thinking Time"
+## Variable computation: spending more effort on harder questions
 
-Today's one-size-fits-all inference is inefficient: easy prompts and hard
-prompts get the same compute. New models will employ **adaptive computation**,
-allocating effort dynamically — like humans spending more time on difficult
-problems and dispatching trivial ones quickly.
+**Adaptive computation** means letting a system vary the effort it spends on each request. For example, an easy question might get an immediate answer while a hard one gets several chances to compare candidate answers or use a tool. The trade-off is whether the extra effort buys enough accuracy to justify the extra time and cost.
 
 ## Memory & Retrieval-Augmented Generation (RAG)
 
-Retrieval-Augmented Generation enhances reliability by dynamically integrating
-external knowledge into the model's responses, sharply reducing hallucinations
-and keeping answers fresh as the underlying corpus evolves. RAG is fast
-becoming the standard production deployment pattern for LLMs.
+**Retrieval-augmented generation** (RAG) fetches relevant passages from an external collection before asking the model to answer. Updating that collection can refresh the evidence without retraining the model. The answer can still be wrong if the search retrieves the wrong material or the model misuses it.
 
 ## The Power of Tokenization
 
-Tokenisation is fundamental: it converts raw data into the standardised
-discrete symbols an AI can manipulate. Effective tokenisation is what
-enables **multimodal fusion** — text, images, audio and sensor data sharing a
-common vocabulary — and is one of the quietly load-bearing pieces of the whole
-foundation-model stack.
+**Tokenization** turns an input into pieces a model can process. A text piece might be a word or part of one; an image model can use small regions of pixels. Different inputs do not need to use identical pieces. Combining text, images, or audio means learning representations that can work together.
 
 ## Software 3.0: The Evolution of Development
 
@@ -115,21 +81,15 @@ Andrej Karpathy's framing is the cleanest summary of where we are:
 - **Software 3.0** — large language models are general-purpose platforms,
   programmed via natural language.
 
-In the 3.0 paradigm, development cycles accelerate dramatically through rapid
-iteration driven by conversational prompts and AI-driven code refactoring.
-Developers evolve into **orchestrators**, shaping and guiding intelligent models
-rather than writing detailed procedural code.
+In this framing, developers can try an instruction, observe behavior, and revise it without writing a new rule for every case. The work shifts toward defining good tests, choosing what information the model can use, and checking when it goes wrong.
 
-## LLM as Operating System
+## The language model as an operating-system analogy
 
-Foundation models are becoming akin to operating systems, providing memory
-management, scheduling, and API access for entire application stacks.
-Applications themselves become thinner, leaning on these AI backbones. This
-paradigm shift raises new challenges:
+One way to think about a model-driven application is to compare it to an operating system. The model helps decide what task to do next or which service to ask for information. The surrounding software still has to run those services, store information, and enforce permissions. This division makes several practical questions matter:
 
-- **Reliability** — preventing hallucinations through structured grounding and sandboxed execution.
-- **Security & Privacy** — protecting against prompt injection and data leakage.
-- **Governance & Compliance** — establishing audit trails, licensing, and attribution.
+- **Reliability** — checking unsupported answers against evidence and limiting the effects of any code the model runs.
+- **Security & Privacy** — preventing untrusted text from redirecting the model’s instructions or exposing private data.
+- **Governance & Compliance** — recording decisions and tracking what material can be used or credited.
 - **Sustainability** — reducing computational cost and environmental impact.
 - **Ethical Alignment** — ensuring models produce safe, unbiased, ethically sound outputs.
 

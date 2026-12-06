@@ -18,12 +18,12 @@ A sunflower grows one floret at a time. In a familiar mathematical model, each n
 
 Could prime numbers make a flower of their own? And if their picture develops spiral arms, what would explain them?
 
-We can explore this with two constructions: put primes into the sunflower arrangement, then change the arrangement to expose the arithmetic of squares. The resulting patterns lead from the golden ratio to modular arithmetic, quadratic polynomials, and questions mathematicians still cannot settle.
+The goal is to separate two explanations: which curves are made by the placement rule, and which are made bright by divisibility. Put primes into the sunflower arrangement, then change the arrangement so that perfect squares line up. That comparison lets us turn a visible streak into a question we can test with exact counts.
 
 
 ## Explore the spirals
 
-Change one setting at a time. Try **144°** to see five exact directions, then **137.5°** and the **golden angle** to compare a rounded rotation with the irrational ideal. Switch to Sacks and highlight a quadratic to follow its track. Changing the radial exponent changes the spacing; the standard constructions use 0.50.
+Change one setting at a time. In the sunflower view every new label turns by a fixed angle. Try **144°** for five exact directions; compare **137.5°** with the **golden angle** (about 137.507764°, an irrational fraction of a turn). The **Sacks** view instead turns through as many full revolutions as the square root of the label. Highlight a quadratic, a formula such as k² + k + 41, to follow the dots it generates. **Distance power** sets how fast dots move away from the centre: 0.50 means distance is the square root of the label.
 
 <link rel="stylesheet" href="/public/css/prime-spirals.css">
 <div class="prime-explorer" data-prime-explorer>
@@ -37,8 +37,8 @@ Change one setting at a time. Try **144°** to see five exact directions, then *
     <label>Integer labels: <output data-count-value>6,000</output>
       <input data-control="count" aria-label="Number of integer labels" type="range" min="200" max="30000" step="100" value="6000">
     </label>
-    <label>Radial exponent: <output data-power-value>0.50</output>
-      <input data-control="power" aria-label="Radial exponent" type="range" min="0.3" max="0.8" step="0.01" value="0.5">
+    <label>Distance power: <output data-power-value>0.50</output>
+      <input data-control="power" aria-label="Power controlling distance from the centre" type="range" min="0.3" max="0.8" step="0.01" value="0.5">
     </label>
     <label>Rotation per integer: <output data-angle-value>137.507764°</output>
       <input data-control="angle" aria-label="Rotation angle in degrees" type="range" min="0" max="360" step="any" value="137.507764">
@@ -53,7 +53,7 @@ Change one setting at a time. Try **144°** to see five exact directions, then *
   </div>
   <p data-formula></p>
   <canvas width="600" height="600" role="img" aria-label="Interactive prime spiral"></canvas>
-  <p class="prime-legend">Colored dots: primes, with color increasing by label. Gray: nonprime labels. On a highlighted quadratic, the larger teal dots are prime and the pale ones are nonprime. Quadratic inputs are nonnegative integers.</p>
+  <p class="prime-legend">Coloured dots are primes; their colour changes as the integer label increases. Grey dots are the other integers. On a highlighted formula, large teal dots are its prime values and pale dots are its other values. The input k runs through 0, 1, 2, and so on.</p>
   <p data-stats role="status" aria-live="polite"></p>
   <p data-detail></p>
   <noscript>Enable JavaScript to use the controls. The static figures below show the standard constructions.</noscript>
@@ -102,7 +102,7 @@ Here $z=x+iy$ is simply a compact way of writing a point in the plane. This prod
 
 That choice matters. If we instead place the kth prime at the kth sunflower position, all the sunflower geometry remains unchanged and primes become labels. Using $p$ itself in the coordinates lets their distribution affect the picture.
 
-The geometry still supplies the spiral scaffold. Prime selection punches structured holes into it. Beyond 2, every surviving label is odd; beyond 3, every prime lies in one of the residue classes $1$ or $5$ modulo 6. These restrictions remove points periodically in label space, which the coordinate map turns into visible spatial structure.
+The geometry still supplies the spiral scaffold. Prime selection punches structured holes into it. Beyond 2, every surviving label is odd; beyond 3, every prime lies in one of the residue classes $1$ or $5$ modulo 6. These restrictions select labels by their remainder on division by 6, removing points at regular intervals in label order, which the coordinate map turns into visible spatial structure.
 
 There is also a useful limiting result. For every fixed irrational $\beta$, Vinogradov’s equidistribution theorem says the fractional parts of $\beta p$ spread uniformly through one turn as primes increase. An angular sector occupying 10 percent of the circle eventually contains 10 percent of the plotted primes, in the limiting sense. [Walker’s paper](https://arxiv.org/abs/1702.07365) states this result and studies a stronger, subtler notion of distribution.
 
@@ -116,7 +116,7 @@ $$
 r_n=\sqrt n,\qquad \theta_n=2\pi\sqrt n.
 $$
 
-If we let $n$ vary continuously, this is an Archimedean spiral, with $r=\theta/(2\pi)$. The integer labels sample that continuous curve.
+If we let $n$ vary continuously, this is an Archimedean spiral: its radius grows by the same amount each time it completes a turn, since $r=\theta/(2\pi)$. The integer labels sample that continuous curve.
 
 Every square $n=k^2$ lands at radius $k$ after exactly $k$ turns. Thus all squares line up on one ray, and moving from $k^2$ to $(k+1)^2$ makes one complete revolution. Highlight the primes and curved streaks appear, as in the third figure. [Robert Sacks’s own explanation](https://www.numberspiral.com/) identifies, among others, the curve containing Euler’s polynomial $k^2+k+41$.
 
@@ -133,7 +133,7 @@ For example, $k^2+k+41$ approaches the negative horizontal direction; $k^2+1$ ap
 
 ## Why some quadratic tracks contain more primes
 
-Compare three sequences for integer inputs $k=0,\ldots,999$. An exact sieve gives:
+Compare three sequences for integer inputs $k=0,\ldots,999$. An exact sieve, which crosses out multiples of smaller primes, gives:
 
 | Formula | Prime values among 1,000 inputs | Percentage |
 | --- | ---: | ---: |
@@ -182,7 +182,7 @@ $$
 C_f=\prod_{q\text{ prime}}\frac{1-\rho_f(q)/q}{1-1/q}.
 $$
 
-For an irreducible integer polynomial with positive leading coefficient and no fixed prime divisor, the single-polynomial case of the Bateman–Horn conjecture predicts
+For an integer polynomial that cannot be factored into smaller-degree rational polynomials, is positive eventually, and has no prime dividing every output, the single-polynomial case of the Bateman–Horn conjecture predicts
 
 $$
 \#\{k\le K:f(k)\text{ is prime}\}

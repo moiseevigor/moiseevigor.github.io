@@ -2,11 +2,9 @@
 layout: post
 title:  "Fixing error 'Matplotlib is currently using agg'"
 subtitle: >
-  Matplotlib falls back to its non-interactive Agg backend whenever there's no
-  X11 display — which is the default state inside almost every container.
-  The fix is two parts: install the GUI toolkit dependencies in the image, then
-  forward the host's X socket into the container at run time.
-description: "Plotting graphics with python and matplotlib from a Docker container"
+  Matplotlib can save a plot without a screen, but opening a window from a
+  container requires an interactive plotting backend and access to a display.
+description: "Understand the Agg warning and what a Docker container needs to display a Matplotlib window over X11."
 date:   2022-12-03 10:05:45
 categories:
 - software
@@ -17,12 +15,9 @@ tags:
 comments: true
 ---
 
-Have you ever built graphs in `matplotlib` or any other GUI running in docker? You will have to overcome some obstacles
+I wanted a Python plotting script inside Docker to open a window on my Linux desktop. The warning says Matplotlib selected **Agg**, an image renderer that can make files but cannot open a window. If you only need an image file, saving the figure avoids the display entirely.
 
-1. missing X11 server inside docker
-2. missing X11-related libraries to be able to render your GUI elements
-
-For example, I'm writing this simple python program
+For a window, two things must line up. Matplotlib needs an **interactive backend**, the part that opens a window and handles input. The container also needs permission to reach the host's **X11 display server**, which draws windows on the desktop. This is the short example I used to test that arrangement:
 
 ```
 import matplotlib.pyplot as plt
@@ -36,13 +31,13 @@ plt.plot(t, t, 'r--', t, t**2, 'bs', t, t**3, 'g^')
 plt.show()
 ```
 
-First allow connections to the X11 server with 
+The example below grants local processes with the root identity access to the display, not just this program. Use that permission only for a trusted local container and remove the grant when done. Do not copy it into a shared or remote deployment. 
 
 ```
 xhost local:root
 ```
 
-And I want to run it in the docker container, by issuing the command
+Run the script in the container. This transcript includes the warning I got while the setup was still incomplete:
 
 ```
 docker run -it --rm --env="DISPLAY" -v "/tmp/.X11-unix:/tmp/.X11-unix:rw" -v $PWD:/app python-container python /app/example.py
@@ -51,8 +46,7 @@ docker run -it --rm --env="DISPLAY" -v "/tmp/.X11-unix:/tmp/.X11-unix:rw" -v $PW
   plt.show()
 ```
 
-To fix the error `Matplotlib is currently using agg`, one dependency must be installed. Below I provide a minimalist `Dockerfile` which includes the most important 
-X11 library dependency `libx11-6`, which works fine on Ubuntu 20-22.04 and Debian 11+.
+The build recipe records the X11 client library used in the original setup. That library alone does not provide Matplotlib's interactive toolkit: the container also has to have a supported toolkit and back end available, and Matplotlib must select it. This example used a local X11 display; it is not a guarantee for other hosts or for an unpinned `python` base image.
 
 ```
 FROM python
@@ -69,7 +63,7 @@ RUN pip3 install numpy matplotlib
 WORKDIR /app
 ```
 
-et voilà, we have a perfectly running minimalist docker container that is able to connect to a local X11 server and create GUI elements!
+Once the container has a working interactive backend and can connect to the host display, the same script can open a plot window.
 
 **Note 1**. To build an image run 
 
@@ -79,7 +73,6 @@ docker build -t python-container .
 
 **Note 2**. What does `--env="DISPLAY"` stand for? `--env` propagates the `$DISPLAY` environment variable into the container.
 
- **Note 3**. What does `-v "/tmp/.X11-unix:/tmp/.X11-unix:rw"` do? It mounts the X11 socket into the `/tmp` folder inside the container 
- that will be used by GUI applications to render GUI elements.
+ **Note 3**. What does `-v "/tmp/.X11-unix:/tmp/.X11-unix:rw"` do? It shares the X11 socket directory at the same path inside the container. A socket is the local connection point that lets the application talk to the host display server.
 
 

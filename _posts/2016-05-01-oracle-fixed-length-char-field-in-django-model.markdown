@@ -12,7 +12,9 @@ tags:
 comments: true
 ---
 
-When you're developing a [Django](/tag/django) app based on a legacy [Oracle](/tag/oracle) database you'll find this type of model   
+A legacy [Oracle](/tag/oracle) database can store a product code in a fixed-width column such as `CHAR(15)`. Oracle pads a shorter code with spaces on the right. I wanted to expose the code without those spaces in a [Django](/tag/django) web service while keeping database lookups compatible with the legacy schema.
+
+Here is the model I started with:
 
 ```python
 from django.db import models
@@ -27,13 +29,9 @@ class Product(models.Model):
 
 ```
 
-where the primary key is made by the tuple `('type_product', 'code_product')`.
-The field `code_product` usually is filled by some characters and the rest is padded with spaces
-to respect Oracle's `CHAR(15)` type. You may wish to trim those spaces in your REST web-service, but still
-wish to filter lists and to join on foreign keys. 
+In this example, the pair `(type_product, code_product)` identifies a product. Django's `unique_together` declares a uniqueness constraint on the pair; it does not by itself make the pair Django's primary key.
 
-Here is my hack for this problem: the `CharFieldPadding` class registers a new character field in Django that 
-calls the handy [`ljust`](https://docs.python.org/2/library/string.html#string.ljust) function to pad the string with spaces and respect the `max_length` parameter.
+The custom field below pads the Python value when Django prepares it for the database. Python's [`ljust`](https://docs.python.org/2/library/string.html#string.ljust) keeps the code on the left and fills the remaining width with spaces. For example, a three-character code becomes a fifteen-character value before a database comparison.
 
 ```python
 from django.db import models
@@ -58,7 +56,7 @@ class Product(models.Model):
 
 ```
 
-Everything works smoothly in [Django Rest Framework](https://www.django-rest-framework.org/) and you have nice looking URLs.
+This example comes from my 2016 [Django REST Framework](https://www.django-rest-framework.org/) setup. The hook pads values going into database operations; it does not strip spaces from output. Any trimming for a URL or a response belongs on that output side.
 
 Happy coding!
 

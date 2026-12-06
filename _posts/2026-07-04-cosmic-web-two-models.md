@@ -2,13 +2,9 @@
 layout: distill
 title: "Two Ways to See a Cosmic Filament"
 subtitle: >
-  Galaxies trace an invisible web of filaments across the Universe. We taught
-  a computer two ways of seeing it — one borrowed from how your own visual
-  cortex completes broken contours — and raced them on worlds where the answer
-  is known. The race had a surprise winner, a flaw in our own scoring that
-  briefly crowned the wrong one, and an ending nobody planned: a small new
-  physics rule that predicts where matter goes nearly as well as theoretically
-  possible.
+  We compare two ways to trace cosmic filaments at equal traced length. The
+  simpler detector matches or beats the direction-aware method, but the motion
+  tests suggest a useful correction to where simulated particles end up.
 date: 2026-07-04 09:00:00
 categories: [mathematics]
 tags: [cosmic-web, sub-riemannian, SE3, filaments, data-analysis]
@@ -30,28 +26,29 @@ comments: true
 <div class="l-body" markdown="1">
 
 <div class="callout">
-<div class="callout-title">How to read this article</div>
-This is the <em>results</em> half of a research program — its plan, hypotheses,
-and pre-registered kill-criteria are in
-<a href="{% post_url 2026-07-03-geometry-of-cosmic-web-research-program %}">Part 1</a>;
-this post is what happened when it ran. The question: can the mathematics your
-visual cortex uses to complete broken contours — developed in the
-<a href="{% post_url 2026-04-25-geometry-of-seeing-visual-cortex-se2 %}">Geometry
-of Seeing</a> series — find the <em>filaments of the cosmic web</em>? The main
-text tells that story in plain language. Every technical term gets a short
-footnote the first time it appears, and the full machinery lives in five
-appendices linked where relevant: the transport models of cosmology
+<div class="callout-title">Two different tests, two different answers</div>
+Can keeping track of direction help us trace a thin strand of galaxies?
+That is the detection question. The second question is about physics: does the
+strand's direction help us predict where matter goes? The first test needs a
+network we know in advance so we can score the answers; the second needs
+particle histories from a gravity simulation. We keep those tests separate
+because a tool can be useful for one and unhelpful for the other.
+<a href="{% post_url 2026-07-03-geometry-of-cosmic-web-research-program %}">Part 1</a>
+sets out the hypotheses and criteria chosen before the tests. The
+<a href="{% post_url 2026-04-25-geometry-of-seeing-visual-cortex-se2 %}">Geometry of Seeing</a>
+series motivates the direction-aware method as a model of contour completion.
+The detailed methods are in the appendices: the transport models
 (<a href="/mathematics/2026/07/06/cosmic-web-B1-transport-models/">B1</a>),
-the tidal frame that gives the web its directions
+the gravity-derived directions of the web
 (<a href="/mathematics/2026/07/07/cosmic-web-B2-tidal-frame/">B2</a>),
-how to race two methods without rigging the race
+the matched benchmarks
 (<a href="/mathematics/2026/07/08/cosmic-web-B3-honest-benchmarks/">B3</a>),
-the transport rule this program produced
+the motion correction
 (<a href="/mathematics/2026/07/09/cosmic-web-B4-transverse-damping/">B4</a>),
-and how to read hot-gas maps of the sky
+and the hot-gas maps
 (<a href="/mathematics/2026/07/10/cosmic-web-B5-reading-gas-maps/">B5</a>).
-Every number comes from the experiment data in the repository
-(<code>research/cosmic-web/</code>); nothing is illustrative.
+The reported measurements come from the repository data
+(<code>research/cosmic-web/</code>).
 </div>
 
 ## The problem
@@ -63,10 +60,10 @@ cosmology: gravity organises matter into **filaments** of width a few
 megaparsecs[^megaparsec], and galaxy surveys sample this web sparsely and noisily.
 
 Your visual system solves a two-dimensional version of this instantly: a
-dashed line reads as *one line*, because the cortex pools evidence from
-collinear fragments. The mathematical mechanism, developed in the series, is
-a **lift**: instead of working on the image plane $$\mathbb{R}^2$$, the cortex
-represents position *and* orientation, $$\mathbb{R}^2 \times S^1$$. The
+dashed line reads as *one line*. In the geometric model, fragments can support
+one another when their directions agree. The **lift** is the bookkeeping
+step that adds a heading to each position: it moves from the image plane
+$$\mathbb{R}^2$$ to the model's oriented space $$\mathbb{R}^2 \times S^1$$. The
 question here is whether the 3D version of that trick,
 
 $$
@@ -199,7 +196,7 @@ quadratic (Hessian-type) model can express regardless of the data.
     uniform clutter (light), with one oriented ridge filter (blue ellipse)
     rotating on the curve. Right: its response at every angle (blue lobe;
     live) against the sharpest response any quadratic/Hessian model can
-    express (grey lobe — angular bandwidth 2, fixed by algebra, not by
+    express (grey lobe — its angular dependence contains no harmonic higher than 2, fixed by algebra, not by
     data). At filter length 1–1.5× the two are similar; stretch to 4–6× and
     the blue lobe narrows onto the true tangent while the grey one cannot.
     This extra angular sharpness is the entire advantage — and, as the
@@ -334,8 +331,7 @@ The lift initially produced skeletons 19% longer than the comparator. Extra leng
     50 held-out seeds, skeleton length now genuinely matched. Blue: SE(3)
     lift; orange: Hessian. Hover for values. The Hessian curve sits on or
     above the lift's at every density; the gap closes to a tie only at the
-    ultra-sparse end. Junction F1 (third toggle) is where both models are
-    weakest overall.
+    ultra-sparse end. The third toggle scores branch-point recovery (junction F1, balancing missed and spurious junctions), where both models are weakest overall.
   </figcaption>
 </figure>
 

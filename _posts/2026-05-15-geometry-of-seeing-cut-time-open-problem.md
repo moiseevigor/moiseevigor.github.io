@@ -4,10 +4,9 @@ last_modified_at: 2026-10-13
 image: /public/img/posts/geometry-seeing-4.svg
 title: "The Exact Cut Time on SE(2) — and the Open Problem Beyond It"
 subtitle: >
-  For the visual cortex's geometry, when does a completed contour stop being the unique
-  shortest one? Sachkov's answer is exact — half a pendulum period, 2K(k²), with no
-  conjugate points anywhere along the way. Here we lay out the theorem, the surprise, and
-  what genuinely remains open beyond SE(2).
+  When does an original contour cease to be shortest among paths with the same
+  starting and ending positions and headings? In the oscillating family,
+  symmetry gives the exact answer even though the endpoint map never loses rank.
 date: 2026-05-15 09:00:00
 categories: [mathematics]
 tags: [sub-riemannian, SE2, cut-locus, conjugate-time, open-problem, optimal-control]
@@ -29,15 +28,18 @@ permalink: /mathematics/2026/05/15/geometry-of-seeing-cut-time-open-problem/
 <div class="l-body" markdown="1">
 
 <div class="callout">
-<div class="callout-title">What this article covers</div>
-This is where the series arrives at the edge of what is known. Part&nbsp;3 ended with an
-<em>inequality</em>: the reflection strata forbid a free geodesic from staying globally
-shortest past the first Maxwell time $\mathfrak t(\lambda)$ — $2K(k^2)$ on the generic
-family. The natural question — is that bound <em>exact</em>? — has a proven answer for
-$\mathrm{SE}(2)$: yes, everywhere, with a bonus no one would guess — the generic
-geodesics never develop conjugate points at all. We give the honest map: Sachkov's
-theorems (2010–2011) in full, with the elastica comparison and the limits
-of extending the result to other sub-Riemannian structures.
+<div class="callout-title">Can a competing route give the exact stopping time?</div>
+Part&nbsp;3 constructed equal-cost competitors, but that gave only an upper
+bound: the original path might already have lost before the tie. Here the goal
+is to decide exactly when it stops being globally shortest (its <strong>cut
+time</strong>) in $\mathrm{SE}(2)$, the model that preserves both position and
+heading. Sachkov's theorem makes the symmetry bound exact. In the
+oscillating-pendulum family that bound is $2K(k^2)$, half a pendulum period,
+even though there is no <strong>conjugate point</strong>, an endpoint-map rank
+loss that signals local focusing. Other pendulum families have different
+formulas. Knowing when a tie is sufficient lets us separate the theorem for
+this model from the open question of whether such a formula extends to other
+geometries.
 </div>
 
 ## Where Part&nbsp;3 left us
@@ -49,7 +51,7 @@ only up to its **cut time** $t_{\mathrm{cut}}$. Part&nbsp;3 gave two facts about
 $$t_{\mathrm{cut}}(\lambda) \;\le\; t_{\mathrm{conj}}(\lambda), \qquad
   t_{\mathrm{cut}}(\lambda) \;\le\; \mathfrak t(\lambda) \;\bigl(= 2K(k^2) \text{ on the oscillating-pendulum family } C_1\bigr).$$
 
-The first is general (global failure precedes local). The second came from symmetry: the
+The first says that global optimality cannot persist past the first conjugate point. The second came from symmetry: the
 reflection strata tie the geodesic by half a pendulum period at the latest. Two upper
 bounds. The whole question of this article is whether either is achieved — and which one
 binds.
@@ -69,8 +71,9 @@ delivers a result far cleaner than a bound.
 
 <aside id="note-conj-time">
 The <strong>conjugate time</strong> is the first arc length at which the sub-Riemannian
-exponential map becomes singular — geometrically, where the fan of geodesics leaving the
-origin first folds. It marks loss of <em>local</em> optimality. For SE(2) it is computed
+endpoint map (also called the exponential map) loses rank. Some nonzero change in the
+initial geodesic parameters then leaves the endpoint unchanged to first order.
+Beyond that time the path loses <em>local</em> optimality. For SE(2) it is computed
 from the second variation of the length functional along the geodesic.
 </aside>
 
@@ -98,7 +101,7 @@ optimality; the geometry never folds. Figure&nbsp;1 draws it.
     <svg id="fig-clocks" style="width:100%;height:340px;"></svg>
   </div>
   <figcaption>
-    <strong>Figure&nbsp;1. On the generic family, only the Maxwell clock rings.</strong>
+    <strong>Figure&nbsp;1. The oscillating family stops being shortest at an equal-cost tie.</strong>
     Horizontal axis: modulus $k \in (0, 1)$ of the oscillating-pendulum ($C_1$) geodesic (dimensionless).
     Vertical axis: sub-Riemannian arc length $t$ along the geodesic, in units of the elastica length scale $\ell$ (the unit of arc length in which the inflectional curvature is $\kappa(s) = 2k\,\mathrm{cn}(s\mid k^2)$ and the pendulum equation is $\ddot\varphi + \sin\varphi = 0$), linear scale, clipped at 26. Blue: the cut time $t_{\mathrm{cut}} = \mathfrak t =
     2K(k^2)$, plotted exactly — half a pendulum period, proven equal to the first Maxwell

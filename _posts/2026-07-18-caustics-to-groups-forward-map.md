@@ -3,12 +3,9 @@ layout: distill
 last_modified_at: 2026-10-13
 title: "The Forward Map: Caustics of the Model Groups"
 subtitle: >
-  Before you can reverse a map you have to understand it forwards. This post meets
-  the four model groups of the series — Heisenberg, SE(2), Engel, Cartan — computes
-  their caustics from a single geodesic engine, and shows the obstruction in the
-  flesh: zoomed in, their caustics are identical, but the <em>rate</em> at which each
-  group's hidden dimensions fill in — its growth vector — is a fingerprint you can
-  measure. All numbers here come from the real code in <code>research/caustics-to-groups/</code>.
+  Four motion rules produce different ways of reaching nearby points, even when
+  a local focusing pattern cannot tell them apart. Simulated paths let us measure
+  one useful difference: which coordinates become reachable first.
 date: 2026-07-18 09:00:00
 categories: [mathematics]
 tags: [sub-riemannian, caustics, lie-groups, carnot-groups, growth-vector, optimal-control]
@@ -29,26 +26,31 @@ comments: true
 <div class="l-body" markdown="1">
 
 <div class="callout">
-<div class="callout-title">Where we are</div>
+<div class="callout-title">Build known cases before trying to identify them</div>
 <a href="{% post_url 2026-07-15-caustics-to-groups-research-program %}">Part 1</a>
-scoped the reverse map — caustics in, group out — and named the wall in the way: local
-caustics are <strong>group-blind</strong>. This post builds the <em>forward</em> map for
-four concrete groups, so we have leakage-free ground truth to reverse. Everything below
-is computed by the code in <code>research/caustics-to-groups/</code>; the figure is drawn
-from its output, not hand-placed. <a href="{% post_url 2026-07-22-caustics-to-groups-inverse-map %}">Part 3</a> runs the inverse.
+asks whether a focusing pattern (a caustic) reveals the motion rule that
+created it. Here we reverse that reasoning: start with each of four known
+rules and compute the paths and the focusing patterns they produce.
+Knowing the generating rule lets us check the answers of the inverse
+test in <a href="{% post_url 2026-07-22-caustics-to-groups-inverse-map %}">Part 3</a>.
+The first useful measurement is the <strong>growth vector</strong>, a count
+of how many independent directions become accessible as we combine the
+allowed moves. It separates the four models into three classes, not four
+individual geometries. The figures use computed outputs from
+<code>research/caustics-to-groups/</code>.
 </div>
 
 **One engine, four groups.** A sub-Riemannian group is a rule for moving: at each point
 only certain directions are *allowed*, and length is measured under that restriction. The
 allowed directions plus the group's bracket structure[^bracket] fully determine its
-geodesics — the shortest paths — through one set of equations (the Lie–Poisson normal
+geodesics, which are shortest paths at least over sufficiently short segments in these normal families, through one set of equations (the Lie–Poisson normal
 flow[^liepoisson]). We implemented that engine once and fed it four groups:
 
 - **Heisenberg** — the simplest: move forward/back and left/right in a plane, but every
   move also winds a third "height" coordinate by the area you sweep. It is the *flat*
   model, the reference every other group is measured against.
 - **SE(2)** — the [visual cortex]({% post_url 2026-04-25-geometry-of-seeing-visual-cortex-se2 %})
-  group, and the Dubins car: drive forward and steer, never slide sideways.
+  group: move forward or backward along the current heading and turn, but never slide sideways.
 - **Engel** — a car towing one trailer: the trailer angle is a fourth coordinate you can
   only change indirectly.
 - **Cartan** — the exotic $(2,3,5)$ case Élie Cartan singled out in 1910: think of one ball
@@ -121,8 +123,7 @@ The figure shows the real measured curves.
   <figcaption>
     <strong>The growth vector, measured (experiments E0 and E2).</strong> Each line is the
     <em>reach</em> of a coordinate (98th percentile of |value| across a fan of 800 noise-free
-    geodesics) versus geodesic length $r$, both axes logarithmic. A straight line on log–log is a power
-    law; its <em>slope</em> is the exponent. Directly-drivable coordinates (slope&nbsp;1) fill
+    geodesics) versus geodesic length $r$, both axes logarithmic. On logarithmic axes, a straight line means that reach changes as a power of length; the slope tells us that power. Directly-drivable coordinates (slope&nbsp;1) fill
     in fastest; coordinates reached through one bracket (slope&nbsp;2) far slower; through two
     brackets (slope&nbsp;3) slower still. Counting how many coordinates sit at each slope gives
     the growth vector: Heisenberg and SE(2) are $(2,3)$ — two slope-1, one slope-2, nothing

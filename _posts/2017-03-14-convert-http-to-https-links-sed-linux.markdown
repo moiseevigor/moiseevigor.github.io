@@ -11,31 +11,21 @@ tags:
 comments: true
 ---
 
-I wrote a small post before on how to [find and substitute the string in all files with `sed` command in GNU/Linux](https://moiseevigor.github.io/software/2016/05/24/find-and-substitute-string-sed-linux/).
-Now I'd like to show a real use case.
+After enabling HTTPS on a site, the browser may still warn that part of the page is insecure. One reason is **mixed content**: the page itself uses an encrypted connection, but an image or script is loaded over plain HTTP. The script may come from a content delivery network (CDN), a service that hosts copies of assets closer to their readers.
 
-You've bought a new SSL certificate and configured your web server.
-After you fire it up, you may make an unfortunate discovery when you open the browser
-on your brand new `https://example.com`, that it says “Some parts of this page are not secure”.
-
-So what is insecure? Simply, you may have used insecure content
-like images or external JS libraries loaded from CDN.
-
-
-To help with this, Linux has a small and powerful command to find and substitute the `old_phrase` with the `new_phrase` in
-all files and directories recursively - it is the `sed` command on GNU/Linux
+This is a concrete use of the [bulk replacement command from the earlier post](https://moiseevigor.github.io/software/2016/05/24/find-and-substitute-string-sed-linux/). `find` supplies the filenames; `sed`, a text editor that processes them without opening an interactive window, rewrites matching text in place.
 
 ```bash
 find . -type f -print0 | xargs -0 sed -i 's/old_phrase/new_phrase/g'
 ```
 
-Attention! The previous command finds files also in the hidden folders and if you're working with [Subversion](/tag/subversion) or [GIT](/tag/git) you'd like to skip them. The [following keys](https://askubuntu.com/a/318211/7484) `-not -path '*/\.*'` do the trick
+The first command also finds files inside hidden directories, including metadata used by [Subversion](/tag/subversion) or [Git](/tag/git). The [filter below](https://askubuntu.com/a/318211/7484) excludes those paths. Run it only on a copy or a version-controlled set of text files: a blanket substitution also changes plain-text examples and URLs whose servers might not support HTTPS. Check the affected URLs and review the diff before publishing.
 
 ```bash
 find . -not -path '*/\.*' -type f -print0 | xargs -0 sed -i 's/http:\/\//https:\/\//g'
 ```
 
-After this command your links like
+The substitution changes a URL such as
 
 ```html
 <img src="http://example.com/dot.png">

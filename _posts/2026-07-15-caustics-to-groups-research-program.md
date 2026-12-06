@@ -3,7 +3,9 @@ layout: distill
 last_modified_at: 2026-10-13
 title: "From Caustics to Groups: Identifiability and Its Limits"
 subtitle: >
-  Generic local caustics do not identify a group. Finite synthetic tests recover additional structure, while degenerate tangencies refute a universal cusp claim.
+  Can the focusing pattern of nearby paths reveal the rule that produced it?
+  A local shape alone cannot; in simulations, measurements at larger scales
+  can distinguish the four tested models.
 date: 2026-07-15 09:00:00
 categories: [mathematics]
 tags: [sub-riemannian, caustics, lie-groups, singularity-theory, optimal-control, inverse-problems]
@@ -19,25 +21,27 @@ comments: true
 
 <div class="l-body" markdown="1">
 
-**Results and scope.** Generic Lagrangian singularities supply a sharp obstruction to identifying a group from one local caustic. Sampled fold tests support that obstruction; cusp tests also expose symmetry exceptions. A finite synthetic classifier separates four candidate structures, but real diffusion-MRI inference is not established.
-
-**Inverse problem.** A caustic is the pattern a flow of shortest paths
-makes when it focuses — where nearby paths pile onto the same point. The
-[Geometry of Seeing]({% post_url 2026-04-25-geometry-of-seeing-visual-cortex-se2 %})
-series showed that the visual cortex traces shortest paths on a curved geometry
-(the group $\mathrm{SE}(2)$); the
+**The inverse problem.** A caustic is where nearby paths focus: changing their starting
+parameters in some direction no longer changes their endpoint to first order. If
+we observe only the pattern that focusing leaves behind, can we infer the motion
+rules that made it? The [Geometry of Seeing]({% post_url 2026-04-25-geometry-of-seeing-visual-cortex-se2 %})
+series starts with a geometric model of contour completion. The
 [Geometry of the Cosmic Web]({% post_url 2026-07-03-geometry-of-cosmic-web-research-program %})
-series showed that matter collapsing under gravity draws caustic walls and
-filaments. Both are *forward* maps: geometry in, caustics out. **This series asks
-the inverse.** Handed only the caustics — a cloud of fold edges, cusps, and
-focusing surfaces — can we read back the geometry that made them? And in particular,
-can we name the *group*?
+series starts with matter falling under gravity. Both reason forwards, from a
+rule to a pattern. This series tests what can and cannot be inferred in reverse.
 
-**Why it is hard, stated up front.** The honest answer, which this whole program is
-built around, is *mostly no — and we can say precisely where the "no" comes from and
-what narrow "yes" survives it.* That structure — a sharp obstruction plus a
-three-part escape from it — is the scientific content of the series. The rest of
-this page makes it precise.
+**Why it matters.** A familiar cusp can appear in more than one geometry.
+Naming a geometry from the shape of one cusp can therefore give a confident
+answer without enough evidence. The goal is to find which additional
+measurements distinguish candidate rules, and when they warrant no answer
+at all.
+
+**Results and scope.** The mathematical obstruction applies to standard local
+focusing patterns of a generic Lagrangian map, a map obtained here by projecting
+a Hamiltonian flow onto its endpoints. Fold tests illustrate that obstruction;
+cusp tests also expose exceptions forced by symmetry. A finite synthetic
+classifier distinguishes four candidate structures in these tests. It has not
+been validated on real diffusion-MRI data.
 
 ## The question, made precise
 
@@ -47,8 +51,9 @@ and a metric on it. Shortest paths are constrained to move along $\mathcal{D}$; 
 lengths define the SR distance. From a base point $q_0$, the **exponential map** sends
 each initial covector to the endpoint of the geodesic it launches. That map is a
 **Lagrangian map**[^lagrangian] — the projection of a Hamiltonian flow — and the set
-where it becomes singular (where the geodesic front folds over itself) is the
-**caustic**, equivalently the **conjugate locus**[^conjugate]. This is the same object
+of endpoints reached at a rank loss (when some nonzero first-order change in the initial
+parameters leaves the endpoint unchanged) is the **caustic**, also called the
+**conjugate locus**[^conjugate] here. This is the same object
 that appears in optics (bright focusing curves), in gravitational lensing (fold and
 cusp critical curves), and in cosmology (shell-crossing surfaces).
 
@@ -139,15 +144,13 @@ otherwise is fitting noise.
   </div>
   <div id="c2g-obstruction" style="text-align:center;"></div>
   <figcaption>
-    <strong>The obstruction, and the escape.</strong> <em>Local view:</em> a single
-    caustic germ — here the cusp $A_3$ (the exact semicubical curve $y^2 = x^3$) — is
+    <strong>The obstruction, and the escape.</strong> <em>Local view:</em> the shape very close to a focusing point (a caustic germ), here the cusp $A_3$ (the exact semicubical curve $y^2 = x^3$), is
     consistent with <em>every</em> candidate group at once. Read locally, the caustic
     is group-blind; the labels around it are all equally possible. <em>Global view:</em>
     the <em>full</em> first conjugate locus from the base point is a four-cusped
     <em>sub-Riemannian astroid</em> (El-Alaoui–Gauthier–Kupka 1996). Its symmetry,
     the deviation of its shape from the flat nilpotent reference, and a discrete
-    yes/no flag for an <em>abnormal</em> stratum together form a fingerprint that
-    <em>does</em> separate the groups. The astroid outline is schematic; the cusp
+    yes/no flag for an <em>abnormal</em> stratum together are examples of measurements that might help separate groups. The measured classifier below has a narrower, four-model scope. The astroid outline is schematic; the cusp
     curve is exact. Axes are dimensionless SR-normal coordinates centred at the pole.
   </figcaption>
 </figure>

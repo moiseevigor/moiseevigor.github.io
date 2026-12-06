@@ -12,9 +12,7 @@ tags:
 comments: true
 ---
 
-If you ever wondered why your 10Gbit link on a [Proxmox](https://www.proxmox.com/) node is used only by a few percent during the migration, then you came to the right place.
-
-The main reason is the **security measures** taken to protect virtual machine memory during the migration. The whole volume of memory is transmitted via a secure tunnel and that penalizes the speed:
+Why did a 10 Gb/s link carry so little traffic during our [Proxmox](https://www.proxmox.com/) migration? Live migration moves a running KVM (Kernel-based Virtual Machine) guest from one host to another. In this 2014 test its memory traveled through an encrypted SSH connection. The aim was to see how much throughput the protected connection cost on an already isolated migration network.
 
 
 ```bash
@@ -39,7 +37,7 @@ TASK OK
 ```
 
 
-If you configured your Proxmox cluster to use a dedicated network isolated from the public one, you may lower the security level
+For comparison, we used this option on a private network dedicated to migration. The setting is version-specific and removes encryption from the memory transfer, which can expose private data in the guest. The example is not appropriate for a shared or untrusted network.
 
 ```bash
 $ cat /etc/pve/datacenter.cfg
@@ -47,7 +45,7 @@ $ cat /etc/pve/datacenter.cfg
   migration_unsecure: 1
 ```
 
-This is it:
+Here is the second run, using the dedicated network:
 
 ```bash
 Nov 24 12:42:19 starting migration of VM 100 to node 'proxmox2' (10.0.1.2)
@@ -69,7 +67,7 @@ Nov 24 12:42:58 migration finished successfuly (duration 00:00:39)
 TASK OK
 ```
 
-Now you're using all available bandwidth for migration, which is also very useful when migrating heavily loaded instances.
+The logged transfer rate rose from about 64 MB/s to 323 MB/s. These runs moved different guests and amounts of memory; the logs illustrate the trade-off rather than isolating encryption cost in a controlled benchmark. Total duration and interruption increased in the second example despite its higher transfer rate.
 
 
 

@@ -12,10 +12,9 @@ tags:
 comments: true
 ---
 
-The Apache web server version `2.4` [introduces a new style](https://httpd.apache.org/docs/2.4/upgrading.html#access) for `<VirtualHost>` configuration, 
-in particular the `<Directory>` syntax is not compatible anymore with the previous one `2.2`. 
+After an Apache 2.2-to-2.4 upgrade, a site can start correctly and still deny requests to its document directory. This example checks the access rules for a site that is meant to be public. [Apache’s upgrade guide](https://httpd.apache.org/docs/2.4/upgrading.html#access) explains the changed syntax. A `<VirtualHost>` block identifies the site; a `<Directory>` block applies rules to a filesystem directory.
 
-The old-style configuration valid in Apache <= `2.2` 
+The example below uses the Apache 2.2 access rules:
 
 ```bash
 <VirtualHost *:80>
@@ -34,20 +33,20 @@ The old-style configuration valid in Apache <= `2.2`
 </VirtualHost>
 ```
 
-the modification is introduced in the part 
+The lines to compare are the rules allowing everyone to read that directory:
 
 ```bash
 Order allow,deny
 Allow from all
 ```
 
-the new way to describe the access permissions is reduced to just one line
+For this public directory only, the Apache 2.4 equivalent is:
 
 ```bash
 Require all granted
 ```
 
-finally the correct `<VirtualHost>` configuration will look like the following
+Here is the site configuration with the new rule. Do not copy the open rule to directories that were meant to be restricted, and check other access rules if the error persists.
 
 ```bash
 <VirtualHost *:80>

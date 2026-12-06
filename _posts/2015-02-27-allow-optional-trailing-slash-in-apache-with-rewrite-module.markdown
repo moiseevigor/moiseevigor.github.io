@@ -12,9 +12,7 @@ tags:
 comments: true
 ---
 
-Apache's handy [`mod_rewrite`](https://httpd.apache.org/docs/current/mod/mod_rewrite.html) module helps to correct these unfortunate human typos.
-
-First let's check whether the Apache's `mod_rewrite` is enabled. 
+A page should have one preferred address even if a reader types a trailing slash. This example uses Apache’s [`mod_rewrite`](https://httpd.apache.org/docs/current/mod/mod_rewrite.html), which matches incoming addresses against rules, to redirect the slash version to the version without it. Apply this only to paths where the slash is truly optional; directory URLs may need it. Start by checking that the module is enabled.
 
 
 ```bash
@@ -30,8 +28,7 @@ If it was not, then reload configuration
 ```
 
 
-To ensure that the rewrite will work you need to check one more thing: the `AllowOverride` 
-option in the `VirtualHost` configuration
+`VirtualHost` is the configuration for one site on the server. Its `AllowOverride` setting determines which settings a directory’s `.htaccess` file may override. The example uses an older Apache access-control syntax:
 
 ```bash
 <VirtualHost *:80>
@@ -51,7 +48,7 @@ option in the `VirtualHost` configuration
 ```
 
 
-Now put the following snippet into `.htaccess` located in the folder of your website (`/var/www/example.com/htdocs`)
+The rules belong in the site directory’s `.htaccess` file (here, `/var/www/example.com/htdocs`). The two conditions keep HTTP and HTTPS separate; both send a 301 permanent redirect to the version without the trailing slash.
 
 ```bash
 RewriteEngine On
@@ -64,4 +61,4 @@ RewriteRule ^(.+[^/])/$ https://%{HTTP_HOST}/$1 [R=301,L]
 ```
 
 
-That's it, happy re-writing! 
+Check a supported address both with and without the slash. Only the slash version should redirect, and both should end up at the same page.

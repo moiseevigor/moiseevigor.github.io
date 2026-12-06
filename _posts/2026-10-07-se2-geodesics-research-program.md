@@ -31,15 +31,15 @@ description: >
 
 Imagine a vehicle that can drive forward or backward and turn, but cannot move sideways. To park it, you must specify both its position and its heading. Mathematicians call the space of these states **SE(2)**, the group of motions of the plane.
 
-Suppose the vehicle follows a shortest path and then keeps going according to the same steering law. The continued path is still a *geodesic*. Two vehicles that set off with slightly different steering can draw close again. Two quite different trips can even finish in the same parking spot, facing the same way. These observations lead to three questions about the same motion.
+Suppose the vehicle follows a shortest path and then keeps going according to the same steering equations. The continued path is still a *geodesic*, though it may no longer be shortest. This program asks what happens next: when nearby paths focus, where that happens, and how many different paths can reach one position and heading. Knowing only the shortest route cannot answer those questions. For instance, a numerical solver might return a perfectly valid path to the target without telling us whether there are others or whether the path it found is shortest.
 
-The program started with three tracks: [conjugate times](#one-crossing-in-each-bracket), [caustic geometry](#from-times-to-a-caustic), and [geodesic counts](#turning-the-map-around). The [research timeline](#research-timeline) puts the results behind all three in order. [The Shape of Focusing](#singularity-subprogram) is the new companion on how those caustics change when a path can leave the plane.
+The program started with three tracks: [when paths focus (conjugate times)](#one-crossing-in-each-bracket), [where focusing happens (caustic geometry)](#from-times-to-a-caustic), and [how many paths arrive](#turning-the-map-around). The [research timeline](#research-timeline) puts the results behind all three in order. [The Shape of Focusing](#singularity-subprogram) is the new companion on how the set of focusing points changes when a path can leave the plane.
 
 ## A pendulum behind every path
 
-The steering equations reduce to those of a pendulum. The pendulum can swing back and forth or turn all the way around. Its motion determines how the vehicle drives and turns. In the standard metric, only the rotating family has conjugate points.[^conjugate]
+A change of variables turns part of the steering equations into those of a pendulum. The **modulus** selects the pendulum’s energy in this family; the **phase** says where it starts in its cycle. The pendulum is part of the equations, not equipment on the vehicle. The pendulum can swing back and forth or turn all the way around. Its motion determines how the vehicle drives and turns. In the standard metric, only the rotating family has the first-order focusing events explained below.[^conjugate]
 
-The figure follows one trip. Change the starting phase to see how its shape changes, then move the time slider past the cut point. The cut point marks the end of the globally shortest part of the trip.[^maxwell][^cut]
+The figure follows one trip. Change the starting phase to see how its shape changes, then move the time slider past the cut point. Up to that point the trip is shortest from its start; past it a cheaper trip can reach the same position and heading.[^maxwell][^cut]
 
 </div>
 
@@ -50,16 +50,16 @@ The figure follows one trip. Change the starting phase to see how its shape chan
 ## Three planar tracks
 {: #subprograms}
 
-They all study the same endpoint map. The first asks **when** it loses rank, the second asks **where** those singular endpoints lie, and the third asks **how many** shots reach a given endpoint. Each article includes its manuscript PDF.
+All three study the **endpoint map**, which takes a choice of starting parameters and travel time and returns the final position and heading. It *loses rank* when some nonzero change of those inputs leaves the endpoint unchanged to first order. The first track asks **when** that happens, the second asks **where**, and the third asks **how many** different paths reach a given target. Each article includes its manuscript PDF.
 
 ### 1. Conjugate times: when do paths focus?
 {: #one-crossing-in-each-bracket}
 
-**When do neighboring paths focus?** Imagine nudging the initial steering and comparing the endpoints after the same time. At a *conjugate time*, some change of the source leaves the endpoint unchanged to first order.
+**When do neighboring paths focus?** Imagine nudging the initial steering and comparing the endpoints after the same time. At a *conjugate time*, some change of the starting parameters leaves the endpoint unchanged to first order.
 
-The first paper turns the condition into a crossing of two curves. Each of two prescribed time intervals in a later period contains exactly one bracket root. At one special modulus and phase, the two brackets share a root. As the modulus moves away from that value along the exceptional phase, the separation grows like the cube root of the change in modulus. This explains why a small change in the input can visibly split the roots. [See the crossing and the critical case](/articles/se2-conjugate-times/#how-the-two-times-separate).
+The first paper turns the condition into a crossing of two curves. Each of two prescribed time intervals in a later period contains exactly one root of the conjugate-time equation. At one special modulus and phase, the two time intervals share a root. As the modulus moves away from that value along the exceptional phase, the separation grows like the cube root of the change in modulus. This explains why a small change in the input can visibly split the roots. [See the crossing and the critical case](/articles/se2-conjugate-times/#how-the-two-times-separate).
 
-**What is checked.** The rotating cell count includes the critical collision. The comparison with the cut time uses Sachkov’s published formula, not a new cut-time proof.[^cut]
+**What is checked.** The count on the rotating family includes this collision. The comparison with the cut time uses Sachkov’s published formula, not a new cut-time proof.[^cut]
 
 ### 2. Caustic geometry: where does focusing happen?
 {: #from-times-to-a-caustic}
@@ -68,9 +68,9 @@ The first paper turns the condition into a crossing of two curves. Each of two p
 
 For the first sheet, the research connects its shape to the sign of a polynomial. A fold describes a local doubling back of the endpoint map. Determining how many sheets pass through a target is a separate, global question and is still open in general. [Explore the caustic and its proof boundaries](/articles/se2-conjugate-locus/).
 
-**What remains open.** At the first period edge, the kernel has dimension two precisely at the critical modulus. Local sheet geometry does not yet give a global count of how many sheets pass through a target.
+**What remains open.** At the first period edge, two independent input directions leave the endpoint unchanged to first order precisely at the critical modulus. Local sheet geometry does not yet give a global count of how many sheets pass through a target.
 
-### 3. Geodesic counts: how many shots reach a target?
+### 3. Geodesic counts: how many paths reach a target?
 {: #turning-the-map-around}
 
 **How many trips finish at the same target?** Fix a position and heading and work backward. For rotating paths, the target lets us express the unknowns in terms of one variable. A path is recovered when a function of that variable reaches an admissible integer. That integer counts complete pendulum periods. [Read the scalar inversion argument](/articles/se2-geodesic-counts/).
@@ -122,12 +122,12 @@ Earlier and related work is listed separately from the current program. The entr
 ## A new subprogram: The Shape of Focusing
 {: #singularity-subprogram}
 
-[The Shape of Focusing](/mathematics/2026/12/06/se2-se3-singularity-program/) puts Whitney’s normal forms and Agrachev’s contact geometry next to an actual geodesic. One interactive figure shows how fold and cusp preimages merge. The other perturbs the critical planar shot out of its plane and shows which endpoint directions still separate.
+[The Shape of Focusing](/mathematics/2026/12/06/se2-se3-singularity-program/) puts Whitney’s normal forms and Agrachev’s contact geometry next to an actual geodesic. One interactive figure shows how fold and cusp preimages merge. Another changes the initial data of a planar path in directions that take it out of the plane and checks which endpoint directions still respond.
 
 ## A companion program: forget the arrow
 {: #a-companion-experiment-forget-the-arrow}
 
-[The Same Line, a Different Cut Locus](/mathematics/2026/12/05/se2-projective-cut-locus/#projected-motion-program) asks for a full theory of line-valued motion: shortest paths, cut and Maxwell strata, and their relation to the conjugate locus of the arrow-preserving geometry. [The planar explorer](/mathematics/2026/12/05/se2-projective-cut-locus/#projective-cut-figure) shows the defining contrast: two opposite-arrow arrivals at the new projective tie, and two same-arrow arrivals at an inherited oriented cut.
+[The Same Line, a Different Cut Locus](/mathematics/2026/12/05/se2-projective-cut-locus/#projected-motion-program) asks for a full theory of motion with line targets: which routes are shortest, where rivals tie, where a route stops being shortest, and how all of that relates to the geometry with a fixed arrival arrow. [The planar explorer](/mathematics/2026/12/05/se2-projective-cut-locus/#projective-cut-figure) shows the defining contrast: two opposite-arrow arrivals at the new projective tie, and two same-arrow arrivals at an inherited oriented cut.
 
 ## Sources and reproducibility
 

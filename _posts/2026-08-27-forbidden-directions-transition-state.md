@@ -3,13 +3,7 @@ layout: distill
 last_modified_at: 2026-10-13
 title: "The Transition State: Reading a Null Collision from One Point"
 subtitle: >
-  Magnetic nulls are born and destroyed in pairs, and the instant of birth passes through a
-  degenerate null — the transition state of the field's topology. This post gives that
-  unstable configuration its own invariant (Q = 7 for the symmetric family; corrected at a
-  certified real-data collision to Q = 6 for a generic rank-2 fold), shows that a merging
-  pair's separation can be read from a single point as a scale crossover, certifies a fold
-  in a boundary blend of two measured magnetograms — and then leaves the Sun for the Earth's
-  magnetosphere, where the census's own boundary audit retracts its "79 spiral nulls".
+  When two magnetic zeros merge, the field fades quadratically at the collision point. We test whether measurements between them can reveal that merger, then ask what the same measurements establish on the Sun and in a model of Earth’s field.
 date: 2026-08-27 09:00:00
 categories: [mathematics]
 tags: [sub-riemannian, magnetic-nulls, bifurcation, reconnection, magnetosphere, tsyganenko, real-data]
@@ -28,6 +22,8 @@ comments: true
 ---
 
 <div class="l-body" markdown="1">
+
+**Goal.** Test whether a measurement made between two magnetic zeros can distinguish a pair that is about to merge from two unrelated zeros. A snapshot of either zero alone does not give the scale of their separation. We first test a field with a known merger, then ask what the same measurement can establish on fields reconstructed from solar data. A model merger and an observed solar event are separate claims.
 
 <div class="callout">
 <div class="callout-title">Where we are</div>
@@ -53,8 +49,7 @@ below. The definitive statement of that separation — reconnection needs a loca
 non-ideal region and can proceed with no null at all — is Pontin &amp; Priest 2022,
 <em>Living Rev. Solar Phys.</em> 19, 1.)
 
-The standard eigenvalue toolkit sees this moment only as $\det\nabla\mathbf B \to 0$, a
-numerical zero test with no scale attached. The growth vector has a *law* for it.
+At one point, the determinant of the field-derivative matrix, $\det\nabla\mathbf B$, tends to zero during the merger. That signals degeneracy but does not measure pair separation. The growth vector, which counts the extra directions reached by combining allowed moves, assigns a different scaling to the merged zero.
 
 </div><!-- /.l-body -->
 
@@ -66,12 +61,11 @@ numerical zero test with no scale attached. The growth vector has a *law* for it
   </div>
   <figcaption>
     <strong>The stage, rendered from real data.</strong> The actual Sun of 2012-03-07
-    (the X5.4-flare day): the full-disk SDO/HMI magnetogram textured on the solar
+    (the X5.4-flare day): the full-disk map of the measured surface field (the SDO/HMI magnetogram), laid over the solar
     sphere — the dark and bright specks are real sunspot groups — with the AR11429
     potential-field extrapolation embedded at its true disk position and height scale.
     Blue: the arcade over the strong flux. Orange: field lines threading the detected
-    coronal null (★); the inset card is the close-up — its spine rising, its fan
-    sweeping away. Every curve is a field line of the real extrapolation; nothing is
+    coronal null (★); the inset card is the close-up: field lines along the null’s main axis (spine) rise, and lines in the surrounding sheet (fan) sweep away. Every curve is a field line of the real extrapolation; nothing is
     drawn by hand. Pipeline:
     <code>research/preferred-directions/scripts/render_real_assets.py</code>.
   </figcaption>
@@ -84,9 +78,8 @@ numerical zero test with no scale attached. The growth vector has a *law* for it
       style="max-width:min(100%,820px);width:100%;height:auto;border-radius:3px;">
   </div>
   <figcaption>
-    <strong>The corona computed, over the corona seen.</strong> The real EUV corona of
-    AR11429 at the same hour — SDO/AIA 171 Å, million-kelvin plasma lighting up the true
-    field lines — with <em>our</em> potential-field extrapolation drawn on top (blue: the
+    <strong>The corona computed, over the corona seen.</strong> Extreme-ultraviolet (EUV) imaging shows the corona above active region
+    AR11429 at the same hour. At 171 Å the SDO/AIA image shows light from hot plasma outlining coronal loops — with <em>our</em> potential-field extrapolation drawn on top (blue: the
     arcade; orange: the null's spine and fan, ★ the null). The circled <strong>+/−</strong>
     mark the bipole's two magnetic poles (flux-weighted centroids of the measured surface
     field); arrowheads give the direction of $\mathbf B$, running + → −; the inset shows
@@ -183,7 +176,7 @@ numerical zero test with no scale attached. The growth vector has a *law* for it
 
 ## The fold, and the law's third point
 
-The divergence-free normal form of the collision is one family:
+Here is a simple model of the collision. Its field has zero divergence: the net flux out of each small closed surface vanishes. The parameter $\mu$ opens or closes the pair:
 
 $$
 \mathbf B_\mu = \Big(xz,\;\; yz,\;\; \mu - z^2 + \tfrac{x^2+y^2}{2}\Big).
@@ -203,7 +196,7 @@ state of magnetic topology has its own integer.
 
 Here is the observable nothing pointwise can imitate. Stand at the **midpoint** of a
 split pair — not at either null; the field there is nonzero — and measure the local flux
-exponent $w_4(r)$: how the reachable holonomy scales with probe radius $r$.
+exponent $w_4(r)$: how the amount of flux a loop can sweep grows as the loop’s length budget $r$ increases. On a log–log plot of reachable flux versus $r$, this is the local slope.
 
 </div><!-- /.l-body -->
 
@@ -214,7 +207,7 @@ exponent $w_4(r)$: how the reachable holonomy scales with probe radius $r$.
       style="max-width:min(100%,880px);width:100%;height:auto;border-radius:3px;">
   </div>
   <figcaption>
-    <strong>The crossover, and its collapse.</strong> <em>A:</em> at the pair midpoint the
+    <strong>What changes when the measurement spans both zeros?</strong> <em>A:</em> at the pair midpoint the
     exponent sits at 2 (locally uniform field) until the probe radius reaches the pair,
     then climbs to 4 (the degenerate parent); the knee marches with the half-separation
     $\sqrt\mu$ (dotted verticals). The $\mu=0$ control (orange) is flat at 4 across two
@@ -270,7 +263,7 @@ midpoint, on the real extrapolation's own vector potential:
       style="max-width:min(100%,460px);width:100%;height:auto;border-radius:3px;">
   </div>
   <figcaption>
-    <strong>The crossover on the real Sun — honestly partial.</strong> The rising edge is
+    <strong>Solar data show the rise, but not the merger pattern.</strong> The rising edge is
     there: $w_4$ starts at 2 and climbs through $\sim3$ as the probe reaches the pair
     scale. The degenerate plateau at 4 is not — correctly: a 23-px ($\approx 54$ Mm, plane-of-sky scale) pair embedded in a busy
     active region is two independent nulls, not a fold in progress, and beyond the pair
@@ -316,7 +309,7 @@ $w_4 \to 4$ plateau at the collision.
       style="max-width:min(100%,880px);width:100%;height:auto;border-radius:3px;">
   </div>
   <figcaption>
-    <strong>The solar hunt, and the impostor it caught.</strong> <em>A:</em> the
+    <strong>Why the candidate pair was not a merger.</strong> <em>A:</em> the
     per-frame census of the AR11429 wide volume (SDO/HMI, 2012-03-07 00:01–03:07 UT,
     6-min cadence; shaded bands = the X5.4 and X1.3 flares): 12–21 nulls per frame, and
     a degree sum that swings between $-5$ and $-17$ — the churn of marginal, low-lying
@@ -532,7 +525,7 @@ not spacecraft-confirmed standing nulls of the magnetosphere. No in-situ null cr
       style="max-width:min(100%,880px);width:100%;height:auto;border-radius:3px;">
   </div>
   <figcaption>
-    <strong>The two species, dissected.</strong> The same null-frame anatomy (3D
+    <strong>How a radial zero and a spiral zero look in the model.</strong> The same null-frame anatomy (3D
     skeleton, down-the-spine, side view; colour = topological role as in the coronal
     sheet: orange = spine, blue = fan lines, gray = ambient, dashed circle/line = ideal
     fan plane, open circle = the null, blue for degree $+1$; axes in $R_E$, linear)

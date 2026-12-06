@@ -3,12 +3,9 @@ layout: distill
 image: /public/img/posts/geometry-seeing-3.svg
 title: "Maxwell Strata: When Optimal Paths Fork"
 subtitle: >
-  A geodesic can stop being the shortest path long before it stops being locally
-  taut. The place where two equal-length geodesics meet is a Maxwell point — and on
-  SE(2) those points are forced by the hidden reflection group of the pendulum. We
-  compute the mirror-pair tie exactly on the elastica family — one full curvature period,
-  4K(k²) — and meet the sharper answer of the free problem, where the cut fires at half
-  a period.
+  Two different curves can reach the same endpoint at equal cost before either
+  has an obvious nearby shortcut. Pendulum symmetries show exactly where one
+  such tie occurs and help bound how long a path stays shortest.
 date: 2026-05-05 09:00:00
 categories: [mathematics]
 tags: [sub-riemannian, SE2, maxwell-strata, symmetry, optimal-control, elliptic-functions]
@@ -29,17 +26,20 @@ permalink: /mathematics/2026/05/05/geometry-of-seeing-maxwell-strata/
 <div class="l-body" markdown="1">
 
 <div class="callout">
-<div class="callout-title">What this article covers</div>
-Part&nbsp;2 handed us one vertical pendulum and two reconstructions: free SR extremals
-with generically cuspidal projections, and smooth pinned Euler elastica in closed
-Jacobi-elliptic form. This part asks when symmetry produces equal-cost competitors.
-A curve can be perfectly taut locally and still be beaten by a completely different
-curve of the same length. The set of endpoints where that happens — where two distinct
-equal-length geodesics <em>tie</em> — is the <strong>Maxwell stratum</strong>. We show it is
-forced by the reflection group hiding inside the pendulum equation. We compute the
-mirror-pair tie exactly on the smooth elastica family — it lands at arc length $4K(k^2)$,
-the very period that controlled the curvature in Part&nbsp;2 — and set up the sharper
-result of the free sub-Riemannian problem, whose cut fires at *half* that (Part&nbsp;4).
+<div class="callout-title">When does another route catch up?</div>
+An equation for candidate routes does not tell us which route to choose.
+We use a reflection to construct two distinct curves that leave the same
+starting state and reach the same endpoint at equal cost. Such a tie is
+called a <strong>Maxwell point</strong>; a set of ties of the same kind is a
+<strong>Maxwell stratum</strong>. The tie matters because it gives a limit on
+how long a route can stay shortest, even without a local loss of optimality.
+
+We first compute the tie for smooth, fixed-forward-speed bending curves
+(Euler elastica). In the illustrated family it occurs at arc length $4K(k^2)$,
+one full curvature period. Then we return to the reversible, free-speed
+problem on $\mathrm{SE}(2)$ (position plus heading), where the corresponding
+cut in the oscillating family comes at half a pendulum period. The two
+numbers answer different optimization problems.
 </div>
 
 ## Two ways to stop being optimal
@@ -57,9 +57,9 @@ the shortest path **only for a while**. As you extend it, one of two things even
 goes wrong.
 
 <aside id="note-conjugate">
-A <strong>conjugate point</strong> is where an infinitesimally-nearby geodesic with the
-same starting point reconverges — the point at which the family of geodesics leaving the
-origin develops a fold. Past it, the geodesic is no longer even a <em>local</em> minimum:
+A <strong>conjugate point</strong> occurs when changing the initial geodesic parameters
+in a nonzero direction leaves the endpoint unchanged to first order. This is a loss of
+rank of the endpoint map, not necessarily a fold or a tie between two actual paths. Past it, the geodesic is no longer even a <em>local</em> minimum:
 an arbitrarily small wiggle produces a strictly shorter horizontal curve. Appendix
 <a href="/mathematics/2026/05/05/geometry-of-seeing-A5-sr-exponential/">A5</a> builds
 conjugate points from Jacobi fields.
@@ -67,13 +67,13 @@ conjugate points from Jacobi fields.
 
 The first is *local* failure. Past its first <span class="annotated-term" data-note="note-conjugate">conjugate point</span>, a geodesic
 is no longer even a local minimum — some tiny perturbation beats it. The **conjugate
-time** $t_{\mathrm{conj}}$ is when this first happens.
+time** $t_{\mathrm{conj}}$ is the time of the first such rank loss.
 
 <aside id="note-cut">
 The <strong>cut time</strong> $t_{\mathrm{cut}}$ is the last moment a geodesic is still
 globally shortest. For $t < t_{\mathrm{cut}}$ it is <em>the</em> minimiser to its
 endpoint; for $t > t_{\mathrm{cut}}$ some other horizontal curve reaches the same endpoint
-in less (or equal) length. Always $t_{\mathrm{cut}} \le t_{\mathrm{conj}}$: losing global
+in strictly less length. Always $t_{\mathrm{cut}} \le t_{\mathrm{conj}}$: losing global
 optimality is at least as easy as losing local optimality.
 </aside>
 
@@ -95,8 +95,7 @@ Along a geodesic from the origin, optimality can fail two ways:
 
 $$t_{\mathrm{cut}} \;\le\; t_{\mathrm{conj}}.$$
 
-<strong>Conjugate</strong> ($t_{\mathrm{conj}}$): loss of <em>local</em> minimality, a
-fold of the geodesic family. <strong>Cut</strong> ($t_{\mathrm{cut}}$): loss of
+<strong>Conjugate</strong> ($t_{\mathrm{conj}}$): first loss of endpoint-map rank; local minimality fails past it. <strong>Cut</strong> ($t_{\mathrm{cut}}$): loss of
 <em>global</em> minimality — no later than the first endpoint reachable equally fast by a
 different geodesic. This article is about the second clock — and the symmetric mechanism that sets
 it.
@@ -223,8 +222,8 @@ the first one exactly.
     <strong>Figure&nbsp;1. The reflection core acting on the pendulum.</strong>
     Phase plane of $\ddot\varphi + \sin\varphi = 0$: horizontal axis is the pendulum angle
     $\varphi$ (radians, ticks at $0, \pm\pi$), vertical axis its rate $\dot\varphi$
-    (radians per unit arc length, ticks at $\pm1$; arc length in units of the elastica length scale $\ell$ (the unit of arc length in which the inflectional curvature is $\kappa(s) = 2k\,\mathrm{cn}(s\mid k^2)$ and the pendulum equation is $\ddot\varphi + \sin\varphi = 0$)). The bold blue closed loop is
-    one libration orbit (one oscillating-pendulum geodesic, energy $E = 2k^2 - 1$); faint loops are
+    (radians per unit arc length, ticks at $\pm1$; arc length in units of the elastica length scale $\ell$ (the unit of arc length in which the inflectional curvature is $\kappa(s) = 2k\,\mathrm{cn}(s\mid k^2)$ and the pendulum equation is $\ddot\varphi + \sin\varphi = 0$)). The bold blue closed loop is one
+    back-and-forth pendulum orbit (one oscillating-pendulum geodesic, energy $E = 2k^2 - 1$); faint loops are
     neighbouring orbits. Choose a group element to see its geometry (orange): $\varepsilon^1$
     reflects the phase plane across the horizontal axis $\dot\varphi = 0$, pinning the two
     turning points; $\varepsilon^3$ reflects across the vertical axis $\varphi = 0$, pinning

@@ -17,6 +17,8 @@ tags:
 comments: true
 ---
 
+Repeated login requests can keep a site’s database busy enough that legitimate readers cannot get through. The goal in this 2015 ISPConfig example is to detect bursts in Apache’s access log and block the repeated source temporarily. Fail2ban watches the log and tells the firewall when a configured threshold is reached.
+
 Are you tired of seeing these lines in the Apache log?
 
 ```bash
@@ -33,10 +35,7 @@ example.com:80 95.211.131.148 - - [20/Jan/2015:12:40:15 +0100] "POST /wp-login.p
 example.com:80 95.211.131.148 - - [20/Jan/2015:12:40:15 +0100] "POST /wp-login.php HTTP/1.0" 200 211 "-" "-"
 ```
 
-Actually your server is working hard managing multiple attempts to log in, especially in frameworks such as 
-Wordpress and Joomla. The saturation of database connections results in Denial-of-Service and website downtime!
-
-To block the unsolicited requests and avoid website downtime we just need to follow some steps   
+The entries show repeated requests to the WordPress login endpoint from one address. They do not prove that the logins failed or that every request from that address is hostile. The rule below counts requests to particular login-related URLs; test it against ordinary traffic before using it.
 
 ## STEP 1: Fail2ban installation
 
@@ -48,7 +47,7 @@ Install [`Fail2ban`](https://www.fail2ban.org):
 
 ## STEP 2: Fail2ban jail configuration
 
-Now let's configure `Fail2ban` to ban the attacker.
+A Fail2ban jail pairs a log filter with an action. In this example, ten matching requests within 600 seconds trigger a one-week block. That can affect legitimate visitors who share an address, so review the threshold and duration for your traffic.
 
 ```bash
 sudo vim /etc/fail2ban/jail.conf
@@ -76,13 +75,13 @@ The default installation of [ISPConfig](https://www.ispconfig.org) writes into t
 example.com:80 95.211.131.148 - - [22/Jan/2015:17:10:52 +0100] "GET /wp-login.php HTTP/1.1" 200 22457 "-" "Mozilla/5.0 (compatible; Googlebot/2.1; +https://www.google.com/bot.html)"
 ```
 
-Next is the most important part, the filter configuration
+The filter tells Fail2ban which log entries to count. The examples assume this particular Apache log format:
 
 ```bash
 vim /etc/fail2ban/filter.d/framework-ddos.conf 
 ```
 
-and put the following regular expressions
+The following regular expressions are patterns that match the specified URLs and capture the source address:
 
 ```bash
 [Definition]
@@ -105,13 +104,13 @@ Start monitoring the log file
 sudo tail -f /var/log/fail2ban.log 
 ```
 
-once you've seen the first attacker
+When the first matching block is applied, the log should contain an entry like this:
 
 ```bash
 2015-01-20 12:40:35,205 fail2ban.actions: WARNING [framework-ddos] Ban 95.211.131.148
 ```
 
-Check `iptables` to see that the action applied the correct firewall rules
+Check the firewall list managed by `iptables`. Here `DROP` confirms that the address matched by the jail is blocked.
 
 ```bash
 Chain fail2ban-framework-ddos (1 references)
@@ -119,5 +118,5 @@ target     prot opt source               destination
 DROP       all  --  95.211.131.148       0.0.0.0/0           
 ```
 
-This is it!
+The firewall entry verifies the block, not that the site can withstand every denial-of-service attack.
 

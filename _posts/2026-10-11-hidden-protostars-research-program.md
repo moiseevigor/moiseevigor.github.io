@@ -27,9 +27,9 @@ description: >
 
 <div class="sb-status"><strong>Current conclusion.</strong> Infrared catalogue associations identify a useful follow-up population. Physical clump membership, the hidden-protostar fraction and a reliable detector remain unestablished. <a href="#results">Explore the measured results.</a></div>
 
-A cold dust clump can hide an accreting protostar. Finding one requires connecting evidence at different wavelengths, angular resolutions and epochs—and checking that the observations belong to the same physical system.
+A cold cloud of dust and gas can hide a protostar, a newly formed star still drawing material from its surroundings. One telescope may see the cloud, another a nearby infrared point, and a third gas moving through the region. Their images resolve different levels of detail and may have been taken years apart. The hard part is deciding which observations belong to the same object.
 
-**Our research question is whether a general cross-survey representation can make that search more comprehensive and efficient.** Specialized physical methods provide interpretation and refinement. Learned integration must show useful retrieval, coverage, transfer or review-cost gains against simple joins using the same data. A richer embedding alone is not a result.
+**Can a model that combines measurements across surveys help us find candidates we would otherwise miss or reach the same candidates with less review?** We compare it with straightforward ways of matching and combining the same records. The model produces an *embedding*, a short list of numbers summarizing the available measurements. That summary matters only if it helps recover evidence, works in new sky regions, or saves inspection time. Establishing what an object really is still requires physical evidence.
 
 <nav class="sb-jump" aria-label="On this page"><a href="#results">Results</a><a href="#program">Research question</a><a href="#physics">The physics</a><a href="#star-formation">Explore formation</a><a href="#comparison">Why controls matter</a><a href="#week">Detailed studies</a><a href="#research-timeline">Timeline</a><a href="#sources">Sources &amp; evidence</a></nav>
 
@@ -37,11 +37,11 @@ A cold dust clump can hide an accreting protostar. Finding one requires connecti
 
 <h2 id="program">What a general cross-survey method could contribute</h2>
 
-The goal is to connect far-infrared dust emission, mid-infrared sources, molecular gas and time-domain observations without forcing them into a one-source-per-clump table. A clump may contain several cores; a beam can blend several emitters; a missing measurement can mean no coverage, poor sensitivity or an unresolved source.
+The goal is to connect far-infrared dust emission, mid-infrared sources, molecular gas and time-domain observations without forcing them into a one-source-per-clump table. A clump can contain several smaller, dense regions called cores. A telescope beam, the patch of sky contributing to one measurement, can blend light from several sources. A missing measurement can mean that the survey never looked there, the source was too faint, or its light could not be separated from a neighbour.
 
 A useful method would retrieve complementary evidence across surveys, preserve uncertain associations, and transfer to other sky regions or epochs. We will compare learned representations with non-learned integration of the same inputs. Better coverage or lower review cost could be valuable even where a specialized physical method is more accurate. These are research hypotheses: an independently validated benefit has not yet been demonstrated.
 
-Physical confirmation is a separate step. Candidate ranking, source membership, stellar youth and the observation of a birth need different evidence. The [fixed ablations](/astrophysics/2026/10/14/hidden-protostars-ablation/) explain why independent outcomes and usable complementary views matter before another fit.
+Physical confirmation is a separate step. Candidate ranking, source membership, stellar youth and the observation of a birth need different evidence. The [controlled tests that change or remove model inputs](/astrophysics/2026/10/14/hidden-protostars-ablation/) explain why independent outcomes and usable complementary views matter before another fit.
 
 <h2 id="physics">What is born, and what a telescope sees</h2>
 
@@ -98,11 +98,11 @@ Dust can redden an unrelated background star. Crowding can blend neighbours into
   <div class="sb-bar-row"><span>Clump sightlines</span><div class="sb-track"><span class="sb-bar sb-on"></span></div><b>20%</b></div>
   <div class="sb-bar-row"><span>Control sightlines</span><div class="sb-track"><span class="sb-bar sb-off" id="sb-control-bar"></span></div><b id="sb-control-percent">8%</b></div>
   <div class="sb-demo-result" aria-live="polite" aria-atomic="true" id="sb-delta">Apparent excess: +12 percentage points.</div>
-  <figcaption>Bars share a 0–25% scale. The arithmetic is Δ = occurrence at clumps − occurrence at controls. This example supplies no uncertainty interval or estimate of a hidden-protostar fraction. Matching is an attempt to make the comparison credible, not proof that every confounder disappears.</figcaption>
+  <figcaption>Both bars show the percentage of sightlines with a compact infrared source, one for clumps and one for comparison positions. The difference is measured in percentage points on a shared 0–25% scale. These invented values are not a survey result; matching positions cannot remove every environmental difference.</figcaption>
   <noscript><p>The initial example is 20% − 8% = 12 percentage points. Enable JavaScript to vary the control.</p></noscript>
 </figure>
 
-We need column-density evidence **at both positions**, not just the clump's catalogue surface density. PPMAP provides model-derived Hi-GAL column maps and corresponding uncertainties at 12-arcsecond resolution. Their dust-opacity and radiative-transfer assumptions remain relevant. MIPSGAL provides catalogue and completeness products useful for checking mid-infrared sensitivity. Column profiles have now been independently checked for the frozen sample, but uncertainty support failed and sensitivity/crowding suitability remains unestablished. [Current evidence](/astrophysics/2026/10/11/hidden-protostars-column-uncertainty/). [Marsh et al. (2017)](https://arxiv.org/abs/1707.03808), [IRSA MIPSGAL documentation](https://irsa.ipac.caltech.edu/data/SPITZER/MIPSGAL/).
+We need to estimate the amount of dust along the line of sight per unit area, called the column density, **at both positions**. The clump’s catalogue value alone cannot tell us whether the comparison position contains as much dust. PPMAP provides model-derived Hi-GAL column maps and corresponding uncertainties at 12-arcsecond resolution. Their dust-opacity and radiative-transfer assumptions remain relevant. MIPSGAL provides catalogue and completeness products useful for checking mid-infrared sensitivity. Column profiles have now been independently checked for the frozen sample, but uncertainty support failed and sensitivity/crowding suitability remains unestablished. [Current evidence](/astrophysics/2026/10/11/hidden-protostars-column-uncertainty/). [Marsh et al. (2017)](https://arxiv.org/abs/1707.03808), [IRSA MIPSGAL documentation](https://irsa.ipac.caltech.edu/data/SPITZER/MIPSGAL/).
 
 <h2 id="week">Measured ranking and observational support</h2>
 

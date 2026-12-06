@@ -2,13 +2,7 @@
 layout: distill
 title: "Reading the Field Gradient from the Caustic"
 subtitle: >
-  The growth vector tells you a magnetic field is there and where it vanishes. The
-  <em>caustic</em> tells you more: how the field is changing. This post measures the
-  deviation of the magnetic refocusing pattern from the flat model and finds it reads the
-  field gradient — δ = −ε² on the exponential profile, invertible there as a leading-order
-  estimator; general one-dimensional profiles carry the calibration factor 1 − 3β/4 — the
-  first time this caustic statistic has been checked against an analytic field whose
-  gradient is known independently.
+  Can the delay in magnetic refocusing tell us how fast the field changes? A field that grows exponentially gives an exact average-period law; other profiles need an extra correction.
 date: 2026-08-11 09:00:00
 categories: [mathematics]
 tags: [sub-riemannian, magnetic-fields, caustics, conjugate-locus, gradient, moduli]
@@ -28,26 +22,28 @@ comments: true
 
 <div class="l-body" markdown="1">
 
+**Goal.** Test whether the time at which nearby charged-particle paths refocus can tell us how quickly the field strength changes across an orbit. We start with an exponential field, whose gradient is known independently. That makes it possible to separate a true recovery of the gradient from a change caused by the shape of the field profile.
+
 <div class="callout">
 <div class="callout-title">Where we are</div>
 <a href="{% post_url 2026-08-08-forbidden-directions-magnetic-contact %}">Part 2</a> built the
 magnetic contact geometry and read the field's <em>strength and vanishing order</em> off the
 growth vector. But the growth vector is a single number about how a ball grows; it cannot see
 <em>which way</em> the field leans. That finer information is in the shape of the caustic. Here
-we extract it, and find it reads the field gradient — exactly on the exponential profile,
-and through the calibrated combination $(1-\tfrac34\beta)\lvert\nabla\ln B\rvert^2$ for
-general one-dimensional profiles.
+we extract it, and test how it encodes the field gradient: by an exact period-average law on the exponential profile,
+and through the leading-order combination $(1-\tfrac34\beta)\lvert\nabla\ln B\rvert^2$ for
+general one-dimensional profiles, where the profile curvature $\beta$ measures how the logarithmic gradient itself changes.
 </div>
 
 ## The idea: deviation from the flat model
 
 Zoom into the magnetic geometry at a point $q_0$ and it looks like the flat Heisenberg model
-with the constant field $B_0 = B(q_0)$ — that is the tangent cone (Part 2). But zoom out a
+with the constant field $B_0 = B(q_0)$. This limiting geometry at finer and finer scales is the **tangent cone** (Part 2). But zoom out a
 little and the real field *varies*, and the geometry departs from Heisenberg. The **caustic**
 — the pattern where a family of Larmor orbits refocuses — captures that departure precisely.
 
 For the flat model the orbits refocus at exactly the Larmor period $t_c = 2\pi/(B_0\lvert w\rvert)$. For
-the real, varying field they refocus a little differently, and the **nilpotent deviation**
+the real, varying field they refocus a little differently, and the mean relative timing difference (called the **nilpotent deviation**)
 
 $$
 \delta \;=\; \Big\langle\, 1 - \frac{|w|\,B_0}{2\pi}\, t_c(\theta_0, w) \,\Big\rangle_{\theta_0}
@@ -58,6 +54,8 @@ for a uniform field, by construction. The question is what it becomes when the f
 gradient.
 
 ## The only dimensionless knob
+
+A dimensionless quantity has no units. Here it measures how much the field changes over the distance of one orbit.
 
 Put a clean, constant gradient on the field: $B = B_0\,e^{g x}$, the unique family with
 *exactly* constant $\nabla\ln B = g$. A Larmor orbit has one length scale, its radius
@@ -117,7 +115,7 @@ remains conjectural — are written out in the companion article
   </div>
   <div id="fd-delta" style="text-align:center;"></div>
   <figcaption>
-    <strong>The caustic reads the gradient — the exponential-profile experiment P1;
+    <strong>Refocusing delay in a field that grows exponentially (experiment P1);
     the coefficient-one inversion shown here is that profile's calibration, not
     general.</strong> <em>Left view:</em> the
     magnitude of the nilpotent deviation $\lvert\delta\rvert$ versus the dimensionless gradient

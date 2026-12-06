@@ -28,7 +28,7 @@ description: >
 
 Imagine a small robot that can drive forward, reverse, and turn on the spot. It cannot slide sideways. To reach a destination, it must choose a route and arrive pointing the right way. What is its shortest possible motion?
 
-This is the **sub-Riemannian problem on SE(2), the group of motions of the plane**. A ruler cannot answer. It measures position; the robot must also pay for changing direction. Yet this problem is not an unsolved maze. For a precise, obstacle-free model, mathematicians have described all shortest paths and exactly where they cease to be shortest. The surprise is that their equations contain a pendulum.
+Here **SE(2)** is the space of positions and headings in the plane, with a rule for composing motions. A **sub-Riemannian** distance measures the least cost when only certain directions of motion are allowed. A ruler cannot answer the robot’s question. It measures position; the robot must also pay for changing direction. Yet this problem is not an unsolved maze. For a precise, obstacle-free model, mathematicians have described all shortest paths and exactly where they cease to be shortest. This guide explains how to select a shortest route, why solving the steering equations alone is not enough, and what the pendulum in those equations has to do with the answer. The distinction matters whenever a planner can find several routes to the same position and heading.
 
 <div class="se2-reading" role="group" aria-label="Choose reading depth"><span>Read at your depth</span><button type="button" data-depth="story" aria-pressed="true">The visual story</button><button type="button" data-depth="mechanism" aria-pressed="false">Add the geometry</button><button type="button" data-depth="full" aria-pressed="false">Include the mathematics</button></div>
 <p class="se2-depth-note" aria-live="polite">The main story needs no calculus. Open any detail individually, or use the buttons to expand a whole level.</p>
@@ -55,13 +55,13 @@ The geometry measures the least total effort among allowed motions. In normalize
 
 A Riemannian metric assigns lengths to every tangent direction. A **sub-Riemannian metric** assigns lengths only to an allowed subspace at each state. Here that subspace has two dimensions in a three-dimensional space. A curve tangent to it is called *horizontal*; “horizontal” does not mean parallel to the ground.
 
-Composing the two motions produces the missing third direction. The bracket-generating condition formalizes this, and the Chow–Rashevskii theorem gives connectivity on the connected state space.[^foundations] It guarantees a route, not its optimality. [Appendix A2]({% link _appendices/2026-05-02-geometry-of-seeing-A2-distributions-contact.md %}) works through distributions, brackets and the contact condition for this example.
+Composing the two motions produces the missing third direction. The **Lie bracket** captures the extra motion that appears when allowed moves are composed in different orders. If the allowed directions and their brackets span every direction, the Chow–Rashevskii theorem guarantees that any two states in this connected space can be joined.[^foundations] It guarantees a route, not its optimality. [Appendix A2]({% link _appendices/2026-05-02-geometry-of-seeing-A2-distributions-contact.md %}) works through distributions, brackets and the contact condition for this example.
 
 </details>
 
 <details class="se2-detail" data-level="full" markdown="1"><summary>The exact model and a short reachability calculation</summary>
 
-For a pose $q=(x,y,\theta)$, with heading $\theta$ modulo $2\pi$, set
+For a pose (position and heading) $q=(x,y,\theta)$, with heading $\theta$ modulo $2\pi$, set
 
 $$X_1=\cos\theta\,\partial_x+\sin\theta\,\partial_y,\qquad X_2=\partial_\theta.$$
 
@@ -161,7 +161,7 @@ Duits, Boscain, Rossi, and Sachkov analyze cuspless curves and association field
 
 <h2 id="the-pendulum">The shortest-path equations contain a pendulum</h2>
 
-Finding a route means choosing two functions of time. The maximum principle converts that infinite choice into a finite-dimensional family of differential equations. Their extra variables describe the balance between driving and turning along a candidate path.
+Finding a route means choosing two functions of time. The **maximum principle** is a necessary-condition test for an optimal path. Here it reduces the search over all possible time-varying controls to a family of differential equations with finitely many starting parameters. Their extra variables describe the balance between driving and turning along a candidate path.
 
 After a change of coordinates, two of those variables obey the equations of a pendulum. The pendulum is **a coordinate description of the optimality equations**, not a physical pendulum attached to the robot. Its oscillations, rotations, and limiting motions organize the families of geodesics.
 
@@ -169,13 +169,13 @@ In this guide, a *geodesic* means a trajectory of those normal equations, which 
 
 </div>
 
-{% include se2-overview-figure.html mode="pendulum" kicker="Experiment 3 · the hidden dynamics" title="One pendulum, several families of paths" caption="Change the pendulum’s initial angular velocity, or select a family. The phase panel follows its pendulum portrait; the path panel follows the resulting pose. The initial pendulum angle is 1 radian. This bounded numerical integration illustrates the equations and does not certify shortestness." %}
+{% include se2-overview-figure.html mode="pendulum" kicker="Experiment 3 · the hidden dynamics" title="One pendulum, several families of paths" caption="Change the pendulum’s initial angular velocity, or select a family. The first panel follows the pendulum angle and angular velocity. The second follows the resulting position and heading. The initial pendulum angle is 1 radian. This bounded numerical integration illustrates the equations and does not certify shortestness." %}
 
 <div class="l-body" markdown="1">
 
 <details class="se2-detail" data-level="mechanism" markdown="1"><summary>Why elliptic functions enter the solution</summary>
 
-The nonlinear pendulum conserves an energy. Below the separatrix energy it swings; above it, it rotates; at the separatrix it approaches an unstable equilibrium. Integrating these motions leads to elliptic integrals and Jacobi elliptic functions. They play the role that sines and cosines play for a linear oscillator, but retain the nonlinear dependence of the period on energy. [Euler’s Elastica and Jacobi Elliptic Functions]({% post_url 2026-04-28-geometry-of-seeing-elastica-jacobi %}) builds them from the pendulum, and [Appendix A4]({% link _appendices/2026-05-04-geometry-of-seeing-A4-jacobi-elliptic.md %}) shows how to compute them with the arithmetic–geometric mean.
+The pendulum conserves an energy. Below a threshold it swings back and forth; above it, it rotates. The **separatrix** is the motion at the threshold, approaching the unstable upright position. Integrating these motions leads to elliptic integrals and Jacobi elliptic functions. They play the role that sines and cosines play for a linear oscillator, but retain the nonlinear dependence of the period on energy. [Euler’s Elastica and Jacobi Elliptic Functions]({% post_url 2026-04-28-geometry-of-seeing-elastica-jacobi %}) builds them from the pendulum, and [Appendix A4]({% link _appendices/2026-05-04-geometry-of-seeing-A4-jacobi-elliptic.md %}) shows how to compute them with the arithmetic–geometric mean.
 
 The names *oscillating* and *rotating* refer to this auxiliary pendulum. A rotating pendulum does not necessarily mean the robot’s heading winds once around the circle.
 
@@ -183,7 +183,7 @@ The names *oscillating* and *rotating* refer to this auxiliary pendulum. A rotat
 
 <details class="se2-detail" data-level="full" markdown="1"><summary>From the Hamiltonian to the pendulum</summary>
 
-For canonical momenta $(p_x,p_y,p_\theta)$, the normal Hamiltonian is
+The starting parameters are **momenta** $(p_x,p_y,p_\theta)$, variables paired with position and heading. The **Hamiltonian** is the function that generates their evolution and the vehicle’s motion. In this model it is
 
 $$H=\frac12\left((p_x\cos\theta+p_y\sin\theta)^2+p_\theta^2\right).$$
 
@@ -229,7 +229,7 @@ The drawing is a projection from a three-dimensional state space. Two curves cro
 
 <h2 id="the-solution">What the complete solution actually gives</h2>
 
-The solution is a global **optimal synthesis**: it identifies which geodesic segments reach each target with least cost. It combines explicit geodesic formulas with a stratification of the endpoint space, including the boundaries where paths compete.
+The solution is a global **optimal synthesis**: it identifies which geodesic segments reach each target with least cost. It combines explicit geodesic formulas with a division of the endpoint space into regions, including the boundaries where paths compete.
 
 For every target other than the starting pose, the standard directed-heading problem has **one minimizing trajectory off the Maxwell set and exactly two on it**. Some cut points are conjugate boundary points with a unique minimizer, so the entire cut locus should not be described as a set of two-path ties. These statements are Theorem 3.2 of Sachkov’s published synthesis.[^cut]
 
@@ -271,9 +271,9 @@ Use the pendulum energy $\mathcal E$ defined above. The published formulas are:
 
 ### A route from any start to any finish
 
-First express the target relative to the starting pose. Next use the published endpoint stratification to choose the admissible minimizing branch or branches. Solve for their initial covector and travel time, retaining the cut-time restriction. Finally reconstruct the path and check its endpoint and length.
+First express the target relative to the starting pose. Next use the published division of endpoints into regions to choose the admissible minimizing branch or branches. Solve for their initial momenta (the initial covector) and travel time, retaining the cut-time restriction. Finally reconstruct the path and check its endpoint and length.
 
-This is a complete mathematical classification, not a single elementary formula for the coordinates of every arbitrary target. Sachkov’s paper includes explicit special cases and numerical evaluation for generic targets. A numerical shooting method without the synthesis can find a geodesic that is longer than necessary.
+This is a complete mathematical classification, not a single elementary formula for the coordinates of every arbitrary target. Sachkov’s paper includes explicit special cases and numerical evaluation for generic targets. A numerical method that tries starting parameters until the path hits the target can find a geodesic that is longer than necessary.
 
 </div>
 
@@ -283,7 +283,7 @@ This is a complete mathematical classification, not a single elementary formula 
 
 <h2 id="what-comes-next">Beyond the solved shortest-path problem</h2>
 
-The synthesis settles which paths minimize for this exact metric on SE(2). It does not make every question about the geodesic flow disappear. Continuing paths creates further conjugate points, caustic sheets, and additional inverse images of a target. Changing to a forward-only model, adding obstacles, identifying opposite headings, or using image-dependent costs asks a different problem.
+The synthesis settles which paths minimize for this exact metric on SE(2). It does not make every question about the geodesic flow disappear. Continuing paths can give further focusing points, surfaces of focusing endpoints called caustics, and more paths to the same target. Changing to a forward-only model, adding obstacles, identifying opposite headings, or using image-dependent costs asks a different problem.
 
 Readers who want the newer work can continue to [Beyond the Shortest Path](/mathematics/2026/10/07/se2-geodesics-research-program/) and its three manuscript companions. Their research status, hypotheses, and unresolved questions are stated there. The classical synthesis is a published input to that program; the newer drafts are not needed to justify the solution presented in this overview. Each companion takes one question from this guide further:
 

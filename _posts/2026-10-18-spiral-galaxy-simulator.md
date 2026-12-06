@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "Grow your own spiral galaxy"
-subtitle: "A live N-body disc in your browser: light discs, massive discs, bars, tidal encounters and the winding problem"
+subtitle: "Watch spiral arms form in a simulation and test what changes their number and shape"
 date: 2026-10-18 12:00:00 +0000
 categories: [astrophysics]
 tags: [galaxies, spiral-arms, n-body, simulation, popular-science]
@@ -16,11 +16,11 @@ description: "An interactive particle-mesh N-body simulation of a stellar disc i
 
 In the [prime spirals post](/mathematics/prime-spirals-sunflowers/) the spirals came from a fixed rule. Galaxy arms have no such rule. They form when a rotating disc of stars amplifies its own small irregularities through gravity. Some galaxies get help from a passing neighbour or a central bar.
 
-You can watch this happen below. The page runs a real gravitational simulation of 40,000 particles. Each particle stands for a large group of stars, and every one pulls on every other. The disc sits inside a dark-matter halo, and the arms that appear are not drawn in by hand.
+**What makes a galaxy grow a few broad arms rather than many narrow ones, and what keeps them from winding up?** Change the mass of the disc or add a neighbour and compare the result with a disc that only rotates. The browser simulates 40,000 particles by default, each representing a large group of stars. Their collective gravity acts inside a dark-matter halo, a surrounding mass that also pulls on the disc. Measuring the arms gives us a test of the theory, not just a plausible-looking picture.
 
 ## Simulate a galaxy
 
-Pick a galaxy type, then change one setting at a time. **Disc share** is the fraction of the rotation at 6.6 kpc that comes from the stars' own gravity; the dark halo supplies the rest. **Toomre Q** measures how warm the disc is: random stellar motions resist collapse, so a low Q means a cold disc that responds strongly. Changing a setting restarts the run. **New random start** keeps the settings and rolls new initial star positions, so you get a different set of arms.
+Pick a galaxy type, then change one setting at a time. **Disc share** is the share of the squared circular speed supplied by the stars’ gravity at 6.6 kiloparsecs from the centre (1 kpc is about 3,260 light-years). The dark halo supplies the rest. **Toomre Q** measures how strongly rotation and random stellar motion resist the disc’s self-gravity; at a given disc share, lowering Q makes the disc colder and easier to disturb. **Pitch angle** is how far an arm opens away from a circle: a smaller angle means a tighter spiral. Changing a setting restarts the run. **New random start** uses the same settings but picks new initial star positions.
 
 <link rel="stylesheet" href="/public/css/galaxy-spirals.css">
 <div class="galaxy-sim" data-galaxy-sim>
@@ -35,7 +35,7 @@ Pick a galaxy type, then change one setting at a time. **Disc share** is the fra
         <option value="winding">Material arms (the winding problem)</option>
       </select>
     </label>
-    <label>Stars simulated
+    <label>Simulation particles
       <select data-control="n"><option value="20000">20,000 (faster)</option><option value="40000" selected>40,000</option><option value="80000">80,000 (smoother, slower)</option></select>
     </label>
     <label>Disc share of rotation: <output data-for="f">45%</output>
@@ -69,7 +69,7 @@ Pick a galaxy type, then change one setting at a time. **Disc share** is the fra
     </figure>
     <figure>
       <canvas data-hist role="img" aria-label="Histogram of pitch angles of 391 real galaxies with the simulated galaxy's measured pitch marked"></canvas>
-      <figcaption>Pitch angles of 391 real disc galaxies (grey bars, S4G survey, 2° bins). Orange line: your galaxy's measured pitch. Dashed blue line: the pitch predicted from the rotation curve's shear. Green band: Milky Way inner-arm models (12–13°).</figcaption>
+      <figcaption>Each grey bar counts galaxies with measured arm openings in a 2° range (391 galaxies from the S4G survey). Orange marks this simulation’s measured opening; dashed blue marks the prediction from shear, the change in rotation rate with radius. Green marks estimates for the Milky Way’s inner arms (12–13°).</figcaption>
     </figure>
   </div>
   <p class="gs-legend">Brightness is stellar surface density on a logarithmic scale. Rotation is counter-clockwise. The orange dot in the tidal run is the companion; dashed circles in the density-wave run mark the pattern's inner Lindblad resonance, corotation and outer Lindblad resonance. Scale: disc scale length 3 kpc, and a circular speed of 220 km/s at 6.6 kpc, close to the Milky Way.</p>
@@ -170,10 +170,10 @@ None of these steps contains the golden ratio. The inputs are a rotation curve, 
 
 ## How the simulation works
 
-- **Gravity.** The particles are spread onto a 128 × 128 grid covering 33 kpc. The gravitational potential follows from a fast Fourier transform convolution with zero padding, so the disc is isolated rather than periodic. Gravity is softened over 0.24 kpc, standing in for the disc's thickness. This particle-mesh method is a standard N-body technique for galactic discs.
+- **Gravity.** The particles are spread onto a 128 × 128 grid covering 33 kpc. The calculation uses a fast Fourier transform to sum the gravitational influence of grid cells. Padding the grid with zeros avoids treating the disc as if it were surrounded by repeating copies. Gravity is softened over 0.24 kpc, standing in for the disc's thickness. This particle-mesh method is a standard N-body technique for galactic discs.
 - **Disc.** Stars start in an exponential disc out to 13.5 kpc. Their random motions are set from Toomre Q and their mean rotation from the Jeans equation.
 - **Halo.** The dark halo is a fixed logarithmic potential with a 6 kpc core, scaled so that the disc supplies the chosen share of rotation at 6.6 kpc.
-- **Time steps.** Orbits advance with a leapfrog integrator in steps of 0.33 Myr.
+- **Time steps.** Orbits advance in steps of 0.33 million years, alternating updates to positions and velocities (the leapfrog method).
 - **Measurement.** The arm number and pitch come from a two-dimensional Fourier decomposition in log-radius and angle between 3.6 and 12 kpc. This is the same method applied to galaxy images (Puerari & Dottori 1992), so the orange line on the histogram is measured the same way as the real galaxies behind it.
 
 **Checked against theory.** The [check script](https://github.com/moiseevigor/moiseevigor.github.io/blob/master/research/galactic-spirals/scripts/check_simulator.mjs) runs every galaxy type for 800 Myr without a browser and asserts two things:

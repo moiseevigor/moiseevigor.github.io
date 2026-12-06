@@ -3,11 +3,9 @@ layout: distill
 last_modified_at: 2026-10-13
 title: "The Inverse Map: Reading the Fingerprint"
 subtitle: >
-  Now we run the reverse. Given noisy caustic data, can we name the group? This post
-  is the payoff of the series: the three-part fingerprint, the confusion matrix that
-  grades it, the two "rigidity points" where a single clue is all that separates a
-  pair — and the honest silence the method keeps when the data isn't a group at all.
-  Every number is from the code in <code>research/caustics-to-groups/</code>.
+  We test which of four known motion rules can be recovered from noisy
+  simulations. A count of reachable directions gives a first answer; travel
+  times distinguish two rules that look alike at very small scales.
 date: 2026-07-22 09:00:00
 categories: [mathematics]
 tags: [sub-riemannian, caustics, lie-groups, inverse-problems, classification, optimal-control]
@@ -27,18 +25,21 @@ comments: true
 <div class="l-body" markdown="1">
 
 <div class="callout">
-<div class="callout-title">Where we are</div>
-<a href="{% post_url 2026-07-15-caustics-to-groups-research-program %}">Part 1</a> set the
-goal (caustics in, group out) and the obstruction (local caustics are group-blind).
-<a href="{% post_url 2026-07-18-caustics-to-groups-forward-map %}">Part 2</a> built the
-forward model and the first real clue — the <em>growth vector</em>, which sorts the four
-model groups into three classes but declares Heisenberg and SE(2) identical. This post
-runs the inverse, splits that last tie, grades the whole thing with a confusion matrix,
-and maps exactly where it can and cannot succeed.
+<div class="callout-title">Which clues survive noise?</div>
+<a href="{% post_url 2026-07-15-caustics-to-groups-research-program %}">Part 1</a>
+asks what we can infer about a motion rule from where nearby paths focus.
+<a href="{% post_url 2026-07-18-caustics-to-groups-forward-map %}">Part 2</a>
+generates paths with known rules and measures the <strong>growth vector</strong>:
+how many independent directions become reachable as we combine the permitted
+moves. This separates several models but gives the same answer for Heisenberg
+and SE(2). We now test whether the time it takes nearby paths to refocus
+breaks that tie. A table of true versus predicted labels (the confusion
+matrix) shows where the method is right, where only a family of answers is
+justified, and where a claim of exact identification would overreach. These
+are simulations with known answers, not a test on measured biological data.
 </div>
 
-**The clue the growth vector can't give.** Heisenberg and SE(2) have the same tangent cone,
-so no amount of zooming in tells them apart (Part 2). The difference only shows at *finite*
+**The clue the growth vector can't give.** Heisenberg and SE(2) approach the same limiting geometry when viewed at smaller and smaller scales (their tangent cone, Part 2). The limit alone cannot distinguish them. The difference only shows at *finite*
 scale, in how each group's caustic refocuses. A Heisenberg geodesic refocuses exactly when
 its circle closes — at time $2\pi/|w|$ for vertical momentum $w$, a law we can prove and the
 code reproduces to machine precision. SE(2) is *curved*, and its geodesics refocus **early** —
@@ -82,8 +83,8 @@ what it guesses. That table is the confusion matrix.
   </div>
   <div id="c2g-confusion" style="text-align:center;"></div>
   <figcaption>
-    <strong>The confusion matrix (experiment E1).</strong> Rows are the true group, columns
-    the classifier's guess, over 25 realizations per group; darker = more. The first four
+    <strong>True group versus predicted group (experiment E1).</strong> Rows are the generating model,
+    columns the classifier’s guess, over 25 runs per group; darker cells mean more runs. The first four
     columns are exact group labels; <em>E/C</em> and <em>H/S</em> are <em>coarse</em> guesses
     ("it's Engel-or-Cartan / Heisenberg-or-SE(2)") the classifier falls back to when noise
     blurs the fine detail. Clean data: an essentially perfect diagonal (one Cartan realization hedges to

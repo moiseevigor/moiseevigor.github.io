@@ -1,8 +1,8 @@
 <link rel="stylesheet" href="{{ '/public/research/se2-singularities/transverse-app.css' | relative_url }}">
-<div class="sf-transverse" data-transverse-app aria-label="Interactive transverse Jacobi block">
-  <p class="sft-kicker">Computed geodesic · critical rotating shot</p>
+<div class="sf-transverse" data-transverse-app aria-label="How the endpoint responds out of the plane">
+  <p class="sft-kicker">Computed geodesic · a path with a rotating pendulum</p>
   <div class="sft-controls" hidden>
-    <div class="sft-slider-label"><label for="sft-time">Scrub in Hamiltonian time</label><output id="sft-time-label" for="sft-time">t = 8.43849</output></div>
+    <div class="sft-slider-label"><label for="sft-time">Follow the path in time</label><output id="sft-time-label" for="sft-time">t = 8.43849</output></div>
     <input id="sft-time" type="range" min="0" max="1024" value="1024" step="1" aria-describedby="sft-guide">
     <div class="sft-presets" aria-label="Time presets">
       <button type="button" data-sft-event="start">Start</button>
@@ -11,12 +11,12 @@
     </div>
     <p class="sft-summary">Transverse determinant <output for="sft-time" data-sft-inline-det>17.80202</output></p>
   </div>
-  <p id="sft-guide" class="sft-guide">One clock updates the moving point, the two transverse responses, and the matrix. The vertical dashed line marks the first stop and reversal of the <em>spatial projection</em>.</p>
+  <p id="sft-guide" class="sft-guide">One slider updates the path and both out-of-plane responses: how much the endpoint moves and how much the heading tilts. The vertical dashed line marks the first stop and reversal of the <em>spatial projection</em>.</p>
   <div class="sft-charts" hidden>
     <div class="sft-plot">
       <h4>A. Path in the turning plane</h4>
       <svg data-sft-planar viewBox="0 0 360 224" role="img" aria-label="Computed planar trace with current position and heading"></svg>
-      <p>Blue shows the lifted heading, not the velocity.</p>
+      <p>Blue shows the direction the vehicle faces, not the velocity.</p>
     </div>
     <div class="sft-plot">
       <h4>B. Tilting out of the plane</h4>
@@ -27,7 +27,7 @@
   <div class="sft-matrix" hidden>
     <div class="sft-table-wrap">
       <table>
-        <caption>Transverse endpoint derivatives</caption>
+        <caption>How position and heading change per unit input</caption>
         <thead><tr><th scope="col">Output</th><th scope="col">Per unit <i>p</i></th><th scope="col">Per unit <i>η</i></th></tr></thead>
         <tbody>
           <tr><th scope="row">Position <i>z</i></th><td data-sft-v="0">4.21924</td><td data-sft-v="1">0</td></tr>
@@ -38,6 +38,6 @@
     <div class="sft-det"><span>Transverse determinant</span><strong data-sft-det>17.80202</strong><small data-sft-status>Both transverse output directions are independent at the complete period.</small></div>
   </div>
   <p class="sft-guide">The matrix is a first-order response, not a pair of finite 3D trajectories. Its determinant tests only the two out-of-plane directions. The in-plane directions require a separate rank test.</p>
-  <noscript><p>At the complete period, the transverse matrix is approximately diagonal with both entries 4.21924, so its determinant is 17.80202. Enable JavaScript to scrub the computed shot.</p></noscript>
+  <noscript><p>At the complete period, the transverse matrix is approximately diagonal with both entries 4.21924, so its determinant is 17.80202. Enable JavaScript to follow the computed path.</p></noscript>
 </div>
 <script defer src="{{ '/public/research/se2-singularities/transverse-app.js' | relative_url }}"></script>

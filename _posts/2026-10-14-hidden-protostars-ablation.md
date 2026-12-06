@@ -3,7 +3,7 @@ layout: distill
 last_modified_at: 2026-10-26
 title: "What sixteen ablations tell us about the embedding"
 subtitle: >
-  Sixteen fixed comparisons found no clear capacity cure. Missing observations and reused chemistry labels limit what the model scores can establish.
+  Changing or removing parts of the model did not clearly help. Missing observations and reused chemistry labels limit what the scores can establish.
 date: 2026-10-14 20:00:00 +0200
 categories: [astrophysics]
 tags: [star-formation, unsupervised-learning, Hi-GAL, validation]
@@ -26,15 +26,15 @@ description: >
 
 <div class="l-body sb-program sb-ranking" markdown="1">
 
-<div class="sb-status"><strong>Verified retrospective diagnosis.</strong> The shared embedding remains <b>14/27</b> versus <b>15/27</b> for raw nonlinear ranking at the same <b>18 reviews</b>. Sixteen fixed comparisons do not establish a capacity cure. These are consumed chemistry proxies, not independent protostar truth or newborn-star detection.</div>
+<div class="sb-status"><strong>Verified retrospective diagnosis.</strong> At <b>18 reviews</b>, the learned summary finds <b>14/27</b> clumps flagged by the chemistry measurements, versus <b>15/27</b> for a comparison model using the input measurements directly. These flags had already been examined and are not confirmed young stars.</div>
 
-A disappointing model comparison can mean several things. A model can be too simple to learn useful structure, flexible enough to memorize a small sample, or learning a signal that does not answer the physical question. We tested those possibilities separately, keeping the existing data, spatial splits and review budget.
+A disappointing model comparison can mean several things. A model can be too simple to learn useful structure, flexible enough to memorize a small sample, or learning a signal that does not answer the physical question. Which problem should we fix first: the learning method or the evidence available to test it? We ran sixteen preset comparisons, changing one part or group of inputs at a time (an *ablation*) or comparing with an alternative. We kept the data, training and test regions, and number of clumps reviewed fixed. The learned summary of measurements is the *embedding*.
 
-**Our strongest demonstrated problems are selective validation and missing complementary observations.** We do see a label-sensitive embedding and a weak sky fold. We do not establish clear global underfitting or uniform severe overfitting on these reused labels.
+**Our strongest demonstrated problems are selective validation and missing complementary observations.** The embedding benefits from additional training labels in one comparison, and falls short in one set of test regions. The reused labels do not establish that the model is generally too simple or that it consistently learns training details that fail to transfer.
 
 <h2 id="comparisons">Sixteen fixed comparisons, one review budget</h2>
 
-All **19,328** parents remain: **27** positive chemistry proxies, **235** proxy negatives and **19,066 unknowns**. Unknown is not physically starless. The qualifying budget is exactly **18** reviews; all-parent review cost is **982** per method. AUC is the mean of within-fold comparisons, not pooled scores or a probability of youth.
+All **19,328** parents remain: **27** positive chemistry proxies, **235** proxy negatives and **19,066 unknowns**. Unknown is not physically starless. The qualifying budget is exactly **18** reviews; all-parent review cost is **982** per method. AUC measures how often the ranker scores a positive above a negative (with ties counted as half). We average that comparison within each test split, called a *fold*. This is not a probability that any clump contains a young star.
 
 <div class="sb-ledger sb-ranking-comparison" role="region" aria-label="All fixed ablations" tabindex="0" markdown="1">
 
@@ -59,7 +59,7 @@ All **19,328** parents remain: **27** positive chemistry proxies, **235** proxy 
 
 </div>
 
-Physical covariates alone recover **13/27**. Availability alone, with no measured values, recovers **7/27** and reaches held-out AUC **0.780**. That is a concrete warning about observation and label selection. It does not show that all measured signal is spurious.
+Physical inputs such as estimated clump mass and temperature alone recover **13/27**. Availability alone, with no measured values, recovers **7/27** and reaches held-out AUC **0.780**. That is a concrete warning about observation and label selection. It does not show that all measured signal is spurious.
 
 Molecular-only inputs recover **14/27**, with AUC **0.984**. Their measurements and the withheld outcome flags come from the same telescope/catalogue. Hiding the target columns avoids direct field leakage; it does not make the two sources of evidence independent. This result cannot establish stellar youth, ownership or birth.
 
@@ -69,7 +69,7 @@ Removing the temporal view leaves the raw model at **15/27**. **None of the 27 p
 
 Embedding train/held-out AUC is **0.990/0.954**; raw nonlinear is **0.998/0.973**. Only one embedding fold has a gap of at least 0.10. Its train/held-out AUC is **0.993/0.880**. Test folds contain only **12, 3, 3, 7 and 2** positive proxies; the two perfect held-out folds contain just three and two positives.
 
-More dimensions do not establish a solution. Rank two recovers **14**, rank twelve **15**, and the raw baseline already recovers **15**. We do not select rank twelve from reused outcomes. Weaker regularization raises apparent fit to AUC **0.999**, while held-out stays **0.954** and recovery drops to **13**. Stronger regularization lowers both and recovers **12**.
+Giving the learned summary more coordinates does not establish a solution. Rank two recovers **14**, rank twelve **15**, and the raw baseline already recovers **15**. We do not select rank twelve from reused outcomes. Weakening the penalty used to keep the fitted model from becoming too flexible (regularization) raises apparent fit to AUC **0.999**, while held-out stays **0.954** and recovery drops to **13**. Stronger regularization lowers both and recovers **12**.
 
 The embedding is sensitive to how many training labels it receives. On the same four eligible folds, moving from half to all training association components raises held-out AUC from **0.877 to 0.973**; the train/held gap shrinks **0.104**. Raw nonlinear improves only **0.010** on that paired comparison. One half-label fold has just two training positives and is explicitly invalid. It is retained in the evidence, not redrawn; this comparison consequently excludes the difficult fold with seven held-out positives.
 
@@ -93,7 +93,7 @@ These were the requirements for the validation design below. The [current progra
 
 <h2 id="validation-cohort">Independent evidence: a cohort with explicit limits</h2>
 
-The published 14 October design defines a fixed **223-clump prospective cohort**, with known inclusion fractions and a record for every parent. It contains **60** sources selected by both methods, **103** where they disagree, and **60** selected by neither. Including the last group matters: examining only high scores cannot measure how many true protostars the methods miss.
+The published 14 October design defines a fixed sample of **223 clumps** for comparison with future independent observations, with known inclusion fractions and a record for every parent. It contains **60** sources selected by both methods, **103** where they disagree, and **60** selected by neither. Including the last group matters: examining only high scores cannot measure how many true protostars the methods miss.
 
 The conservative frame retains **14,980 of 19,328** clumps after excluding groups with previously consumed outcome/sample evidence or protected matched-control membership. Every exclusion is recorded. The existing unlabelled feature values were already inspected; this is a prospective assessment of frozen scores against future external evidence, not a new untouched training/test split.
 
@@ -108,7 +108,7 @@ The conservative frame retains **14,980 of 19,328** clumps after excluding group
 
 </div>
 
-**103** sampled clumps have the registered temporal input, **105** have historical WISE coordinate anchors, and **168** have the cached four-band FIR/error support. These are separate, overlapping counts. The sample deliberately oversamples disagreements and complementary observations; its raw fractions are not population prevalence. Exact inclusion weights remain downloadable.
+**103** sampled clumps have the registered temporal input, **105** have historical WISE coordinate anchors, and **168** have the cached four-band FIR/error support. These are separate, overlapping counts. The sample deliberately oversamples disagreements and complementary observations; its raw fractions are not population prevalence. The weights used to account for different chances of selection are downloadable.
 
 **The decisive limitation: none of the 223 prospective cases has retained molecular support, and zero has independently certified physical truth.** Conservative consumption exclusions leave a review queue that cannot currently test the molecular contribution. This is a coverage limitation of this frame and cache, not evidence that the clumps contain no dense gas or protostars.
 

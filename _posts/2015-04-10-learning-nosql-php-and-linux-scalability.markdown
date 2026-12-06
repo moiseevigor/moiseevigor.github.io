@@ -16,7 +16,7 @@ tags:
 comments: false
 ---
 
-Series of lessons on [Linux](/tag/linux), [Apache](/tag/apache), [Databases](/tag/database), Git, NoSQL, [PHP](/tag/php) and scalability of the application. 
+The goal of these lessons is to build a small web service and understand what happens between a browser request and the stored data. Start with [Linux](/tag/linux) and the [Apache](/tag/apache) web server, keep a history of the code with Git, then compare how different [databases](/tag/database) fit a [PHP](/tag/php) application. These exercises use a 2015-era stack. The named releases, commands and service links document that setup rather than a current deployment guide.
 
 # Part 1:  Linux, Web server and Database 
 
@@ -34,7 +34,7 @@ When Linux is up and running,
 
 ![Linux Mint](/public/images/learning-nosql-php-linux-01.png)
 
-the first thing to do is to upgrade it to the final release
+the original exercise refreshes the package lists and updates the installed system
 
 
 ```bash
@@ -51,9 +51,9 @@ What is "the shell" and why bother? The shell is a program that takes your comma
 ![Terminal in Linux Mint](/public/images/learning-nosql-php-linux-02.png)
 
 
-So why bother? 95% of servers are running Linux, most of them are headless -- without GUI!
+The shell is useful on servers that run without a graphical interface, a configuration often called “headless.” The chart below is historical; the practical point is that the shell gives you the same way to manage these machines locally or remotely.
 
-![Linux Server Share in Internet](/public/images/learning-nosql-php-linux-03.svg)
+![Historical chart of server operating systems](/public/images/learning-nosql-php-linux-03.svg)
 
 So as we've seen before, a simple command like this one
 
@@ -61,7 +61,7 @@ So as we've seen before, a simple command like this one
 $ sudo apt-get update; sudo apt-get dselect-upgrade
 ```
 
-upgrades the entire operating system, or installs the web server
+updates installed software. To install the Apache web server instead, use:
 
 ```bash
 $ sudo apt-get install apache2
@@ -70,7 +70,7 @@ $ sudo apt-get install apache2
 
 ## Package managing `apt-get`
 
-APT, the Advanced Packaging Tool, provides a rapid, practical, and efficient way to install packages that would manage dependencies automatically and take care of their configuration files while upgrading.
+APT is the Advanced Packaging Tool. It installs and updates software distributed as packages and can fetch dependencies, the other packages a program needs to run.
 
 ### Commands
 
@@ -82,7 +82,7 @@ $ sudo apt-get install <package name>
 
 Maintenance commands
 
-Update sources
+Refresh the local descriptions of available packages. This step does not install updates.
 
 ```bash
 apt-get update
@@ -94,7 +94,7 @@ Upgrade all installed packages
 apt-get upgrade
 ```
 
-Upgrade all installed packages and tell APT to use the "smart" conflict resolution system, so it will attempt to upgrade the most important packages such as the kernel etc.
+Apply the package selections recorded by the older `dselect` tool. Unlike a simple upgrade, this historical command can install or remove packages to satisfy those selections.
 
 ```bash
 apt-get dselect-upgrade
@@ -122,7 +122,7 @@ dpkg -l *<search_term>*
 
 ## `GIT`
 
-[`GIT`](/tag/git) is a distributed revision control system with an emphasis on speed, data integrity, and support for distributed, non-linear workflows.
+[Git](/tag/git) records the history of the project. Each developer can work from a local copy of that history, and a branch lets them develop one line of changes without overwriting another.
 Git was initially designed and developed by Linus Torvalds for [Linux](/tag/linux) kernel development in 2005, and has since become the most widely adopted version control system for software development.
 
 ```bash
@@ -131,7 +131,7 @@ $ sudo apt-get install git-core
 
 ## Github
 
-[GitHub](/tag/github) is a web-based Git repository hosting service, which offers all of the distributed revision control and source code management (SCM) functionality of Git as well as adding its own features.  
+[GitHub](/tag/github) hosts Git repositories so people can share their code and its revision history.
 
 ### GitHub for Mac And Windows
 
@@ -145,7 +145,7 @@ GitHub offers very handy utilities for Mac and Windows that enable managing repo
 
 ## Editors and IDE
 
-For Web development there is a big choice of editors and IDE-s available. Let's consider some of them
+A text editor is enough to write the examples. An integrated development environment (IDE) adds project navigation and tools such as a debugger in one application.
 
 ### Sublime Text
 
@@ -222,6 +222,8 @@ Install Ghost Blogging platform https://github.com/TryGhost/Ghost and create one
 
 # Part 2:  RESTful Web Services
 
+A web service returns a response to a request from another program or a browser. In a REST-style service, URLs identify resources and standard HTTP methods specify what to do with them. The first exercise below keeps things simple: send a request to one address and check that PHP returns a greeting.
+
 <iframe src="//slides.com/igormoiseev/web-service/embed" width="760" height="520" scrolling="no" frameborder="0" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe>
 
 ## Web Server 
@@ -239,7 +241,7 @@ Then let's assume the name of the website is `example.com`, so we configure Apac
 $ sudo nano /etc/apache2/sites-available/example.com.conf
 ```
 
-And put the `VirtualHost` description 
+A `VirtualHost` block tells Apache which configuration to use for a site name. Its `DocumentRoot` points to the directory whose public files can be served. The example uses an older Apache access-rule syntax:
 
 ```bash
 <VirtualHost *:80>
@@ -289,7 +291,7 @@ $ sudo service apache2 reload
 
 ## PHP Composer
 
-Here we'll see how to create a simple PHP web service with the help of [Composer](https://getcomposer.org/). Composer is a tool for dependency management in PHP. It allows you to declare the dependent libraries your project needs and it will install them in your project for you.
+To build the service, use [Composer](https://getcomposer.org/) to install the libraries declared by the PHP project. The next command in the original exercise deletes the sample directory so it can be replaced by a fresh copy. Use it only on a disposable directory; it permanently removes its contents.
 
 ```bash
 $ cd /var/www/html && rm -rf example.com
@@ -313,7 +315,7 @@ And switch to "Hello world" branch
 $ git checkout -b hello-world origin/hello-world
 ```
 
-Install composer 
+The old exercise installed Composer with the command below. It immediately executes downloaded code with administrator privileges. Treat it as a transcript; review the installer and follow Composer’s installation instructions rather than pasting it on a live server.
 
 ```bash
 $ sudo curl -sS https://getcomposer.org/installer | sudo php
@@ -335,7 +337,7 @@ To run the application simply switch to `public`
 $ cd public
 ```
 
-and start the built-in web server on `localhost`. 
+and start PHP’s built-in development server. `localhost` means the same machine; this example is for local testing, not public hosting.
 
 ```bash
 $ php -S localhost:8080
@@ -377,9 +379,9 @@ After the previous step we find ourselves on the `hello-world` branch.
 
 You need to explore the project in the following order
 
- - `hello-world`: basic routing and functionality
- - `controllers`: introduction of Controller and advanced routing
- - `models`: introduction of Models and Doctrine ORM
+ - `hello-world`: basic routing, or choosing which code should handle a given URL.
+ - `controllers`: move the request-handling code into controllers.
+ - `models`: represent stored data in PHP and use Doctrine, an object–relational mapper (ORM), to connect PHP objects to database tables.
 
  To switch between branches you need to execute
 
@@ -389,7 +391,7 @@ $ git checkout -b controllers origin/controllers
 $ git checkout -b models origin/models
 ```
 
-After every switch you need to update libraries with 
+The original exercise updates the libraries after changing branches so that the local dependencies match the example:
 
 ```bash
 $ ./composer.phar update
@@ -397,5 +399,7 @@ $ ./composer.phar update
 
 
 # Part 3: Databases NoSQL vs SQL
+
+The slides compare relational databases, which organize data in tables generally queried with SQL, with NoSQL systems, a broad family that includes document stores. Ask what the application needs to read and update before choosing how to store its data.
 
 <iframe src="//slides.com/igormoiseev/nosql-vs-sql/embed" width="760" height="520" scrolling="no" frameborder="0" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe>

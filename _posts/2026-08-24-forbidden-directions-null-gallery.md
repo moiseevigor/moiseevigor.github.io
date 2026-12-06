@@ -2,12 +2,7 @@
 layout: distill
 title: "The Null Gallery: Grounding the Estimator in the Real Sun"
 subtitle: >
-  One detection is an anecdote. This post turns it into a program: a ground-truth battery of
-  every null type, a classification method built from the sub-Riemannian flow, a fair race
-  against the standard eigenvalue scheme under noise — and a gallery of five real coronal
-  nulls on three different days of the real Sun — independent local confirmations at
-  root-finder locations, not blind discovery. The verdict is honest: location and order
-  are the framework's to keep; classification belongs to the linear fit.
+  A check that confirms a magnetic zero may not tell us its type. We test both jobs on controlled fields and on three days of solar data, and compare the results with a standard fit.
 date: 2026-08-24 09:00:00
 categories: [mathematics]
 tags: [sub-riemannian, magnetic-nulls, solar-corona, sdo-hmi, classification, real-data]
@@ -27,6 +22,8 @@ comments: true
 
 <div class="l-body" markdown="1">
 
+**Goal.** Find out what a geometric check of a magnetic null (a zero of the field) can add to standard analysis. We separate two jobs: confirming that a zero is present at a known location and identifying the type of zero. Both are useful, but a method that confirms the first need not solve the second.
+
 <div class="callout">
 <div class="callout-title">Where we are</div>
 <a href="{% post_url 2026-08-14-forbidden-directions-finding-nulls %}">Part 4</a> ended with a
@@ -39,7 +36,7 @@ the framework loses.
 ## From an anecdote to a program
 
 The standard theory of coronal nulls is not a strawman. Since Parnell, Smith, Neukirch &
-Priest (1996), a null is classified by the eigenvalues of the field Jacobian
+Priest (1996), a null is classified by the eigenvalues of the matrix of field derivatives, the **Jacobian**
 $M=\nabla\mathbf B$ at the point where $\mathbf B=0$: three real eigenvalues make a
 **radial** null (field lines radiate from a node in its fan plane; the familiar X appears
 in any plane containing the spine), a complex-conjugate pair makes a **spiral** null
@@ -48,12 +45,11 @@ its eigenvalue is — in this series' convention — the null's **sign** (for a 
 equals $\mathrm{sign}\det\nabla\mathbf B$; note that the solar literature's "positive
 null", fan directed away from the null, is the opposite one, with a *negative* spine
 eigenvalue). Detection on gridded fields is likewise settled practice — trilinear
-and first-order-Taylor methods, applied routinely to potential and NLFFF extrapolations of
-SDO/HMI magnetograms.
+and first-order-Taylor methods, applied routinely to potential and nonlinear force-free field (NLFFF) extrapolations, which estimate the field above measurements of the solar surface field (SDO/HMI magnetograms).
 
 So the sub-Riemannian framing earns a place only if it *matches* that scheme where both
 speak, and *adds* something where the standard scheme is silent or fragile. Three
-falsifiable questions, pre-registered:
+falsifiable questions, recorded before running the comparisons (pre-registered):
 
 1. **H-R1** — can an SR read-out recover the Parnell type at all?
 2. **H-R2** — is an *integrated* read-out more robust to noise than *differentiating* the
@@ -79,7 +75,7 @@ genuine sub-Riemannian structure in every case, spiral nulls included.
       style="max-width:min(100%,760px);width:100%;height:auto;border-radius:3px;">
   </div>
   <figcaption>
-    <strong>The type battery.</strong> Fan-plane field lines of five nulls — synthetic
+    <strong>What the check sees across five nulls.</strong> The curves lie in each null’s fan plane, the plane of the two directions complementary to its main axis. The first four are synthetic
     radial$\pm$ and spiral$\pm$ with ground-truth labels by construction, plus the real
     Part-4 null (its measured Jacobian); arrows give the direction of $\mathbf B$. Radial
     nulls in blue (in the fan plane they are <em>nodes</em>), spiral nulls in orange
@@ -129,7 +125,7 @@ current-free quadratic term the linear model cannot represent.
       style="max-width:min(100%,760px);width:100%;height:auto;border-radius:3px;">
   </div>
   <figcaption>
-    <strong>The race.</strong> Four-class accuracy (radial$\pm$/spiral$\pm$) versus field
+    <strong>Which classifier holds up when the field is noisy?</strong> The vertical axis is the fraction of correct decisions among four labels (radial or spiral, each with a positive or negative sign). The horizontal axis is the field
     noise $\sigma$ (relative to the RMS $\lvert\mathbf B\rvert$ over the information ball;
     600 trials per point, 95% error bars). <em>A:</em> exactly linear field, all nulls. <em>B, C:</em>
     the curved leg (30% quadratic admixture), all nulls and the subset near the
@@ -231,9 +227,9 @@ $14$–$45$ px are $\approx 33$–$105$ Mm. Source: the FITS headers, recorded i
     2012-03-07, radial+, $h = 20$ and $26$ px ($\approx 47$ and $61$ Mm). <em>D, E:</em>
     2014-10-22, radial+, $h = 45$ and $40$ px ($\approx 105$ and $92$ Mm).
     Every null: standard classification and the SR growth vector agree — $Q=6$ at
-    5/5, with $Q$ computed on each null's measured tangent cone (a consistency check of
+    5/5, with $Q$ computed on each null's locally linear field inferred from measurements (a consistency check of
     the law, not an independent detection; the raw-grid reading needs Part 6's
-    super-pixel scale window) — and the R2 flow classifier, run on the raw resampled
+    measurement range above the size of one grid cell) — and the R2 flow classifier, run on the raw resampled
     grid, matches type <em>and sign</em> on all five. Finder, for the record: Newton
     descent from a $9^3$ seed grid per cube, interior-margin cut, keeping the strongest
     two nulls per region by $\lvert\prod\lambda_i(\nabla\mathbf B)\rvert$ — a

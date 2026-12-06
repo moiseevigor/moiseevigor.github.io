@@ -4,10 +4,9 @@ last_modified_at: 2026-10-13
 image: /public/img/posts/geometry-seeing-2.svg
 title: "Euler's Elastica and Jacobi Elliptic Functions"
 subtitle: >
-  The Pontryagin Maximum Principle turns the SE(2) geodesic problem into a pendulum
-  ODE. Its solutions are the three families of Euler's elastica, parametrised exactly
-  by Jacobi's elliptic functions sn, cn, dn — and their spatial period is 4K(k²),
-  the complete elliptic integral of the first kind.
+  Why do smooth bending curves and shortest paths with reversible motion come
+  from the same pendulum equation? Solving it tells us the shape of each smooth
+  curve and how far we travel before its curvature repeats.
 date: 2026-04-28 09:00:00
 categories: [mathematics]
 tags: [sub-riemannian, SE2, elastica, jacobi-elliptic, elliptic-integrals, optimal-control]
@@ -27,27 +26,31 @@ comments: true
 <div class="l-body" markdown="1">
 
 <div class="callout">
-<div class="callout-title">What this article covers</div>
+<div class="callout-title">One pendulum, two kinds of curve</div>
+The goal is to turn the motion rules of Part&nbsp;1 into formulas we can
+compute and check. The Pontryagin Maximum Principle gives equations that any
+minimizer must satisfy. In both problems those equations contain an ordinary
+pendulum, but the pendulum is not the path drawn on the page. Holding forward
+speed fixed yields smooth bending curves, <strong>Euler elastica</strong>.
+Letting forward speed vary can produce a reversal, or cusp, in the planar
+trace of a shortest path. Keeping the two reconstructions separate tells us
+which figures and formulas apply to which problem.
 
-We derive, from first principles via the Pontryagin Maximum Principle, the pendulum
-equation that governs every extremal of the $\mathrm{SE}(2)$ problem — and from it the
-closed-form curvature of the smooth completion curves, <strong>Euler's elastica</strong>
-(the free SR geodesics share the same pendulum but project to cuspidal curves; both are
-developed below).
-The <strong>key formula</strong>: for the inflectional family,
+For the inflectional family, whose bending changes sign, the key formula is
 
 $$\kappa(s) = 2k\,\mathrm{cn}(s \mid k^{2}),$$
 
-and the spatial period of the curvature oscillation is exactly
-$T_{\kappa} = 4K(k^{2})$, the complete elliptic integral of the first kind.
-All three families are interactive in the figures below.
-
+and curvature repeats after arc length
+$T_{\kappa} = 4K(k^{2})$, where $K$ is the complete elliptic integral of the first kind.
+The figures let you compare all three families.
 </div>
 
 ## Hamiltonian Formulation via the PMP
 
-Recall from Part&nbsp;1 that we want to minimise arc length among horizontal curves
-in $\mathrm{SE}(2)$:
+Recall from Part&nbsp;1 that $\mathrm{SE}(2)$ keeps track of planar position and
+heading. A **horizontal curve** can turn and move along its heading,
+but cannot slide sideways. Our free-speed problem is to minimise length among
+such curves:
 
 $$\min \int_0^T \sqrt{u_1^2 + u_2^2}\,dt, \qquad \dot g = u_1 X_1(g) + u_2 X_2(g).$$
 
@@ -351,9 +354,9 @@ degenerate into circles of radius $1/2$ in the rescaled arc length (high-energy 
   </div>
   <figcaption>
     <strong class="figure-label"></strong>
-    <strong>Phase portrait of the pendulum $\ddot\varphi + \sin\varphi = 0$.</strong>
-    Closed orbits (blue): libration — inflectional elastica.
-    The separatrix (red, $E = 1$): borderline elastica.
+    <strong>Phase portrait of the pendulum $\ddot\varphi + \sin\varphi = 0$.</strong> Each point records the angle and angular speed.
+    Closed orbits (blue): back-and-forth motion (libration) — inflectional elastica.
+    The dividing curve between oscillation and full turns (red, the separatrix, $E = 1$): borderline elastica.
     Rotation orbits (green): non-inflectional elastica.
     Each orbit supplies the vertical pendulum data shared by two reconstructions:
     a family of free SE(2) SR extremals and a family of pinned elastica. The energy

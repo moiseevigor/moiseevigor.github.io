@@ -26,17 +26,17 @@ description: >
 
 <div class="l-body sb-program sb-ranking" markdown="1">
 
-<div class="sb-status"><strong>Verified result · 12 October 2026.</strong> The shared embedding recovered <b>14 of 27</b> qualifying chemistry positives; the nonlinear baseline recovered <b>15 of 27</b>, at the same <b>18 reviews</b>. The frozen improvement gate failed. These are previously consumed chemistry proxies, not confirmed protostars. No physical precision, population recall or stellar birth is established.</div>
+<div class="sb-status"><strong>Verified result · 12 October 2026.</strong> At the same <b>18 reviews</b>, the learned summary found <b>14 of 27</b> clumps flagged by the chemistry measurements; the stronger comparison method found <b>15 of 27</b>. The result did not meet the preset improvement rule. The flags had already been examined and do not confirm protostars or births.</div>
 
-A representation can learn common patterns across surveys. The useful test is whether those patterns improve the decisions we make. Our first registered comparison learned from infrared emission, supported variability measurements and molecular-line features, retaining clumps that lack a view. **It did not demonstrate an improvement over the stronger tabular baseline.**
+**Can a model that combines surveys find more promising clumps for the same amount of human review?** Our first test compared an *embedding*, a short list of numbers learned from a clump’s measurements, against methods using the same measurements directly. A *view* is a group of related measurements: infrared light, changes in brightness over time, or emission at characteristic molecular wavelengths. We retained clumps even when a group of measurements was missing. The learned summary did not beat the stronger comparison method.
 
-That result has a sharper limitation: **none of the 27 qualifying chemistry-positive cases has the registered temporal input view**. The learning procedure can handle a missing observation, but it cannot supply the absent observation. [Verified result](/public/data/starbirth/missing-view/results.md).
+That result has a sharper limitation: **none of the 27 cases flagged by chemistry has the previously specified set of repeat observations the model needs to measure variability**. The learning procedure can handle a missing observation, but it cannot supply the absent observation. [Verified result](/public/data/starbirth/missing-view/results.md).
 
 <nav class="sb-jump" aria-label="On this page"><a href="#equal-cost">The comparison</a><a href="#learning">What learned without labels</a><a href="#coverage">The coverage gap</a><a href="#temporal-diagnosis">Why the temporal view is missing</a><a href="#native-counterparts">Three native counterpart cases</a><a href="#irac-colours">The physical-colour check</a><a href="#radio-context">Nearby radio activity</a><a href="#gas-velocity">Gas–radio comparison</a><a href="#flag-repair">Native quality gate</a><a href="#unknowns">The unknown denominator</a><a href="#next-evidence">Interpretation limits</a><a href="#evidence">Exact evidence</a></nav>
 
 <h2 id="equal-cost">The same eighteen reviews</h2>
 
-We retained all **19,328** nearby Hi-GAL clumps labelled catalogue-prestellar. Geometry and flag rules yielded a smaller evaluation cohort: **262** unambiguous clump/record associations, containing **27** qualifying chemistry positives and **235** qualifying proxy negatives. A positive means at least one of four withheld chemical tracers carries a well-detected flag. A proxy negative means all four carry non-detection flags; it does not prove the clump contains no protostar. Marginal flags, missing measurements and ambiguous ownership stay unknown.
+We retained all **19,328** nearby Hi-GAL clumps labelled catalogue-prestellar. Geometry and flag rules yielded a smaller evaluation cohort: **262** unambiguous clump/record associations, containing **27** qualifying chemistry positives and **235** qualifying proxy negatives. A positive means at least one of four chemical tracers, measurements of emission at wavelengths characteristic of particular molecules, carries a well-detected flag. These four measurements were kept out of the model inputs. A proxy negative means all four carry non-detection flags; it does not prove the clump contains no protostar. Marginal flags, missing measurements and ambiguous ownership stay unknown.
 
 <div class="sb-ledger sb-ranking-comparison" role="region" aria-label="Equal-cost consumed chemistry-proxy comparison" tabindex="0" markdown="1">
 
@@ -51,19 +51,19 @@ We retained all **19,328** nearby Hi-GAL clumps labelled catalogue-prestellar. G
 
 The review rule was fixed before the new readout: select the highest-scoring **ceil(5% × cohort size)** in each held-out ten-degree sky tile, with exact designation strings breaking ties. Small tiles round up. The resulting **18 / 262 = 6.87%** budget is equal for all methods; it is not silently presented as exactly 5%.
 
-The primary statistic is the smaller of the embedding's two recovery differences against the linear and nonlinear baselines. It was **−3.70 percentage points**, with a conditional paired spatial-bootstrap interval of **−11.11 to 0.00 points**. The frozen success rule required at least **+10 points** and a positive interval lower endpoint. It failed. The common-prediction, sample-count and bootstrap adequacy checks passed. [Complete readout](/public/data/starbirth/missing-view/starbirth-mvr-summary.json), [frozen decision rules](/public/data/starbirth/missing-view/protocol.md).
+The primary statistic is the smaller of the embedding's two recovery differences against the linear and nonlinear baselines. It was **−3.70 percentage points**, with an interval based on repeatedly resampling sky groups and comparing the same cases across methods: **−11.11 to 0.00 points**. The frozen success rule required at least **+10 points** and a positive interval lower endpoint. It failed. The common-prediction, sample-count and bootstrap adequacy checks passed. [Complete readout](/public/data/starbirth/missing-view/starbirth-mvr-summary.json), [frozen decision rules](/public/data/starbirth/missing-view/protocol.md).
 
 This is **no retrospective gain demonstrated**, not an equivalence result or a statement that every unsupervised method will fail. The percentages measure recovery of the selected chemistry proxies; they are not survey-wide protostar recall. The chemistry indicator has already been examined in historical work, and its labels remain consumed.
 
 <h2 id="learning">What learned without class labels</h2>
 
-The shared representation has six coordinates. It summarizes **28 input features**: far-infrared measurements and clump properties, available WISE colours, screened temporal behaviour and four non-withheld dense-gas line measurements. Missing entries have explicit masks. Training-only low-rank completion estimates a representation from the available columns; held-out observations do not fit the scaling, completion or basis.
+The shared representation has six coordinates. It summarizes **28 input features**: far-infrared measurements and clump properties, available WISE colours, screened temporal behaviour and four non-withheld dense-gas line measurements. A separate indicator records whether each entry is missing. To learn a compact summary using only the training rows, the model approximates the table with a small number of shared patterns (low-rank completion). The reserved test observations do not determine the scaling or those patterns.
 
 **The embedding learns without class labels. The downstream ranker uses training-reference chemistry labels.** The whole assessment is therefore a retrospective proxy-ranking pipeline, with an unsupervised representation stage. The four evaluation tracer columns are excluded from embedding inputs. Input and outcome lines still share the same telescope and environment, so this separation does not establish statistical independence or physical truth.
 
 The two comparators see the same raw measurements, missingness masks and reference labels. One is regularized linear logistic ranking; the other is nonlinear Gaussian kernel ranking. Mass, temperature, distance, surface density and diameter also enter the embedding ranker directly. An infrared-only embedding is a fixed diagnostic ablation, not a substitute primary chosen after seeing results.
 
-Five spatial folds keep shared molecular positions and identical retained WISE anchors together. A one-degree longitude buffer separates training from nominal held-out tile intervals. All five models fitted, and all requested source scores are held out from their own training fold. Their six-dimensional coordinates are **fold-specific**, not one aligned global map. Scores are ranking values, not calibrated physical class probabilities. [Implementation and exact feature contract](/public/data/starbirth/missing-view/protocol.md), [independent reconstruction](/public/data/starbirth/missing-view/starbirth-mvr-verification.json).
+We divide the sky into five test splits, or folds, keeping clumps that share a molecular measurement or the same retained WISE reference position together. WISE is an infrared survey; its reference position helps associate repeat observations with the same source. A one-degree longitude margin separates training regions from the reserved test intervals. All five models fitted, and all requested source scores are held out from their own training fold. Their six-dimensional coordinates are **fold-specific**, not one aligned global map. Scores are ranking values, not calibrated physical class probabilities. [Implementation and exact feature contract](/public/data/starbirth/missing-view/protocol.md), [independent reconstruction](/public/data/starbirth/missing-view/starbirth-mvr-verification.json).
 
 This prototype uses an explicit low-rank completion procedure. It is not a deep network or a claim of a new dimensionality-reduction method. Missing-data subspaces have a long methodological history; [Roweis (1997)](https://papers.nips.cc/paper_files/paper/1997/hash/d9731321ef4e063ebbee79298fa36f56-Abstract.html) is relevant background, not a claim that our implementation reproduces its probabilistic algorithm.
 
@@ -79,9 +79,9 @@ The source catalogue describes those separate velocity components and the roughl
 
 <h2 id="temporal-diagnosis">The anchor is only part of the gap</h2>
 
-**New, independently checked post-read diagnosis.** We asked whether removing the anchor requirement would uncover sufficient cached cadence for a majority of the same 27 positive references. This was a separate diagnostic, frozen after the original comparison. It kept the original quality and visit rules, and tested the original six-arcsecond query cone rather than claiming a new source association.
+**New, independently checked post-read diagnosis.** We asked whether removing the anchor requirement would uncover sufficient cached cadence for a majority of the same 27 positive references. This was a separate check with rules fixed after the original comparison. It kept the original quality and visit rules, and tested the original six-arcsecond query cone rather than claiming a new source association.
 
-Only **3 / 27** had query-level cadence support, below the frozen **14-of-27 majority gate**. The original anchored view remains absent in all 27. The exact decomposition is:
+Only **3 / 27** had sufficiently frequent repeat observations within the search area, below the preset requirement of **14 of 27**. This pattern in observation times is called the *cadence*. The original anchored view remains absent in all 27. The exact decomposition is:
 
 <div class="sb-ledger sb-temporal-diagnosis" role="region" aria-label="Why the 27 positive references lack temporal support" tabindex="0" markdown="1">
 
@@ -107,13 +107,13 @@ Independent geometry and cadence recomputation agree with the readout. [Protocol
 
 <h2 id="native-counterparts">One tight infrared alignment, three unresolved physical cases</h2>
 
-**New cross-survey evidence.** A separately registered native GLIMPSE catalogue inspection asked whether the three query-supported positive references have a unique, isolated infrared counterpart under a frozen geometric and quality rule. **Zero of three passes every condition.** Yet one existing Spitzer source agrees closely with all **21 / 21** supported query-visit medians. The failed conservative test and positive positional evidence answer different questions; neither establishes a protostar.
+**New cross-survey evidence.** In a separate test, we searched the original GLIMPSE catalogue from Spitzer for a unique, isolated infrared source near each of the three positions. We applied preset requirements on separation and measurement quality. **Zero of three passes every condition.** Yet one existing Spitzer source agrees closely with all **21 / 21** supported query-visit medians. The failed conservative test and positive positional evidence answer different questions; neither establishes a protostar.
 
 <div class="sb-status"><strong>What is interesting.</strong> For <code>HIGALBM330.8814-0.3656</code>, the known record <code>SSTGLMC G330.8829-00.3661</code> is only <b>0.168–0.336 arcseconds</b> from those 21 visit medians, but <b>5.719 arcseconds</b> from the dust-clump centre. It sits outside the original 3-arcsecond counterpart search. This supports a missed-centre-association explanation for this case, while emitter identity, clump membership and physical stage remain unknown.</div>
 
 The frozen test required at least 90% of supported visit medians within two arcseconds of one qualified Catalog record, at least three visits spanning a year, a unique reciprocal Archive alias and no qualifying geometric competitor. It also required signal-to-noise ≥5, at least two detections, finite positive coordinate errors ≤1 arcsecond, a clear close-source flag and **an all-zero 4.5-micron quality flag**. No rule was changed after readout. [Exact frozen protocol](/public/data/starbirth/native-glimpse/protocol.md).
 
-That last requirement matters. The first record's flag is **1536**, or one-based bits **10 and 11**: positive/negative PSF-photometry adjustments. IRSA explains that such adjustments can increase photometric uncertainty without compromising source reliability. The conservative zero-flag rule still rejects it; rejection does **not** demonstrate a false detection or physical absence. Future protocols should distinguish instrument corrections from fatal problems before freezing a gate. We have applied no post-read exemption. [Official GLIMPSE flag definitions](https://irsa.ipac.caltech.edu/data/SPITZER/GLIMPSE/gator_docs/GLIMPSE_colDescriptions.html), [prospective flag-policy lesson](/public/data/starbirth/native-glimpse/flag-policy.md).
+That last requirement matters. The first record's flag is **1536**, or one-based bits **10 and 11**: positive/negative adjustments to a brightness measurement fitted to the expected image of a point source (the point-spread function, or PSF). IRSA explains that such adjustments can increase photometric uncertainty without compromising source reliability. The conservative zero-flag rule still rejects it; rejection does **not** demonstrate a false detection or physical absence. Future protocols should distinguish instrument corrections from fatal problems before freezing a gate. We have applied no post-read exemption. [Official GLIMPSE flag definitions](https://irsa.ipac.caltech.edu/data/SPITZER/GLIMPSE/gator_docs/GLIMPSE_colDescriptions.html), [prospective flag-policy lesson](/public/data/starbirth/native-glimpse/flag-policy.md).
 
 <h3>Inspect the three evidence cases</h3>
 
@@ -176,7 +176,7 @@ Download [the verified report](/public/data/starbirth/native-glimpse/results.md)
 
 <h2 id="irac-colours">A good position does not make a young star</h2>
 
-**New, independently checked retrospective colour diagnosis.** The same three fixed counterparts have short-wave IRAC colours **−0.089, +0.134 and −0.011 mag**. None of the measured central values exceeds the **>0.7 mag** necessary [3.6]−[4.5] colour cut in the named Gutermuth et al. (2009) Phase-I scheme. **Zero of three has usable photometry in all four bands**, so we cannot apply its full classifier.
+**New, independently checked retrospective colour diagnosis.** The same three fixed counterparts have short-wavelength colours measured by Spitzer’s Infrared Array Camera (IRAC). A colour here is the difference of two brightness measurements on the logarithmic magnitude scale. The three values are **−0.089, +0.134 and −0.011 mag**. None of the measured central values exceeds the **>0.7 mag** necessary [3.6]−[4.5] colour cut in the named Gutermuth et al. (2009) Phase-I scheme. **Zero of three has usable photometry in all four bands**, so we cannot apply its full classifier.
 
 That published method requires four-band detections with magnitude errors below 0.2, contaminant screening and red [3.6]−[4.5] and [4.5]−[5.8] colours. We tested only its availability and necessary-colour component. We did not run a Class-I/II classifier, use its other phases or validate it for our Hi-GAL population. [Primary method, Appendix A.1](https://arxiv.org/pdf/0906.0201v1).
 
@@ -206,9 +206,9 @@ Download [the three system/comparator cards with every alternative](/public/data
 
 <h2 id="radio-context">Nearby radio activity belongs to a different position</h2>
 
-**Native-position check · 13 October 2026.** A historical radio maser record, **330.878-0.367**, lies **12.520 arcseconds** from the first dust-clump centre. But it is **17.501 arcseconds** from the best infrared counterpart, `SSTGLMC G330.8829-00.3661`. A region can contain a useful radio marker without that marker supporting the infrared point selected by a clump-level rank.
+**Native-position check · 13 October 2026.** A historical record of a maser, a source of amplified radio emission, **330.878-0.367**, lies **12.520 arcseconds** from the first dust-clump centre. But it is **17.501 arcseconds** from the best infrared counterpart, `SSTGLMC G330.8829-00.3661`. A region can contain a useful radio marker without that marker supporting the infrared point selected by a clump-level rank.
 
-The separately frozen comparison used original equatorial positions for **707** historical MMB catalogue records, the same three consumed cases and **all six** retained infrared Catalog alternatives. **0 / 3** fixed best points meet the declared one-arcsecond radio criterion; **0 / 6** alternatives have any catalogue maser position within that radius. The criterion required at least one of the three best points. It failed.
+The separately frozen comparison used original equatorial positions for **707** historical Methanol Multibeam (MMB) catalogue records, the same three consumed cases and **all six** retained infrared Catalog alternatives. **0 / 3** fixed best points meet the declared one-arcsecond radio criterion; **0 / 6** alternatives have any catalogue maser position within that radius. The criterion required at least one of the three best points. It failed.
 
 <div class="sb-ledger" role="region" aria-label="Native radio-marker separations for the three fixed counterpart cases" tabindex="0" markdown="1">
 
@@ -245,7 +245,7 @@ The cached molecular record is **`AG1532` / `AGAL330.879-00.367_S`**; the histor
 
 </div>
 
-The frozen gas half-width is FWHM/2 + 3 × quoted centroid error + 1.5 × quoted width error + 0.06 km/s; the native radio range is padded by 0.14 km/s. These are **declared linewidth/error/channel conventions, not confidence bounds**. The separately declared shifts are **sensitivity scenarios, not measured calibration offsets**. No stellar velocity or independently calibrated relative velocity was measured.
+Write FWHM for the full width of a line measured at half its peak height. The preset gas half-width is FWHM/2 + 3 × quoted centroid error + 1.5 × quoted width error + 0.06 km/s; the native radio range is padded by 0.14 km/s. These are **declared linewidth/error/channel conventions, not confidence bounds**. The separately declared shifts are **sensitivity scenarios, not measured calibration offsets**. No stellar velocity or independently calibrated relative velocity was measured.
 
 <div class="sb-ledger" role="region" aria-label="Primary velocity overlap and its preread sensitivity scenarios" tabindex="0" markdown="1">
 
@@ -259,7 +259,7 @@ The frozen gas half-width is FWHM/2 + 3 × quoted centroid error + 1.5 × quoted
 
 The other two fixed fields remain **secondary context**, not substitute primaries or verified unrelated controls. The second has no overlap in any declared scenario. The third has a tiny **0.0685 km/s** zero-shift overlap, yet its nearest radio marker is **79.066 arcseconds** from the clump centre. This illustrates why a velocity match cannot replace positional and physical association; missing overlap does not establish starlessness either.
 
-The native `Vc` is the catalogue’s **consensus gas velocity**; the component designation is the **S/A/B suffix of the native Name**. The additive corrected assessment retains the original output and fixes that meaning. `Vc` did not enter the test: no measurement, selection, equation or decision changed. The N₂H⁺ three-component fit resolves hyperfine structure; it is not three distinct gas clouds. [Native catalogue definitions, sections 3–4](https://researchonline.ljmu.ac.uk/id/eprint/4139/1/MALT90_catalog.pdf).
+The native `Vc` is the catalogue’s **consensus gas velocity**; the component designation is the **S/A/B suffix of the native Name**. The additive corrected assessment retains the original output and fixes that meaning. `Vc` did not enter the test: no measurement, selection, equation or decision changed. The N₂H⁺ fit separates components of the same molecular line (hyperfine structure); those components are not three distinct gas clouds. [Native catalogue definitions, sections 3–4](https://researchonline.ljmu.ac.uk/id/eprint/4139/1/MALT90_catalog.pdf).
 
 An independent check used exact original fields, Decimal interval arithmetic and separate position calculations, verifying **three native records, six tracer fits and nine shift scenarios**. This verifies the calculation, not the physical association. The gas catalogue’s beam does not assign emission to the best infrared point, which remains **17.501 arcseconds** from the radio marker. **No ownership, stellar youth, birth, new model benefit or physical precision/recall is established.** All earlier failed gates, source alternatives and unknowns remain intact.
 
@@ -269,7 +269,7 @@ Download the [final gas–radio assessment](/public/data/starbirth/gas-velocity/
 
 <h2 id="flag-repair">The final native quality gate fails</h2>
 
-The approved offline repair reads the W2 grade from the same 874 downloaded rows. Two-character W1/W2 values and four-character W1/W2XX values expose the same active slots; raw strings stay unchanged. No missing bands were imputed, no new observations requested, and no numerical cut relaxed.
+The offline repair reads the quality grade for the W2 infrared band from the same 874 downloaded rows. Two-character W1/W2 values and four-character W1/W2XX values expose the same active slots; raw strings stay unchanged. No missing bands were imputed, no new observations requested, and no numerical cut relaxed.
 
 **645 rows lose an erroneous flag-shape rejection. Zero rows become accepted.** A separate checker recomputes all identities, geometry, quality cuts and epochs; a raw-VO delta audit confirms every field except that single rejection and its resulting boolean is unchanged.
 
@@ -281,7 +281,7 @@ The approved offline repair reads the W2 grade from the same 874 downloaded rows
 | G351.2258+0.6937 | 75 | 0 | 0 |
 | G353.4272−0.3734 | 68 | 0 | 0 |
 
-The first and third best points fail the declared reduced profile-fit criterion in 307/307 and 68/68 matched rows. The second fails SNR in 61/75, profile fit in 24/75, image quality in 45/75 and the now correctly read W2 grade in 60/75. Counts overlap; they are not independent failure probabilities. All six alternatives remain separate, including the red third point with zero unique matched rows.
+The first and third best points fail the preset criterion for how well the measured image matches the expected shape of a point source in 307/307 and 68/68 matched rows. The second fails the signal-to-noise requirement in 61/75, profile fit in 24/75, image quality in 45/75 and the now correctly read W2 grade in 60/75. Counts overlap; they are not independent failure probabilities. All six alternatives remain separate, including the red third point with zero unique matched rows.
 
 This is a **post-read repair on consumed cases**, not fresh physical validation. The parser contract is corrected; the fixed measurement criteria still fail. The [original contract readout](/public/data/starbirth/native-quality/results.md) and unchanged native rows remain in the evidence packet. The numerical cuts were not relaxed.
 

@@ -10,7 +10,7 @@ tags: [sub-riemannian, magnetic-fields, holonomy, connections, nonholonomic, pla
 image: /public/img/posts/forbidden-directions-1.svg
 result: '$\delta(\varepsilon)=1-\tfrac{2}{\pi}K(2\varepsilon),\quad \varepsilon<\tfrac12$'
 description: >
-  Established holonomy scaling, profile-dependent caustic response, estimator losses and withdrawn model-domain claims in magnetic geometry.
+  How the magnetic field sets the cost of accumulating flux, what its refocusing pattern can measure, and where simpler estimators win.
 series: preferred-directions
 series_title: "The Geometry of Forbidden Directions"
 series_part: 1
@@ -19,11 +19,15 @@ comments: true
 
 <div class="l-body" markdown="1">
 
-**Results and scope.** Holonomy lifts yield the growth identity $Q=d+k+2$ under the stated finite-order assumptions. Exact magnetic identities and tested profile corrections hold under their stated assumptions; growth-vector null confirmation has not outperformed standard detection or classification.
+The question is whether the shape of allowed motion can reveal a magnetic field and its zeros. Imagine keeping track of the flux swept by a path as well as its position. You can step north or east, but you cannot change the flux at fixed position without first going around a loop. The cost of getting to that extra coordinate gives a way to distinguish a direction that is genuinely unavailable from one that is merely slow. We then test whether the same geometry measures anything that conventional field estimates miss.
+
+**Results and scope.** Tracking the change accumulated around a loop (the holonomy) gives the identity $Q=d+k+2$: the $d$ spatial coordinates each contribute one, while the flux coordinate contributes the field’s order of vanishing $k$ plus two. This holds under the stated finite-order assumptions. Exact magnetic identities and tested profile corrections hold under their stated assumptions; the geometric check for magnetic nulls (points where the field vanishes) has not outperformed standard detection or classification.
 
 [Research timeline](#research-timeline) · Published chapters in order.
 
 **Admissible motion.** Sub-Riemannian geometry models directions that cannot be followed directly but can be reached by combining allowed motions. Anisotropic coefficients alone, including slow cross-field diffusion, define a Riemannian model. The [selection rule](#the-selection-rule) distinguishes these cases.
+
+The **growth vector** tracks how many directions are reachable by direct moves, then by successive combinations of those moves. **Ball–box exponents** describe how far each coordinate can change with a small length budget. A **caustic** is the pattern where initially nearby trajectories refocus.
 
 **Scope of the construction.**
 
@@ -39,7 +43,7 @@ parking, the falling cat — so the field-curvature environments are a *class* o
 geometries, not the definition of them.)
 
 A **connection**[^connection] is a rule for carrying a quantity along a path; its
-**curvature** is the mismatch you accumulate around a loop — the **holonomy**. For a magnetic
+**curvature** is the local rate of mismatch per enclosed area. The mismatch accumulated around a whole loop is the **holonomy**. For a magnetic
 field, the connection is the vector potential $\mathbf A$, the curvature is $\mathbf B$, and
 the holonomy is the magnetic flux $\varphi = \oint \mathbf A\cdot d\boldsymbol\ell$ you sweep.
 Adjoin that flux to position as an extra coordinate, and moving in the flux direction becomes
@@ -48,7 +52,7 @@ studies.
 
 ## The selection rule
 
-The construction requires a constraint on admissible motion. Most anisotropic transport models do not meet this condition.
+The construction requires a constraint on admissible motion. Most **anisotropic** transport models, where travel is easier in some directions than others, do not meet this condition. In the table, a **bracket** measures what changes when two allowed moves are made in opposite orders; a **contact** structure here is one where a bracket opens the missing direction.
 
 | Environment | What the structure is | Sub-Riemannian? |
 |---|---|---|
@@ -229,7 +233,7 @@ The exact period-average identity for the exponential profile is a positive anal
 ## Glossary
 
 - **Connection / holonomy / curvature** — a rule for transporting a quantity along a path; the
-  net change around a loop; the field that causes it. For magnetism: $\mathbf A$, the flux
+  net change around a loop; the local mismatch per enclosed area. For magnetism: $\mathbf A$, the flux
   $\varphi$, and $\mathbf B$.
 - **Homogeneous dimension $Q$** — the exponent in ball-volume growth $\mathrm{vol}\,B(r)\sim r^Q$
   at regular points; at a singular point (a null) $Q$ is read from the dilation weights, and

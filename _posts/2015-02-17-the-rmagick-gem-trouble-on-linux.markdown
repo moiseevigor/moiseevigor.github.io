@@ -13,7 +13,7 @@ tags:
 comments: true
 ---
 
-Hope this tip will save someone time for fun coding. If you suddenly get this error while installing the [RMagick gem](https://rubygems.org/gems/rmagick) on Linux
+The [RMagick gem](https://rubygems.org/gems/rmagick), a packaged Ruby library, lets Ruby use ImageMagick’s image-processing code. This note explains one build failure from an older Ubuntu setup: Ruby found the gem, but the part that links to ImageMagick could not find `Magick-config`.
 
 ```bash
 $ sudo gem install rmagick
@@ -23,13 +23,13 @@ ERROR:  Error installing rmagick:
 Can't install RMagick 2.13.4. Can't find Magick-config
 ```
 
-That means the devel package is not installed, so you pick it up on Ubuntu > 12.04 with this command
+The missing helper pointed to ImageMagick’s development package, which contains files needed to build against the library. On the Ubuntu system used here, the following package supplied those files. The exact package and helper name can vary by version.
 
 ```bash
 $ sudo apt-get install libmagick++-dev
 ```
 
-and voilà 
+Then the same gem installation succeeded: 
 
 ```bash
 $ sudo gem install rmagick
@@ -42,7 +42,7 @@ Done installing documentation for rmagick after 7 seconds
 1 gem installed
 ```
 
-check that everything is OK
+These listings show the installed ImageMagick system package and the RMagick package visible to Ruby:
 
 ```bash
 $ dpkg -l | grep imagemagick

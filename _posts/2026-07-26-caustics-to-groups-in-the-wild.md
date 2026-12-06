@@ -3,7 +3,9 @@ layout: distill
 last_modified_at: 2026-10-13
 title: "Synthetic SE(3): What the Abstention Test Establishes"
 subtitle: >
-  The tangent-cone class is recovered on synthetic SE(3) fields. Real diffusion-MRI inference remains unmeasured, and a gravity counterexample limits the effective-flow interpretation.
+  A classifier should give an answer when the local motion rule is consistent
+  and hold back when it varies. We test both behaviours on synthetic fields,
+  without claiming that the method identifies geometry from a scan.
 date: 2026-07-26 09:00:00
 categories: [mathematics]
 tags: [sub-riemannian, caustics, SE3, DW-MRI, cosmic-web, inverse-problems]
@@ -20,25 +22,34 @@ comments: true
 <div class="l-body" markdown="1">
 
 <div class="callout">
-<div class="callout-title">Where we are</div>
+<div class="callout-title">Can the method recognise when not to answer?</div>
 Parts <a href="{% post_url 2026-07-15-caustics-to-groups-research-program %}">1</a>–<a href="{% post_url 2026-07-22-caustics-to-groups-inverse-map %}">3</a>
-built and graded the reverse map on four textbook groups. This post tests the <strong>SE(3) tangent cone on synthetic fields</strong> and a
-synthetic abstention control. No actual diffusion-MRI acquisition is analysed.
+tested whether known motion rules could be inferred from computed paths.
+Here we compare two synthetic cases: a field that consistently follows a
+small-scale approximation of a 3D motion rule (its <strong>tangent
+cone</strong>), and a field whose local rule varies from place to place.
+The second case matters because selecting the closest label is not evidence
+that the field actually follows one group law. We test whether the method
+deliberately withholds a label (abstains). No actual diffusion-MRI
+acquisition is analysed.
 </div>
 
-**The group in the scanner.** When a radiologist images the brain's white matter with
-diffusion MRI, each voxel records not just *where* water sits but which *direction* it
-diffuses along — the local fibre orientation. The natural state space is position **plus**
-orientation, $\mathbb{R}^3 \times S^2$, and the rule for tracing a fibre through it — move
-forward, gently reorient, never teleport sideways — is a sub-Riemannian structure on the group
-$\mathrm{SE}(3)$ of 3D rigid motions. This is not an analogy; it is the working geometry of
-Duits' fibre-tracking pipelines and of the [visual cortex]({% post_url 2026-04-25-geometry-of-seeing-visual-cortex-se2 %})
-model in three dimensions. That published geometric model motivates the synthetic test; it does not
-establish inverse identification from a scanner acquisition.
+**The geometric model behind the test.** Diffusion MRI measures signals
+sensitive to water motion inside each small volume element (voxel). A model can
+infer a local fibre axis from those signals; the axis does not distinguish an
+arrow from its opposite. In the oriented, no-roll tracking model, the state is
+position plus a unit heading, $\mathbb{R}^3 \times S^2$. The model allows motion
+along that heading and changes of heading under a length cost, but no
+instantaneous sideways motion. Related fibre-tracking models use this
+geometry, which extends the 2D
+[Geometry of Seeing]({% post_url 2026-04-25-geometry-of-seeing-visual-cortex-se2 %})
+model to space. The synthetic calculation below instead uses the full
+$\mathrm{SE}(3)$ group of 3D rigid motions, with one additional orientation
+coordinate for roll. It tests that group's small-scale structure, not the
+ability to identify a group from scanner data.
 
 **SE(3)'s fingerprint.** Where the earlier groups let you *drive* along two directions, the
-fibre-tracking structure gives you **three**: move forward, and tilt the axis two ways. That
-single change — rank three, not two — is loud in the growth vector. Its three brackets fill all
+fibre-tracking structure gives you **three**: move forward, and tilt the axis two ways. That gives three allowed directions at each point, or rank three rather than two. The growth vector counts how many new directions we can reach by combining these moves. Its three brackets fill all
 six dimensions of $\mathrm{SE}(3)$ in one step (tilting two ways generates a roll; tilting while
 moving generates the two sideways translations), so its growth vector is $(3,6)$: three
 coordinates that fill in fast, three more that fill in as $r^2$. No rank-two group can imitate a
@@ -60,8 +71,7 @@ points across a field and asking how consistent the answer is.
   <figcaption>
     <strong>Answer, or stay silent (experiments E4 + SE(3)).</strong> Each bar is how often the
     single most common growth vector recurs across 30 base points sampled from a field — a
-    homogeneity score. Above the dashed line (90%) the field has one consistent structure and the
-    detector commits to a label; below it, the structure varies point to point and the detector
+    homogeneity score. Above the dashed line (90%) the most frequent result is consistent enough for this test’s classifier to report a label; below it, the structure varies point to point and the detector
     <em>abstains</em>. The three genuine groups (including the SE(3) fibre-tracking structure,
     97%) clear the line easily; the modelled cosmic-web-style effective flow — a patchwork of
     sheet-, filament- and node-like local structures — sits far below at 37%, and the method
@@ -142,8 +152,8 @@ everywhere.
       style="max-width:min(100%,440px);width:100%;height:auto;border-radius:3px;">
   </div>
   <figcaption>
-    <strong>The effective flow the detector must stay silent on.</strong> A real cosmic
-    web — the $z\!=\!0$ dark-matter density of a CAMELS N-body simulation
+    <strong>Context for the patchwork model, not input to the classifier.</strong>
+    A simulated cosmic web — the $z\!=\!0$ dark-matter density of a CAMELS N-body simulation
     ($256^3$ particles, $25\,h^{-1}$Mpc, $\Lambda$CDM). Its caustics show the same universal
     cusps as a group's, but its local structure is not the *same* everywhere: it is a patchwork
     of sheets, filaments and cluster nodes, each with a different local dimensionality. The displayed snapshot is context, not the synthetic input of the

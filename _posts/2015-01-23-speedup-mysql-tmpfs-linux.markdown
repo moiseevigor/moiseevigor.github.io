@@ -14,18 +14,14 @@ tags:
 comments: true
 ---
 
-Today we will deal with temporary tables and files. 
-
-First let's examine whether MySQL actually writes temporary tables to disk, with [`mysqltuner`](https://mysqltuner.com/)
+Does MySQL spend enough time writing temporary data to make a memory-backed directory worth testing? Some queries create temporary tables to store intermediate results. In this 2015 example, I first used [`mysqltuner`](https://mysqltuner.com/) to check how often MySQL made disk-based temporary tables, then where those files went. The proposed change uses `tmpfs`, a filesystem backed by virtual memory rather than persistent disk storage.
 
 ```bash
 :~$ sudo mysqltuner
 [!!] Temporary tables created on disk: 28% (324K on disk / 1M total)
 ```
 
-Yes, it definitely does. Just one thing to know is that
-
-> Temporary tables are not always flushed to disk, since the time to live of a temporary table is rather short.   
+This counter reports that 28% of the temporary tables used the disk-based path. It does not show how much reached the physical drive: the operating system can keep short-lived files in memory.   
 
 Let's find where MySQL saves temporary tables 
 
@@ -58,9 +54,9 @@ Let's make sure that MySQL is intensively writing to this folder using the great
 [23/gen/2015 10:43:08] IN_CLOSE_WRITE /tmp//#sql_a87_0.MYD
 ```
 
-This is a good sign, so let's do the rest. 
+This trace confirms temporary-file activity in the directory. It does not yet measure time saved. 
 
-Add the following string to the `/etc/fstab`
+The original test changed the mount table, `/etc/fstab`, to put all of `/tmp` on a memory-backed filesystem with a 256 MiB limit. That affects every application using `/tmp`; a full temporary filesystem can break queries or other services. Treat this as a test configuration, not a default.
 
 ```bash
 :~$ sudo cat /etc/fstab
@@ -73,7 +69,6 @@ Now let's apply it without reboot
 :~$ sudo mount -a
 ```
 
-Now check how much faster the listing scrolls in `iwatch /tmp`. 
-This optimization will be useful also for many other services such as anti-viruses, PHP and web servers, Java and so on. 
+Use `iwatch` to confirm that the expected files still appear. To decide whether the change helps, compare run times for the same queries and check memory use and errors. Faster-scrolling file notifications alone are not a benchmark. 
 
 

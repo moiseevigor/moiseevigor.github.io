@@ -12,9 +12,11 @@ tags:
 comments: true
 ---
 
+A primary key is one column, or a combination of columns, that uniquely identifies each row. This query finds MySQL tables without one so you can review which tables have no declared row identifier. A missing key is worth investigating, but the result is an inventory, not evidence that a particular table is slow.
+
 ## Search across all databases (schemas) for tables without primary key
 
-The following query obtains the list of tables without primary key, those that destroy database performance
+The first query checks all application databases, also called schemas, and leaves out MySQL’s system schemas.
 
 ```sql
 SELECT 
@@ -31,9 +33,7 @@ WHERE
 AND k.constraint_name IS NULL;
 ```
 
-In this example, the `INFORMATION_SCHEMA.TABLES` table is used to find all tables. The `TABLE_NAME` column is selected, and the `WHERE` clause is used to filter out system-related databases.
-
-`LEFT JOIN` is used to join with table `KEY_COLUMN_USAGE` and filter the tables that do not have a primary key.
+`INFORMATION_SCHEMA` is MySQL’s catalog of tables and their properties. For each table, the `LEFT JOIN` looks for a matching primary-key entry without discarding tables that have none. The final `IS NULL` test keeps those unmatched tables. The displayed value is only the table name, so it can be ambiguous if several schemas use the same name.
 
 ## Restrict search for tables without primary key to a specific database (schema)
 
@@ -53,8 +53,6 @@ AND t.TABLE_SCHEMA = '<database name>' -- put database name here
 AND k.constraint_name IS NULL;
 ```
 
-A friendly piece of advice: the result list of these queries should be an `Empty set`. 
-
-Happy querying!
+An empty result means the query found no matching tables without a primary key in the selected scope.
 
 

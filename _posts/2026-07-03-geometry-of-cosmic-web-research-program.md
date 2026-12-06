@@ -3,7 +3,9 @@ layout: distill
 last_modified_at: 2026-10-14
 title: "The Cosmic Web: A Transport Correction and Its Limits"
 subtitle: >
-  A measured transverse correction improves approximate cosmic transport. Matched detector comparisons establish where orientation lifting helps and where it fails.
+  Does attaching a direction to each point help us find cosmic filaments or
+  predict how matter moves? A fair comparison rejects the detection advantage
+  but finds a modest improvement in predicted motion.
 date: 2026-07-03 09:00:00
 categories: [mathematics]
 tags: [sub-riemannian, SE3, cosmic-web, filaments, cosmology, optimal-control]
@@ -19,9 +21,11 @@ comments: true
 
 <div class="l-body" markdown="1">
 
-**Positive result.** A frozen transverse-damping model reduces mean particle-position error from **4.98 to 4.52 voxels** against Zel’dovich transport on three held-out simulation seeds. Its performance is similar to MUSCLE in this test; the coefficient is empirical, not a new gravitational law. The orientation lift also improves spine–tidal alignment (**0.73–0.76 versus 0.67**). [Transport and alignment results]({% post_url 2026-07-04-cosmic-web-two-models %}); [model definition and scope](/mathematics/2026/07/09/cosmic-web-B4-transverse-damping/).
+**The question.** A cosmic filament is a strand of matter, so its local direction may be useful in two different ways: tracing the strand in a sparse galaxy survey, or improving a prediction of how matter moves. To tell those uses apart, we tested them separately. In the detection test we gave both methods the same total length of proposed strands, so one could not win just by drawing more lines. In the motion test we kept the fitted rule fixed and asked whether it predicted where particles ended up in simulations it had not seen.
 
-**The detector and physical interpretation have narrower limits.** Length-matched scoring removes the lift’s early filament-recovery advantage, tidal weighting hurts, and the proposed shortest-path formation interpretation fails for the tested transport models. These conclusions remain explicit below.
+**Positive result.** A fixed rule that damps motion across the filament (transverse damping) reduces mean particle-position error from **4.98 to 4.52 voxels** against the Zel’dovich approximation, in which particles move along straight paths in growth-factor time. The comparison uses three simulations with new initial conditions. Its performance is similar to MUSCLE, a published approximation for particle motion; the fitted coefficient is empirical, not a new gravitational law. Tracking position and direction together (the orientation lift) also aligns the traced filament centreline more closely with the direction gravity compresses last (**0.73–0.76 versus 0.67**). [Transport and alignment results]({% post_url 2026-07-04-cosmic-web-two-models %}); [model definition and scope](/mathematics/2026/07/09/cosmic-web-B4-transverse-damping/).
+
+**The detector and physical interpretation have narrower limits.** At equal traced length, the direction-aware method loses its initial detection advantage. Giving it more weight along the local gravity-derived directions (tidal weighting) makes its detections worse, and the tested motion models do not support the proposed picture of matter flowing along shortest paths. These conclusions remain explicit below.
 
 **The tested hypotheses.** Conclusions are based on the experiment
 data in `research/cosmic-web/` (full reports in `docs/`, start at `SYNTHESIS.md`);
@@ -74,8 +78,7 @@ Sachkov 2014).
       style="max-width:min(100%,470px);width:100%;height:auto;border-radius:3px;">
   </div>
   <figcaption>
-    <strong>A real cosmic web.</strong> The $z=0$ dark-matter density of a
-    <strong>CAMELS</strong> N-body simulation ($256^3$ particles, $25\,h^{-1}$Mpc box,
+    <strong>A simulated cosmic web.</strong> The present-day ($z=0$) dark-matter density in a <strong>CAMELS</strong> gravity simulation ($256^3$ particles, $25\,h^{-1}$Mpc box,
     $\Lambda$CDM), projected through a $\sim\!1.5\,h^{-1}$Mpc slab; colour is
     $\log_{10}(1+\delta)$. Filaments carrying a local direction, compact cluster nodes at
     their junctions, and the vast voids between — the very structure this program proposes to
@@ -232,8 +235,7 @@ frame in [Appendix B2](/mathematics/2026/07/07/cosmic-web-B2-tidal-frame/).)
     <strong>What matter actually does — experiment E2.</strong> In four N-body
     simulations (50,000 tracked particles each), the bars show how a particle's path
     bends relative to the filament axis <em>e₃</em>, binned by distance to the nearest
-    filament spine (1 voxel ≈ 1&thinsp;<em>h</em>⁻¹Mpc). The dashed line is the
-    isotropic null — no preferred direction. Far from a filament the signal sits
+    filament spine (1 voxel ≈ 1&thinsp;<em>h</em>⁻¹Mpc). The dashed line is the value expected if deflections have no preferred direction. Far from a filament the signal sits
     <em>well below</em> the null: infall is <strong>transverse</strong>, matter falling
     <em>across</em> the forming filament rather than sliding along it; only within a few
     voxels of the spine does it tip weakly parallel. This is the measured refutation of

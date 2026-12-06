@@ -2,11 +2,9 @@
 layout: post
 title:  "Monitor GPU utilization with nvidia-smi"
 subtitle: >
-  When a training run is GPU-bound, the bottleneck is rarely the model — it's
-  the data pipeline starving the device. nvidia-smi dmon turns into a live,
-  one-line-per-second dashboard for utilisation, memory, power draw, temperature
-  and PCIe throughput, parseable from any shell loop.
-description: "Live GPU dashboard from the command line: utilisation, memory, power and temperature with nvidia-smi dmon for continuous polling."
+  Watch a graphics processing unit during training to see when it is working,
+  when it is waiting, and how its memory and power use change.
+description: "Read a one-time NVIDIA device summary or monitor activity, memory, power, and temperature continuously."
 date:   2022-11-27 10:05:45
 categories:
 - software
@@ -17,10 +15,9 @@ tags:
 comments: true
 ---
 
-When training you'd love to know how efficiently the GPU is utilized. Nvidia provides 
-a tool `nvidia-smi` with the driver.
+Is the graphics processing unit (GPU) busy throughout a training run, or does it repeatedly go idle? Watching activity over time can tell you where to investigate next. A single low reading cannot show whether the device is waiting for data, between steps, or simply running a small job.
 
-Just invoking it without any parameters gives you a matrix with basic GPU parameters
+The NVIDIA driver for this 2022 setup included `nvidia-smi`. With no flags it gives a one-time device summary and shows which processes are using GPU memory:
 
 ```
 $ nvidia-smi
@@ -48,7 +45,7 @@ Fri Dec  2 23:13:41 2022
 +-----------------------------------------------------------------------------+
 ```
 
-But to monitor the GPU usage continuously, we have to use keys 
+For a continuous view, use device monitoring mode (`dmon`). The letters after `-s` choose groups of measurements: 
 
 ```
 $ nvidia-smi dmon -s pucvmet
@@ -61,14 +58,14 @@ $ nvidia-smi dmon -s pucvmet
     0    19    45     -     9    10     0     0   810  1151     0     0   821     6     -     -     0     0     0
 ```
 
-The parameters to watch:
+Read several rows together. In the example, `sm` is the activity of the GPU's compute units, while `fb` is the amount of device memory in use. Several samples show activity near zero even though memory is allocated: holding data on the device is different from doing computation on it. A dash means a value was not reported. The useful groups are:
 
 * p - Power Usage (in Watts) and Gpu/Memory Temperature (in C) if supported
-* **u - Utilization (SM, Memory, Encoder and Decoder Utilization in %)**
+* **u - Utilization (compute units, memory, video encoder and video decoder activity, in percent)**
 * c - Proc and Mem Clocks (in MHz)
 * v - Power Violations (in %) and Thermal Violations (as a boolean flag) 
-* m - Frame Buffer and Bar1 memory usage (in MB)
-* e - ECC (Number of aggregated single bit, double bit ecc errors) and PCIe Replay errors
-* **t - PCIe Rx and Tx Throughput in MB/s (Maxwell and above)**
+* m - device memory use and the portion mapped for host access (BAR1) (in MB)
+* e - error-correcting memory reports and retries on the link to the host
+* **t - data received (Rx) and transmitted (Tx) over the PCI Express link between the GPU and host in MB/s (Maxwell and above)**
 
 

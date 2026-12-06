@@ -11,13 +11,9 @@ tags:
 comments: true
 ---
 
-In this talk I presented the technology behind the Fully Automated Store by Checkout Technologies. 
-The current version of the store is the result of the work of 12 engineers that spans the areas from hardware 
-and design to the ultimate deep learning architectures. The challenges and lessons learnt during 
-this adventure will also be discussed, as well as what it means to deploy a system which has an AI engine at its core. The creation of the dataset
-and the invention of specific metrics capable of measuring the accuracy of the entire system will be discussed too.
+What does it take to automate a store, and how can we tell whether the whole system works? In this 2019 talk I describe the Checkout Technologies project as it stood then. Twelve engineers contributed, from hardware and store design to deep learning, where software learns to recognize patterns from examples.
 
-
+The talk covers how we collected those examples and chose metrics, the numerical measures we used to judge accuracy. That distinction matters when putting the system into use: a model can perform well on its own test while the store still makes mistakes from start to finish.
 
 <iframe width="720" height="380" src="https://www.youtube-nocookie.com/embed/glpcIJLvyjY" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
 

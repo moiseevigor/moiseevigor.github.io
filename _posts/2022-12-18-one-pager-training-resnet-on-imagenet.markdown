@@ -3,12 +3,9 @@ layout: post
 image: /public/img/posts/resnet50.svg
 title:  "Train Resnet50 on ImageNet with PyTorch"
 subtitle: >
-  Eighty lines of PyTorch — flips, rotation and ColorJitter for augmentation,
-  DataParallel for multi-GPU, cross-entropy with Adam — fine-tune a pretrained
-  ResNet-50 on the ImageNet Object Localization Challenge. Wrap it in a
-  Dockerfile that pulls the dataset from Kaggle and you have a self-contained,
-  reproducible 1000-class training pipeline.
-description: "A complete single-file training script for ResNet-50 on ImageNet using PyTorch — covering data loading and augmentation, multi-GPU training with DataParallel, the Adam optimizer, and a Dockerfile that pulls the dataset from Kaggle."
+  Follow one complete PyTorch training loop: prepare images, start with a
+  ResNet-50 that already has learned weights, and update it on ImageNet.
+description: "A single-file training example for ResNet-50 on ImageNet, with an explanation of the training loop and the original Docker setup."
 date:   2022-12-18 10:05:45
 categories:
 - software
@@ -18,7 +15,9 @@ tags:
 comments: true
 ---
 
-Without further ado, here is a one-pager code for training Resnet50 on ImageNet in PyTorch:
+The goal is to show the smallest useful training loop I can read end to end. PyTorch is the machine-learning library, **ResNet-50** is the image classifier, and **ImageNet** is the labeled image collection. Starting with **pretrained weights**, or parameters learned in a previous run, lets us see how to continue training an existing model rather than starting with random values. This example prints training loss; it does not measure held-out accuracy.
+
+Here is the 2022 training script.
 
 ```python
 import torch
@@ -90,7 +89,7 @@ for epoch in range(num_epochs):
 print(f'Finished Training, Loss: {loss.item():.4f}')
 ```
 
-This code will train the Resnet50 model on the ImageNet dataset for 10 epochs using the ADAM optimizer with a learning rate of `0.001`. The model is trained on GPU if available, otherwise it is trained on CPU.
+The script takes ten passes through the training data. Adam is the rule that adjusts the learned parameters, and the learning rate of `0.001` is its step-size setting. The script selects a graphics processing unit (GPU) if PyTorch can use one through CUDA, NVIDIA’s device-computing interface. Otherwise it selects the CPU.
 
 Note that the code is adjusted to run with [ImageNet Object Localization Challenge on Kaggle](https://www.kaggle.com/competitions/imagenet-object-localization-challenge/overview). You may check some results in the notebook [Train Resnet50 on Imagenet with PyTorch](https://www.kaggle.com/code/moiseevigor/train-resnet50-on-imagenet-with-pytorch).
 
@@ -104,7 +103,7 @@ import torchvision
 import torchvision.transforms as transforms
 ```
 
-- `torch` provides tensors and basic mathematical operations
+- `torch` provides tensors (numerical arrays) and the operations that work on them
 - `torchvision` provides utilities for loading and preprocessing image data
 - `torchvision.transforms` is a submodule of `torchvision` that provides functions for performing image preprocessing
 
@@ -131,7 +130,7 @@ transform = transforms.Compose([
 ])
 ```
 
-This block of code makes up the set of transformations that will be applied during training. In particular, the `transforms.Normalize` takes two arguments:
+The transformations resize and crop the images, flip or rotate some examples, adjust colors, and convert the result to a numerical array. These artificial variations are called **data augmentation**. Then `transforms.Normalize` standardizes the three color channels using two sets of numbers:
 
 - `[0.485, 0.456, 0.406]` - the mean of the data along each channel (i.e., the red, green, and blue channels for an image).
 - `[0.229, 0.224, 0.225]` - the standard deviation of the data along each channel.
@@ -152,9 +151,9 @@ This line loads the ImageNet dataset in Kaggle's format and applies all transfor
 ```python
 train_loader = torch.utils.data.DataLoader(train_dataset, batch_size=batch_size, shuffle=True, num_workers=2)
 ```
-The `torch.utils.data.DataLoader` function creates a dataloader for the dataset. The `batch_size` parameter specifies the number of samples per batch, the `shuffle` parameter specifies whether to shuffle the data at each epoch, and the `num_workers` parameter specifies the number of worker threads to use for loading the data.
+The loader groups examples into batches, or sets of images processed together. `batch_size` sets the number of examples in each batch, `shuffle` changes the order each pass, and `num_workers` sets the number of separate processes that prepare the data.
 
-> A rule of thumb for the number of workers is the number of CPU cores minus 1 for controlling processes; `os.cpu_count()` or `multiprocessing.cpu_count()` can help with this.
+> The right number of workers depends on how quickly the CPU and storage can supply images. Use CPU count (`os.cpu_count()` or `multiprocessing.cpu_count()`) as a clue, then compare actual throughput and memory use.
 
 ### Load the Resnet50 model:
 ```python
@@ -169,7 +168,7 @@ This line uses the `torchvision.models.resnet50` function to load the Resnet50 m
 model = torch.nn.DataParallel(model)
 ```
 
-`torch.nn.DataParallel` wraps a model and splits the input across available GPUs, then it replicates the model on each GPU. The model is then run in parallel on each GPU, with the results from each GPU being collected and concatenated together. Normally this significantly speeds up the training process, especially for large models on GPUs with a high number of parallel processing cores.
+`torch.nn.DataParallel` wraps a model and splits the input across available GPUs, then it replicates the model on each GPU. The model is then run in parallel on each GPU, with the results from each GPU being collected and concatenated together. Splitting the batch can speed up training, but copying and collecting results adds overhead. The script does not measure the speedup.
 
 ### Move the model to the device:
 
@@ -185,7 +184,7 @@ criterion = torch.nn.CrossEntropyLoss()
 optimizer = torch.optim.Adam(model.parameters(), lr=learning_rate)
 ```
 
-The `torch.nn.CrossEntropyLoss` function creates a cross entropy loss criterion, which is commonly used for classification tasks. The `torch.optim.Adam` function creates an Adam optimizer with the specified learning rate. The `model.parameters()` method returns a list of the model's trainable parameters, which the optimizer will adjust during training.
+Cross-entropy is the error measure for the classification step; it penalizes giving the correct class too little probability. Adam receives the model parameters and uses their gradients, which describe how changing those parameters would change the error.
 
 ### Train the model:
 
@@ -223,7 +222,7 @@ However, if you don't zero gradients before each training step, gradients will a
 By calling <code>optimizer.zero_grad()</code> before each training step, you reset the gradients of the model's parameters to zero, ensuring that the update rule is based only on the gradients of the current training step.
 </blockquote>
 
-Next, the model performs a forward pass on the inputs, producing output logits. The loss is then computed using output logits and labels, and the model's gradients are computed using the `loss.backward()` method. Finally, the optimizer takes a step to update the model's parameters using gradients.
+In the forward pass the model produces **logits**, its scores for each category before conversion to probabilities. The loss compares those scores with the labels. Then `loss.backward()` computes gradients, and `optimizer.step()` uses them to update the parameters.
 
 ## Training environment with Docker
 
@@ -265,7 +264,7 @@ The `Dockerfile` installs `wget` and `unzip` utilities, which are needed to down
 
 Next, the Dockerfile copies the `resnet50.py` file, which should contain the code for training the ResNet50 model, to the `/app` directory. It then sets the working directory to /app and specifies that the `python resnet50.py` command should be run when the container is started.
 
-It is important to note that you have to provide your own secret in the `kaggle.json` file to be able to download the data locally from [ImageNet Object Localization Challenge on Kaggle](https://www.kaggle.com/competitions/imagenet-object-localization-challenge/data). Here is the [local directory structure](https://github.com/moiseevigor/moiseevigor.github.io/tree/master/_code_examples/2022-12-18-one-pager-training-resnet-on-imagenet)
+The archived recipe puts a Kaggle credential file into an image layer. Do not publish an image built this way or commit the credential file. The intended download source is the [ImageNet Object Localization Challenge on Kaggle](https://www.kaggle.com/competitions/imagenet-object-localization-challenge/data). Here is the [local directory structure](https://github.com/moiseevigor/moiseevigor.github.io/tree/master/_code_examples/2022-12-18-one-pager-training-resnet-on-imagenet)
 
 ```
 ➜  2022-12-18-one-pager-training-resnet-on-imagenet git:(master) ✗ tree
@@ -277,7 +276,7 @@ It is important to note that you have to provide your own secret in the `kaggle.
 └── README.md
 ```
 
-To build the Docker container, you can run the following command:
+To build the Docker image, the packaged environment from which a container runs, the original example uses this command:
 
 ```bash
 docker build -t resnet50 .
