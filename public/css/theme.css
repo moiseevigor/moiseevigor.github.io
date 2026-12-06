@@ -233,12 +233,39 @@
 .hc--home .hc-fig img { display: block; width: 100%; height: auto; aspect-ratio: 220 / 148; }
 .hc--home a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
-@media (max-width: 600px) {
-  .hc--home {
-    grid-template-columns: minmax(0, 1fr) clamp(74px, 25vw, 136px);
-    grid-template-areas: "head fig" "sum fig" "res res";
-    column-gap: 12px; padding: 16px 0;
+.hp-lede--compact { display: none; }
+
+@media (max-width: 640px) {
+  /* The home index should show writing in the first phone viewport: keep
+     normal tap targets, but trim the identity bar and introductory block. */
+  .home .site-nav-brand { line-height: 44px; padding: 0; }
+  .home .theme-toggle { width: 44px; height: 44px; }
+  .home .site-nav-links { gap: clamp(16px, 5vw, 24px); }
+  .home .site-nav-links a { min-height: 44px; padding: 0; display: flex; align-items: center; }
+  .home .hp-wrap { padding-top: 20px; }
+  .home .hp-intro {
+    grid-template-columns: 46px minmax(0, 1fr);
+    gap: 8px 12px; margin-bottom: 20px;
   }
-  .hc--home .hc-meta { gap: 2px 9px; }
+  .home .hp-photo { width: 46px; height: 46px; }
+  .home .hp-head { font-size: 22px; }
+  .home .hp-lede--wide, .home .hp-links .hp-about-link { display: none; }
+  .home .hp-lede--compact { display: block; margin-bottom: 2px; line-height: 1.48; }
+  .home .hp-links a { display: flex; align-items: center; min-height: 44px; padding: 0; }
+
+  /* Only the heading shares a row with the drawing. Descriptions and
+     equations use the whole measure, even on smaller phones. */
+  .hc--home {
+    grid-template-columns: minmax(0, 1fr) clamp(70px, 22vw, 98px);
+    grid-template-areas: "head fig" "sum sum" "res res";
+    column-gap: 12px; padding: 15px 0;
+  }
+  .hc--home .hc-meta { gap: 2px 8px; }
+  .hc--home .hc-meta:has(a.hc-series) > span:last-child { order: 1; }
+  .hc--home .hc-meta:has(a.hc-series)::after { content: ""; flex-basis: 100%; height: 0; order: 2; margin-top: -2px; }
+  .hc--home .hc-meta:has(a.hc-series) > a,
+  .hc--home .hc-meta:has(a.hc-series) > span:not(:last-child) { order: 3; }
+  .hc--home .hc-sum { line-height: 1.48; }
   .hc--home .hc-fig { align-self: start; }
+  .hc--home .hc-fig img { max-height: 52px; }
 }
