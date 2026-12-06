@@ -208,3 +208,37 @@
 /* Publication list (_includes/publications_list.html), on /about/ and /articles/. */
 .about-pubs { padding-left: 1.2em; }
 .about-pubs li { margin-bottom: .7em; }
+
+/* Home archive only: group the heading, then read the synopsis before the
+   optional equation. Lab cards keep their separate layout and rhythm. */
+.hp-posts-title {
+  margin: 0; padding: 0 0 12px; border: 0;
+  font: 600 13px/1.4 var(--sans); letter-spacing: .075em;
+  text-transform: uppercase; color: var(--text-muted);
+}
+.hc-list--home { border-bottom: 1px solid var(--border); }
+.hc--home {
+  grid-template-areas: "head fig" "sum fig" "res fig";
+  grid-template-columns: minmax(0, 1fr) clamp(150px, 20vw, 200px);
+  align-content: center; grid-template-rows: auto auto auto;
+  column-gap: clamp(24px, 4vw, 48px); row-gap: 0;
+  padding: 22px 0; border-top: 1px solid var(--border);
+}
+.hc--home.hc--noimg { grid-template-columns: minmax(0, 1fr); grid-template-areas: "head" "sum" "res"; }
+.hc--home .hc-heading { grid-area: head; min-width: 0; }
+.hc--home .hc-title { margin-top: 5px; overflow-wrap: anywhere; }
+.hc--home .hc-sum { display: block; overflow: visible; max-width: 66ch; margin-top: 8px; }
+.hc--home .hc-res { margin: 10px 0 0; }
+.hc--home .hc-fig { min-width: 0; align-self: center; }
+.hc--home .hc-fig img { display: block; width: 100%; height: auto; aspect-ratio: 220 / 148; }
+.hc--home a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+@media (max-width: 600px) {
+  .hc--home {
+    grid-template-columns: minmax(0, 1fr) clamp(74px, 25vw, 136px);
+    grid-template-areas: "head fig" "sum fig" "res res";
+    column-gap: 12px; padding: 16px 0;
+  }
+  .hc--home .hc-meta { gap: 2px 9px; }
+  .hc--home .hc-fig { align-self: start; }
+}

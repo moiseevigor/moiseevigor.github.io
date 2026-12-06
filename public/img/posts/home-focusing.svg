@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 148" role="img" aria-labelledby="title desc">
+  <title id="title">Cusp caustic</title>
+  <desc id="desc">Two sides of a semicubical cusp separate a narrow region from its surroundings. A vertical slice crosses both folds.</desc>
+  <rect width="220" height="148" fill="#fff"/>
+  <path d="M22 74H198 M70 20V128" fill="none" stroke="#a9b5bf" stroke-width="1" opacity=".55"/>
+  <path d="M182 25 C107.33 74 70 74 70 74 C70 74 107.33 74 182 123Z" fill="#2d5b8c" fill-opacity=".08"/>
+  <g fill="none" stroke-linecap="round">
+    <path d="M182 25 C107.33 74 70 74 70 74 C70 74 107.33 74 182 123" stroke="#2d5b8c" stroke-width="2.6"/>
+    <path d="M150 31V117" stroke="#b4652e" stroke-width="1.75" stroke-dasharray="3 5"/>
+  </g>
+  <circle cx="70" cy="74" r="4.3" fill="#2d5b8c"/>
+  <g fill="#b4652e" stroke="#fff" stroke-width="1.6">
+    <circle cx="150" cy="44.42" r="3.9"/><circle cx="150" cy="103.58" r="3.9"/>
+  </g>
+</svg>

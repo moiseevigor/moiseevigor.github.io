@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 148" role="img" aria-labelledby="title desc">
+  <title id="title">One destination, opposite arrival arrows</title>
+  <desc id="desc">Two distinct planar paths leave the same start and reach one point. The blue and orange arrival headings point in opposite directions along one dashed line.</desc>
+  <rect width="220" height="148" fill="#fff"/>
+  <path d="M46 128L67 18" fill="none" stroke="#a9b5bf" stroke-width="1.3" stroke-dasharray="3 5"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6">
+    <path d="M176 98C129 97 85 105 36 117C45 103 52 83 56 70" stroke="#2d5b8c"/>
+    <path d="M176 98C130 97 67 83 57 53C59 60 57 65 56 70" stroke="#b4652e"/>
+    <path d="M56 70L62 40 M56 46L62 40L65 48" stroke="#2d5b8c"/>
+    <path d="M56 70L50 100 M47 92L50 100L56 94" stroke="#b4652e"/>
+    <path d="M176 98H195 M189 93L195 98L189 103" stroke="#243849" stroke-width="2"/>
+  </g>
+  <g fill="#243849" stroke="#fff" stroke-width="1.8">
+    <circle cx="56" cy="70" r="4.5"/><circle cx="176" cy="98" r="4.5"/>
+  </g>
+</svg>

@@ -1,0 +1,132 @@
+# Homepage and its paginated archive only. Key: post filename without date or extension.
+se2-se3-singularity-program:
+  summary: "Move a target through a fold and a cusp to see geodesic branches appear or disappear. Then take a planar path into 3D and test whether the extra directions introduce another singularity."
+  image: /public/img/posts/home-focusing.svg
+se2-projective-cut-locus:
+  summary: "Same destination, opposite arrival arrows: scrub two computed routes to see why forgetting the arrow can make a geodesic stop being shortest sooner, without changing when nearby paths focus."
+  image: /public/img/posts/home-projective-cut.svg
+bistro-research:
+  summary: "Follow a research question from experiment to review. Bistro records what people and AI agents ran, what a check actually established, and what still needs human judgment."
+  image: /public/img/posts/home-bistro.svg
+spiral-galaxy-simulator:
+  summary: "Change a stellar disc’s mass or send another galaxy past it. Watch arms and bars form in a live simulation, then compare the spiral pitch with measurements from 391 galaxies."
+prime-spirals-sunflowers:
+  summary: "Put primes on a sunflower spiral and change the angle to expose different families of curves. Simple divisibility tests explain why some tracks fill up and others stay dark."
+proof-atlas-research-program:
+  summary: "Explore two compiled Lean proof graphs and trace a worked example back to the mathematical article. The graph shows which facts the compiler used, not why a proof works."
+hidden-protostars-research-program:
+  summary: "Cross-match cold dust clumps with infrared surveys to find candidates for closer study. An infrared counterpart can help rank candidates, but it does not prove a star is forming."
+hidden-protostars-column-uncertainty:
+  summary: "Compare measurements across survey columns to separate uncertainty in a dust-clump record from evidence about the source itself."
+hidden-protostars-missing-view-ranking:
+  summary: "Test how the candidate ranking changes when a survey view is missing, without treating missing coverage as evidence against a source."
+hidden-protostars-ablation:
+  summary: "Remove inputs one at a time to see what actually drives the candidate ranking, and where the evidence still stops short of physical classification."
+shortest-paths-se2-overview:
+  summary: "Steer a vehicle that can drive and turn but cannot slide sideways. Interactive examples show why a pendulum governs its paths and how competing routes determine the shortest one."
+se2-geodesics-research-program:
+  summary: "Once a vehicle’s route stops being shortest, nearby routes may still focus and several can reach the same pose. Explore conjugate times, caustics and how to count the arrivals."
+forbidden-directions-jupiter:
+  summary: "Trace the magnetic boundaries of a reversed-flux patch in a Juno field model. The resulting null and its fan describe the mathematical continuation, not a directly observed structure."
+forbidden-directions-litmus-tests:
+  summary: "Put three magnetic-geometry claims through independent checks. One becomes an exact elliptic-integral law; a matched comparison and a domain audit temper the others."
+forbidden-directions-transition-state:
+  summary: "Follow two magnetic nulls as they merge. A symmetric model and a generic fold give different scaling laws, so the geometry of the collision matters."
+forbidden-directions-null-gallery:
+  summary: "Compare two ways to classify magnetic nulls under noise, then inspect examples from solar magnetic-field models."
+forbidden-directions-finding-nulls:
+  summary: "Test a geometry-based detector on a field with known magnetic nulls and on a solar magnetogram, using the standard local fit as a baseline."
+forbidden-directions-reading-gradient:
+  summary: "Measure how magnetic trajectories refocus when the field varies. An exponential profile gives a quantitative result and shows why it should not be assumed universal."
+forbidden-directions-magnetic-contact:
+  summary: "A charged particle in a uniform magnetic field traces the same planar circles as Heisenberg geodesics. The lift makes magnetic flux an extra coordinate with its own scaling."
+forbidden-directions-research-program:
+  summary: "When a motion constraint hides a direction, small loops can recover it. The program measures that effect in magnetic geometry and reports where standard estimators still win."
+caustics-to-groups-in-the-wild:
+  summary: "Test whether caustics reveal the local geometry on synthetic 3D direction fields. The result is not yet a diffusion-MRI test, and a counterexample limits the gravity analogy."
+caustics-to-groups-inverse-map:
+  summary: "Try to identify a motion group from noisy focusing patterns. The classifier needs more than a local fold or cusp, and can abstain when the evidence is too weak."
+caustics-to-groups-forward-map:
+  summary: "Compare caustics from Heisenberg, SE(2), Engel and Cartan models. Zoomed in, their folds can look alike even when they approach the limiting shape at different rates."
+caustics-to-groups-research-program:
+  summary: "Can a focusing pattern reveal the geometry that produced it? Generic local caustics cannot identify a group on their own; synthetic experiments test what extra clues can add."
+cosmic-web-spacetime-geometry:
+  summary: "Follow a geometry that assigns directions to filaments through to local symmetries and curvature. The article distinguishes the shared mathematics from a physical claim about gravity."
+cosmic-web-two-models:
+  summary: "Race two filament finders on simulated universes with known answers. The comparison exposes both where direction-aware tracking helps and where the scoring can mislead."
+geometry-of-cosmic-web-research-program:
+  summary: "Test whether direction-aware models better trace cosmic filaments and approximate matter transport. Matched comparisons show where a transverse correction helps and where the analogy breaks."
+geometry-of-seeing-cut-time-open-problem:
+  summary: "Find the exact planar cut time and why it need not coincide with a conjugate point. The article separates the settled SE(2) result from questions that remain open in higher dimensions."
+geometry-of-seeing-maxwell-strata:
+  summary: "Reflect a pendulum trajectory to produce a competing route of equal length. The resulting Maxwell tie shows how a path can stop being shortest without losing local optimality."
+geometry-of-seeing-elastica-jacobi:
+  summary: "Derive the pendulum behind planar geodesics and use Jacobi elliptic functions to plot the three elastica families and their periods."
+geometry-of-seeing-visual-cortex-se2:
+  summary: "An incomplete contour can look continuous. Petitot’s model lifts the image into position and orientation, where smooth elastica and shortest paths give different accounts of the missing line."
+foundation-models:
+  summary: "A 2025 survey of what comes after scale alone: predictive world models, variable computation at inference time, external memory and retrieval."
+one-pager-training-resnet-on-imagenet:
+  summary: "A compact PyTorch training script for ImageNet: prepare and augment the data, fine-tune ResNet-50, and package the run in Docker."
+find-all-tables-without-primary-key-in-postgresql:
+  summary: "Use a catalog query to list PostgreSQL tables without primary keys, then narrow the audit to one schema."
+fix-error-matplotlib-is-currently-using-agg:
+  summary: "Get interactive Matplotlib plots from a Linux Docker container by installing a graphical backend and connecting it to the host’s display."
+monitor-gpu-utilization-nvidia-smi:
+  summary: "Turn nvidia-smi dmon into a live dashboard for GPU utilization, memory, power and temperature, and spot when a training run is starving the GPU."
+docker-cleanup:
+  summary: "See what stopped containers, unused images, volumes and networks are taking up before deciding what to remove."
+software-2-0:
+  summary: "A talk on treating learned models as software: what changes when examples replace hand-written rules, and what that means for debugging and symbolic representations."
+how-to-fully-automate-a-store:
+  summary: "A case study of Checkout Technologies’ checkout-free store, from observing shoppers and products to turning those observations into transactions."
+compile-opencv-in-one-line:
+  summary: "Build OpenCV 3.4.1 from source on Linux with a single command sequence. This is a recipe for that release, not current installation guidance."
+jsconf-takeaway:
+  summary: "Personal notes from JSConf 2017 in Verona, with takeaways on the ideas and tools that stood out."
+ceph-proxmox-surviving-guide:
+  summary: "Field notes on diagnosing storage and cluster problems when running Ceph behind Proxmox."
+convert-http-to-https-links-sed-linux:
+  summary: "Use sed on GNU/Linux to replace a site’s own HTTP links with HTTPS in bulk."
+find-and-substitute-string-sed-linux:
+  summary: "Find the files that contain a string and use sed to replace it across a directory tree."
+oracle-fixed-length-char-field-in-django-model:
+  summary: "Handle Oracle’s space-padded CHAR columns in Django so fixed-width database values behave as expected in the model."
+show-git-branch-in-shell-bash:
+  summary: "Add the current Git branch to the Bash prompt so you can see which branch you are working on before running a command."
+remove-old-kernels:
+  summary: "A short Ubuntu recipe for removing old installed kernels to reclaim space."
+clone-repository-from-svn-to-git:
+  summary: "Move a Subversion repository to Git while retaining its commit history."
+apache2-ah01630-client-denied-by-server-configuration:
+  summary: "Diagnose Apache 2.4’s AH01630 access error and update directory permissions for the newer authorization syntax."
+fail2ban-starting-error-ubuntu:
+  summary: "Diagnose a Fail2Ban startup error on Ubuntu 10.04 and older when an iptables chain name is too long."
+learning-nosql-php-and-linux-scalability:
+  summary: "A lesson index for learning how a Linux web stack fits together, from Apache and PHP to Git, databases and application scaling."
+current-projects-elliptic-email2db-blog-obre:
+  summary: "Three projects from 2015: elliptic functions for MATLAB and Octave, an email-to-database tool, and the software behind this blog."
+encode-string-to-html-entities-jquery:
+  summary: "Use jQuery to encode arbitrary text as HTML entities before inserting it as text into markup."
+allow-optional-trailing-slash-in-apache-with-rewrite-module:
+  summary: "Write an Apache RewriteRule that accepts a URL with or without a trailing slash."
+subversion-commands-and-manipulation-tips:
+  summary: "A reference for common Subversion commands and working-copy maintenance."
+the-rmagick-gem-trouble-on-linux:
+  summary: "Troubleshoot an RMagick installation on Linux when the Ruby gem cannot find the ImageMagick dependencies it needs."
+find-all-tables-without-primary-key-in-mysql:
+  summary: "Query MySQL’s metadata to find tables without primary keys before a schema or performance review."
+get-file-creation-time-on-linux-with-ext4:
+  summary: "Read a file’s creation time from its ext4 inode when ordinary file listings do not show it."
+speedup-mysql-tmpfs-linux:
+  summary: "A Linux example that moves MySQL’s temporary directory to RAM to speed up temporary-table work."
+block-denial-of-service-wordpress-joomla-drupal-fail2ban:
+  summary: "Use web-server logs and Fail2Ban to rate-limit abusive traffic against common CMS installations managed with ISPConfig."
+encoding-hell-grep-and-iconv-salvage:
+  summary: "Recover selected database records from a dump with mismatched encodings using grep and iconv."
+speedup-your-kvm-migration-proxmox:
+  summary: "A Proxmox case study on speeding up KVM live migration over a dedicated network, with the security trade-off of an unencrypted tunnel."
+manage-wisely-cache-setting-ceph:
+  summary: "Notes on how Ceph’s cache settings change storage behavior and which pitfalls to watch for when tuning a cluster."
+ssd-definitive-guide:
+  summary: "A Linux SSD reference covering drive configuration, filesystem choices and troubleshooting."

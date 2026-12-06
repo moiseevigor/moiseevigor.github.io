@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 148" role="img" aria-labelledby="title desc">
+  <title id="title">From a research question to a reviewed claim</title>
+  <desc id="desc">A node branches into two lines of evidence that rejoin at a review checkpoint and lead to a written record.</desc>
+  <rect width="220" height="148" fill="#fff"/>
+  <g fill="none" stroke="#2d5b8c" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M31 74H49C62 74 64 42 79 42H103C121 42 121 74 138 74H165M49 74C62 74 64 106 79 106H103C121 106 121 74 138 74"/>
+    <path d="M183 48H156V101H194V59ZM183 48V59H194M165 84H185M165 92H182" fill="#fff"/>
+    <circle cx="27" cy="74" r="6" fill="#fff"/>
+    <circle cx="92" cy="42" r="6" fill="#fff"/>
+    <circle cx="92" cy="106" r="6" fill="#fff"/>
+  </g>
+  <circle cx="137" cy="74" r="4.9" fill="#b4652e" stroke="#fff" stroke-width="1.6"/>
+  <path d="M168 68L173 73L183 64" fill="none" stroke="#b4652e" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
