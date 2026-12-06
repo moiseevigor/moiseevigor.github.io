@@ -1,0 +1,37 @@
+<link rel="stylesheet" href="{{ '/public/research/se2-singularities/normal-app.css' | relative_url }}">
+<section class="sf-normal" aria-labelledby="normal-form-explorer">
+  <header class="sfn-header">
+    <p class="sfn-label">Interactive model · exact normal forms</p>
+    <h2 id="normal-form-explorer">How many shots reach the target?</h2>
+    <p>Move the target height <i>b</i>. Each green intersection gives a different source value <i>s</i>. The orange target on the right shows whether it lies inside, outside, or on the blue caustic.</p>
+  </header>
+  <div class="sfn-controls">
+    <div class="sfn-modes" role="group" aria-label="Normal form">
+      <button type="button" data-sfn-mode="fold" aria-pressed="false">Fold <math><msup><mi>s</mi><mn>2</mn></msup></math></button>
+      <button type="button" data-sfn-mode="cusp" aria-pressed="true">Cusp <math><msup><mi>s</mi><mn>3</mn></msup><mo>+</mo><mi>a</mi><mi>s</mi></math></button>
+    </div>
+    <div class="sfn-scrub">
+      <label for="sfn-height">Target height <i>b</i></label>
+      <output for="sfn-height" data-sfn-height>0.000</output>
+      <input id="sfn-height" type="range" min="-1.2" max="1.2" step="0.001" value="0">
+    </div>
+    <div class="sfn-presets" role="group" aria-label="Target presets"></div>
+  </div>
+  <div class="sfn-readout" role="status" aria-live="polite" aria-atomic="true">
+    <strong data-sfn-count>3 distinct sources</strong>
+    <span data-sfn-context>For the slice a = −1 at b = 0, the sources are s = −1, 0, and 1.</span>
+  </div>
+  <div class="sfn-plots">
+    <div class="sfn-plot">
+      <h3>A · Find the source branches</h3>
+      <svg viewBox="0 0 360 254" role="img" aria-label="Graph of branch height as a function of the source coordinate" data-sfn-graph></svg>
+    </div>
+    <div class="sfn-plot">
+      <h3>B · Locate the target</h3>
+      <svg viewBox="0 0 360 254" role="img" aria-label="Target coordinates and the critical values that form the caustic" data-sfn-target></svg>
+    </div>
+  </div>
+  <p class="sfn-note">Coordinates are dimensionless. This is a local model of the endpoint map, not a physical trajectory or a test of which geodesic is shortest. A repeated root counts as one distinct source.</p>
+  <noscript><p>At <i>a</i> = −1 and <i>b</i> = 0, the cubic has the three sources −1, 0, and 1. Enable JavaScript to move the target and explore the fold and cusp.</p></noscript>
+</section>
+<script defer src="{{ '/public/research/se2-singularities/normal-app.js' | relative_url }}"></script>

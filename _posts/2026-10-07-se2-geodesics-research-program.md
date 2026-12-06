@@ -23,7 +23,8 @@ description: >
 <style>
 #one-crossing-in-each-bracket,
 #from-times-to-a-caustic,
-#turning-the-map-around { scroll-margin-top: 56px; }
+#turning-the-map-around,
+#singularity-subprogram { scroll-margin-top: 56px; }
 </style>
 
 <div class="l-body" markdown="1">
@@ -32,7 +33,7 @@ Imagine a vehicle that can drive forward or backward and turn, but cannot move s
 
 Suppose the vehicle follows a shortest path and then keeps going according to the same steering law. The continued path is still a *geodesic*. Two vehicles that set off with slightly different steering can draw close again. Two quite different trips can even finish in the same parking spot, facing the same way. These observations lead to three questions about the same motion.
 
-The program has three tracks: [conjugate times](#one-crossing-in-each-bracket), [caustic geometry](#from-times-to-a-caustic), and [geodesic counts](#turning-the-map-around). The [research timeline](#research-timeline) puts the results behind all three in order.
+The program started with three tracks: [conjugate times](#one-crossing-in-each-bracket), [caustic geometry](#from-times-to-a-caustic), and [geodesic counts](#turning-the-map-around). The [research timeline](#research-timeline) puts the results behind all three in order. [The Shape of Focusing](#singularity-subprogram) is the new companion on how those caustics change when a path can leave the plane.
 
 ## A pendulum behind every path
 
@@ -46,7 +47,7 @@ The figure follows one trip. Change the starting phase to see how its shape chan
 
 <div class="l-body" markdown="1">
 
-## Three subprograms
+## Three planar tracks
 {: #subprograms}
 
 They all study the same endpoint map. The first asks **when** it loses rank, the second asks **where** those singular endpoints lie, and the third asks **how many** shots reach a given endpoint. Each article includes its manuscript PDF.
@@ -116,6 +117,12 @@ Earlier and related work is listed separately from the current program. The entr
 - **Caustic geometry.** The [caustic manuscript](/articles/se2-conjugate-locus/) classifies local features of the first sheet. The global incidence count remains a separate problem.
 - **Geodesic counts.** The [inverse-map manuscript](/articles/se2-geodesic-counts/) reduces the rotating inverse problem to a scalar condition in its stated chart. It does not claim that the count across all geodesic families is finite.
 - **Projective comparison.** [The December companion](/mathematics/2026/12/05/se2-projective-cut-locus/) follows a shot whose opposite-arrow tie, oriented cut, and first conjugate time occur at different times. It also constructs a cubic tie, refuting the conjecture that every smooth first tie crosses with nonzero slope.
+- **Planar-to-spatial singularities.** [The Shape of Focusing](/mathematics/2026/12/06/se2-se3-singularity-program/) proves transverse regularity at complete planar rotating periods and opens a separate normal-form classification program.
+
+## A new subprogram: The Shape of Focusing
+{: #singularity-subprogram}
+
+[The Shape of Focusing](/mathematics/2026/12/06/se2-se3-singularity-program/) puts Whitney’s normal forms and Agrachev’s contact geometry next to an actual geodesic. One interactive figure shows how fold and cusp preimages merge. The other perturbs the critical planar shot out of its plane and shows which endpoint directions still separate.
 
 ## A companion experiment: forget the arrow
 {: #a-companion-experiment-forget-the-arrow}

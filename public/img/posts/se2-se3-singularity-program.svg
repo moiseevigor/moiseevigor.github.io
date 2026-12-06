@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 368" role="img" aria-labelledby="title description">
+  <title id="title">The shape of focusing</title>
+  <desc id="description">A model cusp divides regions with one and three preimages. Next to it, two independent arrows depict the spatial response to out-of-plane perturbations at the planar critical shot.</desc>
+  <rect x="1" y="1" width="758" height="366" rx="22" fill="#152638" stroke="#30455b"/>
+  <path d="M380 34v300" stroke="#40566b" stroke-width="1"/>
+  <g font-family="system-ui,sans-serif">
+    <text x="42" y="57" fill="#ecf1f3" font-size="22" font-weight="650">A · Model cusp</text>
+    <text x="42" y="82" fill="#a9becd" font-size="15">Where the number of nearby shots changes</text>
+    <text x="420" y="57" fill="#ecf1f3" font-size="22" font-weight="650">B · Spatial return</text>
+    <text x="420" y="82" fill="#a9becd" font-size="15">Two out-of-plane directions still separate</text>
+    <g fill="none" stroke="#6b8498" stroke-width="1">
+      <path d="M52 202H327M235 109V302"/>
+      <path d="M441 202H689M563 111V302"/>
+    </g>
+    <path d="M64 114C119 160 166 188 235 202C166 217 119 243 64 288Z" fill="#167e79" fill-opacity=".29"/>
+    <path d="M64 114C119 160 166 188 235 202C166 217 119 243 64 288" fill="none" stroke="#77d4c6" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="235" cy="202" r="5" fill="#ecf1f3"/>
+    <text x="88" y="194" font-size="17" fill="#b9ede2">3 shots</text>
+    <text x="252" y="180" font-size="17" fill="#d0dde4">1 shot</text>
+    <text x="325" y="221" font-size="14" fill="#a9becd">a</text>
+    <text x="245" y="116" font-size="14" fill="#a9becd">v</text>
+    <path d="M563 202H661" stroke="#77d4c6" stroke-width="4"/>
+    <path d="M661 202l-13 -6v12z" fill="#77d4c6"/>
+    <path d="M563 202V130" stroke="#f4b175" stroke-width="4"/>
+    <path d="M563 130l-6 13h12z" fill="#f4b175"/>
+    <circle cx="563" cy="202" r="5" fill="#ecf1f3"/>
+    <text x="588" y="188" font-size="16" fill="#b9ede2">position</text>
+    <text x="576" y="139" font-size="16" fill="#ffd1a6">heading</text>
+    <text x="42" y="327" font-size="14" fill="#a9becd">Normal form · not a projected geodesic</text>
+    <text x="420" y="327" font-size="14" fill="#a9becd">Independent transverse endpoint variations</text>
+  </g>
+</svg>
