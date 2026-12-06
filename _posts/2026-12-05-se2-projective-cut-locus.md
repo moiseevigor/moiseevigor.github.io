@@ -2,7 +2,7 @@
 layout: distill
 title: "The Same Line, a Different Cut Locus"
 subtitle: >
-  What survives when a heading becomes a line? A program for relating the two geometries, starting with one planar geodesic.
+  If either arrival direction is allowed, which paths are still shortest? From one planar shot to a theory of motion with line targets.
 date: 2026-12-05 19:00:00 +0100
 categories: [mathematics]
 tags: [SE2, sub-riemannian, geodesics, cut-locus, Maxwell-strata]
@@ -20,9 +20,11 @@ description: >
 
 <div class="l-body" markdown="1">
 
-A car pulls into a parking space. There are two ways to specify where it should finish. You can give it a position and an arrow: face this way. Or you can give it a position and a painted line: face along this line, either way. The car, its steering law, and the cost of driving have not changed. But the answer to *when does this trip stop being shortest?* has.
+A car pulls into a parking space. There are two ways to specify where it should finish. You can give it a position and an arrow: face this way. Or you can give it a position and a painted line: face along this line, either way. The car, its steering law, and the cost of driving have not changed. But a route that is shortest when the arrival arrow is fixed can lose as soon as the opposite arrow is allowed.
 
-**The goal is a full theory of projected motion geometry and its relation to the arrow-preserving case.** For a line target, we want to know the distance, find and count *all* shortest paths, and identify where they first stop minimizing. We also want to know which ties and singularities are inherited from the oriented problem and which are created by forgetting the arrow. The plane is the test case; the next step is spatial motion without roll.
+**The goal is to establish a full theory of motion with line targets and relate it to motion with arrow targets.** Given a start and a target position and line, I want to be able to give the shortest cost, list all minimizing routes (or describe a continuous family), and say how that answer changes as the target moves. Follow any one shot and the same theory should tell us when it stops being shortest, and whether it lost to a route arriving with the same arrow or with the opposite one. I want to do this first in the plane, then in space with position and heading but no roll.
+
+**Why compare the two?** Forgetting the arrow changes only what counts as an arrival. The steering law, the cost along each path, and the local focusing of nearby shots all stay the same. If a route stops winning sooner, the cause is not a new force or a new singularity along that route. It is an extra competitor. That makes this a clean way to study how a small change in what we ask for can change the global answer. [What a complete theory must explain](#projected-motion-program).
 
 The figure follows **one reference trip** and compares the shortest costs to its arrow and to the opposite arrow. Start with **1 · First tie**: blue and orange reach the same position with opposite arrows. Then select **2 · Oriented cut**: the map now shows blue and teal reaching the same position **with the same arrow**. The orange cost stays in the chart to show why these are different events.
 
@@ -116,7 +118,7 @@ Before the oriented cut, $F(t)=t$. So while the original shot is shortest to its
 
 This distinction also tells us what *not* to conjecture. Forgetting the arrow can make a given shot lose minimality earlier, but it can never delay that event. For instance, before time $\pi/2$ no opposite-arrow tie is possible in this normalization: the two starting arrows are distance $\pi$ apart, so $G(t)\ge\pi-t>t$. Any oriented cut earlier than that is therefore unchanged.
 
-## From the figure to a theory of projected motion
+## What a complete theory of projected motion must explain
 {: #projected-motion-program}
 
 In spatial dimension $d$, the arrow-preserving model is $M_d=\mathbb R^d\times S^{d-1}$ and the projected model is $P_d=\mathbb R^d\times\mathbb {RP}^{d-1}$. Here **projected** means forgetting the sign of the heading, not drawing the path in physical space. With a fixed starting arrow, every admissible path in $P_d$ lifts uniquely to $M_d$. Its final arrow is one of the two allowed lifts, and its cost is unchanged. For the reversible metric this gives an exact relation:
@@ -134,13 +136,19 @@ For a unit-speed shot, define $\tau_{\rm opp}$ as the infimum of times with $G(t
 
 The planar projective Maxwell strata are not new: [Bekkers, Duits, Mashtakov and Sachkov](https://arxiv.org/abs/1704.04192) describe the competing kinds of ties and plot their constant-distance sections. Figure 1 looks at that geometry from a different angle: instead of holding the distance fixed and drawing a section, it follows a single shot and lets the distance vary.
 
-The program is to turn the two-lift rule into a **complete description of which routes minimize, where, and how many there are**:
+### Why the distance formula is only a start
 
-1. **Finish the planar comparison.** Start from the oriented synthesis and the known projective strata. Locate opposite-arrow ties along shots, including tangencies, and determine where they first meet the surviving oriented cut strata.
-2. **Build the spatial synthesis.** In $\mathbb R^3\times S^2$ versus $\mathbb R^3\times\mathbb {RP}^2$, identify the winning lifts and classify the inherited, opposite-arrow, and mixed parts of the projected cut locus. Record how many minimizers reach each endpoint, including continuous families when they occur.
-3. **Track the caustic separately, then test higher dimensions.** Mark rank loss along lifted shots whether or not they still minimize. Ask which features persist with dimension and which require new analysis. [The Shape of Focusing](/mathematics/2026/12/06/se2-se3-singularity-program/#axial-meridian-lab) gives a spatial example where two planar minimizers become a circle of same-arrow minimizers.
+The minimum of two numbers gives the right cost, but it does not tell us where the numbers become equal, how many routes attain either one, or what happens when an opposite-arrow tie meets a cut that was already present with the arrow fixed. Figure 1 gives a concrete test: the first tie cuts the original shot; the later tie does not. At the later tie there are again two cheapest arrivals, but neither is the original shot. A theory should predict that difference, not just draw the two crossings.
 
-The quotient identity tells us how to compare two lifts, but it does not calculate the full spatial oriented synthesis, or the topology of the projected strata. Those are targets of the program, not conclusions of this article.
+There is also a practical reason to distinguish a **line** from an **arrow**. In image analysis, a local fiber direction can tell you which way a strand lies without telling you which way to follow it. Choosing a sign anyway can hide a competing route. At a tie, one returned shortest path is not a unique answer; where the same lift remains strictly cheaper, small changes of the target cannot flip the winning arrow. For a related use of these motion models in fiber tracking, see [Duits and colleagues](https://arxiv.org/abs/1612.06137). The point here is to explain ambiguity in the model, not to claim that the model identifies the true fiber.
+
+### What would count as success?
+
+1. **In the plane, predict the first event for each shot.** Starting from the oriented synthesis and the known projective strata, determine whether the cut stays put or moves earlier, and locate where the two mechanisms meet. Include flat crossings like C1: a vanishing slope does not tell us whether the winner changes.
+2. **In space, build a map of minimizing arrivals.** For $\mathbb R^3\times S^2$ and $\mathbb R^3\times\mathbb {RP}^2$, give the shortest cost and the full set of minimizing routes. Describe the regions where one lift wins and the boundaries where routes tie: within one lift, between opposite lifts, or both. Count isolated minimizers and describe continuous families where they occur.
+3. **Explain what projection preserves and what higher dimensions add.** Keep the caustic, the set of critical endpoint values, separate from the shortest-path map. Determine which of its branches are still minimizing and which are hidden by a cheaper lift. Then ask which parts of the classification persist beyond 3D. [The Shape of Focusing](/mathematics/2026/12/06/se2-se3-singularity-program/#axial-meridian-lab) shows why the spatial step is not just a redraw of the planar one: two same-arrow minimizing routes in a fixed plane can become an entire circle in space.
+
+The two-lift identity is the exact starting point. The planar classification and the spatial map of minimizing arrivals are the deliverables, not results claimed here. The conjectures below test particular places where those maps are still incomplete.
 
 ## Conjectures and computed tests
 {: #conjectures-to-test}
