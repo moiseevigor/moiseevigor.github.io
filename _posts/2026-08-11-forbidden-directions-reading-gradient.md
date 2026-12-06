@@ -108,7 +108,7 @@ remains conjectural — are written out in the companion article
 
 </div><!-- /.l-body -->
 
-<figure class="l-body" id="fig-delta">
+<figure class="interactive-program l-body" id="fig-delta">
   <div style="text-align:center;margin-bottom:0.4em;">
     <button class="fig-toggle active" id="dl-b-loglog">|δ| vs ε (log–log)</button>
     <button class="fig-toggle" id="dl-b-series">δ/ε² vs ε² (the even series)</button>

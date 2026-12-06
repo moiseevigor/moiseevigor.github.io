@@ -89,7 +89,7 @@ The strongest positive evidence here is the first row: a defined infrared-associ
 
 Dust can redden an unrelated background star. Crowding can blend neighbours into one apparent source. Bright nebulosity changes which faint objects a catalogue detects. A control placed 60 arcseconds away can encounter less dust than the clump centre. An excess against that control can mix embedded activity with these environmental differences.
 
-<figure class="sb-demo" id="sb-control-demo">
+<figure class="interactive-program sb-demo" id="sb-control-demo">
   <div class="sb-kicker">Illustration · invented values, not survey measurements</div>
   <h3>The same clump count, a different comparison</h3>
   <p>Keep the illustrative clump occurrence at 20%. Move the control occurrence to see how the apparent excess changes.</p>

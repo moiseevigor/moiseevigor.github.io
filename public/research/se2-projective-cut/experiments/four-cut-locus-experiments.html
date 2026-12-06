@@ -1,6 +1,9 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Four conjectures, four experiments</title>
+<link rel="stylesheet" href="/public/css/interactive-standalone.css?v=1">
+<link rel="stylesheet" href="/public/css/interactive-program.css?v=1">
+<script src="/public/js/interactive-standalone.js?v=1"></script>
 <style>
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:#142d37;background:#edf3f3;font:16px/1.53 system-ui,sans-serif}
 main{width:min(980px,calc(100% - 24px));margin:28px auto 80px}header,.card{background:#fff;border:1px solid #d5e0df;border-radius:17px}
@@ -20,15 +23,25 @@ button{color:#163941;background:white;border:1px solid #99b4b1;border-radius:6px
 details{margin-top:12px;font-size:.92rem;color:#334e57}summary{cursor:pointer;font-weight:700}
 .links{margin:18px 4px;line-height:2}.nowrap{white-space:nowrap}strong{font-weight:750}
 @media(max-width:680px){main{margin-top:11px;width:calc(100% - 16px)}.grid{grid-template-columns:1fr}}
+
+body{font-family:var(--sans);background:var(--bg);color:var(--text)}
+header,.card{background:var(--ip-bg);color:var(--ip-ink);border-color:var(--ip-rule);border-radius:var(--ip-radius)}
+header p,details,.key{color:var(--ip-muted)}
+.eyebrow,.badge,header a,a{color:var(--ip-primary)}
+.badge.refuted{color:var(--ip-target)}
+.jump a,.box{border-color:var(--ip-rule)}
+.controls{background:var(--ip-surface)}
+.box{background:var(--ip-surface);min-width:0}
+.box svg{background:#f8fbfb;border-radius:.35rem}
 </style></head>
-<body><main>
+<body><main class="interactive-program">
 <header><div class="eyebrow">SE(2) / Research companion</div><h1>Four conjectures,<br>four experiments</h1>
 <p>Computed paths, distance tests and endpoint derivatives from the unit-weight reversible models in the <a href="https://moiseevigor.github.io/mathematics/2026/12/05/se2-projective-cut-locus/#conjectures-to-test">published research note</a>. A counterexample is marked as such. Numerical evidence is not a classification.</p>
 <nav class="jump" aria-label="Jump to conjecture"><a href="#c1">C1 · Cubic tie</a><a href="#c2">C2 · Contact</a><a href="#c3">C3 · Spatial slices</a><a href="#c4">C4 · Cusp and rank</a></nav></header>
 <section class="card" id="c1"><div class="badge refuted">C1 · Counterexample</div><h2>A flat crossing that really switches the winner</h2>
-<p>Two minimizing shots start at the same position with <strong>opposite arrows</strong>. They arrive with the same arrow and controls. The signed distance gap crosses zero like <strong>−0.30616 (t − T)³</strong>, so its first derivative is zero. This disproves C1; the sharp crossing in Figure 1 remains valid.</p>
+<p>Two shortest paths start at the same position with <strong>opposite arrows</strong>. They arrive with the same arrow and controls. The signed distance gap crosses zero like <strong>−0.30616 (t − T)³</strong>, so its first derivative is zero. This disproves C1; the sharp crossing in Figure 1 remains valid.</p>
 <div class="grid"><div class="box"><h3>The two minimizing arrivals</h3><div id="p1a"></div><div class="key"><span><i class="swatch" style="border-color:#175e9c"></i>Starts right</span><span><i class="swatch" style="border-color:#b44d1d"></i>Starts left</span></div></div>
-<div class="box"><h3>Gap along the blue shot near the tie</h3><div id="p1b"></div><div class="key"><span><i class="swatch" style="border-color:#175e9c"></i>Computed distance gap</span><span><i class="swatch dash" style="border-color:#b44d1d"></i>Cubic prediction</span></div></div></div>
+<div class="box"><h3>Gap along the blue path near the tie</h3><div id="p1b"></div><div class="key"><span><i class="swatch" style="border-color:#175e9c"></i>Computed distance gap</span><span><i class="swatch dash" style="border-color:#b44d1d"></i>Cubic prediction</span></div></div></div>
 <div class="controls"><label for="r1">Move through the tie at T ≈ 2.35823</label><input id="r1" type="range"><output id="o1" for="r1"></output></div>
 <details><summary>Where the data come from</summary><p>Hamiltonian shots with momenta (±0.6776721971, −1); the horizontal displacement is zero by solving a scalar quadrature. Reflection gives the second arrival. Both arrive strictly before their analytic oriented cut, at 4.71646. The signed gap uses a new pre-cut inverse solve at each sample, not the cubic formula. The formula comes from the terminal controls and their derivatives.</p></details></section>
 <section class="card" id="c2"><div class="badge">C2 · Computed on the candidate branch</div><h2>Where keeping the arrow and forgetting it meet</h2>

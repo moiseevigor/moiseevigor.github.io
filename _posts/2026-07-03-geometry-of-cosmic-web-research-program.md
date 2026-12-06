@@ -208,7 +208,7 @@ frame in [Appendix B2](/mathematics/2026/07/07/cosmic-web-B2-tidal-frame/).)
 
 </div><!-- /.l-body -->
 
-<figure class="l-middle" id="fig-collapse">
+<figure class="interactive-program l-middle" id="fig-collapse">
   <div style="text-align:center; margin-bottom:0.4em;">
     <button id="col-play" style="font-size:0.8rem; padding:2px 12px; cursor:pointer;
       border:1px solid #bbb; background:#fafafa; border-radius:3px;">restart</button>
@@ -225,7 +225,7 @@ frame in [Appendix B2](/mathematics/2026/07/07/cosmic-web-B2-tidal-frame/).)
   </figcaption>
 </figure>
 
-<figure class="l-middle" id="fig-infall">
+<figure class="interactive-program l-middle" id="fig-infall">
   <div style="text-align:center; margin-bottom:0.6em;">
     <button class="fig-toggle active" id="e2-btn-p2">deviation direction</button>
     <button class="fig-toggle" id="e2-btn-p1">velocity alignment</button>

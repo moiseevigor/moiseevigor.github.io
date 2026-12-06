@@ -69,7 +69,7 @@
     let graph = `<polyline points="${poly(points)}" fill="none" stroke="${curve}" stroke-width="2.5"/>`
       + line(-X,b,X,b,target,1.8,'6 4')
       + roots.map(s => dot(s,b,source)).join('');
-    $('[data-sfn-graph]').innerHTML = axes('Source coordinate s','Height fₐ(s)') + clip('sfn-left-window',graph);
+    $('[data-sfn-graph]').innerHTML = axes('Input s', mode === 'fold' ? 'Height f(s)' : 'Height fₐ(s)') + clip('sfn-left-window',graph);
     let backdrop;
     if (mode === 'fold') {
       backdrop = `<polygon points="${poly([[-X,0],[X,0],[X,Y],[-X,Y]])}" fill="${curve}" opacity=".13"/>`
@@ -81,18 +81,39 @@
         + [topArc,bottomArc].map(p=>`<polyline points="${poly(p)}" fill="none" stroke="${curve}" stroke-width="2.4"/>`).join('');
     }
     const panel = backdrop + line(a,-Y,a,Y,target,1.1,'4 4') + dot(a,b,target,6);
-    $('[data-sfn-target]').innerHTML = axes('Target coordinate a','Target height b') + clip('sfn-right-window',panel);
+    $('[data-sfn-target]').innerHTML = axes(mode === 'fold' ? 'Other target coordinate' : 'Shape setting a','Target height b') + clip('sfn-right-window',panel);
+  }
+  function mathTokens(node, tokens) {
+    node.replaceChildren(...tokens.map(([name, value]) => {
+      const part = document.createElementNS('http://www.w3.org/1998/Math/MathML', name);
+      part.textContent = value;
+      return part;
+    }));
   }
   function render() {
     const roots = realRoots();
     const count = roots.length;
     const atEdge = mode === 'fold' ? abs(b) <= eps : a < 0 && abs(abs(b) - turningHeight(a)) <= eps;
     const tip = mode === 'cusp' && a === 0 && abs(b) <= eps;
-    const label = tip ? 'Cusp tip; the root is triple.' : atEdge ? 'On the caustic; one root is double.' : mode === 'cusp' ? (count===3 ? 'Inside the cusp region.' : 'Outside the three-source region.') : (count===2 ? 'Above the fold.' : 'Below the fold.');
+    const label = tip ? 'At the cusp tip, all three inputs merge.' : atEdge ? 'On the blue boundary, two inputs merge.' : mode === 'cusp' ? (count===3 ? 'Inside the blue boundary.' : 'Outside the three-input region.') : (count===2 ? 'Above the fold boundary.' : 'Below the fold boundary.');
     $('[data-sfn-height]').textContent = n(b);
     slider.setAttribute('aria-valuetext', n(b));
-    $('[data-sfn-count]').textContent = count + (count===1 ? ' distinct source' : ' distinct sources');
-    $('[data-sfn-context]').textContent = 'a = ' + n(a) + ', b = ' + n(b) + '. ' + label + (count ? ' s = ' + roots.map(n).join(', ') + '.' : '');
+    $('[data-sfn-count]').textContent = count + (count===1 ? ' distinct input' : ' distinct inputs');
+    $('[data-sfn-context]').textContent = label;
+    const fold = mode === 'fold';
+    $('[data-sfn-fold]').toggleAttribute('hidden', !fold);
+    $('[data-sfn-cusp]').toggleAttribute('hidden', fold);
+    const guide = $('[data-sfn-formula-guide]');
+    guide.hidden = fold;
+    mathTokens($('[data-sfn-values]'), [
+      ...(fold ? [] : [['mi','a'],['mo','='],['mn',n(a)],['mo',',']]),
+      ['mi','b'],['mo','='],['mn',n(b)]
+    ]);
+    const values = $('[data-sfn-roots]');
+    values.toggleAttribute('hidden', !count);
+    mathTokens(values, [['mi','s'],['mo','∈'],['mo','{'],
+      ...roots.flatMap((s, i) => [...(i ? [['mo',',']] : []), ['mn',n(s)]]),
+      ['mo','}']]);
     root.querySelectorAll('[data-sfn-preset]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.sfnPreset===selected)));
     draw(roots);
   }

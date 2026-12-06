@@ -162,7 +162,7 @@ point is the origin itself.
 </div><!-- /.l-body -->
 
 <!-- Figure&nbsp;2: the elastica mirror-tie fan, closing onto the launch axis -->
-<figure class="l-middle">
+<figure class="interactive-program l-middle">
   <div class="fig-box">
     <div class="fig-controls">
       <label>trace up to $|k|$

@@ -287,7 +287,7 @@ degenerate into circles of radius $1/2$ in the rescaled arc length (high-energy 
 </div><!-- /.l-body -->
 
 <!-- Figure&nbsp;1: Elastica explorer (κ(s) + curve) -->
-<figure class="l-middle">
+<figure class="interactive-program l-middle">
   <div class="fig-box">
     <div class="fig-controls">
       <label>

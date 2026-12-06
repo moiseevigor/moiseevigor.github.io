@@ -26,7 +26,7 @@ The goal is to separate two explanations: which curves are made by the placement
 Change one setting at a time. In the sunflower view every new label turns by a fixed angle. Try **144°** for five exact directions; compare **137.5°** with the **golden angle** (about 137.507764°, an irrational fraction of a turn). The **Sacks** view instead turns through as many full revolutions as the square root of the label. Highlight a quadratic, a formula such as k² + k + 41, to follow the dots it generates. **Distance power** sets how fast dots move away from the centre: 0.50 means distance is the square root of the label.
 
 <link rel="stylesheet" href="/public/css/prime-spirals.css">
-<div class="prime-explorer" data-prime-explorer>
+<div class="interactive-program prime-explorer" data-prime-explorer>
   <div class="prime-controls">
     <label>Spiral arrangement
       <select data-control="mode"><option value="sunflower">Constant angle / sunflower</option><option value="sacks">Sacks / square root angle</option></select>

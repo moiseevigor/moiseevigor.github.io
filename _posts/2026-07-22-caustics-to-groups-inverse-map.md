@@ -75,7 +75,7 @@ what it guesses. That table is the confusion matrix.
 
 </div><!-- /.l-body -->
 
-<figure class="l-middle" id="fig-confusion">
+<figure class="interactive-program l-middle" id="fig-confusion">
   <div style="text-align:center; margin-bottom:0.5em;">
     <button class="fig-toggle active" id="cm-b0">clean (noise 0.001)</button>
     <button class="fig-toggle" id="cm-b1">noise 0.01</button>

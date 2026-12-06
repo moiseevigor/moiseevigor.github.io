@@ -357,7 +357,7 @@ direction the two horizontal moves cannot reach on their own.
 </div><!-- /.l-body -->
 
 <!-- Figure&nbsp;3: interactive moving Frenet–Serret frame on a real SE(2) geodesic -->
-<figure class="l-middle">
+<figure class="interactive-program l-middle">
   <div class="fig-box" style="padding:8px 8px 12px;">
     <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;
                 font-family:var(--sans);padding:6px 12px 10px;font-size:12.5px;">
@@ -545,7 +545,7 @@ psychophysics or cortical dynamics is an empirical question.
 </div><!-- /.l-body -->
 
 <!-- Figure&nbsp;4: Geodesic family from one base point — slider over k -->
-<figure class="l-middle">
+<figure class="interactive-program l-middle">
   <div class="fig-box">
     <div class="fig-controls">
       <label>

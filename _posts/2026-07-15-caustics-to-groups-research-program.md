@@ -137,7 +137,7 @@ Under this hypothesis the naive
 detector — *see a cusp, name the group* — cannot work, and a pipeline that pretends
 otherwise is fitting noise.
 
-<figure class="l-body" id="fig-obstruction">
+<figure class="interactive-program l-body" id="fig-obstruction">
   <div style="text-align:center; margin-bottom:0.6em;">
     <button class="fig-toggle active" id="ob-btn-local">local view — group-blind</button>
     <button class="fig-toggle" id="ob-btn-global">global view — the fingerprint</button>

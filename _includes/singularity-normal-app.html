@@ -1,37 +1,45 @@
-<link rel="stylesheet" href="{{ '/public/research/se2-singularities/normal-app.css' | relative_url }}">
-<section class="sf-normal" aria-labelledby="normal-form-explorer">
-  <header class="sfn-header">
-    <p class="sfn-label">Interactive model · exact normal forms</p>
-    <h2 id="normal-form-explorer">How many inputs reach the target?</h2>
-    <p>Move the target height <i>b</i>. Each green intersection gives a different source value <i>s</i>. The orange target on the right shows whether it lies inside, outside, or on the blue caustic.</p>
+<link rel="stylesheet" href="{{ '/public/research/se2-singularities/normal-app.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+<section class="sf-normal interactive-program interactive-program--full" aria-labelledby="normal-form-explorer">
+  <header class="sfn-header ip-header">
+    <p class="ip-kicker">Interactive model · Fold and cusp</p>
+    <h3 class="ip-title" id="normal-form-explorer">How many inputs reach the target?</h3>
+    <p class="ip-intro">Move the orange line to set the target height <math><mi>b</mi></math>. Each green dot on the left gives an input <math><mi>s</mi></math> that reaches that height. The blue boundary on the right, called the <strong>caustic</strong>, marks where inputs merge.</p>
   </header>
-  <div class="sfn-controls">
-    <div class="sfn-modes" role="group" aria-label="Normal form">
-      <button type="button" data-sfn-mode="fold" aria-pressed="false">Fold <math><msup><mi>s</mi><mn>2</mn></msup></math></button>
-      <button type="button" data-sfn-mode="cusp" aria-pressed="true">Cusp <math><msup><mi>s</mi><mn>3</mn></msup><mo>+</mo><mi>a</mi><mi>s</mi></math></button>
+  <div class="sfn-controls ip-controls">
+    <div class="sfn-modes ip-group" role="group" aria-label="Choose a model">
+      <button type="button" data-sfn-mode="fold" aria-pressed="false">Fold</button>
+      <button type="button" data-sfn-mode="cusp" aria-pressed="true">Cusp</button>
+    </div>
+    <div class="ip-formula">
+      <math data-sfn-cusp><msub><mi>f</mi><mi>a</mi></msub><mo>(</mo><mi>s</mi><mo>)</mo><mo>=</mo><msup><mi>s</mi><mn>3</mn></msup><mo>+</mo><mi>a</mi><mi>s</mi><mo>=</mo><mi>b</mi></math>
+      <math data-sfn-fold hidden><mi>f</mi><mo>(</mo><mi>s</mi><mo>)</mo><mo>=</mo><msup><mi>s</mi><mn>2</mn></msup><mo>=</mo><mi>b</mi></math>
+      <span data-sfn-formula-guide>The shape setting <math><mi>a</mi></math> is −1 except at the cusp tip. The height slider changes <math><mi>b</mi></math>.</span>
     </div>
     <div class="sfn-scrub">
-      <label for="sfn-height">Target height <i>b</i></label>
-      <output for="sfn-height" data-sfn-height>0.000</output>
+      <label for="sfn-height">Target height <math><mi>b</mi></math></label>
+      <output class="ip-number" for="sfn-height" data-sfn-height>0.000</output>
       <input id="sfn-height" type="range" min="-1.2" max="1.2" step="0.001" value="0">
     </div>
-    <div class="sfn-presets" role="group" aria-label="Target presets"></div>
+    <div class="sfn-presets ip-group" role="group" aria-label="Target presets"></div>
   </div>
-  <div class="sfn-readout" role="status" aria-live="polite" aria-atomic="true">
+  <div class="sfn-readout ip-readout" role="status" aria-live="polite" aria-atomic="true">
     <strong data-sfn-count>3 distinct sources</strong>
-    <span data-sfn-context>For the slice a = −1 at b = 0, the sources are s = −1, 0, and 1.</span>
+    <span data-sfn-context>Inside the cusp: three inputs reach the target.</span>
+    <math data-sfn-values><mi>a</mi><mo>=</mo><mn>−1</mn><mo>,</mo><mi>b</mi><mo>=</mo><mn>0</mn></math>
+    <math data-sfn-roots><mi>s</mi><mo>∈</mo><mo>{</mo><mn>−1</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>}</mo></math>
   </div>
-  <div class="sfn-plots">
-    <div class="sfn-plot">
-      <h3>A · Find the source branches</h3>
+  <div class="sfn-plots ip-plots">
+    <div class="sfn-plot ip-panel">
+      <h3>A · Count the inputs</h3>
       <svg viewBox="0 0 360 254" role="img" aria-label="Graph of branch height as a function of the source coordinate" data-sfn-graph></svg>
     </div>
-    <div class="sfn-plot">
-      <h3>B · Locate the target</h3>
+    <div class="sfn-plot ip-panel">
+      <h3>B · Find the target on the map</h3>
       <svg viewBox="0 0 360 254" role="img" aria-label="Target coordinates and the critical values that form the caustic" data-sfn-target></svg>
     </div>
   </div>
-  <p class="sfn-note">Coordinates are dimensionless. This is a local model of the endpoint map, not a physical trajectory or a test of which geodesic is shortest. A repeated root counts as one distinct source.</p>
+  <div class="ip-key" aria-label="Plot key"><span class="sfn-key-curve">Model / boundary</span><span class="sfn-key-target">Target</span><span class="sfn-key-source">Matching inputs</span></div>
+  <p class="sfn-note ip-note">These are simplified equations for how nearby paths can reach the same target. They don’t draw those paths or tell us which is shortest. Two inputs that merge count as one at the boundary.</p>
   <noscript><p>At <i>a</i> = −1 and <i>b</i> = 0, the cubic has the three sources −1, 0, and 1. Enable JavaScript to move the target and explore the fold and cusp.</p></noscript>
 </section>
-<script defer src="{{ '/public/research/se2-singularities/normal-app.js' | relative_url }}"></script>
+<script defer src="{{ '/public/research/se2-singularities/normal-app.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>

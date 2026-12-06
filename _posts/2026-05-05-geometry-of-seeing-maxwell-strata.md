@@ -201,7 +201,7 @@ the first one exactly.
 </div><!-- /.l-body -->
 
 <!-- Figure&nbsp;1: pendulum phase portrait with the ℤ₂×ℤ₂ reflection axes -->
-<figure class="l-middle">
+<figure class="interactive-program l-middle">
   <div class="fig-box">
     <div class="fig-controls">
       <label>highlight symmetry
@@ -305,7 +305,7 @@ heart of the Maxwell-strata theorem of Moiseev–Sachkov (2010).
 </div><!-- /.l-body -->
 
 <!-- Figure&nbsp;2: the σ-pair fork, meeting at s = 4K(k²) -->
-<figure class="l-middle">
+<figure class="interactive-program l-middle">
   <div class="fig-box">
     <div class="fig-controls">
       <label>$k$

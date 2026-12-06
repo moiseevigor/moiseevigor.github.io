@@ -1,0 +1,16 @@
+/* Standalone and embedded pages (no Jekyll site header). */
+:root {
+  color-scheme: light;
+  --bg: #fff; --fig-bg: #f6f7f7; --text: #1c1d1f; --text-muted: #50575e;
+  --border: #dce1e4; --accent: #2d5b8c;
+  --sans: 'IBM Plex Sans', system-ui, sans-serif;
+  --serif: 'Source Serif 4', Georgia, serif;
+  --mono: 'IBM Plex Mono', ui-monospace, monospace;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #151719; --fig-bg: #1d2125; --text: #e5e8eb; --text-muted: #aeb8bf;
+  --border: #363e46; --accent: #8bbaf0;
+}
+html,body { background:var(--bg); color:var(--text); }
+body { font-family: var(--sans); }

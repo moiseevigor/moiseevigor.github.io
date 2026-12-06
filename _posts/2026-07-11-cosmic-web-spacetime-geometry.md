@@ -209,7 +209,7 @@ below lets you watch it accumulate.
 
 </div><!-- /.l-body -->
 
-<figure class="l-middle" id="fig-holonomy">
+<figure class="interactive-program l-middle" id="fig-holonomy">
   <div style="text-align:center; margin-bottom:0.5em; font-family:'Source Sans 3', sans-serif; font-size:13px; color:var(--text-light);">
     colatitude&nbsp;θ&nbsp;<input type="range" id="hol-lat" min="15" max="88" value="55" style="width:170px; vertical-align:middle; accent-color:#1565c0;">
     &nbsp;&nbsp;transport progress&nbsp;<input type="range" id="hol-phi" min="0" max="100" value="100" style="width:200px; vertical-align:middle; accent-color:#e65100;">
@@ -451,7 +451,7 @@ theory**.
 
 </div><!-- /.l-body -->
 
-<figure class="l-middle" id="fig-tidal">
+<figure class="interactive-program l-middle" id="fig-tidal">
   <div style="text-align:center; margin-bottom:0.5em; font-family:'Source Sans 3', sans-serif; font-size:13px; color:var(--text-light);">
     λ₁&nbsp;<input type="range" id="td-l1" min="-100" max="100" value="80" style="width:130px; vertical-align:middle; accent-color:#1565c0;">
     &nbsp;λ₂&nbsp;<input type="range" id="td-l2" min="-100" max="100" value="-35" style="width:130px; vertical-align:middle; accent-color:#2f855a;">
@@ -665,7 +665,7 @@ completely — the geometry of a black-hole horizon. Each corner, gauged by the 
 
 </div><!-- /.l-body -->
 
-<figure class="l-middle" id="fig-cone">
+<figure class="interactive-program l-middle" id="fig-cone">
   <div style="text-align:center; margin-bottom:0.7em; font-family:'Source Sans 3', sans-serif; font-size:13px; color:var(--text-light);">
     <span style="color:#2f855a; font-weight:600;">space (c → ∞)</span>
     <input type="range" id="cone-c" min="0" max="100" value="6" style="width:230px; vertical-align:middle; margin:0 10px; accent-color:#1565c0;">

@@ -1,0 +1,108 @@
+/* Shared blog interactive theme. Widgets own plots, data and layout.
+   Use --full for a complete reader-facing panel; base scope also fits legacy workspaces. */
+.interactive-program {
+  --ip-ink: var(--text, #1c1d1f);
+  --ip-muted: var(--text-muted, #5b5f66);
+  --ip-bg: var(--bg, #fff);
+  --ip-surface: var(--fig-bg, #f6f6f3);
+  --ip-primary: var(--accent, #2d5b8c);
+  --ip-rule: var(--border, #dedfdf);
+  --ip-control: color-mix(in srgb, var(--ip-ink) 27%, var(--ip-bg));
+  --ip-selected: color-mix(in srgb, var(--ip-primary) 13%, var(--ip-bg));
+  --ip-curve: #2d639d;
+  --ip-target: #a64c24;
+  --ip-answer: #13766b;
+  --ip-rival: #674a93;
+  --ip-grid: color-mix(in srgb, var(--ip-ink) 15%, transparent);
+  --ip-sans: var(--sans, 'IBM Plex Sans', system-ui, sans-serif);
+  --ip-serif: var(--serif, 'Source Serif 4', Georgia, serif);
+  --ip-mono: var(--mono, 'IBM Plex Mono', ui-monospace, monospace);
+  --ip-radius: .65rem;
+  --ip-pad: clamp(.75rem, 2.4vw, 1.4rem);
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+[data-theme="dark"] .interactive-program {
+  --ip-curve: #8bbaf0;
+  --ip-target: #ffab83;
+  --ip-answer: #73d5c6;
+  --ip-rival: #c3a9ed;
+}
+.interactive-program.interactive-program--full {
+  box-sizing: border-box;
+  color: var(--ip-ink);
+  background: var(--ip-bg);
+  border: 1px solid var(--ip-rule);
+  border-radius: var(--ip-radius);
+  padding: var(--ip-pad);
+}
+.interactive-program :where(.ip-header,.ip-controls,.ip-panel,.ip-readout) { min-inline-size: 0; }
+.interactive-program .ip-controls { display: grid; gap: .75rem; }
+.interactive-program .ip-group { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; }
+.interactive-program :where(label,legend,button,select,output,.ip-readout,.ip-key) {
+  font-family: var(--ip-sans);
+}
+.interactive-program.interactive-program :is(button:not([role="switch"]),select):not(.ip-special) {
+  box-sizing: border-box;
+  font-family: var(--ip-sans);
+  border: 1px solid var(--ip-control);
+  border-radius: .45rem;
+  background: var(--ip-bg);
+  color: var(--ip-ink);
+  min-height: 36px;
+  max-inline-size: 100%;
+  cursor: pointer;
+}
+.interactive-program.interactive-program :is(button[aria-pressed="true"],button[aria-current="step"],button.active,button.is-active):not(.ip-special) {
+  border-color: var(--ip-primary);
+  background: var(--ip-selected);
+  color: var(--ip-ink);
+}
+.interactive-program :is(button,input,select,summary,a):focus-visible {
+  outline: 2px solid var(--ip-primary);
+  outline-offset: 3px;
+}
+.interactive-program button:disabled { opacity: .58; cursor: default; }
+.interactive-program input[type="range"] { accent-color: var(--ip-slider, var(--ip-primary)); max-inline-size: 100%; }
+.interactive-program output { font-variant-numeric: tabular-nums; }
+.interactive-program .ip-number { font: 500 .9rem/1.35 var(--ip-mono); }
+.interactive-program .ip-header .ip-kicker {
+  margin: 0 0 .4rem;
+  color: var(--ip-primary);
+  font: 600 .72rem/1.3 var(--ip-sans);
+  letter-spacing: .075em;
+  text-transform: uppercase;
+}
+.interactive-program .ip-header .ip-title {
+  margin: 0 0 .45rem;
+  border: 0;
+  padding: 0;
+  font: 600 clamp(1.3rem, 2.4vw, 1.75rem)/1.16 var(--ip-sans);
+  letter-spacing: -.015em;
+  color: var(--ip-ink);
+}
+.interactive-program .ip-header .ip-title::before { content: none; counter-increment: none; }
+.interactive-program .ip-header .ip-intro { margin: 0; font: 1rem/1.5 var(--ip-serif); max-width: 70ch; }
+.interactive-program .ip-formula {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .28rem .85rem;
+  background: var(--ip-surface);
+  border-inline-start: 2px solid var(--ip-primary);
+  padding: .5rem .7rem;
+  border-radius: .2rem;
+  font: .9rem/1.4 var(--ip-sans);
+}
+.interactive-program math { font-size: 1.1em; }
+.interactive-program .ip-formula math { font-size: 1.22em; }
+.interactive-program .ip-plots { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%, 18rem),1fr)); gap: .75rem; }
+.interactive-program .ip-panel { background: var(--ip-surface); border: 1px solid var(--ip-rule); border-radius: .5rem; padding: .6rem; }
+.interactive-program .ip-panel > h3 { margin: 0 0 .3rem; font: 600 .95rem/1.25 var(--ip-sans); }
+.interactive-program .ip-key { display: flex; flex-wrap: wrap; gap: .2rem 1rem; color: var(--ip-muted); font: .84rem/1.4 var(--ip-sans); }
+.interactive-program .ip-note { color: var(--ip-muted); font: .86rem/1.45 var(--ip-serif); margin: .75rem 0 0; }
+/* Let lengthy display formulas start at their first symbol, even on phones. */
+.d-article .katex-display > .katex { display: block; inline-size: max-content; min-inline-size: 100%; }
+@media (pointer: coarse), (max-width: 640px) {
+  .interactive-program.interactive-program :is(button:not([role="switch"]),select):not(.ip-special) { min-height: 44px; }
+}

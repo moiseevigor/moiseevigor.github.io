@@ -180,7 +180,7 @@ quadratic (Hessian-type) model can express regardless of the data.
 
 </div><!-- /.l-body -->
 
-<figure class="l-middle" id="fig-cigar">
+<figure class="interactive-program l-middle" id="fig-cigar">
   <div style="text-align:center; margin-bottom:0.4em;">
     <span class="cw-ctl">
       <button class="cw-btn" id="cig-play">pause</button>
@@ -246,7 +246,7 @@ truth; blue is each model's recovered skeleton.
 
 </div><!-- /.l-body -->
 
-<figure class="l-middle" id="fig-slices">
+<figure class="interactive-program l-middle" id="fig-slices">
   <div style="text-align:center; margin-bottom:0.4em;">
     <span class="cw-ctl">
       variant:
@@ -316,7 +316,7 @@ The lift initially produced skeletons 19% longer than the comparator. Extra leng
 
 </div><!-- /.l-body -->
 
-<figure class="l-middle" id="fig-crossover">
+<figure class="interactive-program l-middle" id="fig-crossover">
   <div style="text-align:center; margin-bottom:0.4em;">
     <span class="cw-ctl">metric:
       <button class="cw-btn cw-met active" data-m="C">completeness</button><button class="cw-btn cw-met" data-m="P">purity</button><button class="cw-btn cw-met" data-m="jF1">junction F1</button>
@@ -348,7 +348,7 @@ constructed correctly.
 
 </div><!-- /.l-body -->
 
-<figure class="l-middle" id="fig-deltas">
+<figure class="interactive-program l-middle" id="fig-deltas">
   <div style="text-align:center; margin-bottom:0.4em;">
     <span class="cw-ctl">metric:
       <button class="cw-btn cw-dmet active" data-m="dC">Δ completeness</button><button class="cw-btn cw-dmet" data-m="djF1">Δ junction F1</button>
@@ -427,7 +427,7 @@ and its best case is "as good as the simpler model".
 
 </div><!-- /.l-body -->
 
-<figure class="l-middle" id="fig-e1b">
+<figure class="interactive-program l-middle" id="fig-e1b">
   <div style="text-align:center; margin-bottom:0.4em;">
     <span class="cw-ctl" id="cw-e1b-toggle-wrap">field type:
       <button class="cw-btn cw-e1b active" data-t="sigpar">Zel'dovich</button><button class="cw-btn cw-e1b" data-t="pm">N-body (PM)</button>

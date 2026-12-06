@@ -97,7 +97,7 @@ argument visible.
 
 </div><!-- /.l-body -->
 
-<figure class="l-body" id="fig-holonomy">
+<figure class="interactive-program l-body" id="fig-holonomy">
   <div style="text-align:center; margin-bottom:0.5em;">
     <button class="fig-toggle active" id="fd-b-uniform">ordinary field (k=0)</button>
     <button class="fig-toggle" id="fd-b-null">near a null (k=1)</button>

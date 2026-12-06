@@ -23,7 +23,7 @@ In the [prime spirals post](/mathematics/prime-spirals-sunflowers/) the spirals 
 Pick a galaxy type, then change one setting at a time. **Disc share** is the share of the squared circular speed supplied by the stars’ gravity at 6.6 kiloparsecs from the centre (1 kpc is about 3,260 light-years). The dark halo supplies the rest. **Toomre Q** measures how strongly rotation and random stellar motion resist the disc’s self-gravity; at a given disc share, lowering Q makes the disc colder and easier to disturb. **Pitch angle** is how far an arm opens away from a circle: a smaller angle means a tighter spiral. Changing a setting restarts the run. **New random start** uses the same settings but picks new initial star positions.
 
 <link rel="stylesheet" href="/public/css/galaxy-spirals.css">
-<div class="galaxy-sim" data-galaxy-sim>
+<div class="interactive-program galaxy-sim" data-galaxy-sim>
   <div class="gs-controls">
     <label>Galaxy type
       <select data-control="type">

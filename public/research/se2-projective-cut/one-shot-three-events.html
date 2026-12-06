@@ -1,41 +1,44 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>One path, two rivals</title>
+<link rel="stylesheet" href="/public/css/interactive-standalone.css?v=1">
+<link rel="stylesheet" href="/public/css/interactive-program.css?v=1">
+<script src="/public/js/interactive-standalone.js?v=1"></script>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f0f4f6;color:#172c3c;font:15px/1.35 system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.35 var(--sans)}
 main{width:min(calc(100% - 24px),1050px);margin:18px auto 28px}html.embed body{background:transparent}html.embed main{width:100%;margin:0}
-header{margin:0 6px 12px}html.embed header,html.embed footer{display:none}header h1{font:700 clamp(26px,5vw,41px)/1.08 Georgia,serif;margin:0 0 4px}header p{margin:0;color:#435968}
-figure{margin:0;background:#fff;border:1px solid #dfe7ec;border-radius:12px;padding:12px}
+header{margin:0 6px 12px}html.embed header,html.embed footer{display:none}header h1{font:700 clamp(26px,5vw,41px)/1.08 Georgia,serif;margin:0 0 4px}header p{margin:0;color:var(--text-muted)}
+figure{margin:0;background:var(--ip-bg);border:1px solid var(--ip-rule);border-radius:12px;padding:12px}
 .control{padding:0 2px}.scrub-label{display:flex;justify-content:space-between;align-items:baseline;gap:6px;font-size:.95rem;font-weight:720}
-input[type=range]{display:block;width:100%;height:28px;touch-action:pan-y;accent-color:#08786a;margin:0 0 4px;cursor:ew-resize}
+input[type=range]{display:block;width:100%;height:28px;touch-action:pan-y;accent-color:var(--ip-answer);margin:0 0 4px;cursor:ew-resize}
 .jumps,.legend{display:flex;flex-wrap:wrap;gap:5px 8px;align-items:center}.jumps{margin-bottom:7px}
-button{border:1px solid #b9cad3;background:#fff;color:#172c3c;border-radius:6px;font:650 .81rem/1.16 system-ui,sans-serif;padding:6px 8px;min-height:31px;cursor:pointer}
-button[aria-pressed=true]{background:#e8f4f0;border-color:#08786a}button:focus-visible,input:focus-visible{outline:2px solid #155f9c;outline-offset:2px}
+button{border:1px solid var(--ip-control);background:var(--ip-bg);color:var(--text);border-radius:6px;font:650 .81rem/1.16 system-ui,sans-serif;padding:6px 8px;min-height:31px;cursor:pointer}
+button[aria-pressed=true]{background:var(--ip-selected);border-color:var(--ip-answer)}button:focus-visible,input:focus-visible{outline:2px solid var(--ip-primary);outline-offset:2px}
 .metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:0;margin:0 0 5px}
-.metric{padding:5px 7px;background:#f2f6f7;border-radius:6px;min-width:0}.metric small{display:block;color:#405965;font-size:.74rem;white-space:nowrap}.metric strong{font:750 .97rem/1.2 system-ui,sans-serif;font-variant-numeric:tabular-nums}
-.metric.blue strong{color:#674a93}.metric.orange strong{color:#a44920}.metric.green strong{color:#08786a}
-#status{margin:0 0 6px;line-height:1.28;min-height:2.55em;display:flex;align-items:center;font-size:.84rem;color:#344e5b}
+.metric{padding:5px 7px;background:var(--ip-surface);border-radius:6px;min-width:0}.metric small{display:block;color:var(--ip-muted);font-size:.74rem;white-space:nowrap}.metric strong{font:750 .97rem/1.2 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.metric.blue strong{color:var(--ip-rival)}.metric.orange strong{color:var(--ip-target)}.metric.green strong{color:var(--ip-answer)}
+#status{margin:0 0 6px;line-height:1.28;min-height:2.55em;display:flex;align-items:center;font-size:.84rem;color:var(--ip-muted)}
 .plots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-.panel{min-width:0;border:1px solid #e1eaee;background:#fcfdfd;border-radius:8px;padding:4px}
+.panel{min-width:0;border:1px solid var(--ip-rule);background:var(--ip-bg);border-radius:8px;padding:4px}
 .panel h2{margin:3px 4px 0;font:750 .89rem/1.25 system-ui,sans-serif}
 svg{display:block;width:100%;height:auto}.dist svg{cursor:crosshair}
-.legend{font-size:.77rem;line-height:1.25;color:#405965;margin:5px 3px 0;gap:3px 11px}.line{display:inline-block;width:15px;margin:0 4px 3px 0;border-top:2px solid}
-.legend [hidden]{display:none}.line.r{border-color:#08786a}.line.a{border-color:#175e9c}.line.b{border-color:#a44920}.line.c{border-color:#536978;border-top-style:dashed}
-footer{padding:8px 4px;color:#405965;font-size:.86rem}footer p{margin:.5em 0}footer a{color:#175e9c}
+.legend{font-size:.77rem;line-height:1.25;color:var(--ip-muted);margin:5px 3px 0;gap:3px 11px}.line{display:inline-block;width:15px;margin:0 4px 3px 0;border-top:2px solid}
+.legend [hidden]{display:none}.line.r{border-color:var(--ip-answer)}.line.a{border-color:var(--ip-curve)}.line.b{border-color:var(--ip-target)}.line.c{border-color:var(--ip-muted);border-top-style:dashed}
+footer{padding:8px 4px;color:var(--ip-muted);font-size:.86rem}footer p{margin:.5em 0}footer a{color:var(--ip-curve)}
 @media(max-width:670px){main{margin-top:9px;width:calc(100% - 12px)}figure{padding:7px}.plots{grid-template-columns:1fr;gap:4px}.panel{padding:1px 3px}.panel h2{margin:3px 3px 0}.control{padding:0 1px}.metric{padding:4px 5px}}
 .short{display:none}
 .mode-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 7px}.mode-row strong{font-size:.77rem}
-.layers{border:0;margin:0 0 7px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.layers legend{padding:0 0 3px;font-size:.76rem;font-weight:700;color:#405965}.layers label{display:flex;align-items:center;gap:5px;border:1px solid #dfe7ec;border-radius:6px;padding:4px 5px;font-weight:660;font-size:.76rem;line-height:1.15;cursor:pointer;min-height:32px}.layers input{margin:0;flex:none;width:15px;height:15px}.layers label:first-of-type input{accent-color:#175e9c}.layers label:nth-of-type(2) input{accent-color:#674a93}.layers label:nth-of-type(3) input{accent-color:#a44920}
-.layer-note{font-size:.77rem;margin:0 0 6px;color:#405965}
+.layers{border:0;margin:0 0 7px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.layers legend{padding:0 0 3px;font-size:.76rem;font-weight:700;color:var(--ip-muted)}.layers label{display:flex;align-items:center;gap:5px;border:1px solid var(--ip-rule);border-radius:6px;padding:4px 5px;font-weight:660;font-size:.76rem;line-height:1.15;cursor:pointer;min-height:32px}.layers input{margin:0;flex:none;width:15px;height:15px}.layers label:first-of-type input{accent-color:var(--ip-curve)}.layers label:nth-of-type(2) input{accent-color:var(--ip-rival)}.layers label:nth-of-type(3) input{accent-color:var(--ip-target)}
+.layer-note{font-size:.77rem;margin:0 0 6px;color:var(--ip-muted)}
 #status{display:block;min-height:0;margin:3px 0 6px}
 .cut-states{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:0 0 6px}
-.cut-state{margin:0;border-left:3px solid #674a93;padding:3px 6px;background:#f4f1f8;font-size:.76rem}.cut-state+ .cut-state{border-color:#08786a;background:#edf6f3}
-.line.r{border-color:#674a93}.line.g{border-color:#08786a;border-top-style:dashed}.line.c{border-color:#175e9c}
+.cut-state{margin:0;border-left:3px solid var(--ip-rival);padding:3px 6px;background:color-mix(in srgb,var(--ip-rival) 12%,var(--ip-bg));font-size:.76rem}.cut-state+ .cut-state{border-color:var(--ip-answer);background:color-mix(in srgb,var(--ip-answer) 12%,var(--ip-bg))}
+.line.r{border-color:var(--ip-rival)}.line.g{border-color:var(--ip-answer);border-top-style:dashed}.line.c{border-color:var(--ip-curve)}
 @media(max-width:375px){.layers label{font-size:.68rem;gap:3px;padding:4px 3px}.layers input{width:13px;height:13px}.mode-row button{font-size:.73rem}}
 
 @media(max-width:670px){.jumps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}.jumps button{padding:5px 3px;min-width:0;white-space:normal;min-height:34px;font-size:.75rem}.jumps .long{display:none}.jumps .short{display:inline}#status{min-height:2.45em;line-height:1.22}.dist svg,.panel svg{height:auto}}
 @media(max-width:375px){.metric small{font-size:.67rem;white-space:normal}}
 </style><script>if(location.hash==="#embed")document.documentElement.classList.add("embed")</script></head>
-<body><main>
+<body><main class="interactive-program">
 <header><h1>One path, two rivals</h1><p>Compare a fixed arrival arrow with an arrival line. The time and path layers stay put when you switch geometry.</p></header>
 <figure aria-label="Routes and shortest distances at the selected time">
   <div class="control">
@@ -61,7 +64,7 @@ footer{padding:8px 4px;color:#405965;font-size:.86rem}footer p{margin:.5em 0}foo
       <div class="metric blue"><small>Same arrow</small><strong id="d-own">1.755</strong></div>
       <div class="metric orange"><small>Opposite arrow</small><strong id="d-opp">1.755</strong></div>
       <div class="metric green"><small>Line cost</small><strong id="d-min">1.755</strong></div>
-      <div class="metric"><small>Original cost</small><strong id="d-shot" style="color:#175e9c">1.755</strong></div>
+      <div class="metric"><small>Original cost</small><strong id="d-shot" style="color:var(--ip-curve)">1.755</strong></div>
     </div>
     <div class="cut-states" aria-label="Is the blue path still shortest?">
       <p class="cut-state"><strong>Oriented:</strong> <span id="oriented-state">blue is shortest.</span></p>
@@ -72,15 +75,15 @@ footer{padding:8px 4px;color:#405965;font-size:.86rem}footer p{margin:.5em 0}foo
   <div class="plots">
     <section class="panel"><h2 id="map-heading">A · Paths to the line target</h2><svg id="map" viewBox="0 0 440 206" role="img" aria-labelledby="map-title map-desc"><title id="map-title">Three path layers</title><desc id="map-desc">Blue is the original path shot; purple reaches the same arrow and orange reaches the other arrow.</desc>
       <defs>
-        <marker id="mapB" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="4.3" markerHeight="4.3" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#175e9c"/></marker>
-        <marker id="mapO" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="4.3" markerHeight="4.3" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#a44920"/></marker>
-        <marker id="mapS" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#243d48"/></marker>
+        <marker id="mapB" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="4.3" markerHeight="4.3" orient="auto"><path d="M0 0L8 4L0 8Z" fill="var(--ip-curve)"/></marker>
+        <marker id="mapO" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="4.3" markerHeight="4.3" orient="auto"><path d="M0 0L8 4L0 8Z" fill="var(--ip-target)"/></marker>
+        <marker id="mapS" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="var(--ip-ink)"/></marker>
       </defs>
       <g id="map-grid"></g>
-      <path id="path-shot" fill="none" stroke="#175e9c" stroke-width="3.3" stroke-linecap="round"/>
-      <path id="path-own" fill="none" stroke="#674a93" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round"/>
-      <path id="path-cut-rival" fill="none" stroke="#674a93" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round" visibility="hidden"/>
-      <path id="path-opp" fill="none" stroke="#a44920" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round"/>
+      <path id="path-shot" fill="none" stroke="var(--ip-curve)" stroke-width="3.3" stroke-linecap="round"/>
+      <path id="path-own" fill="none" stroke="var(--ip-rival)" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round"/>
+      <path id="path-cut-rival" fill="none" stroke="var(--ip-rival)" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round" visibility="hidden"/>
+      <path id="path-opp" fill="none" stroke="var(--ip-target)" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round"/>
       <g id="map-marks" stroke-linecap="round"></g>
     </svg></section>
     <section class="panel dist"><h2>B · Distance as the target moves</h2><svg id="distance" viewBox="0 0 440 206" role="img" aria-labelledby="dist-title dist-desc"><title id="dist-title">Distances to both headings and length of the original shot</title><desc id="dist-desc">A shared cursor moves with the slider. The line target takes the smaller of the two colored distances.</desc><g id="distance-base"></g><g id="distance-cursor"></g></svg></section>
@@ -96,7 +99,7 @@ const data=JSON.parse(document.getElementById('data').textContent), rows=data.sa
 const raw=Uint8Array.from(atob(data.paths),c=>c.charCodeAt(0)), view=new DataView(raw.buffer);
 const $=id=>document.getElementById(id);
 const slider=$('time'), buttons=[...document.querySelectorAll('button[data-event]')];
-const blue='#175e9c', violet='#674a93', copper='#a44920', green='#08786a', ink='#243d48', muted='#536978', grid='#dce8ed';
+const blue='var(--ip-curve)', violet='var(--ip-rival)', copper='var(--ip-target)', green='var(--ip-answer)', ink='var(--ip-ink)', muted='var(--ip-muted)', grid='var(--ip-grid)';
 const tx=t=>37+393*t/7, ty=d=>172-145*d/7.1;
 const fixed=(x,k=3)=>x.toFixed(k);
 const stroke=(x,y,X,Y,c=grid,w=1,dash='')=>'<line x1="'+x+'" y1="'+y+'" x2="'+X+'" y2="'+Y+'" stroke="'+c+'" stroke-width="'+w+'" '+(dash?'stroke-dasharray="'+dash+'"':'')+'/>';
@@ -109,7 +112,7 @@ let d='';
 [0,1,2,3,4,5,6,7].forEach(t=>{d+=stroke(tx(t),ty(0),tx(t),ty(7))+label(tx(t),190,t)});
 [0,2,4,6].forEach(y=>{d+=stroke(tx(0),ty(y),tx(7),ty(y))+label(30,ty(y)+4,y,'end')});
 d+=stroke(tx(0),ty(0),tx(7),ty(0),muted)+stroke(tx(0),ty(0),tx(0),ty(7),muted)+label(230,204,'Time t at unit speed')+label(37,13,'Cost','start');
-const props=[['tie','1',green],['cut','2','#84533c'],['conj','3','#7653a0'],['later','↔',muted]];
+const props=[['tie','1','#08786a'],['cut','2','#84533c'],['conj','3','#7653a0'],['later','↔',muted]];
 for(const [ev,num,c] of props){
   const x=tx(data[ev]);
   d+=stroke(x,ty(0),x,ty(7),c,1.1,'4 4')+label(x,13,num,'middle',c,13);
@@ -145,11 +148,11 @@ function plotRoutes(i){
   const s=Math.min(328/(sx+.17),147/(sy+.08));
   const X=x=>219+s*(x-(xmax+xmin)/2), Y=y=>100-s*(y-(ymax+ymin)/2);
   const axisStep=s>340?.1:s>135?.25:s>68?.5:1;
-  let g='<rect x="14" y="12" width="412" height="180" rx="6" fill="#f3f8fa"/>';
+  let g='<rect x="14" y="12" width="412" height="180" rx="6" fill="var(--ip-surface)"/>';
   for(let n=-60;n<=60;n++){
     const u=n*axisStep, x=X(u), y=Y(u), isZero=(n===0);
-    if(x>=23&&x<=400)g+=stroke(x,16,x,188,isZero?'#a8bdc7':grid)+label(x,201,isZero?'0':+u.toFixed(2));
-    if(y>=22&&y<=179)g+=stroke(17,y,422,y,isZero?'#a8bdc7':grid)+label(20,y-3,isZero?'0':+u.toFixed(2),'start');
+    if(x>=23&&x<=400)g+=stroke(x,16,x,188,isZero?'var(--ip-control)':grid)+label(x,201,isZero?'0':+u.toFixed(2));
+    if(y>=22&&y<=179)g+=stroke(17,y,422,y,isZero?'var(--ip-control)':grid)+label(20,y-3,isZero?'0':+u.toFixed(2),'start');
   }
   g+=label(421,201,'x')+label(12,13,'y');
   $('map-grid').innerHTML=g;
