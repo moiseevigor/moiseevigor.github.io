@@ -67,23 +67,26 @@ The second explorer uses an actual normal extremal. Start with the critical plan
 Reflection through the turning plane splits the derivative of the full spatial endpoint map into a planar block and a transverse block. For a planar shot, write $P$ for the conserved spatial momentum, $u=P\cdot n$ for signed forward speed and $\omega$ for angular velocity. If $b$ is the infinitesimal tilt out of the plane, the transverse block is
 
 $$
- b''=(u^2-\omega^2)b-up,\qquad
- b(0)=0,\quad b'(0)=\eta,\qquad
- (p,\eta)\longmapsto
- \left(\int_0^T u b\,dt,\ b(T)\right).
+\begin{gathered}
+ b''=(u^2-\omega^2)b-up,\\
+ b(0)=0,\qquad b'(0)=\eta,\\
+ (p,\eta)\longmapsto\left(\int_0^T u b\,dt,\ b(T)\right).
+\end{gathered}
 $$
 
 Here $p$ is the initial perturbation in spatial momentum perpendicular to the plane and $\eta$ is the initial perturbation of tilt velocity. No division by $u$ is needed, so this test continues through zeros of forward speed.
 
-There is an exact reason the block is invertible at a complete period of a planar rotating shot. When the heading and angular velocity return, the net displacement is parallel to $P$ and its dot product with $P$ is $\int_0^T u^2\,dt>0$. Rotate the whole shot about its initial heading: the final heading stays fixed, but the final position moves out of the plane. For a second perturbation, leave $p=0$ and change the initial tilt velocity by one unit. The in-plane component $f$ of the heading perpendicular to $P$ solves the homogeneous tilt equation and never vanishes: $|P|=1/k>1$ and $|u|\le1$. Reduction of order gives $b(T)=f(0)^2\int_0^T f^{-2}\,dt>0$. The two endpoint variations are independent. At this shot’s starting phase the angular velocity is zero when it returns. The rotation variation therefore gives zero final tilt, and its Wronskian with the unit-tilt variation gives zero transverse displacement for that second input. This explains the two zeros in the return matrix.
+There is an exact reason the block is invertible at a complete period of a planar rotating shot. When the heading and angular velocity return, the net displacement is parallel to $P$ and its dot product with $P$ is $\int_0^T u^2\,dt>0$. Rotate the whole shot about its initial heading: the final heading stays fixed, but the final position moves out of the plane. For a second perturbation, leave $p=0$ and change the initial tilt velocity by one unit. The in-plane component $f$ of the heading perpendicular to $P$ solves the homogeneous tilt equation and never vanishes: $\lVert P\rVert=1/k>1$ and $\lvert u\rvert\le1$. Reduction of order gives $b(T)=f(0)^2\int_0^T f^{-2}\,dt>0$. The two endpoint variations are independent. At this shot’s starting phase the angular velocity is zero when it returns. The rotation variation therefore gives zero final tilt, and its Wronskian with the unit-tilt variation gives zero transverse displacement for that second input. This explains the two zeros in the return matrix.
 
 For the figure’s shot, the two diagonal responses are about **4.21924**, the two off-diagonal responses vanish at the return, and the transverse determinant is about **17.80202**. The determinant is computed in the coordinates above; it is its **nonvanishing**, not its size, that has invariant meaning here. The planar point retains corank two in the spatial endpoint map. That is a rank statement, not a classification of the full spatial germ.
 
 In fact, the same regularity holds at **every positive time on a planar rotating shot**. If both transverse outputs vanish, multiply the tilt equation by $b$ and integrate by parts. The zero final tilt and zero transverse displacement give
 
 $$
-0=\int_0^T \bigl(b'^2+(u^2-\omega^2)b^2\bigr)\,dt
- =\int_0^T f^2\bigl((b/f)'\bigr)^2\,dt .
+\begin{aligned}
+0&=\int_0^T \bigl(b'^2+(u^2-\omega^2)b^2\bigr)\,dt\\
+ &=\int_0^T f^2\bigl((b/f)'\bigr)^2\,dt .
+\end{aligned}
 $$
 
 The second identity uses $f''=(u^2-\omega^2)f$ and $b=0$ at the endpoints. Because $f$ never vanishes in the rotating regime, $b=0$ and both inputs vanish. Adding the third spatial dimension therefore preserves the planar conjugate times and coranks on this family, even after a projected cusp.
@@ -116,9 +119,10 @@ The third event is **neither a fold nor a cusp of the endpoint map**: an arc of 
 Let $P=c n_0$, $0<c<1$, with unit weights and unit Hamiltonian speed. In a meridian with transverse unit vector $e$, write $n=\cos\theta\,n_0+\sin\theta\,e$. Then $\dot\theta=w(\theta)=\sqrt{1-c^2\cos^2\theta}$, and the displacement perpendicular to $n_0$ is $(w(\theta)-w(0))e/c$. It vanishes at every half-turn. The transverse determinant in the coordinates of the earlier explorer factors as
 
 $$
-\Delta_\perp(\theta)=
-\frac{\sin\theta}{w(0)}
-\int_0^\theta\frac{c^2\sin^2 a}{w(a)\bigl(w(a)+w(0)\bigr)^2}\,da .
+\begin{gathered}
+\Delta_\perp(\theta)=\frac{\sin\theta}{w(0)} S(\theta),\\
+S(\theta)=\int_0^\theta\frac{c^2\sin^2 a}{w(a)\bigl(w(a)+w(0)\bigr)^2}\,da .
+\end{gathered}
 $$
 
 The integral is strictly positive for $\theta>0$. Thus the full list of spatial conjugate times on this slice is $2mK(c)$ for positive integers $m$, with one missing rank in 3D. In $\mathbb R^d\times S^{d-1}$, the meridian directions form a sphere $S^{d-2}$ and there are $d-2$ missing ranks at the same times. This does not classify the singularity germ or cover general oscillating phases and nonplanar shots.
@@ -128,14 +132,14 @@ To obtain the factorization, use $f=\sin\theta$, $g=\cos\theta$ and $I(t)=\int_0
 For shortestness up to the first half-turn, let $\alpha=\arccos(n_0\cdot n)$ along any competitor. The pointwise bound
 
 $$
-\sqrt{u^2+|\dot n|^2}\ \ge\ u(c n_0\cdot n)+w(\alpha)|\dot\alpha|
+\sqrt{u^2+\lVert\dot n\rVert^2}\ \ge\ u(c n_0\cdot n)+w(\alpha)\lvert\dot\alpha\rvert .
 $$
 
 integrates to $c\, n_0\cdot x+\int_0^{\alpha_{\rm end}} w(a)\,da$ from the common start $x=0$. The reference meridian attains it. At an antipodal arrival, equality forces a monotone great-circle meridian, and every such meridian has the same displacement $2(K(c)-E(c))n_0/c$. This certifies the entire minimizing circle, not just the two routes in the planar slice.
 
 The reference cannot stay minimizing past the half-turn: replacing its minimizing prefix with a different meridian would give a minimizing continuation with a corner in the heading velocity. For this nonzero displacement every minimizer is normal and smooth; the abnormal equations force zero translation. For the projective comparison, the opposite-arrow distance minus the shot length is nonincreasing by the triangle inequality. If a tie persisted over an interval, the opposite-arrow minimizer joined to the flipped tail would have to be a smooth normal geodesic. Analytic continuation of that tail would start at the opposite initial arrow, not the prescribed one. Thus the bracket below isolates the first tie.
 
-The explorer uses $c=0.4$ so the **opposite-arrow** route at the first tie can also be certified. Its matching planar shot has momentum $Q\approx(0.836905,0.839092)$ in the displayed meridian. On the fixed interval $[0,1]$ its speed is $L$ and its momentum is $LQ$; the exact energy difference, completed in the longitudinal control and bounded by the Dirichlet Poincaré inequality in the heading variation, is strictly positive for any distinct competitor when $L^2(1+|Q|^2)<\pi^2$. The margin here is about $2.625$. A shooting solve and independent quadrature put the opposite-minus-original cost on opposite sides of zero at reference times $1.735827$ and $1.735867$. The tie marker is numerical, not a closed-form time. The cusp and conjugate markers use the exact elliptic times $K(c)$ and $2mK(c)$.
+The explorer uses $c=0.4$ so the **opposite-arrow** route at the first tie can also be certified. Its matching planar shot has momentum $Q\approx(0.836905,0.839092)$ in the displayed meridian. On the fixed interval $[0,1]$ its speed is $L$ and its momentum is $LQ$; the exact energy difference, completed in the longitudinal control and bounded by the Dirichlet Poincaré inequality in the heading variation, is strictly positive for any distinct competitor when $L^2(1+\lVert Q\rVert^2)<\pi^2$. The margin here is about $2.625$. A shooting solve and independent quadrature put the opposite-minus-original cost on opposite sides of zero at reference times $1.735827$ and $1.735867$. The tie marker is numerical, not a closed-form time. The cusp and conjugate markers use the exact elliptic times $K(c)$ and $2mK(c)$.
 
 ## Three problems to work on
 
