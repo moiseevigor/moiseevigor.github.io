@@ -50,3 +50,5 @@ rearranging it. Add `interactive-program--full` for the standard complete panel.
   `interactive-program.css` and `interactive-standalone.js` when you do not
   have the Jekyll header. The last asset follows the parent page’s theme for
   same-origin iframes without resetting their state.
+
+Keep Proof Atlas on its dedicated theme. Its graph cards and evidence controls have independently tested contrast and tap-target sizes, so do not wrap that workspace in the generic control scope.
