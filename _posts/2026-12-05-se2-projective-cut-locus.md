@@ -33,17 +33,21 @@ A path’s **cut time** is the last time it is still shortest from its start. It
 ### Three paths, two different targets
 
 - **Blue: the original path.** This is the one trip we follow as the time slider moves. At every instant, its current position and heading tell us what target to compare against. We keep tracing that same trip after it stops being shortest.
-- **Purple: the same-arrow rival.** At the oriented cut, a second route arrives at the very same position and arrow as blue, for the same cost. Before that cut there is no separate purple minimizer in this example. After it, purple shows a shortest replacement to the same arrow, not the continuation of that reflection.
-- **Orange: the opposite-arrow rival.** It starts at the same oriented state and reaches the same position, but faces the other way. It is not a rival for the oriented target. It becomes a rival in the projective space, where the two arrival arrows represent the same line. The drawing shows orange with its actual arrow. It is a different trip, not blue with its arrow flipped.
+- **Purple: the same-arrow rival.** At the oriented cut, a second route arrives at the very same position and arrow as blue, for the same cost. Before that cut there is no separate purple minimizer in this example. After it, purple shows a shortest replacement to the same arrow, not necessarily the same purple route shown at the cut.
+- **Orange: the opposite-arrow rival.** It starts at the same oriented state and reaches the same position, but faces the other way. It is not a rival for the oriented target. It becomes a rival in the projective space, where the two arrival arrows represent the same line. Orange is a different trip, not blue with its arrow flipped.
 
-Start at **1 · Projective cut** in the projective view. Blue and orange reach the same line for the same cost. Switch to **Oriented** without moving the slider: orange now faces the wrong way. Then jump to **2 · Oriented cut** and hide orange to isolate the same-arrow tie between blue and purple. The three path toggles work in either view and do not change the costs.
+The **path map** shows where each route goes. The **cost plot** measures driving and turning together. The slider follows blue: its time $t$ is also the cost already traveled, because blue spends one unit of cost per unit of time.
+
+1. Choose **1 · Projective cut** in the **Projective** view. The target is a bar without arrowheads: either arrival arrow counts. Blue and orange reach that same line for the same cost.
+2. Switch to **Oriented** without moving the slider. Now you can see both arrival arrows. Blue’s arrow is required, so orange is visible for comparison but cannot win. The paths, time and costs stay put.
+3. Jump to **2 · Oriented cut** and hide orange. Now blue and purple tie with the **same** arrival arrow. Showing or hiding a route changes the drawing, not the costs.
 
 </div>
 
 <figure class="l-middle" id="projective-cut-figure" style="margin-top:1.75rem;margin-bottom:1.75rem;scroll-margin-top:65px">
   <iframe id="projective-cut-interactive" title="Interactive Figure 1: three path layers with oriented and projective views" src="/public/research/se2-projective-cut/one-shot-three-events.html?v=interactive-theme#embed" loading="lazy" style="display:block;width:100%;height:590px;border:0;border-radius:12px"></iframe>
-  <figcaption style="margin-top:.65rem"><strong>Figure 1.</strong> Move the slider to update the target, paths, and vertical line in the cost plot together. In A, an arrow specifies the oriented target; a bar specifies the projective target. The arrows show headings, not velocities. Dashed blue in A is still the original path, now past the cut for the selected geometry. Dashed orange in the oriented view is visible for comparison only. B keeps the costs to the two arrows and the original path’s cost visible even when paths are hidden. The green marks in the projective view trace the lower of the two arrow costs.
-  <a href="/public/research/se2-projective-cut/one-shot-three-events.html">Open the interactive figure in its own tab</a> · <a href="/public/img/posts/one-shot-three-events.svg">Timeline (SVG)</a> · <a href="/public/research/se2-projective-cut/first-tie-two-paths.svg">Two paths at the tie (SVG)</a>.</figcaption>
+  <figcaption style="margin-top:.65rem"><strong>Figure 1.</strong> Move the slider to update the target, paths, and vertical line in the cost plot together. On the path map, the arrows show which way the car faces, even when it backs up. A dashed blue path has passed the cut for the selected target type. A dashed orange path is there for comparison: it cannot reach the required arrow. The cost plot keeps both arrow costs and the original path’s cost visible even when a route is hidden. The green marks in the projective view trace the lower of the two arrow costs.
+  <a href="/public/research/se2-projective-cut/one-shot-three-events.html">Open the interactive figure in its own tab</a> · <a href="/public/img/posts/one-shot-three-events.svg">Timeline (SVG)</a> · <a href="/public/research/se2-projective-cut/first-tie-two-paths.svg">See both arrival arrows at the first tie (SVG)</a>.</figcaption>
 </figure>
 <script>
 (function () {
@@ -85,7 +89,7 @@ $$
 
 For instance, if $q(t)$ is at $(2,1)$ facing east, $Aq(t)$ is at $(2,1)$ facing west. This specifies a **different target**, not a turn added to the blue trip. The orange route starts at the same $q_0$ and finds its own way to the flipped target.
 
-Write $d(p,q)$ for the least cost of any allowed route from state $p$ to state $q$ with **both arrows fixed**. Panel B plots two such distances to the moving target:
+Write $d(p,q)$ for the least cost of any allowed route from state $p$ to state $q$ with **both arrows fixed**. The cost plot shows two such distances to the moving target:
 
 $$
  F(t)=d(q_0,q(t)),\qquad G(t)=d(q_0,Aq(t)).
@@ -120,7 +124,7 @@ Here is what the four readouts above the plots measure. Each number is a cost fo
 
 </div>
 
-**At the projective cut**, blue takes the lower route in A and orange the upper one. Both start with the same heading and finish at the same position with opposite headings. Both minimize to the line and cost $1.75532$, so all four numbers agree. There is no separate purple minimizer here. Just after the tie, orange is cheaper to the line; blue remains shortest to its own arrow.
+**At the projective cut**, blue takes the lower route on the path map and orange the upper one. Both start with the same heading and finish at the same position with opposite headings. Both minimize to the line and cost $1.75532$, so all four numbers agree. There is no separate purple minimizer here. Just after the tie, orange is cheaper to the line; blue remains shortest to its own arrow.
 
 **At the oriented cut**, blue and purple start and finish with the same respective positions and arrows. Both cost $4.94677$, so the purple distance and the blue original-cost curve agree. Orange costs only $4.00026$ and is the shortest route to the line, but it does not reach the prescribed arrow. Just past this marker, the purple cost falls below the original cost. This is a **Maxwell tie**: two different shortest routes reach the same target at the same cost. A cut can also happen without a second shortest route, when paths starting with slightly different parameters begin to focus. The next marker illustrates focusing separately from either cut.
 
