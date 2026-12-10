@@ -28,7 +28,7 @@ A car pulls into a parking space. There are two ways to specify where it should 
 
 The **oriented** problem requires a particular arrival arrow. The **projective** problem accepts either arrow along the same line. Here “shortest” means least total cost for driving and turning, even when the route has a longer trace on the ground.
 
-A path’s **cut time** is the last time it is still shortest from its start. It may tie another route at that time. Continue along the path and a cheaper route takes over. The **cut locus** is the set of endpoints where shortest paths from the same start reach their cut times. We will compare two cut times for one path: one with its arrival arrow fixed, and one with either arrow allowed.
+A path’s **cut time** is the last time it is still shortest from its start. It may tie another route at that time. Continue along the path and a cheaper route takes over. The **cut locus** is the set of endpoints where shortest paths from the same start reach their cut times. We will compare two cut times for one path: one with its arrival arrow fixed, and one with either arrow allowed. **Forgetting the arrow can only bring the cut forward.** It also rearranges the ties: some old ties survive, some are hidden by a cheaper route, and new ties appear where the two arrival arrows cost the same. [The geometry behind the rule](#antipodal-bisector).
 
 ### Three paths, two different targets
 
@@ -40,13 +40,13 @@ The **path map** shows where each route goes. The **cost plot** measures driving
 
 1. Choose **1 · Projective cut** in the **Projective** view. The target is a bar without arrowheads: either arrival arrow counts. Blue and orange reach that same line for the same cost.
 2. Switch to **Oriented** without moving the slider. Now you can see both arrival arrows. Blue’s arrow is required, so orange is visible for comparison but cannot win. The paths, time and costs stay put.
-3. Jump to **2 · Oriented cut** and hide orange. Now blue and purple tie with the **same** arrival arrow. Showing or hiding a route changes the drawing, not the costs.
+3. Jump to **2 · Oriented cut** without hiding orange. Blue and purple tie for the **same** arrow, but orange still wins for the line. Switch target modes at this fixed time to see why. The checkboxes only change what is drawn.
 
 </div>
 
 <figure class="l-middle" id="projective-cut-figure" style="margin-top:1.75rem;margin-bottom:1.75rem;scroll-margin-top:65px">
   <iframe id="projective-cut-interactive" title="Interactive Figure 1: three path layers with oriented and projective views" src="/public/research/se2-projective-cut/one-shot-three-events.html?v=interactive-theme#embed" loading="lazy" style="display:block;width:100%;height:590px;border:0;border-radius:12px"></iframe>
-  <figcaption style="margin-top:.65rem"><strong>Figure 1.</strong> Move the slider to update the target, paths, and vertical line in the cost plot together. On the path map, the arrows show which way the car faces, even when it backs up. A dashed blue path has passed the cut for the selected target type. A dashed orange path is there for comparison: it cannot reach the required arrow. The cost plot keeps both arrow costs and the original path’s cost visible even when a route is hidden. The green marks in the projective view trace the lower of the two arrow costs.
+  <figcaption style="margin-top:.65rem"><strong>Figure 1.</strong> Move the slider to update the target, paths, and vertical line in the cost plot together. On the path map, the arrows show which way the car faces, even when it backs up. A dashed blue path has passed the cut for the selected target type. A dashed orange path is there for comparison: it cannot reach the required arrow. The cost plot keeps both arrow costs and the original path’s cost visible even when a route is hidden. The green marks in the projective view trace the lower of the two arrow costs. A crossing of routes on the path map is a shared ground position. A crossing of cost curves is an equality of costs. <a href="#how-to-read-figure-1">What the endpoints, tangents and crossings mean</a>.
   <a href="/public/research/se2-projective-cut/one-shot-three-events.html">Open the interactive figure in its own tab</a> · <a href="/public/img/posts/one-shot-three-events.svg">Timeline (SVG)</a> · <a href="/public/research/se2-projective-cut/first-tie-two-paths.svg">See both arrival arrows at the first tie (SVG)</a>.</figcaption>
 </figure>
 <script>
@@ -67,6 +67,15 @@ The **path map** shows where each route goes. The **cost plot** measures driving
 </script>
 
 <div class="l-body" markdown="1">
+
+## What Figure 1 draws
+{: #how-to-read-figure-1}
+
+**Where the curves come from.** I choose one blue geodesic, a path given by the equations for candidate shortest routes, by fixing its initial parameters. I then follow that *same* solution for the whole slider, even past its cuts. At each slider time I use its position and arrow as the target and compute shortest arrivals to that arrow and to its opposite. Orange and, when needed, purple draw representatives of those minimizing routes. They are solutions of those endpoint problems, not sketches or three arbitrary geodesics. They can change as the target moves. In particular, purple at the oriented cut is blue's distinct equal-cost rival; after the cut it represents a shortest replacement at each new target. The choices specify this example, not a unique path that every initial condition would produce. The [computed event data](/public/research/se2-projective-cut/event-witnesses.txt) record the chosen endpoints and the costs of arrivals at the marks.
+
+**Why the ends are tangent.** The map on the left shows only ground position. The car cannot slide sideways, so whenever it is moving, its velocity is its heading vector multiplied by its signed drive speed. It can face east and move west. All routes start at the origin facing east, which fixes a horizontal **tangent line**, in either direction. At the target they share one heading axis, even if orange faces the opposite way. That fixes their common tangent line at arrival as well, whenever their speeds are nonzero. The arrow shows heading, not velocity. If speed vanishes, the heading still exists but the velocity alone gives no tangent direction there. Matching tangent lines at the two ends does not force the interiors to coincide.
+
+**Why a crossing on the left is different from a crossing on the right.** At marker 2, the blue and orange ground traces cross near $(-0.40,0.17)$. Their tangents there point along different lines, so that crossing does not even give the same projective state: position agrees, heading line does not. On the right, two curves cross when the costs they measure agree at the *same slider setting*. The two arrow-distance curves meeting means their cheapest arrivals tie for the line. The original-cost curve meeting an arrow-distance curve asks a different question: does following blue actually attain that cost? Focusing uses neither kind of crossing. It tests how sensitive blue's endpoint is to a small change in its initial parameters.
 
 ## What the two geometries ask for
 
@@ -124,11 +133,11 @@ Here is what the four readouts above the plots measure. Each number is a cost fo
 
 </div>
 
-**At the projective cut**, blue takes the lower route on the path map and orange the upper one. Both start with the same heading and finish at the same position with opposite headings. Both minimize to the line and cost $1.75532$, so all four numbers agree. There is no separate purple minimizer here. Just after the tie, orange is cheaper to the line; blue remains shortest to its own arrow.
+**At the projective cut**, blue takes the lower route on the path map and orange the upper one. Both start with the same heading and finish at the same position with opposite headings. Both minimize to the line and cost $1.75532$, so all four numbers agree. This is the first encounter with the **antipodal bisector**, the equal-cost set for the two target arrows. There is no separate purple minimizer here. Just after the tie, orange is cheaper to the line; blue remains shortest to its own arrow.
 
-**At the oriented cut**, blue and purple start and finish with the same respective positions and arrows. Both cost $4.94677$, so the purple distance and the blue original-cost curve agree. Orange costs only $4.00026$ and is the shortest route to the line, but it does not reach the prescribed arrow. Just past this marker, the purple cost falls below the original cost. This is a **Maxwell tie**: two different shortest routes reach the same target at the same cost. A cut can also happen without a second shortest route, when paths starting with slightly different parameters begin to focus. The next marker illustrates focusing separately from either cut.
+**At the oriented cut**, blue and purple start and finish with the same respective positions and arrows. Both cost $4.94677$, so the purple distance and the blue original-cost curve agree. Orange costs only $4.00026$ and is the shortest route to the line, but it does not reach the prescribed arrow. Just past this marker, the purple cost falls below the original cost. Blue and purple exhibit an **oriented Maxwell tie**: two different shortest routes reach the same oriented state. Their tie is hidden in the line problem, since orange is still cheaper. It is not a second encounter with the antipodal bisector. A cut can also happen without a second shortest route, when paths starting with slightly different parameters begin to focus. The next marker illustrates focusing separately from either cut.
 
-**At the later arrow switch**, purple and orange tie to the line at $4.44871$. Blue has already traveled $5.47769$, so neither of the minimizing routes is blue. The cheapest arrival heading switches back to the original path’s heading, but the original blue path does not become shortest again.
+**At the later arrow switch**, purple and orange tie to the line at $4.44871$. Blue has already traveled $5.47769$, so neither of the minimizing routes is blue. This is another encounter with the antipodal bisector. The cheapest arrival heading switches back to the original path’s heading, via purple. Blue itself does not become shortest again: its earlier cheaper replacement can always be extended along the rest of the trip.
 
 **At the conjugate time**, the original path is already past both cuts. Now compare paths generated by slightly different starting parameters. The **endpoint map** (also called the exponential map here) takes those parameters and the travel time and returns the final position and heading. A **conjugate time** is a time when this map loses rank: there is a nonzero change in the input that produces no linear change in the output. The endpoints can still differ by smaller, higher-order amounts. This test is performed on the original blue path. It does not compare the costs of two routes, and it gives the same answer whether the arrival is recorded as an arrow or a line.
 
@@ -142,7 +151,9 @@ $$
 
 Before the oriented cut, $F(t)=t$, so $G(t)-t$ is also the difference between the two shortest costs. Once orange catches blue, it cannot become more expensive than blue again. In Figure 1 this difference crosses zero with slope about $-1.822$: it is positive just before the tie and negative just after. At the later crossing, orange ties the purple replacement, whose cost is already below the original blue cost $t$.
 
-This distinction also tells us what *not* to conjecture. Forgetting the arrow can make a given path lose minimality earlier, but it can never delay that event. For instance, before time $\pi/2$ no opposite-arrow tie is possible in this normalization: the two starting arrows are distance $\pi$ apart, so $G(t)\ge\pi-t>t$. Any oriented cut earlier than that is therefore unchanged.
+**A sharp test for an earlier cut.** If the oriented cut time is finite, check the opposite-arrow cost at the oriented cut endpoint. The projective cut is strictly earlier **if and only if** that cost is strictly less than the cost of following blue there. The forward implication follows from the inequality above: once the cost gap turns negative, it stays negative. The reverse implication follows from continuity: a strictly negative gap at the oriented cut was already negative just before it. Figure 1 passes this test because $4.00026<4.94677$.
+
+The inequality between cut times need not be strict. Straight driving along the initial arrow stays shortest in both models, because it already attains the lower bound given by ground displacement. Also, before time $\pi/2$ no opposite-arrow tie is possible at unit weights: the two starting arrows are distance $\pi$ apart, so $G(t)\ge\pi-t>t$. Any oriented cut earlier than that is unchanged.
 
 ## What a complete theory of projected motion must explain
 {: #projected-motion-program}
@@ -160,7 +171,18 @@ d_{P_d}([q_0],[q])=\min(D_+,D_-).
 \end{gathered}
 $$
 
-The same rule applies to the **set of minimizers**: keep just the winning lift if one is cheaper, or take the minimizing paths from both lifts when their costs tie. A pair of equal-cost shortest routes with the same arrival arrow (an oriented Maxwell pair) only survives in the projected shortest-path problem if its lift still wins or ties. An opposite-arrow tie contributes a new pair, and at a mixed event the arrows tie and at least one of them has multiple shortest paths of its own.
+### The antipodal bisector and the projective Maxwell set
+{: #antipodal-bisector}
+
+The arrow flip preserves costs. Therefore the cost from $q_0$ to $Aq$ equals the cost from $Aq_0$ to $q$. The condition $D_+=D_-$ says that the oriented target $q$ is equally far from **two starting states at the same position, with opposite arrows**. I call that equal-distance set in the oriented space the **antipodal bisector**. Its two sides are the regions where one starting state is strictly closer than the other. We can read the same comparison from a single starting arrow and two arrival arrows, as in Figure 1.
+
+I use **Maxwell set** here for targets with at least two distinct globally shortest routes from the fixed start. Every shortest route to a line lifts uniquely from the fixed starting arrow, so the two-lift comparison tells us exactly which minimizers to count.
+
+- **Inherited same-arrow Maxwell set.** Away from the bisector, keep only the routes to the cheaper arrow. A tie within that winning lift survives as an inherited tie. A tie on the more expensive lift disappears from the projective Maxwell set unless the cheaper lift independently has a tie of its own.
+- **Opposite-arrow Maxwell set.** Take the image of the antipodal bisector under the map that forgets the arrow. There is at least one shortest route to each arrow. Their projections remain distinct as paths of positions **and lines**, because restoring their arrows from the same start would otherwise give the same arrival arrow.
+- **Mixed ties.** On the bisector, one or both arrows may already have several shortest routes. Keep all of them. Two distinct minimizers to each arrow give four line-valued minimizers, and the same rule applies if there are more.
+
+In short: **the projective Maxwell set is the opposite-arrow Maxwell set plus the visible part of the oriented Maxwell set.** A Maxwell point is a state reached by competing shortest routes. It is neither a crossing of ground traces nor a test of focusing. The names above describe how a tie arises; they do not imply that these sets are smooth surfaces everywhere.
 
 For a path run at unit speed, define $\tau_{\rm opp}$ as the infimum of times with $G(t)<t$, or infinity if there are none. Then the projected cut time is the smaller of the oriented cut time and $\tau_{\rm opp}$. Using **strictly cheaper** in the definition matters: equality establishes coexistence while the original path is shortest to its arrow; strict inequality establishes loss of minimality. Figure 1 has a crossing at its first equality. The map $q\mapsto[q]$ is called the **quotient map** because it identifies $q$ and $Aq$. Near either arrow separately you can undo it by choosing the arrow close to that one. So recording lines rather than arrows leaves the rank of the endpoint map unchanged. It can still merge two different focusing endpoints into one line-valued endpoint, or leave a focusing path off the shortest-path map when the other lift is cheaper.
 
@@ -175,7 +197,7 @@ There is also a practical reason to distinguish a **line** from an **arrow**. In
 ### What would count as success?
 
 1. **In the plane, predict the first event for each path.** Starting from the known shortest-path classification for arrow targets and the known sets of projective ties, determine whether the cut stays put or moves earlier, and locate where the two mechanisms meet. Include flat crossings like C1: a vanishing slope does not tell us whether the winner changes.
-2. **In space, build a map of minimizing arrivals.** For $\mathbb R^3\times S^2$ and $\mathbb R^3\times\mathbb {RP}^2$, give the shortest cost and the full set of minimizing routes. Describe the regions where one lift wins and the boundaries where routes tie: within one lift, between opposite lifts, or both. Count isolated minimizers and describe continuous families where they occur.
+2. **In space, build a map of minimizing arrivals.** For $\mathbb R^3\times S^2$ and $\mathbb R^3\times\mathbb {RP}^2$, give the shortest cost and the full set of minimizing routes. Describe the regions where one lift wins and the boundaries where routes tie. A concrete first target is a junction with exactly four shortest routes, two to each arrow: prove that these are all the minimizers, then determine which pairs tie and which remain shortest when the target moves. Count isolated minimizers and describe continuous families where they occur.
 3. **Explain what projection preserves and what higher dimensions add.** Keep the **caustic**, the set of endpoints at which paths focus (the endpoint map loses rank), separate from the shortest-path map. Determine which of its branches are still minimizing and which are hidden by a cheaper lift. Then ask which parts of the classification persist beyond 3D. [The Shape of Focusing](/mathematics/2026/12/06/se2-se3-singularity-program/#axial-meridian-lab) shows why the spatial step is not just a redraw of the planar one: two same-arrow minimizing routes in a fixed plane can become an entire circle in space.
 
 The two-lift identity is the exact starting point. The planar classification and the spatial map of minimizing arrivals are the deliverables, not results claimed here. The conjectures below test particular places where those maps are still incomplete.
