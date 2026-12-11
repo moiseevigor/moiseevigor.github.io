@@ -16,6 +16,9 @@ PAPERS = {
     'inversion_counts_se2': ('Geodesic counts', 'se2-geodesic-counts'),
 }
 NAMES = {
+    'stationary_level_order': 'A stationary level has a double root',
+    'stationary_scalar_square': 'A signed square on a fixed slice',
+
     'stationary_residual_second': 'Curvature at a stationary integer hit',
     'residual_off_hit': 'The residual away from a hit',
     'stationary_determinant_derivative': 'Derivative of the spatial determinant',

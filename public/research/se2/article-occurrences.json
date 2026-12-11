@@ -3370,9 +3370,11 @@
             "SE2.InversionChart.stationary_determinant_derivative",
             "SE2.InversionChart.stationary_chart_rate",
             "SE2.InversionChart.stationary_kernel_line",
-            "SE2.InversionChart.determinant_direction"
+            "SE2.InversionChart.determinant_direction",
+            "SE2.InversionChart.stationary_level_order",
+            "SE2.InversionChart.stationary_scalar_square"
           ],
-          "coverage": "Lean proves the spatial determinant, unit transverse projection, simple-root criterion, moving-frame kernel line and signed stationary determinant derivative under the chart hypotheses. The physical source-chart identification and the equivalence with a geometric fold normal form remain open."
+          "coverage": "Lean proves the spatial determinant, unit transverse projection, simple-root criterion, moving-frame kernel line and signed stationary determinant derivative under the chart hypotheses. On a fixed analytic scalar slice Lean constructs a signed square coordinate with a differentiable inverse at the critical point. The physical source-chart identification and a joint fold normal form for the full endpoint map remain open."
         },
         {
           "id": "prop:cellbounds",
@@ -8423,6 +8425,22 @@
             "SE2.InversionChart.determinant_direction"
           ],
           "scope": "At a hit the tangent to the fixed-target curve is (1,-Z), so its determinant rate evaluates the chart derivative on that vector."
+        },
+        {
+          "id": "prop:fold",
+          "line": 480,
+          "terms": [
+            "SE2.InversionChart.stationary_level_order"
+          ],
+          "scope": "For an analytic scalar level with vanishing slope and nonzero curvature, subtracting its value gives a zero of exact order two."
+        },
+        {
+          "id": "prop:fold",
+          "line": 480,
+          "terms": [
+            "SE2.InversionChart.stationary_scalar_square"
+          ],
+          "scope": "An analytic scalar level with a nondegenerate stationary point equals its critical value plus or minus a square in an orientation-preserving coordinate with a differentiable local inverse. This result concerns one fixed slice."
         }
       ]
     }
@@ -21247,6 +21265,26 @@
       "dependency": "HasFDerivAt.comp_hasDerivAt",
       "path": "value/body/body/body/body/body/body/body/body/body/body/value/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
       "scope": "At a hit the tangent to the fixed-target curve is (1,-Z), so its determinant rate evaluates the chart derivative on that vector."
+    },
+    "SE2.InversionChart.stationary_level_order": {
+      "module": "SE2Conjugate.InversionScalarSquare",
+      "article": "inversion_counts_se2",
+      "claim": "prop:fold",
+      "line": 480,
+      "line_end": 484,
+      "dependency": "AnalyticAt.analyticOrderAt_deriv_add_one",
+      "path": "value/body/body/body/body/body/body/fn/arg/arg/arg/arg/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "For an analytic scalar level with vanishing slope and nonzero curvature, subtracting its value gives a zero of exact order two."
+    },
+    "SE2.InversionChart.stationary_scalar_square": {
+      "module": "SE2Conjugate.InversionScalarSquare",
+      "article": "inversion_counts_se2",
+      "claim": "prop:fold",
+      "line": 480,
+      "line_end": 484,
+      "dependency": "SE2.InversionChart.stationary_level_order",
+      "path": "value/body/body/body/body/body/body/value/fn/fn/fn/fn/fn",
+      "scope": "An analytic scalar level with a nondegenerate stationary point equals its critical value plus or minus a square in an orientation-preserving coordinate with a differentiable local inverse. This result concerns one fixed slice."
     }
   },
   "modules": {
@@ -21524,7 +21562,8 @@
     "SE2Conjugate.ExteriorPeriods": "1fdc4510d76a615f413fd737f227e5b84dd0390b2024a1a00a7fe4889064f7a4",
     "SE2Conjugate.ExteriorHalf": "295185e7048d5791da293dc448be491cb5ea851778cdfe1144b9878da25fdf74",
     "SE2Conjugate.InversionChartDifferential": "ab44ac0d8852b53649a231313edc2dd0f4277e05fbf0015cb84260bdf66ed1f1",
-    "SE2Conjugate.InversionChartStationary": "0499e43c8dfcd732310796d39d9d0023a24ef4d8eaeaded92236901192e57b30"
+    "SE2Conjugate.InversionChartStationary": "0499e43c8dfcd732310796d39d9d0023a24ef4d8eaeaded92236901192e57b30",
+    "SE2Conjugate.InversionScalarSquare": "ba29d583eb4a6efd1aa71d5ab360046541c9fdbc62b3af4413ac706a1e03b8c3"
   },
   "compiled_supplement": {
     "file": "se2-cusp-certificate-objects.zip",
