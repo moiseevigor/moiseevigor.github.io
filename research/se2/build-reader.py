@@ -16,6 +16,15 @@ PAPERS = {
     'inversion_counts_se2': ('Geodesic counts', 'se2-geodesic-counts'),
 }
 NAMES = {
+    'long_chart_physical_components': 'Phase and time in the long chart',
+    'long_chart_physical_endpoint': 'The physical endpoint in the moving basis',
+    'long_chart_coordinate_recovery': 'Recovering the signed angular coordinate',
+    'cusp_threshold_source': 'The source at the long-branch threshold',
+
+    'long_transverse_slope': 'A symmetric formula for the transverse slope',
+    'long_chart_transverse_cubic': 'The third transverse derivative',
+    'long_transition_chart_criterion': 'The two cusp signs at the actual transition',
+
     'long_chart_seam_tangent': 'The tangent at the long seam',
     'long_chart_mixed_derivative': 'How the transverse slope changes with modulus',
     'long_chart_angular_curvature': 'The longitudinal curvature at a singular radius',

@@ -3663,9 +3663,16 @@
             "JacobiConcrete.Seam.long_cusp_reduced_cubic",
             "JacobiConcrete.Seam.long_chart_seam_tangent",
             "JacobiConcrete.Seam.long_chart_mixed_derivative",
-            "JacobiConcrete.Seam.long_chart_angular_curvature"
+            "JacobiConcrete.Seam.long_chart_angular_curvature",
+            "JacobiConcrete.Seam.long_transverse_slope",
+            "JacobiConcrete.Seam.long_chart_transverse_cubic",
+            "JacobiConcrete.Seam.long_transition_chart_criterion",
+            "JacobiConcrete.Seam.long_chart_physical_components",
+            "JacobiConcrete.Seam.long_chart_physical_endpoint",
+            "JacobiConcrete.Seam.long_chart_coordinate_recovery",
+            "JacobiConcrete.Seam.cusp_threshold_source"
           ],
-          "coverage": "Lean proves the mixed transverse derivative and second angular derivative of the longitudinal component of the explicit quadrature chart. It verifies the sign of the reduced cubic from the three displayed derivative formulas. The transverse third derivative, identification of the chart with the physical map, and application of the ordinary cusp criterion remain open."
+          "coverage": "At the transition Lean proves the chart derivative signs in every period, identifies the chart with the physical endpoint on its stated domain, and recovers its angular coordinates. A smooth local change of source coordinates, implicit differentiation at fixed longitudinal position, and the final ordinary cusp criterion remain open."
         },
         {
           "id": "prop:seam-local-counts",
@@ -8807,6 +8814,62 @@
             "JacobiConcrete.Seam.long_chart_angular_curvature"
           ],
           "scope": "Twice differentiating the longitudinal component of the explicit chart at a singular radius gives minus twice the product of sine, cosine and squared modulus divided by the cube of the positive signed-cosine magnitude."
+        },
+        {
+          "id": "cor:seam-cusps",
+          "line": 1071,
+          "terms": [
+            "JacobiConcrete.Seam.long_transverse_slope"
+          ],
+          "scope": "The angular derivative of the transverse component equals the longitudinal component minus a symmetric sum of elementary endpoint terms."
+        },
+        {
+          "id": "cor:seam-cusps",
+          "line": 1083,
+          "terms": [
+            "JacobiConcrete.Seam.long_chart_transverse_cubic"
+          ],
+          "scope": "The third angular derivative of the explicit transverse chart component at a long singular radius equals the displayed negative expression."
+        },
+        {
+          "id": "cor:seam-cusps",
+          "line": 1078,
+          "terms": [
+            "JacobiConcrete.Seam.long_transition_chart_criterion"
+          ],
+          "scope": "At the actual transition in every period, the combination of three chart derivatives giving the reduced cubic is negative and the mixed derivative divided by the long-radius slope is positive."
+        },
+        {
+          "id": "cor:seam-cusps",
+          "line": 1071,
+          "terms": [
+            "JacobiConcrete.Seam.long_chart_physical_components"
+          ],
+          "scope": "Throughout the positive long branch where both endpoint angles are acute and their sines are below the modulus, the source has positive time and period n, with the stated heading and both displacement components."
+        },
+        {
+          "id": "cor:seam-cusps",
+          "line": 1072,
+          "terms": [
+            "JacobiConcrete.Seam.long_chart_physical_endpoint"
+          ],
+          "scope": "Rotating the two quadratures into the basis at the half-heading gives exactly the planar endpoint, and the physical heading equals twice the central angle."
+        },
+        {
+          "id": "cor:seam-cusps",
+          "line": 1072,
+          "terms": [
+            "JacobiConcrete.Seam.long_chart_coordinate_recovery"
+          ],
+          "scope": "Half the physical heading recovers the central angle. Subtracting it from the initial rotation recovers the signed displacement."
+        },
+        {
+          "id": "cor:seam-cusps",
+          "line": 1066,
+          "terms": [
+            "JacobiConcrete.Seam.cusp_threshold_source"
+          ],
+          "scope": "At zero angular displacement and the transition modulus, the chart gives exactly the long seam phase and cusp time in every period."
         }
       ]
     }
@@ -22051,6 +22114,76 @@
       "dependency": "Real.hasDerivAt_cos",
       "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/value/arg/arg/arg/body/body/arg/body/body/arg/fn/arg/fn/arg/arg/fn",
       "scope": "Twice differentiating the longitudinal component of the explicit chart at a singular radius gives minus twice the product of sine, cosine and squared modulus divided by the cube of the positive signed-cosine magnitude."
+    },
+    "JacobiConcrete.Seam.long_transverse_slope": {
+      "module": "SE2Conjugate.SeamCuspTransverse",
+      "article": "inversion_counts_se2",
+      "claim": "cor:seam-cusps",
+      "line": 1071,
+      "line_end": 1089,
+      "dependency": "Real.cos_sub",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/arg/arg/value/fn/fn",
+      "scope": "The angular derivative of the transverse component equals the longitudinal component minus a symmetric sum of elementary endpoint terms."
+    },
+    "JacobiConcrete.Seam.long_chart_transverse_cubic": {
+      "module": "SE2Conjugate.SeamCuspTransverse",
+      "article": "inversion_counts_se2",
+      "claim": "cor:seam-cusps",
+      "line": 1083,
+      "line_end": 1089,
+      "dependency": "JacobiConcrete.Seam.long_chart_angular_curvature",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/fn/arg/body/body/body/body/fn/arg/fn/arg/fn/fn/fn/fn/fn/fn",
+      "scope": "The third angular derivative of the explicit transverse chart component at a long singular radius equals the displayed negative expression."
+    },
+    "JacobiConcrete.Seam.long_transition_chart_criterion": {
+      "module": "SE2Conjugate.SeamCuspTransverse",
+      "article": "inversion_counts_se2",
+      "claim": "cor:seam-cusps",
+      "line": 1078,
+      "line_end": 1120,
+      "dependency": "JacobiConcrete.Seam.long_chart_transverse_cubic",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/arg/body/body/arg/body/body/body/body/body/body/arg/fn/arg/arg/arg/arg/fn/fn/fn/fn/fn/fn",
+      "scope": "At the actual transition in every period, the combination of three chart derivatives giving the reduced cubic is negative and the mixed derivative divided by the long-radius slope is positive."
+    },
+    "JacobiConcrete.Seam.long_chart_physical_components": {
+      "module": "SE2Conjugate.SeamCuspPhysical",
+      "article": "inversion_counts_se2",
+      "claim": "cor:seam-cusps",
+      "line": 1071,
+      "line_end": 1073,
+      "dependency": "JacobiCore.seam_endpoint",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/arg/arg/body/body/arg/body/body/arg/body/body/arg/body/body/fn/arg/body/fn/arg/body/body/body/body/body/fn/arg/fn/fn/fn/fn",
+      "scope": "Throughout the positive long branch where both endpoint angles are acute and their sines are below the modulus, the source has positive time and period n, with the stated heading and both displacement components."
+    },
+    "JacobiConcrete.Seam.long_chart_physical_endpoint": {
+      "module": "SE2Conjugate.SeamCuspPhysical",
+      "article": "inversion_counts_se2",
+      "claim": "cor:seam-cusps",
+      "line": 1072,
+      "line_end": 1073,
+      "dependency": "JacobiCore.endpoint_components",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/fn/arg/fn/fn/fn/fn",
+      "scope": "Rotating the two quadratures into the basis at the half-heading gives exactly the planar endpoint, and the physical heading equals twice the central angle."
+    },
+    "JacobiConcrete.Seam.long_chart_coordinate_recovery": {
+      "module": "SE2Conjugate.SeamCuspPhysical",
+      "article": "inversion_counts_se2",
+      "claim": "cor:seam-cusps",
+      "line": 1072,
+      "line_end": 1073,
+      "dependency": "JacobiConcrete.Seam.long_chart_physical_components",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/fn/arg/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "Half the physical heading recovers the central angle. Subtracting it from the initial rotation recovers the signed displacement."
+    },
+    "JacobiConcrete.Seam.cusp_threshold_source": {
+      "module": "SE2Conjugate.SeamCuspPhysical",
+      "article": "inversion_counts_se2",
+      "claim": "cor:seam-cusps",
+      "line": 1066,
+      "line_end": 1073,
+      "dependency": "JacobiConcrete.cusp_clock_at_long_source",
+      "path": "value/body/body/body/body/fn/arg/arg/arg/fn/fn/fn",
+      "scope": "At zero angular displacement and the transition modulus, the chart gives exactly the long seam phase and cusp time in every period."
     }
   },
   "modules": {
@@ -22340,14 +22473,24 @@
     "SE2Conjugate.SeamCuspNeighborhood": "e94cddc703ba74cb6e205641cd23e0dac560a8bde325aed5cf43b2d76270364c",
     "SE2Conjugate.SeamShortNeighborhood": "e7682db7b5349fbb7a202c7c2ae825519f1ee09e21239a721aa5cf62d430b8e1",
     "SE2Conjugate.SeamCuspCoefficient": "5d52cacf0d883ea77a2d3acde3b34dd1dc49b041884f93d8e332b31faaddc126",
-    "SE2Conjugate.SeamCuspChart": "2c292a8f45ee3b8fc148841469f45521e874483f10e696a3bb9edfb01716eb90"
+    "SE2Conjugate.SeamCuspChart": "2c292a8f45ee3b8fc148841469f45521e874483f10e696a3bb9edfb01716eb90",
+    "SE2Conjugate.SeamCuspTransverse": "228902d423e57f03d08fd1152565265acd0a563082e99b58b2bb7a603f5355e1",
+    "SE2Conjugate.Midpoint": "5ec9ec97c335df21087c146e8218b1cca7aa200038f5d26e8aa468160c7729fe",
+    "SE2Conjugate.AmplitudeChart": "8fdd5595432f228680ed5bbc8c0a476661c14bb916efeca4cce08c22444302af",
+    "SE2Conjugate.Addition": "13883e1eeac73d104857ae28ee14b64565b421798983e26c7bf286a593bbd557",
+    "SE2Conjugate.Reduction": "4b18e302343c39b03d89d599e075a2b7eac4f8181f6d8491a776ddf13d4fc475",
+    "SE2Conjugate.SeamCuspPhysical": "e7f2a227559c2ccdb657b5e3cf143df4a9722a3520e79748247287b5983d6b4a"
   },
   "compiled_supplement": {
     "file": "se2-cusp-certificate-objects.zip",
-    "sha256": "e56ace990c475e723a61190f009e56cf1cb004d9c8d11414afc2d993e7091efc",
+    "sha256": "35ec4d72565f9e363034e187e26adace846be5db741cb52ab080d06004ac7ef3",
     "modules": [
       "SE2Conjugate.RightCuspHighCertificate",
-      "SE2Conjugate.RightCuspLowCertificate"
+      "SE2Conjugate.RightCuspLowCertificate",
+      "SE2Conjugate.Midpoint",
+      "SE2Conjugate.AmplitudeChart",
+      "SE2Conjugate.Addition",
+      "SE2Conjugate.Reduction"
     ]
   }
 }
