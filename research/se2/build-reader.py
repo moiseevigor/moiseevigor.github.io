@@ -16,6 +16,12 @@ PAPERS = {
     'inversion_counts_se2': ('Geodesic counts', 'se2-geodesic-counts'),
 }
 NAMES = {
+    'curvature_negative_at_positive_root': 'Curvature at a positive limiting root',
+    'uniform_negative_tail': 'A uniform bound for the cubic tail',
+
+    'long_seam_inverse_derivative': 'Recovering squared modulus from the seam radius',
+    'long_seam_radius_unfolding': 'Variation of the angular slope along the seam',
+
     'long_chart_physical_components': 'Phase and time in the long chart',
     'long_chart_physical_endpoint': 'The physical endpoint in the moving basis',
     'long_chart_coordinate_recovery': 'Recovering the signed angular coordinate',
@@ -979,6 +985,8 @@ def build():
                     records[key]['read'] = '/articles/se2-conjugate-locus/#outer-critical-peak'
                 if (paper, item['id']) == ('first_caustic_se2', 'prop:bisector-branches'):
                     records[key]['read'] = '/articles/se2-conjugate-locus/#bisector-boundary'
+                if (paper, item['id']) == ('first_caustic_se2', 'prop:double-flip-cone'):
+                    records[key]['read'] = '/articles/se2-conjugate-locus/#double-flip-cone'
                 if (paper, item['id']) == ('first_caustic_se2', 'prop:corner-bounds'):
                     records[key]['read'] = '/articles/se2-conjugate-locus/#residual-corner-bounds'
                 if (paper, item['id']) == ('first_caustic_se2', 'prop:complementary-corner'):

@@ -1053,7 +1053,12 @@
           "kind": "proposition",
           "line": 2068,
           "statement_sha256": "424d9d9e6382eb506b58683cd73e83d94afdb14e02e3b6ac16dfeb71fd2d2f7e",
-          "previous_id": "source-line-2068"
+          "previous_id": "source-line-2068",
+          "evidence": [
+            "DoubleFlip.curvature_negative_at_positive_root",
+            "DoubleFlip.uniform_negative_tail"
+          ],
+          "coverage": "Lean proves the strict curvature sign at every positive root of the limiting critical polynomial. It also gives an explicit uniform tail bound for cubics satisfying the required coefficient bounds. The endpoint expansions, convergence of the physical coefficients, passage from the limit to bounded positive physical roots, and the level bound remain to be formalized."
         },
         {
           "id": "prop:double-flip-neighborhood",
@@ -3266,6 +3271,22 @@
             "SE2Inverse.Trial.Chart.corner_drift_quartic_coefficients"
           ],
           "scope": "The finite Wallis sum has the four rational coefficients used in the alternative interval replay."
+        },
+        {
+          "id": "prop:double-flip-cone",
+          "line": 2179,
+          "terms": [
+            "DoubleFlip.curvature_negative_at_positive_root"
+          ],
+          "scope": "Factoring the critical quadratic splits its positive roots into two sign regimes. Both give strictly negative limiting curvature, including when a root is repeated."
+        },
+        {
+          "id": "prop:double-flip-cone",
+          "line": 2169,
+          "terms": [
+            "DoubleFlip.uniform_negative_tail"
+          ],
+          "scope": "For a cubic with leading coefficient at most minus epsilon and lower coefficients bounded above by a common nonnegative M, the polynomial is strictly negative for every scaled drift at least max(1, 3M/epsilon + 1)."
         }
       ]
     },
@@ -3670,9 +3691,11 @@
             "JacobiConcrete.Seam.long_chart_physical_components",
             "JacobiConcrete.Seam.long_chart_physical_endpoint",
             "JacobiConcrete.Seam.long_chart_coordinate_recovery",
-            "JacobiConcrete.Seam.cusp_threshold_source"
+            "JacobiConcrete.Seam.cusp_threshold_source",
+            "JacobiConcrete.Seam.long_seam_inverse_derivative",
+            "JacobiConcrete.Seam.long_seam_radius_unfolding"
           ],
-          "coverage": "At the transition Lean proves the chart derivative signs in every period, identifies the chart with the physical endpoint on its stated domain, and recovers its angular coordinates. A smooth local change of source coordinates, implicit differentiation at fixed longitudinal position, and the final ordinary cusp criterion remain open."
+          "coverage": "At the transition Lean proves the chart derivative signs in every period, identifies the chart with the physical endpoint, and recovers its angular coordinates. On the seam the longitudinal coordinate has a differentiable inverse, and the transverse angular slope has positive derivative in this coordinate. The full smooth coordinate change, the reduced cubic at fixed longitudinal position, and the ordinary cusp criterion remain open."
         },
         {
           "id": "prop:seam-local-counts",
@@ -8870,6 +8893,22 @@
             "JacobiConcrete.Seam.cusp_threshold_source"
           ],
           "scope": "At zero angular displacement and the transition modulus, the chart gives exactly the long seam phase and cusp time in every period."
+        },
+        {
+          "id": "cor:seam-cusps",
+          "line": 1072,
+          "terms": [
+            "JacobiConcrete.Seam.long_seam_inverse_derivative"
+          ],
+          "scope": "Above the join, at fixed heading on the long seam, the inverse longitudinal radius recovers squared modulus and its derivative is the reciprocal of the longitudinal slope."
+        },
+        {
+          "id": "cor:seam-cusps",
+          "line": 1077,
+          "terms": [
+            "JacobiConcrete.Seam.long_seam_radius_unfolding"
+          ],
+          "scope": "In every period the transverse angular slope along the seam has strictly positive derivative with respect to the physical longitudinal coordinate at the transition. The two-variable coordinate change and its reduced cubic require additional arguments."
         }
       ]
     }
@@ -22184,6 +22223,46 @@
       "dependency": "JacobiConcrete.cusp_clock_at_long_source",
       "path": "value/body/body/body/body/fn/arg/arg/arg/fn/fn/fn",
       "scope": "At zero angular displacement and the transition modulus, the chart gives exactly the long seam phase and cusp time in every period."
+    },
+    "JacobiConcrete.Seam.long_seam_inverse_derivative": {
+      "module": "SE2Conjugate.SeamCuspInverse",
+      "article": "inversion_counts_se2",
+      "claim": "cor:seam-cusps",
+      "line": 1072,
+      "line_end": 1075,
+      "dependency": "HasDerivAt.of_local_left_inverse",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/arg/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "Above the join, at fixed heading on the long seam, the inverse longitudinal radius recovers squared modulus and its derivative is the reciprocal of the longitudinal slope."
+    },
+    "JacobiConcrete.Seam.long_seam_radius_unfolding": {
+      "module": "SE2Conjugate.SeamCuspInverse",
+      "article": "inversion_counts_se2",
+      "claim": "cor:seam-cusps",
+      "line": 1077,
+      "line_end": 1080,
+      "dependency": "JacobiConcrete.Seam.long_seam_inverse_derivative",
+      "path": "value/body/body/body/body/body/body/body/body/body/fn/arg/fn/fn/fn/fn/fn/fn",
+      "scope": "In every period the transverse angular slope along the seam has strictly positive derivative with respect to the physical longitudinal coordinate at the transition. The two-variable coordinate change and its reduced cubic require additional arguments."
+    },
+    "DoubleFlip.curvature_negative_at_positive_root": {
+      "module": "SE2Conjugate.DoubleFlipCurvature",
+      "article": "first_caustic_se2",
+      "claim": "prop:double-flip-cone",
+      "line": 2179,
+      "line_end": 2187,
+      "dependency": "DoubleFlip.critical_factorization",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/fn/arg/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "Factoring the critical quadratic splits its positive roots into two sign regimes. Both give strictly negative limiting curvature, including when a root is repeated."
+    },
+    "DoubleFlip.uniform_negative_tail": {
+      "module": "SE2Conjugate.DoubleFlipCurvature",
+      "article": "first_caustic_se2",
+      "claim": "prop:double-flip-cone",
+      "line": 2169,
+      "line_end": 2177,
+      "dependency": "mul_lt_mul_of_pos_right",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/arg/body/arg/arg/fn/arg/arg/arg/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "For a cubic with leading coefficient at most minus epsilon and lower coefficients bounded above by a common nonnegative M, the polynomial is strictly negative for every scaled drift at least max(1, 3M/epsilon + 1)."
     }
   },
   "modules": {
@@ -22479,7 +22558,9 @@
     "SE2Conjugate.AmplitudeChart": "8fdd5595432f228680ed5bbc8c0a476661c14bb916efeca4cce08c22444302af",
     "SE2Conjugate.Addition": "13883e1eeac73d104857ae28ee14b64565b421798983e26c7bf286a593bbd557",
     "SE2Conjugate.Reduction": "4b18e302343c39b03d89d599e075a2b7eac4f8181f6d8491a776ddf13d4fc475",
-    "SE2Conjugate.SeamCuspPhysical": "e7f2a227559c2ccdb657b5e3cf143df4a9722a3520e79748247287b5983d6b4a"
+    "SE2Conjugate.SeamCuspPhysical": "e7f2a227559c2ccdb657b5e3cf143df4a9722a3520e79748247287b5983d6b4a",
+    "SE2Conjugate.SeamCuspInverse": "a8627e86245b53aa2149637e604a5d7c7367ff533e51df8c60ae37e72d11e672",
+    "SE2Conjugate.DoubleFlipCurvature": "c56d0a26655d30479a23c1a21d6e7c242116dbb5db7cda120425b89623a70cc7"
   },
   "compiled_supplement": {
     "file": "se2-cusp-certificate-objects.zip",
