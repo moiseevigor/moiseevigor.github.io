@@ -16,6 +16,13 @@ PAPERS = {
     'inversion_counts_se2': ('Geodesic counts', 'se2-geodesic-counts'),
 }
 NAMES = {
+    'stationary_residual_second': 'Curvature at a stationary integer hit',
+    'residual_off_hit': 'The residual away from a hit',
+    'stationary_determinant_derivative': 'Derivative of the spatial determinant',
+    'stationary_chart_rate': 'The signed stationary determinant rate',
+    'stationary_kernel_line': 'The kernel is a line',
+    'determinant_direction': 'Derivative along the kernel direction',
+
     'spatial_determinant': 'Determinant in the rotating frame',
     'transverse_component': 'The transverse column has a unit component',
     'residual_derivative': 'Differentiate the scalar level at a hit',

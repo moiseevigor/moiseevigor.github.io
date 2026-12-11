@@ -234,7 +234,7 @@ No division by the endpoint cosines is required. Their zeros therefore do not di
 
 ## Where a scalar intersection becomes a fold
 
-<span id="scalar-chart-regularity"></span>At an integer intersection off the seam, the full exponential map is regular if $N_z\ne0$. When $N_z=0$, it has corank one and is a fold exactly when $N_{zz}\ne0$ under the proposition's local coordinate hypotheses. Lean checks the [first-derivative criterion](/projects/proof-atlas/se2-articles/#regular_iff_slope) given the local reconstruction identity.
+<span id="scalar-chart-regularity"></span>At an integer intersection off the seam, the full exponential map is regular if $N_z\ne0$. When $N_z=0$, it has corank one and is a fold exactly when $N_{zz}\ne0$ under the proposition's local coordinate hypotheses. Lean checks the [first-derivative criterion](/projects/proof-atlas/se2-articles/#regular_iff_slope) and the [signed stationary determinant rate](/projects/proof-atlas/se2-articles/#stationary_chart_rate) given the local reconstruction and differentiability hypotheses. The geometric fold normal form remains open in Lean.
 
 This identifies the mechanism for a pair of sources to meet and disappear: the horizontal integer level reaches a nondegenerate extremum. It also links the inverse problem to [Article B](/articles/se2-conjugate-locus/). Classifying a singularity still needs the full coordinate and rank conditions; a low-resolution crossing detector alone cannot supply them.
 

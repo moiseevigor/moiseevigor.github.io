@@ -3364,9 +3364,15 @@
             "SE2.InversionChart.transverse_component",
             "SE2.InversionChart.residual_derivative",
             "SE2.InversionChart.residual_at_hit",
-            "SE2.InversionChart.regular_iff_slope"
+            "SE2.InversionChart.regular_iff_slope",
+            "SE2.InversionChart.stationary_residual_second",
+            "SE2.InversionChart.residual_off_hit",
+            "SE2.InversionChart.stationary_determinant_derivative",
+            "SE2.InversionChart.stationary_chart_rate",
+            "SE2.InversionChart.stationary_kernel_line",
+            "SE2.InversionChart.determinant_direction"
           ],
-          "coverage": "Lean proves the spatial determinant and transverse unit projection for the rotating frame, and the simple-root criterion under explicit local reconstruction and differentiability hypotheses. Identification of the physical source chart and the second-order fold classification remain open."
+          "coverage": "Lean proves the spatial determinant, unit transverse projection, simple-root criterion, moving-frame kernel line and signed stationary determinant derivative under the chart hypotheses. The physical source-chart identification and the equivalence with a geometric fold normal form remain open."
         },
         {
           "id": "prop:cellbounds",
@@ -8369,6 +8375,54 @@
             "SE2.InversionChart.regular_iff_slope"
           ],
           "scope": "Given the local reconstruction identity and the stated chart derivatives, the spatial determinant is nonzero exactly when the level slope is nonzero."
+        },
+        {
+          "id": "prop:fold",
+          "line": 477,
+          "terms": [
+            "SE2.InversionChart.stationary_residual_second"
+          ],
+          "scope": "At a stationary hit the second derivative of the reconstructed residual is the level curvature times the length and the squared slope-coordinate derivative."
+        },
+        {
+          "id": "prop:fold",
+          "line": 475,
+          "terms": [
+            "SE2.InversionChart.residual_off_hit"
+          ],
+          "scope": "Along a fixed target the residual derivative equals minus the chart determinant plus the residual times the transverse partial derivative."
+        },
+        {
+          "id": "prop:fold",
+          "line": 477,
+          "terms": [
+            "SE2.InversionChart.stationary_determinant_derivative"
+          ],
+          "scope": "At a stationary hit both the residual and its first derivative vanish, leaving the determinant rate equal to minus the second derivative of the residual."
+        },
+        {
+          "id": "prop:fold",
+          "line": 480,
+          "terms": [
+            "SE2.InversionChart.stationary_chart_rate"
+          ],
+          "scope": "Under local reconstruction and differentiability, the spatial determinant along the fixed target has derivative minus the length times the squared slope factor times the second level derivative."
+        },
+        {
+          "id": "prop:fold",
+          "line": 480,
+          "terms": [
+            "SE2.InversionChart.stationary_kernel_line"
+          ],
+          "scope": "At zero determinant the kernel of the displayed moving-frame matrix is exactly the line spanned by (1,-Z)."
+        },
+        {
+          "id": "prop:fold",
+          "line": 480,
+          "terms": [
+            "SE2.InversionChart.determinant_direction"
+          ],
+          "scope": "At a hit the tangent to the fixed-target curve is (1,-Z), so its determinant rate evaluates the chart derivative on that vector."
         }
       ]
     }
@@ -21133,6 +21187,66 @@
       "dependency": "SE2.InversionChart.residual_at_hit",
       "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/value/fn/fn/fn/fn/fn/fn/fn/fn/fn",
       "scope": "Given the local reconstruction identity and the stated chart derivatives, the spatial determinant is nonzero exactly when the level slope is nonzero."
+    },
+    "SE2.InversionChart.stationary_residual_second": {
+      "module": "SE2Conjugate.InversionChartStationary",
+      "article": "inversion_counts_se2",
+      "claim": "prop:fold",
+      "line": 477,
+      "line_end": 482,
+      "dependency": "HasDerivAt.mul",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/value/arg/arg/arg/arg/arg/arg/body/body/body/body/arg/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "At a stationary hit the second derivative of the reconstructed residual is the level curvature times the length and the squared slope-coordinate derivative."
+    },
+    "SE2.InversionChart.residual_off_hit": {
+      "module": "SE2Conjugate.InversionChartStationary",
+      "article": "inversion_counts_se2",
+      "claim": "prop:fold",
+      "line": 475,
+      "line_end": 482,
+      "dependency": "HasFDerivAt.comp_hasDerivAt",
+      "path": "value/body/body/body/body/body/body/body/body/body/value/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "Along a fixed target the residual derivative equals minus the chart determinant plus the residual times the transverse partial derivative."
+    },
+    "SE2.InversionChart.stationary_determinant_derivative": {
+      "module": "SE2Conjugate.InversionChartStationary",
+      "article": "inversion_counts_se2",
+      "claim": "prop:fold",
+      "line": 477,
+      "line_end": 482,
+      "dependency": "SE2.InversionChart.residual_off_hit",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/value/arg/arg/arg/arg/arg/body/body/body/body/value/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "At a stationary hit both the residual and its first derivative vanish, leaving the determinant rate equal to minus the second derivative of the residual."
+    },
+    "SE2.InversionChart.stationary_chart_rate": {
+      "module": "SE2Conjugate.InversionChartStationary",
+      "article": "inversion_counts_se2",
+      "claim": "prop:fold",
+      "line": 480,
+      "line_end": 483,
+      "dependency": "SE2.InversionChart.stationary_residual_second",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/value/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "Under local reconstruction and differentiability, the spatial determinant along the fixed target has derivative minus the length times the squared slope factor times the second level derivative."
+    },
+    "SE2.InversionChart.stationary_kernel_line": {
+      "module": "SE2Conjugate.InversionChartStationary",
+      "article": "inversion_counts_se2",
+      "claim": "prop:fold",
+      "line": 480,
+      "line_end": 482,
+      "dependency": "congrArg",
+      "path": "value/body/body/body/body/body/body/body/fn/arg/body/fn/arg/arg/fn/arg/fn/fn/fn/fn/fn/fn",
+      "scope": "At zero determinant the kernel of the displayed moving-frame matrix is exactly the line spanned by (1,-Z)."
+    },
+    "SE2.InversionChart.determinant_direction": {
+      "module": "SE2Conjugate.InversionChartStationary",
+      "article": "inversion_counts_se2",
+      "claim": "prop:fold",
+      "line": 480,
+      "line_end": 483,
+      "dependency": "HasFDerivAt.comp_hasDerivAt",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/value/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "At a hit the tangent to the fixed-target curve is (1,-Z), so its determinant rate evaluates the chart derivative on that vector."
     }
   },
   "modules": {
@@ -21409,7 +21523,8 @@
     "SE2Conjugate.DilationObstruction": "08d8ec978fa8bc411eb2328d4f8c72ca0358273549e1127ef6217c42c52f83ea",
     "SE2Conjugate.ExteriorPeriods": "1fdc4510d76a615f413fd737f227e5b84dd0390b2024a1a00a7fe4889064f7a4",
     "SE2Conjugate.ExteriorHalf": "295185e7048d5791da293dc448be491cb5ea851778cdfe1144b9878da25fdf74",
-    "SE2Conjugate.InversionChartDifferential": "ab44ac0d8852b53649a231313edc2dd0f4277e05fbf0015cb84260bdf66ed1f1"
+    "SE2Conjugate.InversionChartDifferential": "ab44ac0d8852b53649a231313edc2dd0f4277e05fbf0015cb84260bdf66ed1f1",
+    "SE2Conjugate.InversionChartStationary": "0499e43c8dfcd732310796d39d9d0023a24ef4d8eaeaded92236901192e57b30"
   },
   "compiled_supplement": {
     "file": "se2-cusp-certificate-objects.zip",
