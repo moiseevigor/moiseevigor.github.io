@@ -16,6 +16,39 @@ PAPERS = {
     'inversion_counts_se2': ('Geodesic counts', 'se2-geodesic-counts'),
 }
 NAMES = {
+    'short_period_window_nhds': 'An interior time in the actual period',
+    'short_physical_partition': 'Only seam sources near the minimum',
+    'short_physical_local_count': 'Physical sources on either side of the minimum',
+    'short_decode_continuous': 'Continuity of short-branch source coordinates',
+    'short_fold_concentration': 'Both short-branch sources approach the minimum',
+    'short_fold_neighborhood_count': 'The local fold count in physical coordinates',
+
+    'cusp_source_window_nhds': 'A neighborhood isolating the long cusp',
+    'cusp_seam_window_singleton': 'The unique seam source near the long cusp',
+    'cusp_off_cell_count': 'Counting canonical off-seam sources',
+    'cusp_physical_local_count': 'One, one and three physical sources',
+
+    'cusp_initial_lift_at_threshold': 'Initial phase at the transition',
+    'cusp_initial_lift_continuous': 'Continuity of the initial phase lift',
+    'cusp_midpoint_parity': 'Which midpoint the two sources approach',
+    'cusp_initial_lift_decode': 'Recovering the canonical initial phase',
+    'cusp_physical_source_limit': 'Convergence to the long seam source',
+
+    'cusp_phase_cosine_eq': 'The signed midpoint cosine',
+    'cusp_phase_cosine_threshold': 'The cusp midpoint lies on the cosine axis',
+    'cusp_midpoint_circle_limit': 'The two midpoint phases meet',
+
+    'cusp_clock_continuous': 'Continuity of travel time',
+    'cusp_clock_eq': 'Travel time in the Maxwell period',
+    'cusp_observable_limit': 'Continuous functions of the modulus',
+    'cusp_modulus_time_limit': 'Modulus and travel time at the cusp',
+    'cusp_clock_at_long_source': 'Travel time on the long branch',
+
+    'cusp_off_modulus_window': 'Where the two extra sources lie',
+    'cusp_branch_window_count': 'One, one and three on the selected branches',
+    'ray_below_cusp_transverse_zero': 'Sources at and below the transition lie on the seam',
+    'short_minimum_off_exclusion': 'No off-seam sources near a short minimum',
+
     'seam_join_endpoint_det': 'Endpoint Jacobian at the join',
     'seam_join_initial_det': 'Covector Jacobian at the join',
     'seam_join_det_ratio': 'The determinant ratio is m squared',

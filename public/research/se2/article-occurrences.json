@@ -3670,9 +3670,36 @@
             "JacobiConcrete.AmplitudeChart.seam_join_initial_det",
             "JacobiConcrete.AmplitudeChart.seam_join_det_ratio",
             "JacobiConcrete.AmplitudeChart.join_endpoint_strict",
-            "JacobiConcrete.AmplitudeChart.seam_join_physical_local"
+            "JacobiConcrete.AmplitudeChart.seam_join_physical_local",
+            "JacobiConcrete.cusp_off_modulus_window",
+            "JacobiConcrete.cusp_branch_window_count",
+            "JacobiConcrete.ray_below_cusp_transverse_zero",
+            "JacobiConcrete.short_minimum_off_exclusion",
+            "JacobiConcrete.cusp_clock_continuous",
+            "JacobiConcrete.cusp_clock_eq",
+            "JacobiConcrete.cusp_observable_limit",
+            "JacobiConcrete.cusp_modulus_time_limit",
+            "JacobiConcrete.cusp_clock_at_long_source",
+            "JacobiConcrete.cusp_phase_cosine_eq",
+            "JacobiConcrete.cusp_phase_cosine_threshold",
+            "JacobiConcrete.cusp_midpoint_circle_limit",
+            "JacobiConcrete.cusp_initial_lift_at_threshold",
+            "JacobiConcrete.cusp_initial_lift_continuous",
+            "JacobiConcrete.cusp_midpoint_parity",
+            "JacobiConcrete.cusp_initial_lift_decode",
+            "JacobiConcrete.cusp_physical_source_limit",
+            "JacobiConcrete.cusp_source_window_nhds",
+            "JacobiConcrete.cusp_seam_window_singleton",
+            "JacobiConcrete.cusp_off_cell_count",
+            "JacobiConcrete.cusp_physical_local_count",
+            "JacobiConcrete.short_period_window_nhds",
+            "JacobiConcrete.short_physical_partition",
+            "JacobiConcrete.short_physical_local_count",
+            "JacobiConcrete.short_decode_continuous",
+            "JacobiConcrete.short_fold_concentration",
+            "JacobiConcrete.short_fold_neighborhood_count"
           ],
-          "coverage": "At each common branch endpoint Lean proves the physical Jacobian m² and exactly one local positive-rotation source for every sufficiently close target. At the short minimum the zero, one and two counts are checked on the actual short-branch modulus interval. Off-seam exclusion there and the long-cusp source counts remain open."
+          "coverage": "At the common endpoint Lean proves the physical Jacobian m² and a unique nearby source. The short minimum has zero, one and two physical sources below, at and above threshold in arbitrarily small neighborhoods. At the long cusp Lean proves the full physical local count of one below, one at equality and three above. Both extra off-seam sources converge in modulus, initial phase and time to the long seam source."
         },
         {
           "id": "lem:ray-maxwell-regular",
@@ -8507,6 +8534,222 @@
             "JacobiConcrete.AmplitudeChart.seam_join_physical_local"
           ],
           "scope": "In the positive-rotation time and initial-covector chart the endpoint determinant is m squared. Every sufficiently close target has exactly one source in a single fixed neighborhood of the join."
+        },
+        {
+          "id": "prop:seam-local-counts",
+          "line": 1186,
+          "terms": [
+            "JacobiConcrete.cusp_off_modulus_window"
+          ],
+          "scope": "For a prescribed upper modulus above the cusp value, a radius cutoff confines every nonzero-transverse source in the period strictly between those two moduli."
+        },
+        {
+          "id": "prop:seam-local-counts",
+          "line": 1131,
+          "terms": [
+            "JacobiConcrete.cusp_branch_window_count"
+          ],
+          "scope": "In any interior modulus window around the cusp, count the long seam modulus and the nonzero-transverse midpoint sources in the same period. For radii near the threshold their combined count is one below, one at equality and three above."
+        },
+        {
+          "id": "prop:seam-local-counts",
+          "line": 1192,
+          "terms": [
+            "JacobiConcrete.ray_below_cusp_transverse_zero"
+          ],
+          "scope": "For either rotation sign, every positive-radius ray source with canonical midpoint phase has zero transverse coordinate if its radius is at or below the transition of its actual period."
+        },
+        {
+          "id": "prop:seam-local-counts",
+          "line": 1179,
+          "terms": [
+            "JacobiConcrete.short_minimum_off_exclusion"
+          ],
+          "scope": "For every positive period there is a radius neighborhood of the short minimum containing no positive-radius nonzero-transverse source in that period."
+        },
+        {
+          "id": "prop:seam-local-counts",
+          "line": 1185,
+          "terms": [
+            "JacobiConcrete.cusp_clock_continuous"
+          ],
+          "scope": "Travel time varies continuously with the modulus inside a fixed Maxwell period."
+        },
+        {
+          "id": "prop:seam-local-counts",
+          "line": 1185,
+          "terms": [
+            "JacobiConcrete.cusp_clock_eq"
+          ],
+          "scope": "The amplitude integral gives exactly the time of the period-n Maxwell source."
+        },
+        {
+          "id": "prop:seam-local-counts",
+          "line": 1185,
+          "terms": [
+            "JacobiConcrete.cusp_observable_limit"
+          ],
+          "scope": "Every continuous function of the modulus approaches its cusp value uniformly over all off-seam sources of this period as the radius approaches the threshold."
+        },
+        {
+          "id": "prop:seam-local-counts",
+          "line": 1185,
+          "terms": [
+            "JacobiConcrete.cusp_modulus_time_limit"
+          ],
+          "scope": "The modulus and travel time of every physical off-seam source in the period jointly approach the cusp modulus and its Maxwell time."
+        },
+        {
+          "id": "prop:seam-local-counts",
+          "line": 1185,
+          "terms": [
+            "JacobiConcrete.cusp_clock_at_long_source"
+          ],
+          "scope": "The limiting Maxwell time equals the travel time of the long seam source at the transition in the same period."
+        },
+        {
+          "id": "prop:seam-local-counts",
+          "line": 1185,
+          "terms": [
+            "JacobiConcrete.cusp_phase_cosine_eq"
+          ],
+          "scope": "At any admissible period modulus with nonzero Maxwell sine, the heading fixes the signed cosine of the Jacobi midpoint phase."
+        },
+        {
+          "id": "prop:seam-local-counts",
+          "line": 1185,
+          "terms": [
+            "JacobiConcrete.cusp_phase_cosine_threshold"
+          ],
+          "scope": "At the cusp modulus the signed midpoint cosine has square one and varies continuously with the modulus."
+        },
+        {
+          "id": "prop:seam-local-counts",
+          "line": 1185,
+          "terms": [
+            "JacobiConcrete.cusp_midpoint_circle_limit"
+          ],
+          "scope": "For both off-seam sources in the period, the squared distance of their Jacobi cosine and sine to the same signed point on the amplitude circle tends to zero as the target radius approaches the cusp."
+        },
+        {
+          "id": "prop:seam-local-counts",
+          "line": 1185,
+          "terms": [
+            "JacobiConcrete.cusp_initial_lift_at_threshold"
+          ],
+          "scope": "At the cusp modulus, the lifted midpoint with zero signed sine gives exactly the quarter phase of the long seam source."
+        },
+        {
+          "id": "prop:seam-local-counts",
+          "line": 1185,
+          "terms": [
+            "JacobiConcrete.cusp_initial_lift_continuous"
+          ],
+          "scope": "The initial phase lift is jointly continuous in modulus and signed midpoint sine at each interior modulus and zero signed sine."
+        },
+        {
+          "id": "prop:seam-local-counts",
+          "line": 1185,
+          "terms": [
+            "JacobiConcrete.cusp_midpoint_parity"
+          ],
+          "scope": "At the transition, the limiting midpoint cosine equals minus one to the power n+1."
+        },
+        {
+          "id": "prop:seam-local-counts",
+          "line": 1185,
+          "terms": [
+            "JacobiConcrete.cusp_initial_lift_decode"
+          ],
+          "scope": "On the hemisphere facing the long seam, full-period reduction of the continuous initial phase lift gives the canonical physical initial phase."
+        },
+        {
+          "id": "prop:seam-local-counts",
+          "line": 1185,
+          "terms": [
+            "JacobiConcrete.cusp_physical_source_limit"
+          ],
+          "scope": "For each neighborhood of the long seam source in modulus, canonical initial phase and travel time, all off-seam sources of this period lie in that neighborhood for positive target radii sufficiently close to the cusp."
+        },
+        {
+          "id": "prop:seam-local-counts",
+          "line": 1131,
+          "terms": [
+            "JacobiConcrete.cusp_source_window_nhds"
+          ],
+          "scope": "The phase and time inequalities selecting the first quarter of the initial phase and the interior of period n hold throughout a neighborhood of the long seam source."
+        },
+        {
+          "id": "prop:seam-local-counts",
+          "line": 1131,
+          "terms": [
+            "JacobiConcrete.cusp_seam_window_singleton"
+          ],
+          "scope": "For every radius above the common endpoint radius the neighborhood contains exactly one seam source across all periods."
+        },
+        {
+          "id": "prop:seam-local-counts",
+          "line": 1131,
+          "terms": [
+            "JacobiConcrete.cusp_off_cell_count"
+          ],
+          "scope": "The period contains exactly two distinct canonical off-seam sources above its cusp radius and zero below or at it."
+        },
+        {
+          "id": "prop:seam-local-counts",
+          "line": 1131,
+          "terms": [
+            "JacobiConcrete.cusp_physical_local_count"
+          ],
+          "scope": "For each period and fixed half-heading strictly between zero and a right angle, the full positive-rotation ray fiber in the specified physical neighborhood has one source just below the cusp, one at the cusp and three just above it."
+        },
+        {
+          "id": "prop:seam-local-counts",
+          "line": 1131,
+          "terms": [
+            "JacobiConcrete.short_period_window_nhds"
+          ],
+          "scope": "Every interior short-branch source has a physical neighborhood throughout which the actual period index is fixed."
+        },
+        {
+          "id": "prop:seam-local-counts",
+          "line": 1131,
+          "terms": [
+            "JacobiConcrete.short_physical_partition"
+          ],
+          "scope": "At nearby positive radii the full physical fiber restricted to the actual period consists exactly of the seam sources of that period."
+        },
+        {
+          "id": "prop:seam-local-counts",
+          "line": 1131,
+          "terms": [
+            "JacobiConcrete.short_physical_local_count"
+          ],
+          "scope": "In the period neighborhood of a positive-index short minimum, the full physical source count for nearby target radii is zero below the minimum, one at equality and two above."
+        },
+        {
+          "id": "prop:seam-local-counts",
+          "line": 1131,
+          "terms": [
+            "JacobiConcrete.short_decode_continuous"
+          ],
+          "scope": "The modulus, initial phase and travel time of the short-branch source vary jointly continuously with its interior squared modulus."
+        },
+        {
+          "id": "prop:seam-local-counts",
+          "line": 1131,
+          "terms": [
+            "JacobiConcrete.short_fold_concentration"
+          ],
+          "scope": "As the target radius tends to the short minimum, all seam sources in its period lie in every prescribed neighborhood of the minimizing source."
+        },
+        {
+          "id": "prop:seam-local-counts",
+          "line": 1131,
+          "terms": [
+            "JacobiConcrete.short_fold_neighborhood_count"
+          ],
+          "scope": "Within the period neighborhood the same zero, one and two counts hold after intersection with any prescribed neighborhood of the minimizing physical source, for radii sufficiently close to the minimum."
         }
       ]
     }
@@ -21421,6 +21664,276 @@
       "dependency": "JacobiConcrete.AmplitudeChart.seam_join_det_ratio",
       "path": "value/body/body/body/body/body/body/body/body/body/body/arg/body/body/body/body/body/body/body/body/body/body/body/value/arg/fn/fn/fn",
       "scope": "In the positive-rotation time and initial-covector chart the endpoint determinant is m squared. Every sufficiently close target has exactly one source in a single fixed neighborhood of the join."
+    },
+    "JacobiConcrete.cusp_off_modulus_window": {
+      "module": "SE2Conjugate.SeamCuspWindow",
+      "article": "inversion_counts_se2",
+      "claim": "prop:seam-local-counts",
+      "line": 1186,
+      "line_end": 1200,
+      "dependency": "JacobiConcrete.maxwell_source_iff",
+      "path": "value/body/body/body/body/body/body/body/body/body/arg/body/body/body/body/arg/body/body/value/fn/arg/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "For a prescribed upper modulus above the cusp value, a radius cutoff confines every nonzero-transverse source in the period strictly between those two moduli."
+    },
+    "JacobiConcrete.cusp_branch_window_count": {
+      "module": "SE2Conjugate.SeamCuspWindow",
+      "article": "inversion_counts_se2",
+      "claim": "prop:seam-local-counts",
+      "line": 1131,
+      "line_end": 1138,
+      "dependency": "JacobiConcrete.cusp_off_modulus_window",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/arg/body/body/body/body/body/body/body/body/body/body/body/body/body/body/arg/arg/arg/arg/arg/arg/body/body/body/body/body/arg/body/body/arg/body/body/body/body/value/arg/body/arg/body/arg/value/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "In any interior modulus window around the cusp, count the long seam modulus and the nonzero-transverse midpoint sources in the same period. For radii near the threshold their combined count is one below, one at equality and three above."
+    },
+    "JacobiConcrete.ray_below_cusp_transverse_zero": {
+      "module": "SE2Conjugate.SeamCuspWindow",
+      "article": "inversion_counts_se2",
+      "claim": "prop:seam-local-counts",
+      "line": 1192,
+      "line_end": 1200,
+      "dependency": "JacobiConcrete.ray_source_exhaustion",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/arg/body/value/arg/arg/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "For either rotation sign, every positive-radius ray source with canonical midpoint phase has zero transverse coordinate if its radius is at or below the transition of its actual period."
+    },
+    "JacobiConcrete.short_minimum_off_exclusion": {
+      "module": "SE2Conjugate.SeamCuspWindow",
+      "article": "inversion_counts_se2",
+      "claim": "prop:seam-local-counts",
+      "line": 1179,
+      "line_end": 1183,
+      "dependency": "JacobiConcrete.maxwell_transition_lower",
+      "path": "value/body/body/body/body/body/body/arg/body/body/arg/body/body/arg/body/body/value/arg/fn/fn/fn",
+      "scope": "For every positive period there is a radius neighborhood of the short minimum containing no positive-radius nonzero-transverse source in that period."
+    },
+    "JacobiConcrete.cusp_clock_continuous": {
+      "module": "SE2Conjugate.SeamCuspClock",
+      "article": "inversion_counts_se2",
+      "claim": "prop:seam-local-counts",
+      "line": 1185,
+      "line_end": 1200,
+      "dependency": "JacobiConcrete.maxwell_amplitude_derivative",
+      "path": "value/body/body/body/value/arg/fn/fn/fn",
+      "scope": "Travel time varies continuously with the modulus inside a fixed Maxwell period."
+    },
+    "JacobiConcrete.cusp_clock_eq": {
+      "module": "SE2Conjugate.SeamCuspClock",
+      "article": "inversion_counts_se2",
+      "claim": "prop:seam-local-counts",
+      "line": 1185,
+      "line_end": 1200,
+      "dependency": "JacobiConcrete.integral_amplitude",
+      "path": "value/body/body/body/arg/fn/arg/fn/arg/arg/arg/arg/fn/fn/fn/fn",
+      "scope": "The amplitude integral gives exactly the time of the period-n Maxwell source."
+    },
+    "JacobiConcrete.cusp_observable_limit": {
+      "module": "SE2Conjugate.SeamCuspClock",
+      "article": "inversion_counts_se2",
+      "claim": "prop:seam-local-counts",
+      "line": 1185,
+      "line_end": 1200,
+      "dependency": "JacobiConcrete.cusp_off_modulus_window",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/arg/body/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/body/arg/arg/arg/body/body/body/body/body/fn/arg/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "Every continuous function of the modulus approaches its cusp value uniformly over all off-seam sources of this period as the radius approaches the threshold."
+    },
+    "JacobiConcrete.cusp_modulus_time_limit": {
+      "module": "SE2Conjugate.SeamCuspClock",
+      "article": "inversion_counts_se2",
+      "claim": "prop:seam-local-counts",
+      "line": 1185,
+      "line_end": 1200,
+      "dependency": "JacobiConcrete.cusp_observable_limit",
+      "path": "value/body/body/body/body/body/body/arg/body/body/body/fn/arg/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "The modulus and travel time of every physical off-seam source in the period jointly approach the cusp modulus and its Maxwell time."
+    },
+    "JacobiConcrete.cusp_clock_at_long_source": {
+      "module": "SE2Conjugate.SeamCuspClock",
+      "article": "inversion_counts_se2",
+      "claim": "prop:seam-local-counts",
+      "line": 1185,
+      "line_end": 1200,
+      "dependency": "JacobiConcrete.cusp_clock_eq",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/arg/body/body/arg/body/body/fn/arg/body/fn/arg/body/body/fn/arg/body/body/body/body/body/body/fn/arg/fn/fn/fn",
+      "scope": "The limiting Maxwell time equals the travel time of the long seam source at the transition in the same period."
+    },
+    "JacobiConcrete.cusp_phase_cosine_eq": {
+      "module": "SE2Conjugate.SeamCuspPhase",
+      "article": "inversion_counts_se2",
+      "claim": "prop:seam-local-counts",
+      "line": 1185,
+      "line_end": 1200,
+      "dependency": "JacobiCore.heading_cosine_iff",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/arg/arg/arg/fn/arg/fn/fn/fn/fn/fn/fn",
+      "scope": "At any admissible period modulus with nonzero Maxwell sine, the heading fixes the signed cosine of the Jacobi midpoint phase."
+    },
+    "JacobiConcrete.cusp_phase_cosine_threshold": {
+      "module": "SE2Conjugate.SeamCuspPhase",
+      "article": "inversion_counts_se2",
+      "claim": "prop:seam-local-counts",
+      "line": 1185,
+      "line_end": 1200,
+      "dependency": "JacobiConcrete.maxwell_transition_spec",
+      "path": "value/body/body/body/body/fn/arg/fn/fn/fn",
+      "scope": "At the cusp modulus the signed midpoint cosine has square one and varies continuously with the modulus."
+    },
+    "JacobiConcrete.cusp_midpoint_circle_limit": {
+      "module": "SE2Conjugate.SeamCuspPhase",
+      "article": "inversion_counts_se2",
+      "claim": "prop:seam-local-counts",
+      "line": 1185,
+      "line_end": 1200,
+      "dependency": "JacobiConcrete.cusp_observable_limit",
+      "path": "value/body/body/body/body/body/body/arg/body/body/body/body/body/body/fn/arg/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "For both off-seam sources in the period, the squared distance of their Jacobi cosine and sine to the same signed point on the amplitude circle tends to zero as the target radius approaches the cusp."
+    },
+    "JacobiConcrete.cusp_initial_lift_at_threshold": {
+      "module": "SE2Conjugate.SeamCuspLift",
+      "article": "inversion_counts_se2",
+      "claim": "prop:seam-local-counts",
+      "line": 1185,
+      "line_end": 1200,
+      "dependency": "JacobiConcrete.cusp_clock_at_long_source",
+      "path": "value/body/body/body/body/arg/body/body/fn/arg/body/value/arg/fn/fn/fn",
+      "scope": "At the cusp modulus, the lifted midpoint with zero signed sine gives exactly the quarter phase of the long seam source."
+    },
+    "JacobiConcrete.cusp_initial_lift_continuous": {
+      "module": "SE2Conjugate.SeamCuspLift",
+      "article": "inversion_counts_se2",
+      "claim": "prop:seam-local-counts",
+      "line": 1185,
+      "line_end": 1200,
+      "dependency": "JacobiConcrete.firstIntegral_joint_continuousAt",
+      "path": "value/body/body/body/value/body/body/fn/arg/fn/fn/fn/fn",
+      "scope": "The initial phase lift is jointly continuous in modulus and signed midpoint sine at each interior modulus and zero signed sine."
+    },
+    "JacobiConcrete.cusp_midpoint_parity": {
+      "module": "SE2Conjugate.SeamCuspLift",
+      "article": "inversion_counts_se2",
+      "claim": "prop:seam-local-counts",
+      "line": 1185,
+      "line_end": 1200,
+      "dependency": "JacobiConcrete.cusp_initial_lift_at_threshold",
+      "path": "value/body/body/body/body/arg/body/body/fn/arg/body/body/body/body/body/value/fn/fn/fn",
+      "scope": "At the transition, the limiting midpoint cosine equals minus one to the power n+1."
+    },
+    "JacobiConcrete.cusp_initial_lift_decode": {
+      "module": "SE2Conjugate.SeamCuspLift",
+      "article": "inversion_counts_se2",
+      "claim": "prop:seam-local-counts",
+      "line": 1185,
+      "line_end": 1200,
+      "dependency": "JacobiConcrete.signed_phase",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/value/fn/fn/fn/fn/arg/fn/fn/fn/fn/fn",
+      "scope": "On the hemisphere facing the long seam, full-period reduction of the continuous initial phase lift gives the canonical physical initial phase."
+    },
+    "JacobiConcrete.cusp_physical_source_limit": {
+      "module": "SE2Conjugate.SeamCuspLift",
+      "article": "inversion_counts_se2",
+      "claim": "prop:seam-local-counts",
+      "line": 1185,
+      "line_end": 1200,
+      "dependency": "JacobiConcrete.cusp_initial_lift_decode",
+      "path": "value/body/body/body/body/body/body/body/arg/body/body/fn/arg/body/body/body/body/body/body/body/fn/arg/body/body/body/body/body/arg/body/body/arg/body/body/body/body/body/arg/arg/arg/arg/body/body/body/body/body/body/arg/body/body/fn/arg/body/body/body/arg/body/body/fn/fn/arg/body/body/body/body/fn/arg/body/body/body/body/body/arg/body/body/arg/body/body/body/value/fn/fn/fn/fn/fn/fn",
+      "scope": "For each neighborhood of the long seam source in modulus, canonical initial phase and travel time, all off-seam sources of this period lie in that neighborhood for positive target radii sufficiently close to the cusp."
+    },
+    "JacobiConcrete.cusp_source_window_nhds": {
+      "module": "SE2Conjugate.SeamCuspNeighborhood",
+      "article": "inversion_counts_se2",
+      "claim": "prop:seam-local-counts",
+      "line": 1131,
+      "line_end": 1140,
+      "dependency": "JacobiConcrete.cusp_clock_at_long_source",
+      "path": "value/body/body/body/body/body/arg/body/body/fn/arg/body/body/body/body/body/value/arg/arg/arg/arg/fn/fn/fn",
+      "scope": "The phase and time inequalities selecting the first quarter of the initial phase and the interior of period n hold throughout a neighborhood of the long seam source."
+    },
+    "JacobiConcrete.cusp_seam_window_singleton": {
+      "module": "SE2Conjugate.SeamCuspNeighborhood",
+      "article": "inversion_counts_se2",
+      "claim": "prop:seam-local-counts",
+      "line": 1131,
+      "line_end": 1140,
+      "dependency": "JacobiConcrete.Seam.parameter_source_bijection",
+      "path": "value/body/body/body/body/body/body/arg/body/body/arg/body/body/arg/arg/body/fn/arg/body/arg/body/body/arg/body/body/body/body/fn/arg/body/fn/fn/fn/fn/fn/fn/arg/body/body/body/body/fn/arg/fn/fn/arg/fn/fn/fn/fn/fn",
+      "scope": "For every radius above the common endpoint radius the neighborhood contains exactly one seam source across all periods."
+    },
+    "JacobiConcrete.cusp_off_cell_count": {
+      "module": "SE2Conjugate.SeamCuspNeighborhood",
+      "article": "inversion_counts_se2",
+      "claim": "prop:seam-local-counts",
+      "line": 1131,
+      "line_end": 1140,
+      "dependency": "JacobiConcrete.maxwell_ray_cell_count",
+      "path": "value/body/body/body/body/body/body/arg/arg/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "The period contains exactly two distinct canonical off-seam sources above its cusp radius and zero below or at it."
+    },
+    "JacobiConcrete.cusp_physical_local_count": {
+      "module": "SE2Conjugate.SeamCuspNeighborhood",
+      "article": "inversion_counts_se2",
+      "claim": "prop:seam-local-counts",
+      "line": 1131,
+      "line_end": 1140,
+      "dependency": "JacobiConcrete.cusp_physical_source_limit",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/fn/arg/fn/fn/fn/fn/fn",
+      "scope": "For each period and fixed half-heading strictly between zero and a right angle, the full positive-rotation ray fiber in the specified physical neighborhood has one source just below the cusp, one at the cusp and three just above it."
+    },
+    "JacobiConcrete.short_period_window_nhds": {
+      "module": "SE2Conjugate.SeamShortNeighborhood",
+      "article": "inversion_counts_se2",
+      "claim": "prop:seam-local-counts",
+      "line": 1131,
+      "line_end": 1140,
+      "dependency": "JacobiConcrete.Seam.quarter_spec",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/value/arg/fn/fn/fn/fn/fn",
+      "scope": "Every interior short-branch source has a physical neighborhood throughout which the actual period index is fixed."
+    },
+    "JacobiConcrete.short_physical_partition": {
+      "module": "SE2Conjugate.SeamShortNeighborhood",
+      "article": "inversion_counts_se2",
+      "claim": "prop:seam-local-counts",
+      "line": 1131,
+      "line_end": 1140,
+      "dependency": "JacobiConcrete.short_minimum_off_exclusion",
+      "path": "value/body/body/body/body/fn/arg/fn/fn/fn/fn",
+      "scope": "At nearby positive radii the full physical fiber restricted to the actual period consists exactly of the seam sources of that period."
+    },
+    "JacobiConcrete.short_physical_local_count": {
+      "module": "SE2Conjugate.SeamShortNeighborhood",
+      "article": "inversion_counts_se2",
+      "claim": "prop:seam-local-counts",
+      "line": 1131,
+      "line_end": 1140,
+      "dependency": "JacobiConcrete.Seam.positive_source_count",
+      "path": "value/body/body/body/body/body/body/body/body/arg/body/body/arg/body/body/arg/body/body/body/arg/arg/arg/arg/arg/arg/arg/arg/body/body/body/arg/fn/arg/arg/arg/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "In the period neighborhood of a positive-index short minimum, the full physical source count for nearby target radii is zero below the minimum, one at equality and two above."
+    },
+    "JacobiConcrete.short_decode_continuous": {
+      "module": "SE2Conjugate.SeamShortNeighborhood",
+      "article": "inversion_counts_se2",
+      "claim": "prop:seam-local-counts",
+      "line": 1131,
+      "line_end": 1140,
+      "dependency": "JacobiConcrete.firstIntegral_joint_continuousAt",
+      "path": "value/body/body/body/body/body/body/body/body/value/body/body/fn/arg/fn/fn/fn/fn",
+      "scope": "The modulus, initial phase and travel time of the short-branch source vary jointly continuously with its interior squared modulus."
+    },
+    "JacobiConcrete.short_fold_concentration": {
+      "module": "SE2Conjugate.SeamShortNeighborhood",
+      "article": "inversion_counts_se2",
+      "claim": "prop:seam-local-counts",
+      "line": 1131,
+      "line_end": 1140,
+      "dependency": "JacobiConcrete.short_decode_continuous",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/value/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "As the target radius tends to the short minimum, all seam sources in its period lie in every prescribed neighborhood of the minimizing source."
+    },
+    "JacobiConcrete.short_fold_neighborhood_count": {
+      "module": "SE2Conjugate.SeamShortNeighborhood",
+      "article": "inversion_counts_se2",
+      "claim": "prop:seam-local-counts",
+      "line": 1131,
+      "line_end": 1140,
+      "dependency": "JacobiConcrete.short_fold_concentration",
+      "path": "value/body/body/body/body/body/body/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/body/arg/arg/arg/body/body/value/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "Within the period neighborhood the same zero, one and two counts hold after intersection with any prescribed neighborhood of the minimizing physical source, for radii sufficiently close to the minimum."
     }
   },
   "modules": {
@@ -21702,7 +22215,13 @@
     "SE2Conjugate.InversionScalarSquare": "ba29d583eb4a6efd1aa71d5ab360046541c9fdbc62b3af4413ac706a1e03b8c3",
     "SE2Conjugate.InversionScalarCount": "eb0e70c05f3934c4db0d1b21814695eb286f4d2628287255d779f9e94c5869a2",
     "SE2Conjugate.SeamShortLocal": "61d0dcdb2c5af442691cd0491184d9ef69b40641f7c4239373a873cd66ec7746",
-    "SE2Conjugate.SeamJoinJacobian": "7387d18669ad760f43d9e35cbf850631f93fa5a73ecf85b3234f04c02de984ba"
+    "SE2Conjugate.SeamJoinJacobian": "7387d18669ad760f43d9e35cbf850631f93fa5a73ecf85b3234f04c02de984ba",
+    "SE2Conjugate.SeamCuspWindow": "d9a189248af9e753841cdf8b95368202c62d985fc2958a866a11dfb7f14b819a",
+    "SE2Conjugate.SeamCuspClock": "d60458d9394d86d2090cd38ed1114ffffce86f741acdfe25cb7b9108f789f62a",
+    "SE2Conjugate.SeamCuspPhase": "cab6d9bf6db20e68f66e0bf6f52107bd72efe4b7bf44aab2b591dbc63703c15d",
+    "SE2Conjugate.SeamCuspLift": "062201c4da18bb1465c100e5de935adc5e4b7292963b98dc0c722f0ba3d34bbe",
+    "SE2Conjugate.SeamCuspNeighborhood": "e94cddc703ba74cb6e205641cd23e0dac560a8bde325aed5cf43b2d76270364c",
+    "SE2Conjugate.SeamShortNeighborhood": "e7682db7b5349fbb7a202c7c2ae825519f1ee09e21239a721aa5cf62d430b8e1"
   },
   "compiled_supplement": {
     "file": "se2-cusp-certificate-objects.zip",
