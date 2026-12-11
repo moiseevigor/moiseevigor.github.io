@@ -3358,7 +3358,15 @@
           "id": "prop:fold",
           "kind": "proposition",
           "line": 461,
-          "statement_sha256": "9fc9daa18fb470d79092efec1aeac4caf6ec14263b0b58efe822004f701ebbc0"
+          "statement_sha256": "9fc9daa18fb470d79092efec1aeac4caf6ec14263b0b58efe822004f701ebbc0",
+          "evidence": [
+            "SE2.InversionChart.spatial_determinant",
+            "SE2.InversionChart.transverse_component",
+            "SE2.InversionChart.residual_derivative",
+            "SE2.InversionChart.residual_at_hit",
+            "SE2.InversionChart.regular_iff_slope"
+          ],
+          "coverage": "Lean proves the spatial determinant and transverse unit projection for the rotating frame, and the simple-root criterion under explicit local reconstruction and differentiability hypotheses. Identification of the physical source chart and the second-order fold classification remain open."
         },
         {
           "id": "prop:cellbounds",
@@ -8321,6 +8329,46 @@
             "JacobiConcrete.HalfTurn.exterior_first_half"
           ],
           "scope": "At nonnegative phase and an exterior ratio strictly between zero and the absolute heading, the phase lies strictly between 2nK and (2n+1)K for its actual floor index n."
+        },
+        {
+          "id": "prop:fold",
+          "line": 469,
+          "terms": [
+            "SE2.InversionChart.spatial_determinant"
+          ],
+          "scope": "Differentiating the two spatial coordinates at fixed heading gives the signed determinant Z_a minus B minus Z times Z_B."
+        },
+        {
+          "id": "prop:fold",
+          "line": 475,
+          "terms": [
+            "SE2.InversionChart.transverse_component"
+          ],
+          "scope": "Its projection on the perpendicular frame vector is one, so this spatial column never vanishes."
+        },
+        {
+          "id": "prop:fold",
+          "line": 477,
+          "terms": [
+            "SE2.InversionChart.residual_derivative"
+          ],
+          "scope": "At a level hit the derivative of the positive length factor drops out. The slope change contributes one plus the squared slope coordinate."
+        },
+        {
+          "id": "prop:fold",
+          "line": 477,
+          "terms": [
+            "SE2.InversionChart.residual_at_hit"
+          ],
+          "scope": "The chain rule along a fixed target gives the negative spatial determinant at a hit, assuming the chart derivative and target coordinate rates."
+        },
+        {
+          "id": "prop:fold",
+          "line": 461,
+          "terms": [
+            "SE2.InversionChart.regular_iff_slope"
+          ],
+          "scope": "Given the local reconstruction identity and the stated chart derivatives, the spatial determinant is nonzero exactly when the level slope is nonzero."
         }
       ]
     }
@@ -21035,6 +21083,56 @@
       "dependency": "JacobiConcrete.HalfTurn.exterior_opposite_signs",
       "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/fn/arg/body/fn/arg/body/body/body/body/body/body/arg/arg/body/body/body/fn/arg/body/fn/arg/body/body/body/body/value/fn/fn/fn/fn/fn/fn",
       "scope": "At nonnegative phase and an exterior ratio strictly between zero and the absolute heading, the phase lies strictly between 2nK and (2n+1)K for its actual floor index n."
+    },
+    "SE2.InversionChart.spatial_determinant": {
+      "module": "SE2Conjugate.InversionChartDifferential",
+      "article": "inversion_counts_se2",
+      "claim": "prop:fold",
+      "line": 469,
+      "line_end": 474,
+      "dependency": "Real.sin_sq_add_cos_sq",
+      "path": "value/body/body/body/body/body/body/body/arg/arg/body/body/body/body/arg/arg/arg/arg/fn/arg/fn/arg/fn",
+      "scope": "Differentiating the two spatial coordinates at fixed heading gives the signed determinant Z_a minus B minus Z times Z_B."
+    },
+    "SE2.InversionChart.transverse_component": {
+      "module": "SE2Conjugate.InversionChartDifferential",
+      "article": "inversion_counts_se2",
+      "claim": "prop:fold",
+      "line": 475,
+      "line_end": 476,
+      "dependency": "Real.sin_sq_add_cos_sq",
+      "path": "value/body/body/body/body/body/body/body/arg/arg/arg/fn/arg/fn",
+      "scope": "Its projection on the perpendicular frame vector is one, so this spatial column never vanishes."
+    },
+    "SE2.InversionChart.residual_derivative": {
+      "module": "SE2Conjugate.InversionChartDifferential",
+      "article": "inversion_counts_se2",
+      "claim": "prop:fold",
+      "line": 477,
+      "line_end": 479,
+      "dependency": "HasDerivAt.mul",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/value/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "At a level hit the derivative of the positive length factor drops out. The slope change contributes one plus the squared slope coordinate."
+    },
+    "SE2.InversionChart.residual_at_hit": {
+      "module": "SE2Conjugate.InversionChartDifferential",
+      "article": "inversion_counts_se2",
+      "claim": "prop:fold",
+      "line": 477,
+      "line_end": 479,
+      "dependency": "HasFDerivAt.comp_hasDerivAt",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/value/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "The chain rule along a fixed target gives the negative spatial determinant at a hit, assuming the chart derivative and target coordinate rates."
+    },
+    "SE2.InversionChart.regular_iff_slope": {
+      "module": "SE2Conjugate.InversionChartDifferential",
+      "article": "inversion_counts_se2",
+      "claim": "prop:fold",
+      "line": 461,
+      "line_end": 479,
+      "dependency": "SE2.InversionChart.residual_at_hit",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/value/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "Given the local reconstruction identity and the stated chart derivatives, the spatial determinant is nonzero exactly when the level slope is nonzero."
     }
   },
   "modules": {
@@ -21310,7 +21408,8 @@
     "SE2Conjugate.DilationCount": "20d5c1fdaf65b9aa377c78f8ed3f5c392e54e5adf853311df72febc12bc4bbc8",
     "SE2Conjugate.DilationObstruction": "08d8ec978fa8bc411eb2328d4f8c72ca0358273549e1127ef6217c42c52f83ea",
     "SE2Conjugate.ExteriorPeriods": "1fdc4510d76a615f413fd737f227e5b84dd0390b2024a1a00a7fe4889064f7a4",
-    "SE2Conjugate.ExteriorHalf": "295185e7048d5791da293dc448be491cb5ea851778cdfe1144b9878da25fdf74"
+    "SE2Conjugate.ExteriorHalf": "295185e7048d5791da293dc448be491cb5ea851778cdfe1144b9878da25fdf74",
+    "SE2Conjugate.InversionChartDifferential": "ab44ac0d8852b53649a231313edc2dd0f4277e05fbf0015cb84260bdf66ed1f1"
   },
   "compiled_supplement": {
     "file": "se2-cusp-certificate-objects.zip",

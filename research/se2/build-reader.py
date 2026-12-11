@@ -16,6 +16,12 @@ PAPERS = {
     'inversion_counts_se2': ('Geodesic counts', 'se2-geodesic-counts'),
 }
 NAMES = {
+    'spatial_determinant': 'Determinant in the rotating frame',
+    'transverse_component': 'The transverse column has a unit component',
+    'residual_derivative': 'Differentiate the scalar level at a hit',
+    'residual_at_hit': 'The residual differentiates to minus the determinant',
+    'regular_iff_slope': 'Regularity test in scalar coordinates',
+
     'exterior_quarter_gap': 'Drift at the quarter period',
     'exterior_angular_factor': 'A square bounds the angular term',
     'exterior_opposite_signs': 'The second half points inside',
