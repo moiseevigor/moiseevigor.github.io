@@ -15,12 +15,13 @@ manuscript_status: "manuscript candidate; final review open"
 ---
 
 {% include se2-assets.html %}
+<script defer src="/public/js/se2/article-passages.js"></script>
 
 <div class="l-body" markdown="1">
 
 <div class="se2-review"><strong>Author manuscript · manuscript candidate; final review open.</strong> This web companion states the principal results and explains their arguments. The complete hypotheses, detailed proofs, figures and bibliography are in the full manuscript linked below. The November updates cover the fixed-cell splitting, the bracket endpoints, coefficient sign chart and exact Riccati slope deficit.</div>
 
-<div class="se2-manuscript"><a href="/public/research/se2/conjugate-times-folded-phase.pdf">Read the proofread manuscript · 30 pages</a><a href="/public/research/se2/conjugate_times_se2.tex">October TeX snapshot</a><a href="/mathematics/2026/10/07/se2-geodesics-research-program/">The SE(2) program</a></div>
+<div class="se2-manuscript"><a href="/public/research/se2/conjugate-times-folded-phase.pdf">Read the proofread manuscript · 30 pages</a><a href="/public/research/se2/conjugate_times_se2.tex">October TeX snapshot</a> <a href="/public/research/se2/editions/69d016b9c5f96c98ac0fc534838f99af7d8c05095c53c8a3a1a5dfbd0b2f694d/conjugate_times_se2.tex">TeX used in the proof reader</a><a href="/mathematics/2026/10/07/se2-geodesics-research-program/">The SE(2) program</a></div>
 
 
 ## The problem and its normalization
@@ -139,6 +140,9 @@ For each fixed modulus and phase representatives in $(-K,K)$, away from $\psi\eq
 
 $$p_{(j)}=(j+\tfrac12)K-\tfrac12\psi+O(1/j).$$
 
+<details markdown="1">
+<summary>Deriving the late-time estimate</summary>
+
 Fix a compact range of interior moduli and keep the normalized phase a positive distance from the ends of $(-1,1)$. One error constant then works for every index. At $K=2E$ the error improves to $O(j^{-2})$ on the same phase range.
 
 Write $p=2nK+s$. At a root, the determinant gives a quadratic weight multiplying $\operatorname{cn}\psi\,\operatorname{cn}(\psi+2s)$. The remainder grows at most linearly in $n$, and stays bounded when $K=2E$. Thus the terminal angular speed tends to zero at the corresponding rate. The left bracket picks the simple zero at $-K$ and the right bracket picks $K$. Solving for $s$ gives the two offsets and the cell count gives their ranks.
@@ -174,6 +178,11 @@ y(2nK+s)=\operatorname{sn}^2s+
 $$
 
 The other profile satisfies $r(2nK+s)=\operatorname{sn}^2(K-s)+O(n^{-1})$. Lean bounds both errors uniformly on the compact parameter sets specified in its theorem. Where the finite-cell value of $r$ lies in the closed unit interval, the two real phases converge uniformly to $K-\lvert s\rvert$ and $K+\lvert s\rvert$. On compact sets with $0<\lvert s\rvert/K<1$, both phases eventually exist and their errors are bounded by a constant times $1/n$. At the central offset and the two boundary offsets the linked convergence result assumes the finite-cell branches exist. [Profile error bounds](/projects/proof-atlas/se2-articles/#compact_profiles) · [Real branch limits](/projects/proof-atlas/se2-articles/#compact_zero_curves) · [Regular branch rate](/projects/proof-atlas/se2-articles/#compact_regular_curves).
+
+</details>
+
+<details markdown="1">
+<summary>Individual lemmas and their Lean proofs</summary>
 
 ### The three bracket endpoints
 
@@ -244,6 +253,8 @@ The minimum is $G(P)=2n(2E-K)\ell(P)/d(P)^2$. Below the critical modulus the min
 <span id="floquet-determinant"></span>For both rotating signs the endpoint determinant after $n$ periods is a polynomial of degree at most two in $n$. [Inspect the physical determinant identity](/projects/proof-atlas/se2-articles/#geometric_polynomial).
 
 <span id="late-fold-coefficient"></span>The late-fold proof factors its leading coefficient using Jacobi addition. Lean checks the two cosine factors. The uniform geometric fold classification in Proposition 5.3 remains open in Lean. [Inspect the coefficient factorization](/projects/proof-atlas/se2-articles/#leading_factor).
+
+</details>
 
 ## The formal proof boundary
 

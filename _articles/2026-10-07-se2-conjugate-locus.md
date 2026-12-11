@@ -15,12 +15,13 @@ manuscript_status: "research draft; excluded-domain arguments open"
 ---
 
 {% include se2-assets.html %}
+<script defer src="/public/js/se2/article-passages.js"></script>
 
 <div class="l-body" markdown="1">
 
 <div class="se2-review"><strong>Author manuscript · research draft; excluded-domain arguments open.</strong> This web companion states the principal results and explains their arguments. The complete hypotheses, detailed proofs, figures and bibliography are in the full manuscript linked below. This page is an editorial adaptation; it adds no theorem and does not claim journal peer review.</div>
 
-<div class="se2-manuscript"><a href="/public/research/se2/first_caustic_se2.pdf">Read the full manuscript · 31 pages</a><a href="/public/research/se2/first_caustic_se2.tex">TeX snapshot</a><a href="/mathematics/2026/10/07/se2-geodesics-research-program/">The SE(2) program</a></div>
+<div class="se2-manuscript"><a href="/public/research/se2/first_caustic_se2.pdf">Read the full manuscript · 31 pages</a><a href="/public/research/se2/first_caustic_se2.tex">TeX snapshot</a> <a href="/public/research/se2/editions/e9065a352b303960117241373817571653b7a00011860aa3004d1e1c8b164405/first_caustic_se2.tex">TeX used in the proof reader</a><a href="/mathematics/2026/10/07/se2-geodesics-research-program/">The SE(2) program</a></div>
 
 
 ## The image of the singular sources
@@ -30,6 +31,9 @@ Use the standard metric of [Article A](/articles/se2-conjugate-times/) and rotat
 The time equation tells us where to look, but the geometry of the image needs more information. A rank loss of one and a rank loss of two require different analyses. Even at corank one, the behavior along the kernel distinguishes an ordinary fold from a cusp.
 
 The manuscript studies the first caustic, the later sheets and the target-incidence question. Its fold/cusp results and its global count criterion use separate certificates with separate domains.
+
+<details markdown="1">
+<summary>How the determinant gives the fold test</summary>
 
 <span id="regular-determinant-sheet"></span>Along the interior of the first sheet, varying the midpoint phase gives a nonzero derivative of $J_2$. At either ordinary edge, fixing that phase and varying scaled time gives a simple zero. These two observations prove that the full differential is nonzero outside the critical corner. [Inspect the joint differential and its exceptional set](/projects/proof-atlas/se2-articles/#first_sheet_regular).
 
@@ -135,6 +139,8 @@ There is also a short way to remove the midpoint phase from one denominator. On 
 
 <span id="fold-polynomial-certificate"></span>The nineteen-term polynomial $Q$ is strictly positive on the open first sheet and at its supercritical upper edge. Lean checks the original 216 positive rational coefficients by grouping the polynomial identity by powers of $L=(1-m)/m$. The Jacobi identities and the first-bracket bounds place the actual source inside the certificate domain. Its last margin can vanish when $ab=1$ because the first sum stays strictly positive there. This verifies the polynomial-sign clause of the fold theorem. The identity relating $Q$ to the derivative in the kernel direction is a separate step in the fold classification. [Inspect the polynomial identity](/projects/proof-atlas/se2-articles/#certificate_identity), [the change of variables](/projects/proof-atlas/se2-articles/#Q_scale) and [positivity at the physical source](/projects/proof-atlas/se2-articles/#open_and_edge_Q_positive).
 
+</details>
+
 ## First variation isolates the kernel
 
 On Hamiltonian energy $H=1/2$, the first variation pairs the terminal covector with the two parameter variations to zero, while its pairing with the time velocity is one. Hence a null vector of the full differential has zero time component.
@@ -174,6 +180,9 @@ The manuscript distinguishes the open sheets from their seams:
 - Above the critical modulus, the first-sheet edge at the zero of $\alpha_1$ is a fold.
 - At $k=k_0$ the relevant seams meet in a corank-two point, classified through a generating-family calculation as $D_4^+$.
 
+<details markdown="1">
+<summary>The differential and the cubic at the critical point</summary>
+
 <span id="edge-differential"></span>At the Maxwell edge the two spatial phase derivatives are multiples of the same root function $f_1(p)$, and the heading phase derivative vanishes. Thus the initial-phase vector belongs to the kernel wherever $f_1(p)=0$ on this edge. [Phase derivatives](/projects/proof-atlas/se2-articles/#edge_phase_derivatives) · [Physical kernel vector](/projects/proof-atlas/se2-articles/#maxwell_phase_kernel).
 
 At $(p,\tau)=(2K,K)$, put $A=4(2E-K)$ and $k^{\prime}=\sqrt{1-k^2}$. For rotation sign $\sigma$, in the source coordinates $(t,\psi,k)$ the full differential sends a variation to
@@ -210,15 +219,35 @@ This isolates the pure regular square removed in the manuscript. Along the same 
 
 <span id="straightened-spatial-quadratic"></span>For the spatial coordinate $U$, all three first partial derivatives vanish at the critical source. The second derivative along a smooth lifted line is therefore the Hessian on its tangent twice. The term containing the acceleration is multiplied by $dU=0$. Symmetry of the Hessian lets the six coordinate derivatives determine this contraction. In the exact regular chart a line satisfies $V-V_0=tz$, so subtracting $Kk^{\prime}(V-V_0)^2/2$ from $U$ cancels precisely its pure regular square. Half the second derivative of the resulting spatial coordinate is $a x^2+b y^2+c zy$. The same lifted line gives $Kkxy-zx$ for the heading. These two formulas recover the singular quadratic part. Constructing the generating family and proving the smooth classification remain open in Lean. [Chain rule at a stationary point](/projects/proof-atlas/se2-articles/#stationary_curve_second) · [Spatial smoothness](/projects/proof-atlas/se2-articles/#physicalU_smooth) · [Vanishing differential](/projects/proof-atlas/se2-articles/#physicalU_stationary) · [Hessian in the frame](/projects/proof-atlas/se2-articles/#physicalU_hessian_frame) · [Both singular quadratics](/projects/proof-atlas/se2-articles/#straightened_singular_quadratics).
 
+</details>
+
 The later-cell seam statements require their own labels and conditions; they are given in the PDF. The $D_4^+$ argument uses the intrinsic cubic sign **and** the parameter classes needed for versality. These are separate requirements. A quartic zero of the scalar determinant along one curve is not enough to infer that classification.
 
 The reviewed source statements for Morin and generating-family recognition are explicitly located in the manuscript. The literature record still contains full-text and edition gaps; the existence of an Obsidian note is not a substitute for a checked source theorem.
 
 <span id="every-sheet-signs"></span>In every cell the fold polynomial is positive on the left sheet and negative on the right. At the critical modulus the sheets meet at the period center, where the polynomial vanishes. The geometric classification at these seams has its own proof obligations. [Left-sheet proof](/projects/proof-atlas/se2-articles/#left_sheet_sign_chart) · [Every-sheet theorem and coverage](/projects/proof-atlas/se2-articles/#statement-first_caustic_se2-thm-every-sheet).
 
-## Embedding has a target-space boundary
+<span id="embedding-has-a-target-space-boundary"></span>
 
-An explicit half-angle chart parametrizes the first caustic in eight patches. Within each open patch, a slope argument establishes injectivity of the spatial chart, and hence of the full endpoint chart.
+## How the strip meets its seams
+
+<span id="closed-strip"></span>The eight patches of the first caustic meet along two kinds of seam. The lower seam has $V=0$ and the upper seam has $W=0$. Flipping the sign of the zero coordinate fixes the point. The other two signs distinguish four copies of each seam. [Closed-strip theorem and Lean coverage](/projects/proof-atlas/se2-articles/#statement-first_caustic_se2-thm-closed).
+
+<details markdown="1">
+<summary>How the endpoint identifies a point on a seam</summary>
+
+<span id="closed-seam-coordinates"></span>On the lower seam the endpoint recovers the positive modulus $k$ from
+
+$$k^2=\frac{W^2(1+U^2)}{U^2(1+W^2)}.$$
+
+Since $U>0$ on the fundamental patch, taking the positive square root gives a continuous inverse. On the upper seam, the slope $V/U$ increases continuously with $k$, including at the critical modulus. It distinguishes points along that seam. [Lower-seam proof](/projects/proof-atlas/se2-articles/#lower_seam_embedding) · [Upper-seam proof](/projects/proof-atlas/se2-articles/#upper_seam_embedding).
+
+Two reflected points on the same kind of seam coincide precisely when their moduli and both nonzero coordinate signs agree. A lower point and an upper point always differ, because only the lower one has $V=0$. [Lower reflections](/projects/proof-atlas/se2-articles/#lower_seam_incidence) · [Upper reflections](/projects/proof-atlas/se2-articles/#upper_seam_incidence) · [Separation of the two seams](/projects/proof-atlas/se2-articles/#opposite_seams_disjoint).
+
+</details>
+
+<details markdown="1">
+<summary>Why slope orders the points in a patch</summary>
 
 <span id="slope-between-seams"></span>At fixed modulus the slope $H=V/U$ increases from zero at the Maxwell seam to $H_1(k)$ at the upper seam. On the fundamental patch, $H=(k/k^{\prime})a\sqrt{ab}$, where $k^{\prime}=\sqrt{1-k^2}$. The logarithmic derivative is positive because both $a$ and $ab$ have positive derivatives. Inverting the atlas coordinate preserves this sign. [Inspect the slope identity](/projects/proof-atlas/se2-articles/#patch_slope_ratio), [the derivative in the atlas coordinate](/projects/proof-atlas/se2-articles/#patch_atlas_slope) and [the range including both seams](/projects/proof-atlas/se2-articles/#patch_slope_range).
 
@@ -250,15 +279,28 @@ Both factors in the denominator are positive. If two moduli on the same level ga
 
 <span id="physical-half-angle-endpoint"></span>Why do the signed formulas describe the physical endpoint? Set $p=t/(2k)$ and let $\tau$ be the midpoint phase. The endpoint angle is the difference of two rotation angles. Dividing the difference of their sines by the sum of their cosines gives $W=\tan(\theta/2)=-k\,\mathrm{sn}(p)\,\mathrm{cn}(\tau)/\mathrm{dn}(p)$. The denominator in the half-angle identity is positive because both cosines are values of $\mathrm{dn}$. Substituting into the two spatial coordinates gives the stated $U,V$ for every phase and time. On the first sheet the signs of $\mathrm{sn}(\tau)$ and $\mathrm{cn}(\tau)$ select the signed patch. [Inspect the endpoint identity](/projects/proof-atlas/se2-articles/#half_angle_atlas) and [the phase-to-patch identification](/projects/proof-atlas/se2-articles/#signed_endpoint_eq).
 
-<span id="open-patch-determinant"></span>The polynomial $Q$ used in the fold proof also controls injectivity. Differentiate $U^2$ and $H^2$ using modulus and amplitude as coordinates. Write $m=k^2$, $s=\sin A$ and $g=-\cos A$. Clearing denominators factors the determinant of the scaled derivatives as
+<span id="projection-restriction"></span>The [phase derivative is positive](/projects/proof-atlas/se2-articles/#physical_phase_partial) throughout the fundamental patch. Along the constraint surface both tangent directions have zero constraint derivative. Expanding the ambient determinant along that row gives the [signed determinant of the physical projection](/projects/proof-atlas/se2-articles/#physical_restriction). The minus sign comes from placing the eliminated phase in the middle column. Passing from $(U,V)$ to $(U^2,(V/U)^2)$ [multiplies oriented area by $4V/U$](/projects/proof-atlas/se2-articles/#ambient_to_squared_det), positive throughout this patch.
+
+<span id="closed-strip-time"></span>The half-time increases with the midpoint coordinate. Tracking it at two nearby fixed coordinates bounds its variation as the modulus changes, giving [continuity up to both seams](/projects/proof-atlas/se2-articles/#closed_strip_time_continuous).
+
+<span id="open-patch-determinant"></span>The [physical projection determinant](/projects/proof-atlas/se2-articles/#ambient_projection_certificate) contains the fold certificate times an explicit positive factor on the fundamental patch. In modulus and amplitude coordinates, [the determinant for $U^2$ and $H^2$](/projects/proof-atlas/se2-articles/#square_projection_certificate) gives the factorization below. Write $m=k^2$, $s=\sin A$ and $g=-\cos A$. Clearing denominators factors the determinant of the scaled derivatives as
 $$
 -2md^2 Q\big((b-a)(1-m)s^2+bg(g-a)\big).
 $$
 The bracket bounds give $b>g>a>0$, so both terms in parentheses are positive. Positivity of $Q$ gives a strict sign throughout the patch. Restoring the scale factors and changing back to $(k,p)$ gives $U_kV_p-U_pV_k>0$. [Inspect the factorization](/projects/proof-atlas/se2-articles/#projection_factorization) and [the determinant in physical coordinates](/projects/proof-atlas/se2-articles/#patch_projection_positive).
 
-<span id="open-patch-embedding"></span>It follows that $U$ increases along each positive slope level. Two sources with the same projected coordinates would have the same slope and the same $U$, so they coincide. The nonzero determinant also gives a local inverse. Together these facts make the projection an open embedding. Passing to $(z,k)$, reflecting the coordinates, and adjoining the continuous third coordinate gives a topological embedding for each signed parametric patch. [Inspect global injectivity](/projects/proof-atlas/se2-articles/#fundamental_patch_injective) and [the signed embedding](/projects/proof-atlas/se2-articles/#signed_atlas_embedding).
+</details>
 
-The small-modulus limit tends to the identity, while the separatrix limit leaves compact sets. Properness must therefore be stated into **SE(2) with the identity removed**. Into the whole group, a sequence approaching the omitted small-modulus endpoint disproves that properness claim. The corrected statement and seam identifications are in the manuscript; the plane projection above does not prove them.
+<span id="open-patch-embedding"></span>It follows that $U$ increases along each positive slope level. Two sources with the same projected coordinates would have the same slope and the same $U$, so they coincide. The nonzero determinant also gives a local inverse. Together these facts make the projection an open embedding. In $(z,k)$ the [fundamental determinant is negative](/projects/proof-atlas/se2-articles/#fundamental_atlas_orientation). Reflections preserve nonvanishing, so adjoining the third coordinate gives an embedding on each signed patch. [Inspect global injectivity](/projects/proof-atlas/se2-articles/#fundamental_patch_injective) and [the signed embedding](/projects/proof-atlas/se2-articles/#signed_atlas_embedding).
+
+<span id="strip-escape"></span>Why does the whole strip escape as $k$ approaches one? By half a period, every path has advanced $2(K-E)$ along its longitudinal axis. That displacement increases with time, and every point of the first strip occurs later. The spatial radius is therefore at least $2(K-E)$, which tends to infinity independently of phase. [Lean proof of uniform escape](/projects/proof-atlas/se2-articles/#first_strip_escapes).
+
+<span id="strip-collapse"></span><span id="strip-limit"></span>As $k$ approaches zero, [the whole strip approaches the identity](/projects/proof-atlas/se2-articles/#first_strip_collapses). The identity is the [only missing limit point](/projects/proof-atlas/se2-articles/#closed_strip_image_closure). Adding it to a convergent sequence of endpoints gives a compact target, but the corresponding moduli approach zero outside the strip. This is [why properness fails in the full pose space](/projects/proof-atlas/se2-articles/#fundamental_strip_not_proper).
+
+<span id="strip-confinement"></span><span id="strip-properness"></span>A compact set of poses that excludes the identity can only be reached from [a closed interval of moduli inside $(0,1)$](/projects/proof-atlas/se2-articles/#first_strip_compact_pose). The midpoint coordinate also lies in a closed interval. Continuity of the endpoint makes the inverse image closed in this compact rectangle, so the [strip map is proper](/projects/proof-atlas/se2-articles/#closed_strip_pose_proper). <span id="strip-embedding"></span>The interior and the two seams have distinct coordinate signs. Each piece is injective, so properness gives an [embedding of the whole strip](/projects/proof-atlas/se2-articles/#fundamental_strip_embedding).
+
+<details markdown="1">
+<summary>Later sheets and their scalar roots</summary>
 
 <span id="late-fold-expansion"></span>**Why the late cells have opposite signs.** Fix the modulus and write $p=2nK+\sigma$. The two denominators in the Riccati variables are $q=2n(K-E)+\sigma-\mathcal E(\sigma)$ and $e=2nE+\mathcal E(\sigma)$. On the whole interval $[-K,K]$ the residuals have magnitudes at most $K-E$ and $E$, respectively. Both denominators therefore grow at least linearly with the cell index.
 
@@ -301,11 +343,25 @@ On an admissible component $0<m<1$ and $c_0-c_1\ne0$. The quadratic factor on th
 
 Lean proofs: [angle circles](/projects/proof-atlas/se2-articles/#angle_circles) · [transverse sum](/projects/proof-atlas/se2-articles/#transverse_sum) · [modulus closed form](/projects/proof-atlas/se2-articles/#modulus_closed_form) · [modulus unit factor](/projects/proof-atlas/se2-articles/#modulus_unit_factor) · [modulus admissible window](/projects/proof-atlas/se2-articles/#modulus_admissible_window) · [circle acceleration](/projects/proof-atlas/se2-articles/#circle_acceleration) · [stationary curvature identity](/projects/proof-atlas/se2-articles/#stationary_curvature_identity) · [stationary curvature positive](/projects/proof-atlas/se2-articles/#stationary_curvature_positive) · [transverse at slope](/projects/proof-atlas/se2-articles/#transverse_at_slope) · [curve at slope](/projects/proof-atlas/se2-articles/#curve_at_slope) · [curve stationary identity](/projects/proof-atlas/se2-articles/#curve_stationary_identity) · [curve stationary positive](/projects/proof-atlas/se2-articles/#curve_stationary_positive) · [curve first identity](/projects/proof-atlas/se2-articles/#curve_first_identity) · [curve strict minimum](/projects/proof-atlas/se2-articles/#curve_strict_minimum) · [curve excludes maximum](/projects/proof-atlas/se2-articles/#curve_excludes_maximum) · [component modulus bound](/projects/proof-atlas/se2-articles/#component_modulus_bound) · [chart threshold count](/projects/proof-atlas/se2-articles/#chart_threshold_count).
 
+</details>
+
 ## The incidence bridge to the scalar inverse
 
-Article C reconstructs rotating sources from integer intersections of a target-dependent function $N$. A critical integer intersection is a singular source. This turns questions about incidences of conjugate sheets into questions about critical points and integer levels of $N$.
+<span id="sheet-octants"></span>Two open patches can meet only if their coordinate signs agree after reflection. On a fundamental patch, $U$ is positive, $V$ alternates sign from cell to cell, and $W$ changes sign between the two branches. [See how the endpoint formulas give these signs](/projects/proof-atlas/se2-articles/#physical_sheet_octant). Comparing those two signs leaves [one possible reflection](/projects/proof-atlas/se2-articles/#sheet_reflection_forced). Whether the patches actually meet is a separate question.
 
-<span id="critical-level-quadratic"></span>Fix the endpoint amplitudes and modulus. A [quadratic in the along-axis displacement](/projects/proof-atlas/se2-articles/#physical_critical_quadratic) detects a stationary point of the physical level. Its coefficients vary along the chart. The printed formula divides by both endpoint cosines. At strict heading, either cosine can vanish at [at most four off-seam slopes in total](/projects/proof-atlas/se2-articles/#at_most_four_flip_slopes). The [regular numerator](/projects/proof-atlas/se2-articles/#canonical_physical_derivative) $\Psi$ vanishes precisely at stationary points, even there. Writing $B_q$ for transverse displacement, the sign of $B_q\Psi^{\prime}$ equals the [sign of the second derivative at a stationary point](/projects/proof-atlas/se2-articles/#critical_curvature_sign).
+Article C reconstructs rotating sources from integer intersections of a target-dependent function $N$. A critical integer intersection is a singular source. <span id="maximum-incidence"></span>If a left sheet of index $n$ and a right sheet of index $j$ meet at component maxima, their [maximum levels](/projects/proof-atlas/se2-articles/#maximum_half_cells) are $n-1$ and $j$. Under the conjectured strict order $M_L<M_R$, these integers give [$j\ge n$](/projects/proof-atlas/se2-articles/#ordered_sheet_incidence). Two hits that maximize the same component and have the [same sheet type](/projects/proof-atlas/se2-articles/#same_type_sheet_index) have the same index.
+
+<span id="critical-level-quadratic"></span>Fix the endpoint amplitudes and modulus. A [quadratic in the along-axis displacement](/projects/proof-atlas/se2-articles/#physical_critical_quadratic) detects a stationary point of the physical level. Its coefficients vary along the chart. <span id="short-arc-quadratic"></span>This formula divides by both endpoint cosines. When one vanishes, the [short-arc quadratic](/projects/proof-atlas/se2-articles/#short_arc_stationary) still detects stationary points wherever the sum of the two endpoint sine–cosine products is nonzero. At each such stationary point, a [cubic in the same variable gives the second derivative of the level](/projects/proof-atlas/se2-articles/#short_arc_root_curvature). Positive curvature gives a local minimum and negative curvature a local maximum. At strict heading, either cosine can vanish at [at most four off-seam slopes in total](/projects/proof-atlas/se2-articles/#at_most_four_flip_slopes). The [regular numerator](/projects/proof-atlas/se2-articles/#canonical_physical_derivative) $\Psi$ vanishes precisely at stationary points, even there. Writing $B_q$ for transverse displacement, the sign of $B_q\Psi^{\prime}$ equals the [sign of the second derivative at a stationary point](/projects/proof-atlas/se2-articles/#critical_curvature_sign).
+
+<span id="small-modulus-limit"></span>At zero modulus the limiting level has [a single peak](/projects/proof-atlas/se2-articles/#limiting_peak_sign). It is the [only stationary target near its limiting scaled position](/projects/proof-atlas/se2-articles/#inner_manuscript_isolation). Its position varies [analytically with the modulus and both endpoint angles](/projects/proof-atlas/se2-articles/#joint_critical_targets). Fix any compact set of admissible angles. For all sufficiently small positive $m$, the peak is a [strict local maximum for every angle pair in that set](/projects/proof-atlas/se2-articles/#compact_inner_strict_maxima). Its [position](/projects/proof-atlas/se2-articles/#compact_inner_target_expansion), [height](/projects/proof-atlas/se2-articles/#compact_inner_height_expansion) and [scaled curvature](/projects/proof-atlas/se2-articles/#compact_inner_curvature_expansion) differ from their limiting values by at most a constant times $m$. The limiting height is $(\tan\eta-\eta)/\pi$.
+
+<span id="finite-branch-root"></span>The bridge to positive modulus is the [normalized arc integral](/projects/proof-atlas/se2-articles/#normalized_arc_analytic). It stays analytic as the modulus and both endpoints vary through the limiting configuration. The [central slope is a quadratic](/projects/proof-atlas/se2-articles/#fixed_target_polynomial) in the scaled target. Opposite endpoint signs give [one crossing between zero and one](/projects/proof-atlas/se2-articles/#finite_branch_crossing). The interval certificate verifies the signs and negative curvature throughout the stated parameter box.
+
+<details><summary id="outer-critical-peak">Why a second critical target persists</summary><div markdown="1">
+
+When the endpoint cosines have opposite signs, the [second critical target approaches a nonzero limit](/projects/proof-atlas/se2-articles/#compact_outer_target_expansion). The stationarity equation is quadratic, so [these two separated targets exhaust its roots](/projects/proof-atlas/se2-articles/#outer_manuscript_isolation) for sufficiently small positive modulus. Its [scaled height $mN$](/projects/proof-atlas/se2-articles/#compact_outer_height_expansion) and [scaled curvature](/projects/proof-atlas/se2-articles/#compact_outer_curvature_expansion) have uniform linear error bounds on compact sets of admissible angles. The negative limiting curvature gives a [strict local maximum throughout each such set](/projects/proof-atlas/se2-articles/#compact_outer_strict_maxima) for sufficiently small positive $m$. The limiting peak has a geometric explanation. Take a [weighted average of the squared endpoint radii](/projects/proof-atlas/se2-articles/#outer_radius_balance). The linear terms cancel, so the squared radius increases by at least $w^2/4$ at displacement $w$. The limiting level is proportional to its reciprocal. For the 182 positive-modulus boxes in the manuscript, [the quadratic accounts for both target roots](/projects/proof-atlas/se2-articles/#two_scaled_targets), and interval arithmetic verifies their negative curvatures.
+
+</div></details>
 
 Primes below differentiate along the scalar inverse chart. The useful conditional predicate at an interior critical point is
 
@@ -313,7 +369,11 @@ $$N''<0\qquad\text{or}\qquad N<\tfrac12\ \text{ and }\ R<L(m),$$
 
 Here $R=\sqrt{x^2+y^2}$ and $L(m)=4(K(m)-E(m))$. The implication requires a nonzero spatial target, a strict heading $0<\lvert\theta\rvert<\pi$, the off-seam condition $x\cos(\theta/2)+y\sin(\theta/2)\ne0$, and a **maximal** admissible component of the scalar inverse. Assume the predicate holds at every critical point with $N\ge1/2$ and at every interior local minimum; any critical points in the excluded regions need separate arguments. Then there is at most one critical point at levels $\ge1$, and at most two solutions at each positive integer level. The uniqueness threshold is **one**, not one half.
 
+<span id="far-peak-indices"></span>Far out on a generic ray, the [two local peak heights](/projects/proof-atlas/se2-articles/#signed_peak_height) grow at the same rate. Their difference stays bounded. A sheet index differs from its peak height by at most one, so [the indices of sheets hitting those two peaks stay a bounded distance apart](/projects/proof-atlas/se2-articles/#far_physical_cell_gap).
+
 A locally certified low-level minimum is compatible with this statement. In fact, six selected targets have such dips below one, which rule out unrestricted all-real-level unimodality. They do not refute the positive-integer-level conjecture.
+
+<span id="bisector-boundary"></span>At the bisector the endpoint angles are $-\eta$ and $\eta$. For $0<m<1$ and $0<\eta<\pi$, excluding $\eta=\pi/2$, the numerator has [two simple roots of opposite signs](/projects/proof-atlas/se2-articles/#bisector_boundary_roots). Move the midpoint through a small angle $\mu$. The [positive root remains unique](/projects/proof-atlas/se2-articles/#bisector_manuscript_continuation), and its shift is at most $C\mu^2$ on any compact set of admissible parameters. The reason is [reflection symmetry](/projects/proof-atlas/se2-articles/#bisector_positive_even). Reversing $\mu$ leaves the root unchanged. The [branch height](/projects/proof-atlas/se2-articles/#compact_bisector_height_expansion) also approaches its limit with a quadratic error.
 
 ## What the interval run establishes
 
@@ -326,7 +386,13 @@ The original interval certificate was withdrawn after two enclosure defects were
 
 The initial replay validated 38,400 grid cells and retained 304 unresolved boxes in 32 cells. Six of those boxes lay outside the rounded exclusion quoted in the October PDF. The subsequent audit withdrew that volume estimate and used the exact union of grid cells.
 
-Later interval certificates closed all 304 residual boxes. The last 16 closed with 6,029 new interval leaves. This establishes the predicate across the grid outside the bisector slab, two corner regions and the double-flip tube. Separate arguments cover the two corners and, on compact modulus sets, a neighborhood of the double flip. Its proved width has yet to reach the boundary of the full tube. The remaining slab and relevant regimes outside the grid also affect the global count.
+Later interval certificates closed all 304 residual boxes. <span id="residual-box-tail"></span>Lean checks that the [6,029 recorded leaf regions cover the final 16 boxes](/projects/proof-atlas/se2-articles/#recorded_partition_cover). For each positive critical root the certificate verifies [negative curvature](/projects/proof-atlas/se2-articles/#short_arc_tail_curvature) or a level below one half. At a low level the [radius bound follows from the short arc geometry](/projects/proof-atlas/se2-articles/#recorded_low_level_reduction). There is a shorter way to assign the roots. On 3,720 leaves the two ranges overlap. On the other 2,309, [three polynomial signs exclude every root in the gap](/projects/proof-atlas/se2-articles/#bernstein_root_alternatives). Lean checks the integer tests on all leaves; the coefficient enclosures come from interval arithmetic. This establishes the predicate across the grid outside the bisector slab, two corner regions and the double-flip tube. 
+
+<span id="residual-corner-bounds"></span>In the two residual corners, a [direct Lean proof](/projects/proof-atlas/se2-articles/#corner_physical_bounds) bounds every positive stationary root. On the short arc its level is below $1/210$. On the complementary arc the level is negative for $m\ge 1/10$.
+
+<span id="complementary-corner-roots"></span>Why do the complementary endpoints give only one positive candidate? The quadratic in $A_q$ opens upward and [its value at zero is negative](/projects/proof-atlas/se2-articles/#corner_negative_constant). Its roots therefore have opposite signs throughout $0<m<1$. Only [the larger root can be stationary at positive displacement](/projects/proof-atlas/se2-articles/#corner_physical_branch). On $1/50\le m\le 1/10$ and $1/100\le\eta\le1/10$, the [741-box certificate](/projects/proof-atlas/se2-articles/#corner_recorded_cover) tests this root. Lean proves that its [curvature formula measures the second derivative at fixed target](/projects/proof-atlas/se2-articles/#corner_certificate_curvature). [Quartic bounds for the period length](/projects/proof-atlas/se2-articles/#corner_complete_drift_bounds) suffice here. The short-arc integrals and the inequalities on each box still use interval arithmetic.
+
+ A separate argument covers a neighborhood of the double flip on compact modulus sets. Its proved width has yet to reach the boundary of the full tube. The remaining slab and relevant regimes outside the grid also affect the global count.
 
 ## Status and reproducibility
 

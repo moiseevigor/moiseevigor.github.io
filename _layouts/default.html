@@ -22,7 +22,7 @@
   </button>
 </nav>
 
-{% if page.url contains '/projects/proof-atlas/' or page.series == 'proof-atlas' %}{% include proof-atlas-nav.html %}{% endif %}
+{% unless page.url == '/projects/proof-atlas/se2-articles/' %}{% if page.url contains '/projects/proof-atlas/' or page.series == 'proof-atlas' %}{% include proof-atlas-nav.html %}{% endif %}{% endunless %}
 
 <!-- ── Page content (each layout is responsible for its own d-header / d-article) ── -->
 {{ content }}

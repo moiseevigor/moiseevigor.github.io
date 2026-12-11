@@ -64,19 +64,44 @@
     const heading=node('h1',r.title);heading.tabIndex=-1;
     view.replaceChildren(nav,heading);
     if (key==='ray_cut_signed_cosines') {
-      view.append(node('p','Squaring the starting and ending cosines loses their signs. The sideways displacement supplies one more piece of information: the difference of the two cosines. At a nonzero moving cut, that difference picks out one signed pair.'));
-      view.append(panel('Exact hypotheses and conclusion',node('p',r.scope)));
+      view.append(node('p','Squaring a cosine loses its sign. At a nonzero moving cut, the sideways displacement gives the difference between the two cosines. That fixes both signs.'));
+      const argument = panel('How the calculation works',
+        node('p','Call the signed cosine coordinates f and g. At a nonzero moving cut their difference d = f − g is nonzero. Factor the difference of their known squares to find their sum.'),
+        node('p','f + g = (f² − g²) / d'),
+        node('p','Adding d to this sum and dividing by two gives f. Subtracting d and dividing by two gives g.'));
+      view.append(node('p','This step applies when the radius is greater than two and the initial angle is taken in its principal range.'), argument);
     } else if(r.scope) view.append(node('p',r.scope));
+    for(const [target,caption] of r.related || []) {
+      const paragraph=node('p');
+      paragraph.append(link(caption,'#'+encodeURIComponent(target)));
+      view.append(paragraph);
+    }
     if(r.article) {
       const a=node('p');
-      a.append(link(key==='ray_cut_signed_cosines'?'Read the endpoint argument in the article':'Read the article',r.read || '/articles/'+r.article+'/'));
+      a.append(link(key==='ray_cut_signed_cosines'?'See where the signs enter the geodesic count':'Read the article',r.read || '/articles/'+r.article+'/'));
       view.append(a);
     }
-    if(r.items?.length) view.append(listView(r.items,r.kind==='paper'?'Manuscript statements':r.kind==='proof'?'Manuscript links':'Proof steps'));
+    const evidence = r.kind==='proof' ? panel('Manuscript and Lean evidence') : view;
+
+    if(r.items?.length) {
+      const label = r.kind==='paper'?'Manuscript statements':r.kind==='proof'?'Related manuscript passages':'Proof steps';
+      const items = listView(r.items,label);
+      if(r.kind==='proof') {
+        items.querySelector('h2').remove();
+        evidence.append(node('h2',label),items);
+      } else view.append(items);
+    }
     if(r.passages?.length) view.append(panel('Equations and remarks',listView(r.passages,'Linked passages')));
     if(r.proofs?.length) view.append(panel('Browse all proof steps',listView(r.proofs,'Proof steps')));
-    if(r.raw) view.append(panel('Manuscript text',node('p',r.source+(r.end?', lines '+r.line+'–'+r.end:', line '+r.line)),node('pre',r.raw)));
-    if(r.term) view.append(panel('Lean proof details',node('p','Declaration'),node('code',r.term),node('p','Dependency at the recorded location'),node('code',r.dep),node('p','Path in the compiled proof'),node('pre',r.path)));
+    if(r.raw) {
+      const editionPath = '/public/research/se2/editions/'+encodeURIComponent(r.edition)+'/'+encodeURIComponent(r.source);
+      const citation = r.source+(r.end?', lines '+r.line+'–'+r.end:', line '+r.line);
+      evidence.append(panel('Manuscript text',node('p',citation),node('pre',r.raw),
+        link('Download this manuscript edition (TeX)',editionPath),
+        node('p','Manuscript edition (SHA-256)'),node('code',r.edition)));
+    }
+    if(r.term) evidence.append(panel('Lean proof details',node('p','Declaration'),node('code',r.term),node('p','Dependency at the recorded location'),node('code',r.dep),node('p','Path in the compiled proof'),node('pre',r.path)));
+    if(evidence!==view) view.append(evidence);
     document.title=r.title+' · SE(2) proof reader';
     heading.focus({preventScroll:true});
   }

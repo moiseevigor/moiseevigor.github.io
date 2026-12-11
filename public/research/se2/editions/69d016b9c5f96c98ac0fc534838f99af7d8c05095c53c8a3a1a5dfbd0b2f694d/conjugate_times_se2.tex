@@ -1,0 +1,1937 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=29mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage{array,float}
+\usepackage{graphicx}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\SE}{\operatorname{SE}(2)}
+\newcommand{\sn}{\operatorname{sn}}
+\newcommand{\cn}{\operatorname{cn}}
+\newcommand{\dn}{\operatorname{dn}}
+\newcommand{\am}{\operatorname{am}}
+\newcommand{\epsi}{\mathcal{E}}
+\newcommand{\Torus}{\mathbb T}
+
+\title{All Conjugate Times of the Rotating Geodesics\\
+in the Sub-Riemannian Problem on $\SE$}
+\author{Igor Moiseev\thanks{\texttt{moiseev.igor@gmail.com}}}
+\date{October 2026, revised 3 December 2026}
+
+\begin{document}
+\setlength{\emergencystretch}{2em}
+\maketitle
+
+\begin{abstract}
+In the standard left-invariant sub-Riemannian problem on the group of plane
+motions only the rotating geodesics carry conjugate points. Existing results
+give phase-uniform bounds for the first conjugate time and identify the
+phases attaining its lower bound. We determine all conjugate times.
+In the phase--time strip the zero set of Sachkov's reduced Jacobian is, on
+each of two explicit brackets per Maxwell cell, a closed curve whose two
+branches have slopes at least one and at most minus one, while a geodesic
+is a line of slope one; so each geodesic meets it exactly once per
+bracket.  The slope bound follows from a Riccati identity and the
+arithmetic--geometric mean inequality.  Hence, for every modulus and every
+initial phase, the first conjugate time is the unique root in Sachkov's
+bracket.  Every Maxwell cell $[p_n^1,p_{n+1}^1)$, $n\ge1$, carries one
+root on each of two explicit brackets: two distinct conjugate times except
+at the critical modulus and one phase, where there is a single conjugate time.  For every phase
+$\psi\not\equiv K$, taken in $(-K,K)$, they obey at large index
+$p_{(j)}=(j+\tfrac12)K-\tfrac12\psi+O(1/j)$: the Jacobian is a polynomial of degree at most two in the number of pendulum periods. Its quadratic coefficient is the
+angular velocity of the geodesic times the Jacobian of the period map.
+\end{abstract}
+\noindent\textit{Keywords:} sub-Riemannian geometry, group of motions of the plane, conjugate points, Jacobi elliptic functions, Maxwell strata.\\
+\textit{MSC 2020:} 53C17, 49K15, 58E10, 33E05.
+
+\section{Introduction}
+
+Consider the standard left-invariant sub-Riemannian structure on the group of
+plane motions, in coordinates $(x,y,\theta)$,
+\begin{equation}\label{eq:control-system}
+ \dot x=u_1\cos\theta,\qquad
+ \dot y=u_1\sin\theta,\qquad
+ \dot\theta=u_2,
+ \qquad \int\sqrt{u_1^2+u_2^2}\,dt\to\min .
+\end{equation}
+The normal Hamiltonian system of the maximum principle reduces to the
+mathematical pendulum, which makes the geodesics explicit in Jacobi
+elliptic functions \cite{AgrachevSachkov2004,MoiseevSachkov2010Maxwell}.
+The cut time was identified by Sachkov \cite{Sachkov2010Conjugate} and the
+cut locus and optimal synthesis were completed in \cite{Sachkov2011CutLocus}.
+Sachkov also proved that only the rotating geodesics carry conjugate
+points \cite[Theorems~2.1, 2.4]{Sachkov2010Conjugate} and that no conjugate
+time precedes the cut time \cite[Theorems~2.2, 2.3]{Sachkov2010Conjugate},
+and stated that the first conjugate time lies in a phase-uniform bracket
+\cite[eq.~(2.18)]{Sachkov2010Conjugate}; the 2023
+survey records the result in that bounded form \cite[Theorem~2.9]{Sachkov2023Survey}.
+
+This paper determines every conjugate time of every rotating geodesic.  In
+Sachkov's rotating coordinates, with $p=t/(2k)$ the time scaled so that
+the pendulum period is $2K$ and $\psi$ the initial phase, the conjugate
+equation is $J_2=0$ for an explicit reduced Jacobian
+$J_2=\alpha\sn^2\tau+\beta\cn^2\tau$, $\tau=\psi+p$.  Three facts make it
+solvable.
+\begin{enumerate}[nosep,leftmargin=*]
+\item \textbf{One ratio.}  The coefficients collapse to a single
+      ratio $r(p)$: $J_2=0$ if and only if $\sn^2\tau=r(p)$
+      (\eqref{eq:zero-set}, by Lemma~\ref{lem:identities}(i)).  On each of two brackets per Maxwell
+      cell, $0<r<1$, and the zero set in the $(p,\tau)$ strip is a closed
+      curve, $\tau=\pm u(p)$ with $u=F(\arcsin\sqrt r)$ the phase lift of $r$.
+\item \textbf{One inequality.}  A Riccati identity and the
+      arithmetic--geometric mean inequality give $|u'|\ge1$
+      (Lemma~\ref{lem:riccati}): the two branches of the curve have slopes
+      $\ge1$ and $\le-1$, while a geodesic is the line $\tau=\psi+p$ of slope
+      one.
+\item \textbf{One crossing.}  A line of slope one meets such a curve exactly
+      once (Lemma~\ref{lem:crossing}): the curve is a one-cover of the
+      phase circle.
+\end{enumerate}
+The consequences are Theorem~\ref{thm:first} (the first conjugate time is
+the unique root in Sachkov's bracket, for every phase, with its extrema),
+Theorem~\ref{thm:cells} (one root per bracket in every cell $n\ge1$,
+with two distinct times except at the critical coalescence) and
+Theorem~\ref{thm:floquet} (the Jacobian has degree at most two in the number
+of pendulum periods, whence the large-index law
+$p_{(j)}=(j+\tfrac12)K-\tfrac12\psi+O(1/j)$ for $\psi\not\equiv K$).
+The parametrization and Maxwell roots come from
+\cite{MoiseevSachkov2010Maxwell}; the reduced Jacobian, the sharp
+phase-uniform bracket and its switch at $k_0$ are from
+\cite[eqs.~(2.10)--(2.19)]{Sachkov2010Conjugate}. The phase attaining
+the lower bound, including its uniqueness modulo $2K$, is already
+characterized in \cite[Proposition~2.2]{Sachkov2010Conjugate}.
+
+The central contribution here is the proof of exactly one root on each
+explicit bracket, including all endpoint phases and the critical
+coalescence, and hence the complete cell-by-cell count. The proof uses
+a scalar quotient reduction, the derivative of $\alpha_1/\dn$, a
+Riccati product identity and a crossing argument. We also derive the
+large-index phase law and its locally uniform error estimates, scalar
+contact and coalescence expansions, an exact count of interior tangencies,
+eventual folds, and separatrix
+limits. These derivations supplement the known bounds; the cut time,
+optimal synthesis, lower-bound phase characterization and standard
+elliptic identities are reproduced or imported results. The appendices
+record the concrete Lean construction, coordinate endpoint checks and
+the scope of the classical variational input.
+Riccati equations already underlie general conjugate-point comparison
+theorems \cite{BarilariRizzi2016Comparison}; here a scalar factorization
+specific to the rotating $\SE$ Jacobian gives the exact bracket count.
+
+The answer is implicit: for a given phase one inverts a monotone elliptic
+branch.  It is exact, gives a reliable root solver, and yields the phase
+extrema at once.  The conjugate locus as a surface and the inverse problem
+of counting the geodesics through a point are treated in the companion
+papers \cite{SE2FirstCaustic,SE2Counts}, which use the identities of
+Section~\ref{sec:onecover}.
+
+\section{Setting}\label{sec:setting}
+
+Let $0<k<1$ be the elliptic modulus, $k'=\sqrt{1-k^2}$, $K=K(k)$,
+$E=E(k)$ the complete integrals, all Jacobi functions of modulus $k$, and
+$\epsi(p)=E(\am(p,k),k)=\int_0^p\dn^2(s,k)\,ds$ Jacobi's epsilon function
+($E(\cdot,k)$ the incomplete integral)
+\cite[\S22.16(ii)]{DLMF}.  We use
+$\sn'=\cn\dn$, $\cn'=-\sn\dn$, $\dn'=-k^2\sn\cn$, $\epsi'=\dn^2$
+\cite[\S22.13(i), \S22.16(ii)]{DLMF}, the quasi-periodicity
+$\sn(2nK+s)=(-1)^n\sn s$, $\cn(2nK+s)=(-1)^n\cn s$, $\dn(2nK+s)=\dn s$,
+the quarter-period shift $\sn(K-s)=\cn s/\dn s$ \cite[\S22.4]{DLMF},
+$\epsi(2nK+s)=2nE+\epsi(s)$ \cite[\S22.16(ii)]{DLMF}, and the addition formula
+\begin{equation}\label{eq:sn-addition}
+ \sn^2x-\sn^2y=\sn(x+y)\,\sn(x-y)\,\bigl(1-k^2\sn^2x\,\sn^2y\bigr)
+\end{equation}
+(a consequence of the addition theorem \cite[\S22.8]{DLMF}).  In
+Sections~\ref{sec:setting}--\ref{sec:cells},
+$s,c,d,\epsilon$ abbreviate $\sn p,\cn p,\dn p,\epsi(p)$; in
+Section~\ref{sec:large}, $s$ is the offset $p-2nK$.
+
+\paragraph{Rotating geodesics.}
+The normal Hamiltonian system is the pendulum
+$\dot\gamma=w,\ \dot w=-\sin\gamma$ ($w$ is Sachkov's $c$) together with
+$\dot x=\sin\tfrac\gamma2\cos\theta$, $\dot y=\sin\tfrac\gamma2\sin\theta$,
+$\dot\theta=-\cos\tfrac\gamma2$ \cite[eqs.~(1.6)--(1.9)]{Sachkov2010Conjugate}.
+The rotating stratum is $C_2=\{H>1\}$, $H=w^2/2-\cos\gamma$ the pendulum
+energy; there the elliptic coordinates are $k=\sqrt{2/(H+1)}$ and the phase
+$\varphi$, with
+$\sin\tfrac\gamma2=s_2\sn(\varphi/k)$, $\cos\tfrac\gamma2=\cn(\varphi/k)$,
+$w/2=(s_2/k)\dn(\varphi/k)$, $s_2=\operatorname{sgn}w$ \cite[\S3.2]{MoiseevSachkov2010Maxwell}, and
+$\varphi_t=\varphi+t$ along a geodesic \cite[\S3.3]{MoiseevSachkov2010Maxwell}.  Sachkov's rotating variables are
+\begin{equation}\label{eq:coordinates}
+ p=\frac{t}{2k},\qquad \psi=\frac{\varphi}{k},\qquad \tau=\psi+p
+\end{equation}
+\cite[eq.~(2.10)]{Sachkov2010Conjugate}: $\psi$ is the initial phase, $\tau$
+the midpoint phase, $\psi+2p$ the terminal phase, and
+$\dot\theta=-\cn(\psi+2p)$.  We write $\operatorname{Exp}(\psi,k,t)$ for
+the endpoint at time $t$ of the geodesic from the identity with initial
+data $(\psi,k)$, with $s_2=1$ unless the sign is displayed. The other
+rotating sign acts by $(x,y,\theta)\mapsto(-x,-y,\theta)$ and has
+the same conjugate times. A
+geodesic with initial phase $\psi$ is the
+line $\tau=\psi+p$ in the $(p,\tau)$ strip; the source phase has period $4K$,
+but the conjugate times depend on $\psi$ modulo $2K$ only, so we write
+$\Torus_k=\mathbb R/2K\mathbb Z$ for the phase circle.
+
+\paragraph{The Jacobian.}
+In source variables $(t,\varphi,k)$ the Jacobian of the exponential map on
+$C_2$ is
+\begin{equation}\label{eq:full-jacobian}
+ J=-\frac{4k}{(1-k^2)(1-k^2\sn^2p\,\sn^2\tau)}\,J_2,\qquad
+ J_2=\alpha\sn^2\tau+\beta\cn^2\tau,
+\end{equation}
+with
+\begin{equation}\label{eq:coefficients}
+ \begin{gathered}
+ \alpha=(1-k^2)\,s\,\alpha_1,\qquad \beta=f_1\beta_1,\qquad
+ f_1=c\,(\epsilon-p)-d\,s,\qquad \beta_1=c\,\epsilon-d\,s,\\
+ \alpha_1=c\,d\,(p-2\epsilon)+s\,\bigl(d^2+\epsilon\,(p-\epsilon)\bigr)
+ \end{gathered}
+\end{equation}
+\cite[\S2.3, eqs.~(2.10)--(2.14)]{Sachkov2010Conjugate}.  The denominator satisfies
+$1-k^2\sn^2p\,\sn^2\tau\ge1-k^2>0$. Thus the prefactor is strictly
+negative on all of $C_2$, including quarter-period phases. The initial-covector chart
+is regular: $\det\partial(\gamma_0,w_0)/\partial(\psi,k)=-4/k^2$.
+Consequently the conjugate times are exactly the positive zeros of $J_2$
+along $\tau=\psi+p$. Appendix~\ref{app:endpoint} independently derives the
+signed determinant and records the coordinate changes.
+Appendix~\ref{app:variational} verifies the hypotheses of the classical
+second-variation criterion in the fixed-time energy formulation.
+We write $q=p-\epsilon>0$ \cite[Lemma~5.1]{MoiseevSachkov2010Maxwell}
+and
+\begin{equation}\label{eq:X-ell}
+ X=s\,\alpha_1,\qquad \ell=\epsilon\,q>0\quad(p>0).
+\end{equation}
+
+\paragraph{Maxwell roots and the known bracket.}
+We call the positive zeros of the Maxwell equation $f_1=0$ the
+Maxwell roots. At $p=p_n^1$ a point belongs to the reflection-generated
+Maxwell stratum $\mathrm{MAX}^2$ only when $\sn\tau\ne0$
+\cite[Proposition~5.2(2), Theorem~5.2(2)]{MoiseevSachkov2010Maxwell}; when $\sn\tau=0$,
+the reflected source coincides with the original source and $J_2=0$.
+Thus the term ``Maxwell cell'' below names an interval between these
+roots, without asserting a Maxwell intersection for every phase at its
+endpoints. The function $f_1$ has exactly one zero
+$p_n^1$ in each interval $((2n-1)K,(2n+1)K)$, $n\ge1$, and
+$(2n-1)K<p_n^1<2nK$ \cite[Lemma~5.3, Corollary~5.1]{MoiseevSachkov2010Maxwell};
+the cut time on $C_2$ is $t_{\rm cut}=2kp_1^1$
+\cite[Theorem~3.3]{Sachkov2010Conjugate}, equality in the Maxwell bound of
+\cite[Theorem~5.4]{MoiseevSachkov2010Maxwell}.  We write $p_0=p_1^1$.  Let
+$p_1^{\alpha_1}$ be the first zero of $\alpha_1$ in $(p_0,\infty)$ and
+\begin{equation}\label{eq:p1}
+ p_1=\min\{2K,\,p_1^{\alpha_1}\}.
+\end{equation}
+Sachkov proved that no conjugate time precedes $2kp_0$ and that
+$t^1_{\rm conj}\le4kK$ \cite[Theorems~2.2, 2.3]{Sachkov2010Conjugate}, and
+stated, with the words ``one can show'', the sharper bracket
+\begin{equation}\label{eq:known-bracket}
+ 2kp_0\le t^1_{\rm conj}(\psi,k)\le2kp_1
+\end{equation}
+\cite[eq.~(2.18)]{Sachkov2010Conjugate}, whose upper endpoint switches at
+the modulus
+\begin{equation}\label{eq:k0}
+ 2E(k_0)=K(k_0),\qquad k_0=0.9089085575485414782361189087\ldots,
+\end{equation}
+the unique root of $2E=K$ \cite[Proposition~11.5]{Sachkov2008Elastic}:
+$p_1=2K$ for $k\le k_0$ and $p_1=p_1^{\alpha_1}<2K$ for $k>k_0$;
+Lemma~\ref{lem:identities}(iv) proves this placement, and Theorem~\ref{thm:first}
+contains \eqref{eq:known-bracket}.  The lower bound in
+\eqref{eq:known-bracket} is attained exactly at $\psi\equiv-p_0$
+modulo $2K$ \cite[Proposition~2.2(1)--(2)]{Sachkov2010Conjugate}.  The $n$-th Maxwell
+cell is $[p_n^1,p_{n+1}^1)$; the interval $(0,p_1^1)$ before it carries
+no conjugate time (Theorem~\ref{thm:first}).
+
+\section{The Riccati one-cover}\label{sec:onecover}
+
+\begin{lemma}[Identities]\label{lem:identities}
+For $0<k<1$:
+\begin{enumerate}[label=(\roman*),nosep,leftmargin=*]
+\item $\beta=X-\ell$, $\alpha=(1-k^2)X$, $\alpha-\beta=\ell-k^2X$.
+\item Wherever defined,
+ \[
+  \Bigl(\frac{f_1}{c}\Bigr)'=-\frac{d^2}{c^2},\qquad
+  \Bigl(\frac{\beta_1}{c}\Bigr)'=-\frac{(1-k^2)s^2}{c^2},\qquad
+  \Bigl(\frac{\alpha_1}{d}\Bigr)'=-\frac{\epsilon f_1}{d^2}.
+ \]
+\item With $\Gamma=\epsilon-k^2sc/d$: $\Gamma'=(1-k^2)/d^2>0$, $\Gamma(0)=0$,
+ and $\beta_1'=-s\,d\,\Gamma$.
+\item Consequently: $f_1<0$ on $(0,p_1^1)$ and $f_1$ has the sign
+ $(-1)^{n+1}$ on $(p_n^1,p_{n+1}^1)$.  $\beta_1$ has exactly one zero $b_n$
+ in each $(2nK,(2n+1)K)$, $n\ge1$, none in $(0,2K]$ nor in
+ $[(2n-1)K,2nK]$, and the sign $(-1)^n$ on $(b_{n-1},b_n)$, $b_0=0$.
+ On each cell $(p_n^1,p_{n+1}^1)$ the quotient
+ $\alpha_1/d$ is strictly monotone; $\alpha_1$ has exactly one zero
+ $p_n^\alpha$ in $(p_n^1,b_n)$, simple, and since
+ $\alpha_1(2nK)=(-1)^n2n(K-2E)$, it lies in $(2nK,b_n)$ for $k<k_0$, at
+ $2nK$ for $k=k_0$, and in $(p_n^1,2nK)$ for $k>k_0$.  In particular
+ $p_1^\alpha=p_1^{\alpha_1}$, and $p_1=2K$ for $k\le k_0$, $p_1=p_1^{\alpha_1}<2K$
+ for $k>k_0$, as stated after \eqref{eq:k0}.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) From \eqref{eq:coefficients}, $f_1=-cq-ds$ and $\beta_1=c\epsilon-ds$;
+multiplying and using $c^2+s^2=1$,
+$f_1\beta_1=s\{cd(q-\epsilon)+s(d^2+\epsilon q)\}-\epsilon q=X-\ell$.
+The second identity is the definition of $\alpha$; subtracting gives the third.
+
+(ii) With $f_1=-c(p-\epsilon)-ds$ one finds $f_1'c-f_1c'=-d^2$; with
+$\beta_1=c\epsilon-ds$, $\beta_1'c-\beta_1c'=-(1-k^2)s^2$; and with $\alpha_1$
+as in \eqref{eq:coefficients}, $\alpha_1'd-\alpha_1d'=-\epsilon f_1$ after
+reduction by $c^2=1-s^2$, $d^2=1-k^2s^2$.  The first two identities are
+\cite[Lemma~5.3]{MoiseevSachkov2010Maxwell} and
+\cite[Lemma~2.6]{Sachkov2010Conjugate} in quotient form. The third is derived
+directly above and supplies the cellwise monotonicity used below.
+
+(iii) $\Gamma'=d^2-k^2\bigl[(c^2-s^2)d^2+k^2s^2c^2\bigr]/d^2
+=\bigl[d^4-k^2(1-2s^2+k^2s^4)\bigr]/d^2=(1-k^2)/d^2$, and
+$\beta_1'=-sd\epsilon+cd^2+k^2s^2c-cd^2=-sd\,(\epsilon-k^2sc/d)$.
+
+(iv) By (ii), $f_1/c$ decreases on each $((2m+1)K,(2m+3)K)$ from
+$+\infty$ to $-\infty$ (there $\cn$ has the sign $(-1)^{m+1}$, and
+$f_1=(-1)^{m+1}k'$ at the left end, $(-1)^mk'$ at the right end), so
+the zeros of $f_1$ are simple and its sign alternates between consecutive
+zeros; $f_1(0)=0$ and $f_1(2nK)/\cn(2nK)=2n(E-K)<0$ place the sign.  For $\beta_1$:
+by (iii) it is strictly monotone on each $(nK,(n+1)K)$, with
+$\beta_1(2nK)=(-1)^n2nE$ and $\beta_1((2n+1)K)=(-1)^{n+1}k'$, so it has one
+zero in $(2nK,(2n+1)K)$ and none in $[(2n-1)K,2nK]$; on $(0,2K]$ this is
+\cite[Lemma~2.6]{Sachkov2010Conjugate}.  For $\alpha_1$: by (ii) and the
+sign of $f_1$, $\alpha_1/d$ is strictly monotone on each cell, so
+$\alpha_1$ has at most one zero per cell.  At $p_n^1$ and at $b_n$, $\beta=0$ gives $X=\ell>0$, so
+$\alpha_1$ has the sign of $s$ there: $(-1)^{n+1}$ at $p_n^1\in((2n-1)K,2nK)$
+and $(-1)^n$ at $b_n\in(2nK,(2n+1)K)$.  Hence $\alpha_1$ has exactly one
+zero $a=p_n^\alpha$ in $(p_n^1,b_n)$. Differentiating
+$\alpha_1=d(\alpha_1/d)$ at that zero leaves just
+\[
+ \alpha_1'(a)=-\epsilon(a)f_1(a)/d(a)\ne0.
+\]
+Indeed, $\epsilon(a),d(a)>0$ and $f_1$ has constant nonzero sign in
+the open cell. The signed quotient $(-1)^{n+1}\alpha_1/d$ decreases
+through zero, so $(-1)^{n+1}\alpha_1$ is positive before $a$ and negative
+after it throughout the cell. Its side
+of $2nK$ follows from $\alpha_1(2nK)=(-1)^n2n(K-2E)$, read off from
+\eqref{eq:coefficients} with $s=0$, $c=(-1)^n$, $d=1$, $\epsilon=2nE$,
+since $2E-K$ decreases strictly from $\pi/2$ to $-\infty$ on $0<k<1$
+($dK/dk>0$ and $dE/dk=(E-K)/k<0$ \cite[\S19.4]{DLMF}; this is
+\cite[Proposition~11.5]{Sachkov2008Elastic}), so that $K-2E$ has
+the sign of $k-k_0$.
+\end{proof}
+
+Figure~\ref{fig:signs} shows the three quotients on both sides of $k_0$.
+
+\begin{figure}[ht]
+ \centering
+ \includegraphics[width=\textwidth]{../figures/manuscript_sign_chart.pdf}
+ \caption{The three cell-wise monotone quotients of Lemma~\ref{lem:identities}(ii)
+ for $k=0.8<k_0$ (a) and $k=0.95>k_0$ (b), against $p$ in units of $K$;
+ the poles at odd multiples of $K$ are cut at $\pm4$.  The shaded band is
+ the bracket $[p_0,p_1]$.  The dot is $\alpha_1(2K)=2(2E-K)$: positive in
+ (a), so $p_1^{\alpha_1}>2K$ and $p_1=2K$; negative in (b), so
+ $p_1=p_1^{\alpha_1}<2K$.}
+ \label{fig:signs}
+\end{figure}
+
+\paragraph{The zero ratio.}
+On an interval where $0<y:=X/\ell<1$ put
+\begin{equation}\label{eq:z-r-u}
+ z=1-y=-\frac\beta\ell,\qquad \mathsf D=1-k^2+k^2z,\qquad
+ r=-\frac{\beta}{\alpha-\beta}=\frac z{\mathsf D},\qquad
+ u=F\bigl(\arcsin\sqrt r,k\bigr),
+\end{equation}
+so that $0<z,r<1$ and $0<u<K$; as $r=(1-y)/(1-k^2y)$, one has
+$r\in(0,1)$ exactly when $y\in(0,1)$.  Since $\alpha-\beta=\ell\,\mathsf D>0$ by
+Lemma~\ref{lem:identities}(i), the equation $J_2=(\alpha-\beta)\sn^2\tau+\beta=0$
+reads
+\begin{equation}\label{eq:zero-set}
+ J_2=0\iff \sn^2\tau=r\iff \tau\equiv\pm u\pmod{2K}.
+\end{equation}
+We call $r$ the zero ratio and $u$ its phase lift.
+
+\begin{lemma}[Riccati slope bound]\label{lem:riccati}
+For $p>0$ with $s\ne0$ put $a=f_1/q$ and $b=-\beta_1/\epsilon$, with
+$z,\mathsf D$ as in \eqref{eq:z-r-u}.  Then $z=ab$ and
+\begin{equation}\label{eq:zprime}
+ z'=\frac{T_1+T_2}{d\,s},\qquad T_1=d^2\,b\,(1-z),\qquad T_2=s^2\,a\,\mathsf D,
+\end{equation}
+with $T_1T_2=d^2s^2\,z(1-z)\mathsf D$.  On an interval where $0<y<1$, with
+$r,u$ as in \eqref{eq:z-r-u}, $a$ and $b$ have a common sign, $T_1$ and
+$T_2$ have that sign, and consequently
+\begin{equation}\label{eq:slope}
+ |z'|\ge2\sqrt{z(1-z)\mathsf D},\qquad |u'|\ge1,\qquad
+ |u'|-1=\frac{(1-k^2)\bigl(\sqrt{|T_1|}-\sqrt{|T_2|}\bigr)^2}
+ {2\mathsf D^2\,|s|\,d\,\sqrt{r(1-r)(1-k^2r)}},
+\end{equation}
+so $|u'|=1$ exactly where $|T_1|=|T_2|$.  Moreover, the zeros of
+$H=T_1-T_2$ on that interval are simple.
+\end{lemma}
+
+\begin{proof}
+$ab=-f_1\beta_1/(q\epsilon)=-\beta/\ell=z$ by Lemma~\ref{lem:identities}(i);
+$z\in(0,1)$ forces a common sign of $a,b$, shared by $T_1,T_2$ as
+$1-z=y>0$ and $\mathsf D>0$.  Using $s'=cd$, $c'=-sd$, $d'=-k^2sc$,
+$\epsilon'=d^2$, $q'=k^2s^2$, direct differentiation gives the Riccati pair
+\begin{equation}\label{eq:riccati-pair}
+ a'=\frac{d^2+ca+k^2s^2a^2}{ds},\qquad
+ b'=\frac{(1-k^2)s^2-cb-d^2b^2}{ds};
+\end{equation}
+the mixed terms cancel in $(ab)'$, giving \eqref{eq:zprime}.  The product
+$T_1T_2=d^2s^2\,ab\,(1-z)\mathsf D$ and the arithmetic--geometric mean
+inequality give the first inequality in \eqref{eq:slope}.  From
+\eqref{eq:z-r-u}, $r'=(1-k^2)z'/\mathsf D^2$ and
+$r(1-r)(1-k^2r)=(1-k^2)^2z(1-z)/\mathsf D^3$, so
+$|r'|\ge2\sqrt{r(1-r)(1-k^2r)}$; and $u'=r'/\bigl(2\sqrt{r(1-r)(1-k^2r)}\bigr)$
+\cite[\S19.2(ii)]{DLMF}, which gives $|u'|\ge1$ and, on writing
+$|T_1|+|T_2|-2\sqrt{|T_1T_2|}$ as a square, the last identity. Equivalently, if $x=\sqrt{|T_1|}$ and $v=\sqrt{|T_2|}$,
+then $|u'|=(x^2+v^2)/(2xv)$. Both factors are positive on this interval,
+so subtracting one gives $(x-v)^2/(2xv)$ and equality occurs precisely at $x=v$.
+
+To check equality without an additional finiteness assumption, put
+$H=T_1-T_2$, $V=c\mathsf D+bd^2$ and
+$A=2ak^2s^2-2bd^2-2ck^2s^2-c$.  The Riccati pair gives
+\begin{equation}\label{eq:tangency-derivative}
+ H'=\frac{AH-4as^2V}{ds}.
+\end{equation}
+At $H=0$, the assumption $V=0$ would imply
+$c(1-z)+s^2a=0$, and, on multiplying this relation by $bd^2$ and using $V=0$
+and the Jacobi first integrals,
+\[
+ s^2d^2z-c^2\mathsf D(1-z)
+   =(z-c^2)(1-k^2+k^2c^2z)=0.
+\]
+The second factor is at least $1-k^2>0$, since $z>0$. Hence $z=c^2$, and $s^2(a+c)=0$.
+This contradicts $a+c=-ds/q\ne0$.  Thus $V\ne0$ at $H=0$;
+$a\ne0$, $s\ne0$ and \eqref{eq:tangency-derivative} give $H'\ne0$.
+In particular, the equality set contains no nonempty interval, which
+already suffices for strict monotonicity of the phase branches used below.
+Writing $R=z(1-z)\mathsf D>0$, the exact slope gap can also be written as
+\begin{equation}\label{eq:tangency-gap}
+ |u'|-1=\frac{H^2}
+ {2|ds|\sqrt R\bigl(|T_1|+|T_2|+2|ds|\sqrt R\bigr)}.
+\end{equation}
+At an interior equality point $p_t$, its denominator equals $8d^2s^2R$.
+Therefore the gap has a zero of exactly order two there.
+\end{proof}
+
+\begin{lemma}[Crossing principle]\label{lem:crossing}
+Let $u:[p',p'']\to[0,K]$ be continuous, real-analytic on $(p',p'')$ with
+$|u'|\ge1$ there and $|u'|$ unbounded, and with $\{u(p'),u(p'')\}=\{0,K\}$;
+write $\psi_\sigma(p)=\sigma u(p)-p$, $\sigma=\pm1$.  Then $p''-p'<K$,
+and for every $\psi\in\Torus_k$ the line $\tau=\psi+p$ meets the closed
+curve $\{\tau\equiv\pm u(p)\pmod{2K},\ p'\le p\le p''\}$ in exactly one
+point: there is exactly one $p$ for which
+$\psi\equiv\psi_\sigma(p)$ for at least one sign $\sigma$.
+Both signs represent the same point at either endpoint.
+Consequently $\sn^2(\psi+p)-\sn^2u(p)$ has exactly one zero in
+$[p',p'']$.  An interior zero is simple except on the branch with $\sigma u'(p)=1$, where
+it has odd order at least three.  At a corner, $p\in\{p',p''\}$, met
+exactly for the two corner phases $\psi_\pm(p')$ and $\psi_\pm(p'')$ (the
+two signs agree there), it is simple provided $\sn^2u$ has a simple zero
+at the end where $u=0$ and $1-\sn^2u$ a simple zero at the end where
+$u=K$.  The tangency phases are finitely many when
+$|u'|\to\infty$ at both ends, or at one end while $u$ extends analytically
+across the other.
+\end{lemma}
+
+\begin{proof}
+Fold the phase by $d_K(t)=\operatorname{dist}(t,2K\mathbb Z)\in[0,K]$.
+For $0\le v\le K$, $d_K(t)=v$ exactly when $t\equiv\pm v\pmod{2K}$,
+including the two corners. Distance to a set is $1$-Lipschitz.
+In contrast, for $p<q$ in the bracket,
+$|u(q)-u(p)|>q-p$: the derivative has constant sign and magnitude
+at least one, with strict inequality somewhere in each open subinterval
+by analyticity and the unbounded slope. Integration gives the claim,
+also at endpoints by one-sided limits. In particular $p''-p'<K$.
+Thus $u(p)-d_K(\psi+p)$ is strictly monotone in the direction of $u$.
+Its endpoint values straddle zero since $u$ takes the values $0,K$.
+It has exactly one zero, as required. By
+\eqref{eq:sn-addition}, $\sn^2(\psi+p)-\sn^2u(p)$ is
+$\sn(\psi+p-u)\sn(\psi+p+u)$ times a positive factor, so the order of the
+zero along the line is that of $\psi_\sigma(p)-\psi$ in the open
+interval: one where
+$\psi_\sigma'\ne0$; at a tangency the slope $\sigma u'-1\ge0$ vanishes to
+even order, being nonnegative and analytic, so the zero has odd order at
+least three. For the rotating $\SE$ brackets one obtains the exact order:
+at an equality point $p_t$, \eqref{eq:tangency-derivative} gives $H'(p_t)\ne0$,
+and the positive denominator in the squared-gap formula~\eqref{eq:tangency-gap}
+makes $|u'|-1$ quadratic there. On the matching branch $\psi_\sigma'=|u'|-1$,
+so integration gives a nonzero cubic leading term. On the other branch
+$\psi_{-\sigma}'(p_t)=-2$. For finiteness, suppose infinitely many interior points satisfy $|u'|=1$.
+Compactness gives an accumulation point in $[p',p'']$. In the interior the
+identity theorem would force $(u')^2-1$ to vanish throughout $(p',p'')$,
+contradicting the unbounded slope. At a divergent end, $|u'|>1$ throughout
+a one-sided neighborhood. At an analytically extendible end, apply the
+same identity theorem first to the extension and then to the interior.
+Thus there are finitely many parameters, and their signed phase values
+form a finite set modulo $2K$.
+
+At either corner put $r=\sn^2u$ and differentiate from inside the bracket.
+The line term has derivative $2\sn(\psi+p)\cn(\psi+p)\dn(\psi+p)=0$
+at the crossing: $\sn$ vanishes at height zero and $\cn$ at height $K$.
+Consequently the linear coefficient of the scalar crossing is $-r'(p_c)$
+at height zero and $(1-r)'(p_c)$ at height $K$. The respective simple-zero
+hypothesis makes this coefficient nonzero in either case.
+\end{proof}
+
+\begin{theorem}[Exact first conjugate time]\label{thm:first}
+For every $0<k<1$ and every $\psi\in\Torus_k$ the equation
+$J_2(\psi+p,p,k)=0$ has exactly one solution $p_*(\psi,k)$ in $[p_0,p_1]$
+and none in $(0,p_0)$; hence
+\begin{equation}\label{eq:exact-time}
+ t^1_{\rm conj}(\psi,k)=2k\,p_*(\psi,k),
+\end{equation}
+and $p_*$ is jointly continuous in $k$ and a local real lift of $\psi$,
+given on each phase arc by the inverse of its branch
+$\psi\equiv\pm u(p)-p$.  Moreover $\min_\psi p_*=p_0$, attained only at
+$\psi\equiv-p_0$, and $\max_\psi p_*=p_1$, attained only at
+$\psi\equiv K-p_1$; so $t^1_{\rm conj}\ge t_{\rm cut}=2kp_0$ with equality
+exactly at $\psi\equiv-p_0\pmod{2K}$.
+\end{theorem}
+
+\begin{proof}
+On $(p_0,p_1)$ one has $s>0$ (as $K<p_0<p_1\le2K$), $f_1>0$ and $\beta_1<0$
+by Lemma~\ref{lem:identities}(iv), and $\alpha_1>0$, since $\alpha_1(p_0)>0$
+by Lemma~\ref{lem:identities}(iv) and $p_1$ is at most the first zero of
+$\alpha_1$ after $p_0$; so $\beta<0<\alpha$, i.e.\ $0<y<1$; $y=1$ at $p_0$ ($\beta=0$) and $y=0$ at $p_1$ ($\alpha=0$).  Thus
+$r$ runs from $0$ to $1$, continuously since $\mathsf D\ge1-k^2$, and
+$u=F(\arcsin\sqrt r)$ from $0$ to $K$, continuous on the closed and
+analytic on the open bracket, with $u'\ge1$ by Lemma~\ref{lem:riccati}, and $u'\to\infty$ as $p\to p_0$, because $r(p_0)=0$
+and $r'(p_0)\ne0$: at the zero $p_0$ of $f_1$, $T_1=d^2b\ne0$ in
+\eqref{eq:zprime}.  Lemma~\ref{lem:crossing} on $[p_0,p_1]$, with \eqref{eq:zero-set}, gives
+exactly one root there, continuous in $\psi$ because the branches are
+strictly monotone.  On $(0,p_0)$, $f_1<0$ and $\beta_1<0$ by
+Lemma~\ref{lem:identities}(iv), so $\beta>0$ and
+$\alpha=(1-k^2)(\beta+\ell)>0$: $J_2>0$, no root (this is
+\cite[Theorem~2.2]{Sachkov2010Conjugate}).  The corner phases are
+$\psi_\pm(p_0)=-p_0$ and $\psi_\pm(p_1)=K-p_1$, where $p_*=p_0$ and
+$p_*=p_1$; every other phase is attained at an interior $p$.  The cut
+time is $2kp_0$ \cite[Theorem~3.3]{Sachkov2010Conjugate}.
+
+For joint continuity, write $p=K(k)y$ with $1\le y\le2$. On this fixed
+interval, $p\in[p_0,p_1]$ is equivalent to
+$f_1(p)\ge0$ and $\alpha_1(p)\ge0$ by Lemma~\ref{lem:identities}(iv).
+The two inequalities and the equation $J_2(\psi+p,p,k)=0$ are closed
+conditions in $(k,\psi,y)$ on $0<k<1$. If $(k_j,\psi_j)\to(k,\psi)$,
+every subsequential limit of $p_*(\psi_j,k_j)/K(k_j)$ satisfies these
+conditions. Uniqueness identifies it with $p_*(\psi,k)/K(k)$.
+Compactness of $[1,2]$ gives convergence of the whole sequence, and
+multiplication by $K(k_j)$ recovers the scaled root. This also covers
+cubic tangencies and the critical modulus.
+\end{proof}
+
+The minimum and its unique phase modulo $2K$ are precisely
+\cite[Proposition~2.2(1)--(2)]{Sachkov2010Conjugate}: at $p=p_0$,
+$\sn(\psi+p_0)=0$ is equivalent to $\psi\equiv-p_0$.
+Theorem~\ref{thm:first} additionally gives uniqueness of the root
+throughout the bracket and the upper-endpoint phase characterization
+for every modulus. The sharp upper bound and its switch at $k_0$
+were already stated in \cite[eqs.~(2.18)--(2.19)]{Sachkov2010Conjugate}.
+Figure~\ref{fig:strip} shows the crossing; Figure~\ref{fig:cylinder} the
+root $p_*$ over the cylinder.
+
+\begin{figure}[ht]
+ \centering
+ \includegraphics[width=\textwidth]{../figures/manuscript_zero_curve.pdf}
+ \caption{The one-cover in the $(p,\tau)$ strip for $k=0.8$ (a) and
+ $k=0.95$ (b).  The zero set of $J_2$ is the curve $\tau=u(p)$, of slope
+ at least one, and its mirror $\tau=2K-u(p)$, of slope at most minus one,
+ for $p_0\le p\le p_1$.  Geodesics are the lines $\tau=\psi+p$ of slope one,
+ wrapped modulo $2K$ and drawn for six initial phases; each meets the curve
+ exactly once, at the marked point. Both axes use equal phase-unit scaling.}
+ \label{fig:strip}
+\end{figure}
+
+\section{Conjugate times in every cell}\label{sec:cells}
+
+For $n\ge1$ let $b_n$ and $p_n^\alpha$ be as in Lemma~\ref{lem:identities}(iv)
+and put
+\begin{equation}\label{eq:brackets}
+ B_n^-=\bigl[p_n^1,\ \min(2nK,p_n^{\alpha})\bigr],\qquad
+ B_n^+=\bigl[\max(2nK,p_n^{\alpha}),\ b_n\bigr];
+\end{equation}
+for $k=k_0$ the brackets touch at $2nK=p_n^\alpha$.  For $n=1$,
+$B_1^-=[p_0,p_1]$ is the bracket of Theorem~\ref{thm:first}.
+
+\begin{theorem}[Conjugate times in every cell]\label{thm:cells}
+Fix $0<k<1$ and $n\ge1$.  Within the cell, $0<y<1$, i.e.\ $0<r<1$, exactly
+on the two open brackets \eqref{eq:brackets}, and on each the phase lift $u$ is strictly monotone,
+from $0$ to $K$ on $B_n^-$ and from $K$ to $0$ on $B_n^+$, with $|u'|\ge1$.
+Consequently, for every initial phase, the geodesic has exactly one
+conjugate time on each closed bracket and none elsewhere in
+$[p_n^1,p_{n+1}^1)$.  The two bracket roots are distinct except when
+$k=k_0$ and $\psi\equiv K\pmod{2K}$: in that case the cell contains the
+single conjugate time $p=2nK$.  Away from this coalescence the roots are
+simple except at the interior tangency phases of Lemma~\ref{lem:crossing},
+where their order is exactly three; the coincident root has order four
+(Remark~\ref{rem:coincident}). Proposition~\ref{prop:tangency-count}
+counts the interior tangencies exactly.
+\end{theorem}
+
+\begin{proof}
+On $(b_n,p_{n+1}^1)$, $f_1$ and $\beta_1$ have the common sign
+$(-1)^{n+1}$ by Lemma~\ref{lem:identities}(iv), so $\beta>0$ and
+$\alpha=(1-k^2)(\ell+\beta)>0$: $J_2>0$, no zero (there $y>1$).
+On $(p_n^1,b_n)$,
+$f_1$ and $\beta_1$ have opposite signs, so $\beta<0$; $s$ has the sign
+$(-1)^{n+1}$ before $2nK$ and $(-1)^n$ after, and $\alpha_1$ has the sign
+$(-1)^{n+1}$ before $p_n^\alpha$ and $(-1)^n$ after
+(Lemma~\ref{lem:identities}(iv)).  Hence $X=s\,\alpha_1<0$ strictly
+between $2nK$ and $p_n^\alpha$, where $\beta=X-\ell<0$ and
+$\alpha=(1-k^2)X<0$ give $J_2<0$: no zero (there $y<0$).  On the
+two open brackets $X>0$,
+so $0<y<1$, with $y=1$ at $p_n^1$ and $b_n$ ($\beta=0$) and $y=0$ at $2nK$
+and $p_n^\alpha$ ($X=0$); thus $r$ runs between $0$ and $1$ and $u$ between
+$0$ and $K$, from $0$ to $K$ on $B_n^-$ and from $K$ to $0$ on $B_n^+$,
+with $|u'|\ge1$ (Lemma~\ref{lem:riccati}) and $|u'|$ unbounded at the end
+where $r=0$ (at
+$p_n^1$, a zero of $f_1$, $T_1=d^2b\ne0$; at $b_n$, a zero of $\beta_1$,
+$T_2=s^2a\mathsf D\ne0$); at the other end $r=1$ and $|u'|\to\infty$ as
+well, since $y$ has a simple zero there, unless $k=k_0$, where
+$2nK=p_n^\alpha$, $y$ has a double zero at $2nK$ (as
+$\alpha_1'(2nK)=(-1)^n4n^2E(K-E)\ne0$).
+At an ordinary corner $\alpha-\beta=\ell\mathsf D>0$, so $r=-\beta/(\ell\mathsf D)$ and $1-r=\alpha/(\ell\mathsf D)$.
+At $p_n^1$ the factor $f_1$ in $\beta=f_1\beta_1$ has a simple zero
+by $(f_1/\cn)'=-\dn^2/\cn^2$, and $\beta_1\ne0$.
+At $b_n$ the other factor vanishes simply by $\beta_1'=-\sn\,\dn\,\Gamma\ne0$,
+and $f_1\ne0$. At distinct inner endpoints exactly one factor of
+$\alpha=(1-k^2)\sn\,\alpha_1$ vanishes. Its derivative is nonzero
+by $\sn'=\cn\,\dn$ at $2nK$ and by Lemma~\ref{lem:identities}(iv)
+at $p_n^\alpha$. Thus Lemma~\ref{lem:crossing} applies at each ordinary
+corner. Multiplying the scalar crossing by $\ell\mathsf D$ gives $J_2$; its
+ordinary derivative agrees with the nonzero derivative from the bracket.
+For clarity, set $P=2nK$ and $h=p-P$ at $k=k_0$. Then
+$y(P+h)=h^2+O(h^3)$ and $\mathsf D(P)=1$. The positive square root
+of $y(P+h)/(\mathsf D(P+h)h^2)$ is analytic near zero, with value one.
+The inverse function theorem applied to $v\mapsto\sn v/\dn v$, whose
+derivative at zero is one, therefore gives an analytic $v(h)$ satisfying
+\[
+ \frac{\sn v(h)}{\dn v(h)}
+ =h\sqrt{\frac{y(P+h)}{\mathsf D(P+h)h^2}},\qquad v'(0)=1.
+\]
+The quarter-period identity identifies $K+v(h)$ with $u(P+h)$ for
+$h<0$ and with $2K-u(P+h)$ for $h>0$. This is the analytic
+continuation needed in Lemma~\ref{lem:crossing}; hence tangencies
+cannot accumulate at the critical endpoint either.  So
+Lemma~\ref{lem:crossing}, with \eqref{eq:zero-set}, applies to each bracket
+separately: exactly one root on each closed bracket, simple off the
+tangency phases, and simple at the corners as well, since $r=\sn^2u$ and
+$1-r$ have the simple zeros just noted, except at the double corner $2nK$
+for $k=k_0$.  Since $p_n^1\in B_n^-$ and
+$b_n<p_{n+1}^1$, these bracket roots exhaust the half-open cell.  A common root must be the shared endpoint $P=2nK$,
+which exists exactly when $K=2E$. At the center,
+$J_2(\psi+P,P)=\beta(P)\cn^2(\psi+P)$ with $\beta(P)<0$.
+Since $P$ is an integer multiple of $2K$, the center is a root exactly
+when $\psi\equiv K\pmod{2K}$. Conversely, under both conditions $P$
+belongs to both brackets and solves the equation. Uniqueness on each
+bracket identifies both roots with $P$. Thus the cell root set is
+$\{2nK\}$ in this case and has two distinct elements in every other case.
+
+For the interior multiplicity, choose the sign $\sigma$ with
+$\sigma u'(p_t)=1$.  Equation~\eqref{eq:tangency-gap} and the simple zero
+of $H=T_1-T_2$ give
+\[
+ \psi_\sigma(p)-\psi_\sigma(p_t)
+ =\frac{H'(p_t)^2}{24d(p_t)^2s(p_t)^2R(p_t)}(p-p_t)^3
+   +O\bigl((p-p_t)^4\bigr).
+\]
+Write $C_t>0$ for this cubic coefficient and
+$g(\tau)=\sn^2\tau$. For the tangent phase
+$\psi=\psi_\sigma(p_t)$, the reduced Jacobian has expansion
+\[
+ J_2(\psi+p,p)
+ =-\ell(p_t)\mathsf D(p_t)g'(\psi+p_t)C_t(p-p_t)^3
+   +O\bigl((p-p_t)^4\bigr).
+\]
+Indeed $\psi+p=\sigma u(p)-(\psi_\sigma(p)-\psi)$ and
+$J_2=\ell\mathsf D\{g(\psi+p)-g(\sigma u(p))\}$.
+Since $g'(\psi+p_t)\ne0$ for $0<r(p_t)<1$, the scalar zero
+has exactly order three, including the sign of its leading coefficient.
+\end{proof}
+
+\begin{remark}\label{rem:coincident}
+On the open cell $(p_n^1,p_{n+1}^1)$ there are two distinct roots except in two cases. There is one at the corner phase $\psi\equiv-p_n^1$, because the left bracket root $p_n^1$ is excluded. There is also one when $k=k_0$ and $\psi\equiv K$, because the bracket roots coincide at the center.  That coincident root has scalar order exactly four in every cell.
+Here is an exact reduction which also describes the noncritical case.
+For $P=2nK$, $h=p-P$, and $|h|<K$, put
+\[
+ I_k(h)=\int_0^h\frac{\sn^2v\,\dn^2v}{\cn^2v}\,dv.
+\]
+Then
+\begin{equation}\label{eq:exceptional-integral}
+ J_2(K+P+h,P+h,k)
+ =(1-k^2)\frac{\sn h\,\cn h}{\dn h}
+       \bigl\{2n(K-2E)+I_k(h)\bigr\}.
+\end{equation}
+To verify this, substitute $\epsilon(P+h)=2nE+\epsilon(h)$ and the
+Jacobi quarter-period identities into \eqref{eq:coefficients}.
+Using $\sn^2h+\cn^2h=1$, the numerator reduces to
+\[
+ J_2\dn^2h=(1-k^2)\sn h\,\dn h
+ \bigl[\cn h\{2n(K-2E)+h-2\epsilon(h)\}+\sn h\,\dn h\bigr].
+\]
+The Jacobi derivatives \cite[Table~22.13.1]{DLMF} and
+$\epsilon'=\dn^2$ give
+\[
+ \left(h-2\epsilon(h)+\frac{\sn h\,\dn h}{\cn h}\right)'
+ =\frac{\sn^2h\,\dn^2h}{\cn^2h}.
+\]
+Both primitives vanish at zero, proving \eqref{eq:exceptional-integral}.
+At $k=k_0$ the term containing $n$ vanishes exactly. Since
+$I_k(h)=h^3/3+O(h^5)$ and $\sn h\,\cn h/\dn h=h+O(h^3)$,
+\[
+ J_2(K+2nK+h,2nK+h,k_0)
+ =\frac{1-k_0^2}{3}h^4+O(h^6).
+\]
+The integrand is positive for $0<|v|<K$, so this Jacobian is
+positive for $0<|h|<K$ at $k_0$. For $k\ne k_0$, the root at $h=0$
+is instead simple, with derivative $2n(1-k^2)(K-2E)\ne0$.
+For a fixed cell $n$, the same identity quantifies coalescence as
+$k\to k_0$. Put $\delta=K-2E$ and let $x=\sqrt[3]{-6n\delta}$ denote
+the real cube root. The nonzero root has offset
+\begin{equation}\label{eq:critical-coalescence}
+ h_n=x+\frac{4k^2-2}{15}x^3+O(x^5).
+\end{equation}
+Indeed, the integrand has expansion
+$v^2+(2-4k^2)v^4/3+O(v^6)$, so
+$3I_k(h)=h^3+(2-4k^2)h^5/5+O(h^7)$, locally uniformly in $k$.
+With $b=(4k^2-2)/15$, this reads $x^3=h^3(1-3bh^2+O(h^4))$.
+Taking the signed real cube root gives $x=h-bh^3+O(h^5)$.
+In particular $h=x+O(x^3)$, and one substitution gives
+\eqref{eq:critical-coalescence}. Continuity and strict increase of $I_k$
+give existence and uniqueness on both sides of the critical modulus. Since
+$\delta'(k_0)=E(k_0)/(k_0(1-k_0^2))>0$, the separation of the two
+roots is of order $|k-k_0|^{1/3}$ at fixed $n$. This explains the
+sensitivity to rounding the critical modulus; the estimate asserts no
+uniformity as $n\to\infty$.
+
+These are orders of scalar zeros along a fixed geodesic; they do not
+by themselves specify the corank or singularity type of the exponential map.
+\end{remark}
+
+\begin{proposition}[Number of interior tangencies]\label{prop:tangency-count}
+Fix a cell $n\ge1$. If $0<k\le k_0$, neither open bracket has an
+interior tangency. If $k_0<k<1$, each open bracket has exactly one
+point $p_t$ with $|u'(p_t)|=1$. It gives one tangent phase
+$\psi\equiv u(p_t)-p_t$ on $B_n^-$ and
+$\psi\equiv-u(p_t)-p_t$ on $B_n^+$, modulo $2K$.
+Consequently all roots in the cell are simple for $k<k_0$. At $k=k_0$ the only multiple root in the cell occurs at $p=2nK$ for $\psi\equiv K$ and has order four. For $k>k_0$ the only multiple roots are these interior cubic contacts.
+\end{proposition}
+\begin{proof}
+Use $a,b,H,V$ from Lemma~\ref{lem:riccati} and set $m=k^2$.
+Throughout $(p_n^1,b_n)$, both $c$ and $\beta_1$ have sign $(-1)^n$,
+while $a$ has sign $(-1)^{n+1}$. The exact factorization
+\begin{equation}\label{eq:V-positive-factor}
+ V=c\mathsf D+bd^2
+   =\frac{ds}{\epsilon q}
+        \bigl\{m c\beta_1+(1-m)q\bigr\}
+\end{equation}
+follows by substituting $a=-c-ds/q$, $b=-c+ds/\epsilon$ and the
+Jacobi first integrals. Its brace is strictly positive. Set $P=2nK$. Since $1-z=s\alpha_1/\ell$, the quotient
+$G=H\ell^2/(sd^5)$ extends across $P$ by the regular expression
+\[
+ G=\left(\frac{d^2b\alpha_1}{\ell}-sa\mathsf D\right)\frac{\ell^2}{d^5}.
+\]
+The coefficient of $H$ in its first-order differential equation is
+$s'/s+5d'/d-2\ell'/\ell$ away from $P$. Indeed, substituting
+$a=-c-ds/q$ and $b=-c+ds/\epsilon$ in the Riccati equations gives
+\[
+ H'=\left(\frac{s'}s+5\frac{d'}d-2\frac{\ell'}\ell\right)H
+       -\frac{4asV}{d},\qquad
+ G'=-\frac{4aV\ell^2}{d^6}.
+\]
+The brace in \eqref{eq:V-positive-factor} is positive, so $V$ has
+the sign of $s$. Thus $G$ strictly decreases from $p_n^1$ to $P$
+and strictly increases from $P$ to $b_n$. The center value is
+\[
+ G(P)=2n(2E-K)\,\ell(P)/d(P)^2 .
+\]
+For $K\le 2E$ the minimum is nonnegative and every point in either
+open bracket has strictly positive $G$. This includes $K=2E$, when
+the minimum is zero at the shared endpoint.
+
+For $K>2E$ the minimum is negative and $p_n^\alpha<P$. Both outer
+values of $G$ are positive: at $p_n^1$ the factor $a$ vanishes and
+$b\alpha_1>0$, while at $b_n$ the factor $b$ vanishes and $sa<0$.
+At $p_n^\alpha$, $\alpha_1=0$ and $sa>0$, so $G(p_n^\alpha)<0$.
+Strict monotonicity and continuity give one zero in $(p_n^1,p_n^\alpha)$
+and one in $(P,b_n)$. In each open bracket these zeros are exactly
+$|u'|=1$. Only the sign $\sigma$ satisfying $\sigma u'=1$ gives the
+tangent phase $\sigma u(p_t)-p_t$ modulo $2K$. The orders follow
+from Theorem~\ref{thm:cells} and Remark~\ref{rem:coincident}.
+\end{proof}
+
+Figure~\ref{fig:cells} shows the zero curve of three cells against the
+offset $s=p-2nK$, together with its large-index limit from
+Section~\ref{sec:large}.
+
+\begin{figure}[t]
+ \centering
+ \includegraphics[width=\textwidth]{../figures/higher_cells_strip.pdf}
+ \caption{The zero curve of cells $n=1,2,5$ at $k=0.8$ in the strip,
+ with equal scales on the normalized axes $s/K$ and $\tau/K$,
+ where $s=p-2nK$: the branch $\tau=u$ (blue) and its
+ mirror $\tau=2K-u$ (orange) on the two brackets of Theorem~\ref{thm:cells},
+ the broken lines $\tau=K\mp|s|$ of Theorem~\ref{thm:floquet}(ii) (dashed),
+ and four geodesics, each wrapped modulo $2K$, drawn as lines of slope one.
+ Each line meets the curve once on each bracket; with $n$ the curve
+ straightens onto the broken line and the intersections move to
+ $s=\tfrac12(K-\psi)\bmod K$.}
+ \label{fig:cells}
+\end{figure}
+
+\section{The Floquet form of the Jacobian and the large-index law}\label{sec:large}
+
+Let $g(t)=\operatorname{Exp}(\psi,k,t)$ be a rotating geodesic and
+$T=4kK$ the period of its body velocity ($2K$ in $p$).  Write
+$\eta=g^{-1}\partial g$ for the left-trivialized variations with respect to
+$\psi$ and $k$, $\xi=g^{-1}\dot g=(u_1,0,u_2)$, and
+$D(t)=\det[\eta_\psi,\eta_k,\xi]$ for the Jacobian in body coordinates;
+left trivialization has determinant one. Since $\varphi=k\psi$, the change of source coordinates $(\psi,k,t)\mapsto(t,k\psi,k)$ has determinant $k$. Thus $D=kJ$ with the convention of \eqref{eq:full-jacobian}.
+
+\begin{theorem}[Floquet form and the large-index law]\label{thm:floquet}
+\begin{enumerate}[label=(\roman*),nosep,leftmargin=*]
+\item The period map $h=g(T)$ is a pure translation, of length
+ $L(k)=4(K-E)$ in the direction of angle $\Phi(\psi,k)$, with
+ $\partial_\psi\Phi=k\cn\psi$; $g(t+nT)=h^ng(t)$ for $n\ge0$; and the
+ Jacobian satisfies, exactly,
+ \begin{equation}\label{eq:floquet}
+  D(t+nT)=n^2\,\dot\theta(t)\,\Delta(\psi,k)+n\,D_1(t)+D(t),\qquad
+  \Delta:=\det[\partial_\psi h,\partial_kh]=-k\,L\,L'\,\cn\psi,
+ \end{equation}
+ with $L'=4(dK/dk-dE/dk)>0$ and
+ $D_1(t)=\det[A_\psi,\eta_k,\xi]+\det[\eta_\psi,A_k,\xi]$,
+ $A=\operatorname{Ad}_{g(t)^{-1}}(h^{-1}\partial h)$.  Thus the Jacobian is a polynomial of degree at most two in $n$. Its quadratic coefficient vanishes
+ exactly where $\dot\theta=-\cn(\psi+2p)=0$ or $\psi\equiv K$.
+\item As $n\to\infty$, uniformly for $s$ in compact
+ subsets of $(-K,K)$,
+ \begin{equation}\label{eq:y-limit}
+ \begin{aligned}
+  y(2nK+s)&=\sn^2s+\frac{(K-2E)\sn s\,\cn s\,\dn s}{2nE(K-E)}+O(n^{-2}),\\
+  r(2nK+s)&=\sn^2(K-s)+O(n^{-1}),
+ \end{aligned}
+ \end{equation}
+ so, on the domain where the two real branches exist, the zero curve of cell $n$ tends to $\tau=K-|s|$ and its mirror to
+ $\tau=K+|s|$, and
+ \begin{equation}\label{eq:endpoints-n}
+ \begin{aligned}
+  p_n^1&=(2n-1)K+\frac{1}{2n(K-E)}+O(n^{-2}),\qquad
+  b_n=(2n+1)K-\frac{1}{2nE}+O(n^{-2}),\\
+  p_n^\alpha&=2nK+\frac{2E-K}{2nE(K-E)}+O(n^{-2}).
+ \end{aligned}
+ \end{equation}
+ For $\psi\not\equiv K$, the conjugate times $p_{(1)}<p_{(2)}<\cdots$ of
+ the geodesic satisfy, uniformly for $\psi$ in compact subsets of $(-K,K)$,
+ \begin{equation}\label{eq:law}
+  p_{(j)}=\bigl(j+\tfrac12\bigr)K-\tfrac12\psi+O(1/j),
+ \end{equation}
+ the two conjugate times of cell $n$ being $p_{(2n-1)}$ and $p_{(2n)}$.
+At $k=k_0$ the error in \eqref{eq:law} improves to $O(j^{-2})$ on the same phase sets.
+The constants in these estimates can be chosen locally uniformly in
+$k\in(0,1)$: for the offset and phase estimates, keep $s/K$ and $\psi/K$
+in the indicated compact subintervals. No uniformity up to $k=0,1$ or
+up to the excluded phase is asserted.
+\end{enumerate}
+\end{theorem}
+
+Part (i) is an exact polynomial-growth identity for parameter variations
+of a trajectory with periodic body velocity. Its proof uses commuting
+translation increments and accounts for the parameter dependence of the
+period; the resulting determinant has degree at most two.
+Part (ii) places the late scaled times within $O(1/j)$ of an arithmetic progression of step $K$. The
+leading coefficient of \eqref{eq:floquet} vanishes at the inflection points
+of the planar projection, $\sn(\psi+2p)=\pm1$, that is,
+$p\equiv\tfrac12(K-\psi)\pmod K$.  The excluded phase requires separate indexing: it always has the root
+$p=2nK$, but the location of the other root depends on the sign of
+$K-2E$; at $k_0$ the two roots coincide. The exceptional-phase description
+below makes this distinction explicit.
+
+\begin{proof}
+(i) Since $\xi(t)$ depends only on the pendulum state it is $T$-periodic,
+and $\tilde g(t)=g(T)^{-1}g(t+T)$ solves $\tilde g'=\tilde g\xi$,
+$\tilde g(0)=e$; hence $g(t+T)=hg(t)$ and $g(t+nT)=h^ng(t)$.  The rotation
+part of $h$ is $\theta(T)=-2k\int_0^{2K}\cn(\psi+2p)\,dp=0$, so $h$ is a
+translation, and so is $\partial h$ for either parameter.  Differentiating
+$g(t+nT(\nu);\nu)=h(\nu)^ng(t;\nu)$ along a
+variation $\nu$ of $(\psi,k)$ and left-trivializing, with
+$\zeta=h^{-1}\partial_\nu h$ (a translation; $\partial_\nu(h^n)=nh^n\zeta$
+because translations commute),
+\[
+ \eta(t+nT)=\eta(t)+n\operatorname{Ad}_{g(t)^{-1}}\zeta-nT_\nu\,\xi(t);
+\]
+the last term is parallel to $\xi$ and drops out of the determinant;
+$\operatorname{Ad}_{g(t)^{-1}}$ maps translations to translations by the
+rotation $R(-\theta(t))$, which preserves planar determinants; and
+$u_2=\dot\theta$.  Expanding $\det[\eta_\psi+nA_\psi,\eta_k+nA_k,\xi]$ gives
+\eqref{eq:floquet}, the $n^2$ term being $u_2\det[\zeta_\psi,\zeta_k]$.
+For $\Delta$: a shift of the initial phase is a shift of time along the
+same geodesic followed by a left translation,
+$\operatorname{Exp}(\psi+\delta,k,t)=g(k\delta)^{-1}g(t+k\delta)$, so
+$h(\psi+\delta)=g(k\delta)^{-1}h(\psi)g(k\delta)$ is $h(\psi)$ rotated by
+$-\theta(k\delta)$: $|h|$ is independent of $\psi$ and
+$\partial_\psi\Phi=-k\dot\theta(0)=k\cn\psi$.  For the length, the
+translation part of $\operatorname{Exp}(\psi,k,t)$ is
+$P\,e(a)+Q\,e^\perp(a)$ with $a=\arcsin(k\sn\psi)$, $e(a)=(\sin a,-\cos a)$,
+$e^\perp(a)=(\cos a,\sin a)$, $P=\int_\psi^{\psi+t/k}k^2\sn^2\sigma\,d\sigma$,
+$Q=k[\cn\psi-\cn(\psi+t/k)]$ \cite[\S3.3]{MoiseevSachkov2010Maxwell}; at
+$t=T$ the argument advances by $4K$, so $Q=0$ and $P=4(K-E)$.  With
+$h=L\,e_\Phi$, $e_\Phi=(\cos\Phi,\sin\Phi)$, $e_\Phi^\perp=(-\sin\Phi,\cos\Phi)$,
+$\det[\partial_\psi h,\partial_kh]=\det[L\Phi_\psi e_\Phi^\perp,\ L'e_\Phi+L\Phi_ke_\Phi^\perp]=-LL'\Phi_\psi$,
+and $dK/dk>0>dE/dk$.
+
+(ii) Put $S=\sn s$, $C=\cn s$, $D=\dn s$,
+$\epsilon_s=\epsi(s)$, $q_s=s-\epsilon_s$,
+$A=E(K-E)>0$ and $B=Eq_s+(K-E)\epsilon_s$.
+Quasi-periodicity gives the exact identities
+\begin{align*}
+ \ell(2nK+s)&=4n^2A+2nB+\epsilon_sq_s,\\
+ y(2nK+s)-S^2
+ &=\frac{2n(K-2E)SCD+SCD(s-2\epsilon_s)+S^2D^2}
+ {4n^2A+2nB+\epsilon_sq_s}.
+\end{align*}
+On a compact modulus range and compact normalized offset range the
+coefficients are bounded and $A$ is bounded below by a positive constant.
+Expanding this rational expression in $1/n$ proves the first line of
+\eqref{eq:y-limit} with a uniform $O(n^{-2})$ remainder. The map
+$y\mapsto(1-y)/(1-k^2y)$ has bounded derivative near $S^2$, since
+$1-k^2S^2=D^2\ge1-k^2>0$. Together with
+$\sn(K-s)=C/D$, this proves the second line. On the real branches, the inverse is
+$F(k,\arcsin\sqrt{r})$, where $F$ is the incomplete first elliptic
+integral in amplitude coordinates. It is jointly continuous through $r=0,1$.
+Thus the two branch heights converge even at the limiting corners. Away from $s=0,\pm K$,
+the inverse defining $u$ has bounded derivative, giving
+$u=K-|s|+O(1/n)$ uniformly on compact sets within the open brackets.
+
+For the endpoints, at $p=2nK-\sigma$ the equation $f_1=0$ reads
+\[
+ 2n(K-E)=\sigma-\epsi(\sigma)
+                  +\frac{\sn\sigma\dn\sigma}{\cn\sigma}.
+\]
+For $\delta=K-\sigma$ the final quotient is $1/\delta+O(\delta)$.
+Multiplying the equation by $\delta/n$ produces a smooth equation
+in $(\delta,1/n)$ with derivative $2(K-E)\ne0$ at $(0,0)$.
+The implicit function theorem gives
+$\delta=1/(2n(K-E))+O(n^{-2})$. The equation for $b_n$ is
+$2nE=\sn\sigma\dn\sigma/\cn\sigma-\epsi(\sigma)$;
+the same argument gives $\delta=1/(2nE)+O(n^{-2})$.
+Finally, $(-1)^n\alpha_1(2nK+s)/n^2$ extends analytically in
+$1/n$ to $4A\sn s$, whose derivative at $s=0$ is $4A>0$.
+Its term linear in $1/n$ at $s=0$ is $2(K-2E)/n$.
+The implicit function theorem therefore gives
+$s=(2E-K)/(2nA)+O(n^{-2})$. The unique indexed zeros from
+Lemma~\ref{lem:identities}(iv) identify these branches with
+$p_n^1,b_n,p_n^\alpha$. The nonzero derivatives above are bounded away
+from zero on compact modulus ranges, giving the stated local uniformity.
+
+The Lean proof gives a direct remainder estimate. After shifting by $2nK$,
+each endpoint equation has the form $nDg(s)=f(s)+r(s)/n$, where $D>0$.
+For the Maxwell and $\beta_1$ endpoints take $g=\cn$ with its zero
+$a=-K$ or $a=K$, respectively. For $\alpha_1$ take $g=\sn$ and $a=0$.
+On the respective windows $|s-a|\le L|g(s)|$ by the quarter-period
+identity and concavity of $\sn$ on $[0,K]$. Boundedness of $f,r$ first
+gives $s-a=O(n^{-1})$. Taylor expansion at $a$ now gives
+$s-a=f(a)/(nDg'(a))+O(n^{-2})$. Evaluating the three quotients gives
+\eqref{eq:endpoints-n}. The derivative bounds and inverse slopes are
+uniform on every compact subset of $0<k<1$, including sets containing $k_0$.
+
+For the ordered times write $p=2nK+s$, $|s|\le K$. Put
+$e=\epsi(s)$, $W=(2nE+e)(2n(K-E)+s-e)$ and
+$D_s=1-k^2\sn^2s\,\sn^2(\psi+s)$. The addition formula for $\cn$
+in \cite[\S22.8]{DLMF} factors the determinant at a root as
+\[
+ D_s\cn\psi\,\cn(\psi+2s)W=\dn^2(\psi+s)R,
+\]
+where, writing $S,C,D=\sn s,\cn s,\dn s$,
+\[
+ R=SCD\{s-2e+2n(K-2E)\}+S^2D^2 .
+\]
+Both $e$ and $s-e$ are odd and increasing, so
+$W\ge n^2 E(K-E)$. Also $D_s\ge1-k^2$ and
+$|R|\le3K+1+2n|K-2E|$. Away from the exceptional phase,
+$\cn\psi$ is bounded below on compact parameter sets.
+It follows that $\cn(\psi+2s)=O(n^{-1})$, improving to
+$O(n^{-2})$ at $K=2E$. On the left half-cell the argument lies in
+$[\psi-2K,\psi]$, containing only the simple zero $-K$ of $\cn$.
+On the right it lies in $[\psi,\psi+2K]$, containing only $K$.
+On each window distance to that zero is bounded by a constant times
+$|\cn(\psi+2s)|$: divide by distance and extend continuously at the
+simple zero. Compactness gives a common constant when $k$ stays in a
+compact subset of $(0,1)$ and $|\psi|/K\le1-\eta$ for fixed $\eta>0$.
+The two bracket roots therefore have offsets $(-K-\psi)/2$ and
+$(K-\psi)/2$ up to the stated errors. Theorem~\ref{thm:cells} gives
+their respective ranks $2n-1$ and $2n$, proving \eqref{eq:law}.
+\end{proof}
+
+\begin{remark}[The exceptional phase]\label{rem:exceptional-phase}
+For $\psi\equiv K$, the roots in cell $n$ are $2nK$ and $2nK+h_n$,
+where $h_n\in(-K,K)$ is the unique solution of
+\[
+ I_k(h_n)=-2n(K-2E).
+\]
+The two factors in \eqref{eq:exceptional-integral} explain the ordering.
+Indeed, $I_k$ in \eqref{eq:exceptional-integral} is odd and strictly
+increasing, and tends to $\pm\infty$ at $\pm K$; its derivative is
+positive except at zero. The factor $\sn h\cn h/\dn h$ has only the
+zero $h=0$ in this interval. Theorem~\ref{thm:cells} places the bracket roots in the open window
+$(2nK-K,2nK+K)$. One is the center. Away from $k_0$ the two are
+distinct, so the other must solve the integral equation. Strict
+monotonicity gives uniqueness throughout the window. At $k_0$ its unique solution is $h_n=0$. There is no root before the first cell, so the distinct positive roots are
+$p_{(j)}=2jK$. Otherwise both roots are simple, and
+\[
+ h_n=\operatorname{sgn}(2E-K)
+ \left(K-\frac{1}{2n|K-2E|}\right)+O(n^{-2}).
+\]
+For the estimate set $x=|h_n|$ and $D=2|2E-K|$. Oddness and the
+primitive formula give an equation regular at the pole:
+\[
+ nD\cn x=\sn x\,\dn x+\cn x\,(x-2\epsi(x)).
+\]
+On a compact noncritical modulus set the right side is bounded and $D$
+is bounded away from zero. The quarter-period chord bound
+$K-x\le K\cn x/\dn K$ first gives $K-x=O(n^{-1})$.
+Writing $t=K-x$, the left side is $nD(\dn K\,t+O(t^2))$ and the
+right side is $\dn K+O(t)$. Since $\dn K$ is bounded away from zero,
+$t=1/(nD)+O(n^{-2})$ uniformly on that set.
+Thus for $k<k_0$ the ordered roots are $2nK$ followed by $2nK+h_n$;
+for $k>k_0$ their order is reversed. In the latter case the leading
+formula \eqref{eq:law} happens to hold at the representative $\psi=K$;
+in the former it holds at $\psi=-K$. Neither observation provides a
+uniform continuation through the phase-circle boundary or through $k_0$.
+\end{remark}
+
+\begin{proposition}[Late conjugate points are folds]\label{prop:late-folds}
+On every compact subset of $\{(\psi,k):0<k<1,\ -K(k)<\psi<K(k)\}$,
+there is $n_0$ such that both conjugate points of each cell $n\ge n_0$
+are folds of the exponential map, for either rotating sign. The phase is
+represented modulo $2K$, with the symmetry described below.
+\end{proposition}
+\begin{proof}
+We give a direct proof. For a fixed cell index $n$, use the regular source
+coordinates $(\psi,k,s)$ defined by $p=2nK+s$ and $t=2k(2nK+s)$.
+The lifted heading is independent of $n$:
+\[
+ \begin{aligned}
+ \Theta(\psi,k,s)&=\arcsin(k\sn\psi)-\arcsin(k\sn(\psi+2s)),\\
+ \Theta_\psi&=k\{\cn\psi-\cn(\psi+2s)\},\qquad
+ \Theta_s=-2k\cn(\psi+2s).
+ \end{aligned}
+\]
+Put $A=E(K-E)$, $\Delta_s=1-k^2\sn^2s\,\sn^2(\psi+s)$ and
+$J_n=J_2(\psi+2nK+s,2nK+s,k)$. Substitution in
+\eqref{eq:coefficients} and the Jacobi addition formula give the exact
+polynomial $J_n=n^2F+nF_1+F_0$, with
+\begin{equation}\label{eq:late-fold-F}
+ F=-4A\Delta_s\cn\psi\,\cn(\psi+2s).
+\end{equation}
+All coefficients are smooth; their first derivatives are uniformly
+bounded on compact parameter and offset sets. Thus
+$J_n/n^2=F+O(n^{-1})$ in $C^1$ on such sets, not merely pointwise.
+
+The first variation on the unit energy level gives
+$\langle\lambda(t),\eta_\psi\rangle=
+\langle\lambda(t),\eta_k\rangle=0$ and
+$\langle\lambda(t),\xi\rangle=1$, with parameter variations at fixed
+physical time. To see this directly, for the Liouville form $\vartheta$
+and the quadratic normal Hamiltonian $\mathcal H$ one has
+$\mathcal L_{X_{\mathcal H}}\vartheta=d\mathcal H$, hence
+$\phi_t^*\vartheta=\vartheta+t\,d\mathcal H$.
+Restricting to the initial cotangent fiber and to $\mathcal H=1/2$
+gives the two vanishing pairings; homogeneity gives the third.
+Consequently, whenever $\Theta_\psi\ne0$ at a conjugate point, the
+phase column is nonzero and independent of the time column, so the
+rank is exactly two. The kernel has zero physical-time component and
+is spanned in $(\psi,k,t)$ by $(\theta_k,-\theta_\psi,0)$, where both heading derivatives hold physical time fixed.
+In the current chart this vector is
+\[
+ V_n=(\Theta_k-R_n\Theta_s)\partial_\psi
+          -\Theta_\psi\partial_k+R_n\Theta_\psi\partial_s,
+ \qquad R_n=2n(K/k+K')+s/k.
+\]
+
+By \eqref{eq:law}, the two roots satisfy
+$s_n^\pm=s_\pm+O(n^{-1})$ uniformly, where
+$s_-=-\tfrac12(K+\psi)$ and $s_+=\tfrac12(K-\psi)$.
+At these limits $\Theta_s=0$, $\Theta_\psi=k\cn\psi\ne0$.
+Using \eqref{eq:late-fold-F} and the $C^1$ estimate gives, at the roots,
+\begin{equation}\label{eq:late-fold-limit}
+ \frac{V_n(J_n)}{n^3}
+ =\pm\frac{16E^2(K-E)}{k'}\,
+       \Delta_{s_\pm}\cn^2\psi+O(n^{-1}),
+ \qquad k'=\sqrt{1-k^2}.
+\end{equation}
+Indeed the limiting expression is
+$2(K/k+K')\Theta_\psi F_s$; here
+$F_s=8A\Delta_{s_\pm}\cn\psi\sn(\psi+2s_\pm)\dn(\psi+2s_\pm)$,
+$\psi+2s_\pm=\pm K$, and $K+kK'=E/(1-k^2)$.
+The positive magnitude on the right of \eqref{eq:late-fold-limit}
+is bounded below on the prescribed compact set. Thus for all sufficiently
+large $n$ the rank is two and the kernel derivative of the determinant
+is nonzero, since the determinant is a smooth nonvanishing factor times
+$J_n$. The opposite rotating sign reflects both planar target coordinates
+and has the same rank and fold type. A phase shift by $2K(k)$ acts
+on the target by $(x,y,\theta)\mapsto(-x,y,-\theta)$, as follows
+from Appendix~\ref{app:endpoint}; this source and target symmetry
+extends the assertion to every phase off $\psi\equiv K\pmod{2K}$.
+
+For completeness, this rank-and-derivative test gives a fold directly.
+At rank two, the inverse function theorem puts a map between
+three-dimensional manifolds in the form $(u_1,u_2,z)\mapsto(u_1,u_2,f(u,z))$.
+The test becomes $f_z=0$, $f_{zz}\ne0$, since the kernel at the singular point is spanned by $\partial_z$. Solving $f_z(u,z_0(u))=0$ and
+subtracting $f(u,z_0(u))$ leaves $(z-z_0(u))^2a(u,z)$ with $a\ne0$.
+The smooth coordinate $(z-z_0(u))\sqrt{|a(u,z)|}$ gives the fold normal
+form $(u_1,u_2,\pm z^2)$. This proof uses neither a global fold certificate
+nor a scalar-root multiplicity as a substitute for the rank condition.
+\end{proof}
+
+\begin{remark}[Separatrix limits]\label{rem:separatrix}
+As $k\to1$,
+\begin{equation}\label{eq:separatrix}
+ K\,(p_0-K)\to1,\qquad 2K-p_1\to\operatorname{artanh}\tfrac12=\tfrac12\ln3 .
+\end{equation}
+Indeed $K\to\infty$, $E\to1$, and uniformly on compact sets
+$\sn\to\tanh$, $\cn,\dn\to\operatorname{sech}$, $\epsi\to\tanh$
+\cite[\S22.5(ii)]{DLMF}.  With $p=K+x$, $x=\sigma/K$, and the quarter-period
+shifts \cite[\S22.4]{DLMF},
+\[
+ -\frac{\dn^2x}{k'}\,f_1(K+x)=\cn x-\sn x\,\dn x\Bigl(K+x-E-\epsi(x)+\frac{k^2\sn x\,\cn x}{\dn x}\Bigr)\to1-\sigma
+\]
+uniformly for $0\le\sigma\le\Sigma$, so the unique zero $p_0$ of $f_1$ in
+$(K,3K)$ has $K(p_0-K)\to1$.  With $p=2K-x$ and the half-period shifts,
+$\alpha_1(2K-x)/(2K)\to-\operatorname{sech}^2x+\tanh x\,(2-\tanh x)=2\tanh x-1$
+uniformly on compacts, so for $k>k_0$ the unique zero $p_1=p_1^{\alpha_1}$
+of $\alpha_1$ in $(p_0,3K)$ has $2K-p_1\to\operatorname{artanh}\tfrac12$.
+The rate can be stated more precisely. With $a=\tfrac12\log3$,
+\begin{equation}\label{eq:separatrix-rate}
+ K(p_0-K)=1+K^{-1}+O(K^{-2}),\qquad
+ 2K-p_1=a-\frac{1}{2K}+O(K^{-2}).
+\end{equation}
+Here is a justification beyond convergence alone. Write $\delta=1-k^2$.
+The complete-integral expansions \cite[\S19.12]{DLMF} give
+$K=\log(4/\sqrt\delta)+O(\delta\log(1/\delta))$ and
+$E=1+O(\delta\log(1/\delta))$. The Jacobi ODE has smooth parameter
+dependence on each fixed finite argument interval; comparison with its
+$k=1$ solution gives $O(\delta)$ errors, including first derivatives,
+for $\sn,\cn,\dn,\epsilon$ there. These errors times any fixed power
+of $K$ tend to zero.
+For the lower root $x=p_0-K=O(K^{-1})$, Taylor expansion of the
+quarter-period equation above gives
+$0=1-(K-E)x+O(x^2+Kx^3)$, uniformly as $k\to1$.
+Consequently $x=(K-E)^{-1}+O(K^{-3})$, proving the first estimate.
+For the upper root, the same parameter comparison gives, uniformly with
+one derivative near $a$,
+\[
+ \frac{\alpha_1(2K-x)}{2K}
+ =F(x)+\frac{C(x)}{2K}+O(\delta K),\qquad F(x)=2\tanh x-1,
+\]
+where, with $t=\tanh x$,
+$C(x)=(1-t^2)(x+4-t)-t(2-t)(x+2-t)$.
+At $x=a$, $F(a)=0$, $F'(a)=3/2$ and $C(a)=3/2$.
+Taylor expansion at this simple root gives the second estimate in
+\eqref{eq:separatrix-rate}. Thus the two scaled quantities in
+\eqref{eq:separatrix} approach their limits at order $1/K$, equivalently at inverse-logarithmic order $1/\log(1/(1-k))$.
+\end{remark}
+
+\section{Numerical checks}\label{sec:numerics}
+
+The proofs are analytic; computation was used to find the statements and to
+check them independently. The archived later-cell experiment integrates
+the normal Hamiltonian system in pendulum coordinates together with its
+variational equations. Neither the flow nor those equations uses elliptic
+functions or the reduced Jacobian. Zeros of the endpoint-map determinant
+are sought through sign changes on a sampled time grid. Such a detector
+can miss even-order contacts, in particular the quartic zero at
+$k=k_0$, $\psi\equiv K$, proved in Remark~\ref{rem:coincident}.
+The analytical counting theorems, rather than the scan, exclude additional roots.
+A separate reproducible check, \path{research/e153_contact_check.py},
+uses exact polynomial reduction for \eqref{eq:exceptional-integral} and
+an ODE Taylor recurrence for its critical expansion. At 70-digit precision,
+direct differentiation of the original coefficients checks 18 selected cubic
+contacts and the quartic coefficient in cells $n=1,2,5,10$; numerical
+quadrature also checks the integral identity at 20 noncritical sample points.
+These are finite checks of local coefficients, not a numerical completeness
+certificate or a classification of the exponential map's singularities.
+The local inversion \eqref{eq:critical-coalescence} is checked separately
+by \path{research/e156_coalescence_check.py}: two exact series reductions
+and 24 evaluations of the original Jacobian at 80-digit precision,
+with $n=1,5$ and both signs of $k-k_0$ from $10^{-6}$ to $10^{-21}$.
+For Proposition~\ref{prop:tangency-count},
+\path{research/e158_tangency_count_check.py} verifies the factorization
+\eqref{eq:V-positive-factor} and the following local expansions symbolically. With $P=2nK$, $\chi=(-1)^n$, $\delta=K-2E$ and $A=E(K-E)$, they read
+\begin{equation}\label{eq:H-even-expansion}
+ \begin{aligned}
+ H(P+h)&=-\frac{\chi\delta}{2nA}h+O(h^2),&& k\ne k_0,\\
+ H(P+h)&=\frac{\chi}{nE}h^3+O(h^4),&& k=k_0.
+ \end{aligned}
+\end{equation}
+The driver independently samples
+54 brackets at 65-digit precision, including moduli on both sides of
+$k_0$ at distance $10^{-8}$ and $k_0$ itself, and checks the cubic
+Jacobian coefficient at the 24 detected contacts. Completeness comes
+from the monotonicity proof of Proposition~\ref{prop:tangency-count}.
+The separate driver \path{research/e154_asymptotic_check.py} checks endpoint
+and phase-root asymptotics at $n=10,30,100$, the exceptional-phase indexing,
+the first separatrix corrections, and the quadratic Floquet coefficient
+at 70-digit precision. Exact coefficient reductions are recorded in
+\path{research/e154_asymptotic_algebra.py}; sampled remainders do not prove
+uniform error estimates, which are supplied analytically above.
+For Proposition~\ref{prop:late-folds},
+\path{research/e155_late_fold_check.py} differentiates the original
+endpoint at 36 late roots and both rotating signs, checks the first-variation
+pairings and the kernel relation, and compares the direct physical-time
+derivative with \eqref{eq:late-fold-limit}. Its companion exact-algebra
+script verifies \eqref{eq:late-fold-F}. These finite 65-digit checks
+corroborate the analytic proof; the uniform conclusion comes from its
+compactness bounds.
+
+
+
+The retained later-cell output contains 720 distinct records. It uses
+twelve initial phases, both rotating signs, five moduli and six cells:
+\[
+ \frac{\psi}{2K}=\frac{j+0.37}{12}\ (j=0,\ldots,11),\qquad
+ k\in\{0.3,0.6,0.85,0.95,0.99\},\qquad n=1,\ldots,6.
+\]
+Each record reports two detected roots, one per bracket of
+\eqref{eq:brackets}, and none in the gap or tail. These are 120 distinct
+geodesics; the sign-change detector cannot exclude unresolved contacts.
+The identities of Lemmas~\ref{lem:identities} and~\ref{lem:riccati} were
+checked symbolically and in 30-digit arithmetic.
+
+The archived large-index check uses finite sets of indices. At
+$k=0.6,0.95$, respectively, the absolute remainders of
+\eqref{eq:endpoints-n} multiplied by $n^2$ are below
+$(0.73,0.18,0.42)$ and $(0.20,0.23,0.003)$, in endpoint order
+$(p_n^1,b_n,p_n^\alpha)$, for $n\in\{2,5,10,20,40\}$.
+For $n\in\{5,20,80\}$ and $s/K\in\{-0.6,-0.2,0.3,0.7\}$,
+$n|y(2nK+s)-\sn^2s|$ is below $0.53$ and $0.046$.
+For six phases $\psi/(2K)=(j+0.3)/6$, $j=0,\ldots,5$, the roots in
+cells 5 and 20 differ from \eqref{eq:law} by less than
+$(0.073K,0.010K)$ at $k=0.6$ and $(0.0062K,0.0009K)$ at $k=0.95$.
+These are sampled discrepancies, not bounds for all intermediate indices
+or phases; the error estimates in Section~\ref{sec:large} are analytic.
+
+The archived ODE Floquet experiment uses $k=0.7$, $\psi/(2K)=0.37$,
+and times $t_0+2nT$, $n=0,\ldots,10$, with
+$t_0/(2T)\in\{0.05,0.13,0.20,0.26,0.40,0.56,0.70,0.90\}$.
+It measures the determinant in $(\gamma_0,c_0,t)$ coordinates,
+which differs from $D$ by a constant nonzero source-coordinate factor
+along the fixed geodesic. The quadratic fit has residual below $10^{-9}$;
+the ratio of its leading coefficient to $\dot\theta(t_0)$ is constant
+to the four decimal places recorded. Sampling every two periods is
+consistent with \eqref{eq:floquet}, but is not a check at odd period shifts.
+
+Figure~\ref{fig:cylinder} uses a finite phase--modulus grid with the
+\texttt{elliptic-functions} package \cite{EllipticFunctionsPackage}:
+152 moduli, approximately $0.000400\le k\le0.999996$, and 256 phases.
+The array stores 38,912 roots and their normalized values; it does not
+cover the limiting moduli. Its fixed-modulus profiles illustrate the
+phase dependence first plotted in
+\cite[Figures~5--7]{Sachkov2010Conjugate}.
+The independent 60-digit audit
+\path{research/e156_numerical_provenance.py} reconciles the stored
+later-cell records and checks 60 entries of this array against
+original elliptic formulas. The largest normalized
+root discrepancy is $2.51\times10^{-5}$ near the rounded critical modulus;
+the other 59 discrepancies are below $1.70\times10^{-9}$. The critical
+coalescence is sensitive to rounding $k_0$, so a small determinant residual
+alone is not a root-error bound there. The revised first-root solver refines in the time coordinate and uses higher precision near the critical corner. A regression in \path{tests/test_jacobian.py} compares both public first-root routines with four high-precision roots, including a rounded quarter period. This audit does not replay the historical ODE runs
+or certify the unsampled continuum.
+
+\begin{figure}[ht]
+ \centering
+ \includegraphics[width=\textwidth]{../figures/manuscript_first_root_map.pdf}
+ \caption{The normalized first conjugate root
+ $\widehat p_*=(p_*-p_0)/(p_1-p_0)$ against the phase $\psi/(2K)$.
+ (a) Five fixed-modulus profiles, $k=0.2,0.6,0.9,0.95,0.99$.  (b) The
+ phase--modulus cylinder, $\psi/(2K)$ horizontal, $k$ vertical, colored by
+ $\widehat p_*$; the dashed line is the critical modulus $k_0$.  The color scale is normalized
+ separately at each modulus by the exact endpoints.}
+ \label{fig:cylinder}
+\end{figure}
+
+\section*{Code and data availability}
+
+The integration, formula checks and figure-generation code are at \url{https://github.com/moiseevigor/se2-conjugate-locus}:
+\path{scripts/review/indep_ode.py}, \path{scripts/review/referee_formula_check.py}
+(first cell); \path{scripts/review/indep_ode_higher.py} (critical contact);
+\path{research/e6_later_cells_ode.py} (later cells);
+\path{research/e_a5_large_n.py}, \path{research/e11_lemma_check.py},
+\path{research/e15_drift_map.py} (large index, Floquet form, drift map);
+\path{scripts/review/separatrix_limit.py} (separatrix);
+\path{scripts/manuscript_figures.py}, \path{scripts/higher_figures.py} (figures).
+
+The figure-data audit and rendering driver are
+\path{research/e156_numerical_provenance.py} and
+\path{research/e156_figure_audit.py}; their JSON outputs and source hashes
+are retained under \path{data/} and \path{references/e156/}.
+
+Stored later-cell results are in \path{research/e6_later_cells_ode.json};
+large-index and Floquet summaries are in
+\path{data/e79_large_index_check.txt} and \path{data/e79_floquet_check.txt}.
+The review evidence in \path{references/review_2026-09-20_article1/}
+records the exact symbolic checks, separate 60-digit endpoint and limit
+checks, and the fresh Lean validation, with their respective scopes.
+
+The counting proofs of Sections~\ref{sec:onecover}--\ref{sec:cells} are
+formalized in Lean~4 with Mathlib in \path{lean/}. The abstract interfaces specify
+$\sn,\cn,\dn,\epsi$ through their derivative rules and algebraic relations,
+their values at the multiples of $K$ and signs between them, $0<E<K$, the
+inverse phase lift $F(\arcsin\sqrt r)$ and the characterization
+$\sn^2x=\sn^2y\iff x\equiv\pm y\pmod{2K}$. A concrete real inverse-integral
+construction instantiates these interfaces. The identities of
+Lemma~\ref{lem:identities}, the Riccati pair and the slope bound
+$|u'|\ge1$, the sign chart, the crossing count of Lemma~\ref{lem:crossing},
+the uniqueness in Theorem~\ref{thm:first} with the absence of conjugate
+times before $p_0$, and in Theorem~\ref{thm:cells} one root per closed
+bracket, none elsewhere in the cell, the contact of the brackets exactly at
+$K=2E$, the singleton $\{2nK\}$ exactly at $K=2E$ and $\psi\equiv K$, two distinct roots otherwise, and the total
+of $2N$ conjugate times before $p_{N+1}^1$ for $K\ne2E$, are theorems
+there as statements about the scalar function $J_2$. Appendix~\ref{app:lean}
+explains the construction, the formal theorems and the remaining scope limits.
+
+\appendix
+\section{Scope of the Lean formalization}\label{app:lean}
+
+The development in \path{lean/} (48 modules, Lean~4.33.1, Mathlib
+revision \texttt{0df444a}, no \texttt{sorry}, axioms
+\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound})
+constructs the real Jacobi functions from the inverse elliptic integral.
+The reusable structure \texttt{JacobiFull} has 31 conditions, listed in
+Table~\ref{tab:lean-hyp}; \texttt{Reduction} derives them from the 13
+conditions of \texttt{JacobiCore} in Table~\ref{tab:lean-core}.
+The module \texttt{Construction} supplies a concrete \texttt{JacobiCore}
+for every $0<k<1$, proving all its other conditions, including the
+existence and first-zero property of $K$. Thus the concrete counting
+results assume neither Jacobi-function existence nor a separate first-zero
+hypothesis. Every other object of the proofs (the Maxwell
+times $p_n^1$ as the zeros of $f_1$, the zeros $b_n$ of $\beta_1$, the
+bracket ends, the signed brackets \texttt{SBracket} and the crossing data
+\texttt{CrossingData} of Lemma~\ref{lem:crossing}) is constructed inside
+Lean and its properties are proved there.  Beyond these fields, the
+counting theorems take no additional tangency-finiteness hypothesis:
+\texttt{Tangency} proves \eqref{eq:tangency-derivative} and the nonvanishing
+of $H'$ at $H=0$ from the same Jacobi data, excluding any interval of
+equality in the slope bound.  This is enough for
+\texttt{SignedTime.psiP\_strictMono}, and hence for all counting results.  Table~\ref{tab:lean-thm} names the formal
+theorems and the statements of the article they prove.  The value
+$\dn(2nK)=1$, used in Lemma~\ref{lem:identities}(iv), is not assumed: it
+follows from \texttt{sd} and \texttt{s\_even}.
+
+\begin{table}[H]
+\small\centering
+\setlength{\tabcolsep}{5pt}
+\caption{The 31 conditions of \texttt{JacobiFull}, grouped by interface.
+Classical justifications are listed; \texttt{Construction} and
+\texttt{Reduction} prove every condition beyond $0<k<1$.}
+\label{tab:lean-hyp}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.22\textwidth}>{\raggedright\arraybackslash}p{0.30\textwidth}}
+\hline
+Condition & Field(s) & Classical justification\\
+\hline
+\multicolumn{3}{l}{\texttt{JacobiData}: derivative rules and algebraic relations}\\
+$0<k<1$ & \texttt{k\_pos}, \texttt{k\_lt\_one} & the modulus of $C_2$, Section~\ref{sec:setting}\\
+$\sn'=\cn\dn$, $\cn'=-\sn\dn$, $\dn'=-k^2\sn\cn$ & \texttt{hs}, \texttt{hc}, \texttt{hd} & \cite[\S22.13(i)]{DLMF}\\
+$\epsi'=\dn^2$ & \texttt{heps} & definition of $\epsi$, Section~\ref{sec:setting}; \cite[\S22.16(ii)]{DLMF}\\
+$\cn^2+\sn^2=1$, $\dn^2=1-k^2\sn^2$ & \texttt{sc}, \texttt{sd} & \cite[\S22.6(i)]{DLMF}\\
+\hline
+\multicolumn{3}{l}{\texttt{JacobiInit}: values at $0$}\\
+$\dn>0$ & \texttt{d\_pos} & $\dn\ge k'>0$ for $0<k<1$\\
+$\sn0=0$, $\cn0=1$, $\epsi(0)=0$ & \texttt{s0}, \texttt{c0}, \texttt{eps0} & \cite[\S22.4]{DLMF}\\
+\hline
+\multicolumn{3}{l}{\texttt{JacobiPeriodic}: values at the multiples of $K$ and signs between them}\\
+$0<E<K$ & \texttt{K\_pos}, \texttt{E\_pos}, \texttt{E\_lt\_K} & $K-E=k^2\int_0^K\sn^2>0$\\
+$\sn(2nK)=0$, $\sn((2n+1)K)=(-1)^n$, $\cn(2nK)=(-1)^n$, $\cn((2n+1)K)=0$, $\dn((2n+1)K)=k'$ & \texttt{s\_even}, \texttt{s\_odd}, \texttt{c\_even}, \texttt{c\_odd}, \texttt{d\_odd} & \cite[\S22.4]{DLMF}\\
+$\epsi(nK)=nE$ & \texttt{eps\_even}, \texttt{eps\_odd} & $\epsi(u+2K)=\epsi(u)+2E$ and $\epsi(K)=E$, \cite[\S22.16(ii)]{DLMF}\\
+$\sn$ has the sign $(-1)^n$ on $(2nK,(2n+2)K)$; $\cn$ has the sign $(-1)^{n+1}$ on $((2n+1)K,(2n+3)K)$ & \texttt{s\_sign}, \texttt{c\_sign} & the zeros of $\sn$, $\cn$ are simple and lie at $2nK$, $(2n+1)K$, \cite[\S22.4]{DLMF}\\
+\hline
+\multicolumn{3}{l}{\texttt{JacobiFull}: the phase lift}\\
+$F(\arcsin\sqrt r)$: continuous on $[0,1]$, $0\mapsto0$, $1\mapsto K$, derivative $1/(2\sqrt{r(1-r)(1-k^2r)})$ on $(0,1)$, $\sn^2(F(\arcsin\sqrt r))=r$ & \texttt{Finv\_cont}, \texttt{Finv\_zero}, \texttt{Finv\_one}, \texttt{Finv\_deriv}, \texttt{Finv\_spec} & the lift $u$ of \eqref{eq:z-r-u}; \cite[\S19.2(ii)]{DLMF}\\
+$\sn^2x=\sn^2y\iff x\equiv\pm y\pmod{2K}$ & \texttt{sn\_sq\_eq\_iff} & \eqref{eq:sn-addition} and the zeros of $\sn$, \cite[\S22.4]{DLMF}\\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\small\centering
+\caption{Formal theorems and the statements they prove.  Cell $m$ of the
+Lean development is the cell $n=m+1$ of the article.}
+\label{tab:lean-thm}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.42\textwidth}>{\raggedright\arraybackslash}p{0.50\textwidth}}
+\hline
+Lean theorem (module) & Statement\\
+\hline
+\texttt{collapse\_beta}, \texttt{collapse\_alpha}, \texttt{collapse\_diff}, \texttt{hasDerivAt\_f1\_div\_c}, \texttt{hasDerivAt\_}$\beta_1$\texttt{\_div\_c}, \texttt{hasDerivAt\_}$\alpha_1$\texttt{\_div\_d} (\texttt{Identities}) & Lemma~\ref{lem:identities}(i), (ii)\\
+\texttt{exists\_unique\_f1\_zero}, \texttt{f1\_sign\_before}, \texttt{f1\_sign\_after} (\texttt{ZerosF1}); \texttt{exists\_unique\_}$\beta_1$\texttt{\_zero} (\texttt{Zeros}); \texttt{signed\_}$\alpha_1$\texttt{\_div\_d\_strictAntiOn}, $\alpha_1$\texttt{\_even} (\texttt{CellCount}) & Lemma~\ref{lem:identities}(iv): the zeros and signs of $f_1$ and $\beta_1$, the monotone quotient $\alpha_1/\dn$, $\alpha_1(2nK)=(-1)^n2n(K-2E)$\\
+\texttt{a\_deriv\_form}, \texttt{b\_deriv\_form}, \texttt{T1\_T2\_same\_sign}, \texttt{slope\_bound\_abs} (\texttt{Riccati}); \texttt{one\_le\_}$\varepsilon$\texttt{\_deriv\_u} (\texttt{SignedBracket}) & Lemma~\ref{lem:riccati}: the Riccati pair \eqref{eq:riccati-pair}, $|z'|\ge2\sqrt{z(1-z)\mathsf D}$ and $|u'|\ge1$\\
+\texttt{hasDerivAt\_H}, \texttt{V\_ne\_of\_H\_zero}, \texttt{Hp\_ne\_of\_H\_zero} (\texttt{Tangency}) & Equation~\eqref{eq:tangency-derivative} and the simplicity of the interior zeros of $H$\\
+\texttt{H\_zero\_of\_unit\_slope}, \texttt{no\_interval\_H\_zero} (\texttt{Tangency}); \texttt{psiP\_strictMono} (\texttt{SignedTime}) & Equality in the slope bound forces $H=0$; no interval of equality; strict monotonicity without a separate tangency assumption\\
+\texttt{crossing} (\texttt{Crossing}) & Lemma~\ref{lem:crossing}, counting clause: for every $\psi$ exactly one $p\in[p',p'']$ with $\psi\equiv\psi_\sigma(p)$ for some sign\\
+\texttt{J2\_eq\_zero\_iff}, \texttt{exact\_time} (\texttt{SignedTime}) & \eqref{eq:zero-set} on a bracket and one zero of $J_2$ on each closed bracket, for both orientations of $u$\\
+\texttt{J2\_pos\_before\_p0}, \texttt{exact\_first\_time}, \texttt{first\_time\_complete} (\texttt{BeforeFirst}) & Theorem~\ref{thm:first}: no zero in $(0,p_0)$, exactly one in $[p_0,p_1]$, hence exactly one in $(0,p_1]$\\
+\texttt{eL\_eq\_eR\_iff}, \texttt{two\_per\_cell\_of\_ne}, \texttt{coincide\_imp} (\texttt{CellCount}) & Theorem~\ref{thm:cells}: the brackets touch exactly when $K=2E$; two zeros in $[p_n^1,p_{n+1}^1)$ when $K\ne2E$; in general the zero set of the cell is $\{p,q\}$ with $p\in B_n^-$, $q\in B_n^+$\\
+\texttt{J2\_even\_eq\_zero\_iff} (\texttt{BeforeFirst}) & $J_2(\tau,2nK)=0\iff\tau\equiv K\pmod{2K}$: the coincident root $p=2nK$ occurs only for $\psi\equiv K$\\
+\texttt{roots\_ncard} (\texttt{BeforeFirst}) & $2N$ zeros in $(0,p_{N+1}^1)$ for $K\ne2E$\\
+\hline
+\end{tabular}
+\end{table}
+
+\paragraph{The reduced hypothesis surface.}
+The module \texttt{Reduction} defines a structure \texttt{JacobiCore}
+with the 13 hypotheses of Table~\ref{tab:lean-core} and constructs from
+it an instance of \texttt{JacobiFull} (\texttt{JacobiCore.toJacobiFull}),
+so that the 18 remaining fields of Table~\ref{tab:lean-hyp} are theorems.
+The algebraic relations are first integrals of the differential system;
+$\dn>0$ follows from $\dn^2\ge1-k^2$ and $\dn(0)=1$ by the intermediate
+value theorem; the values at the multiples of $K$ and the sign clauses
+follow from the reflection $u\mapsto2K-u$ and the shift $u\mapsto u+2K$,
+which are consequences of uniqueness for the differential system
+(the squared distance of two bounded solution triples satisfies
+$|\Phi'|\le4\Phi$, so Gronwall's inequality,
+\texttt{eq\_zero\_of\_abs\_deriv\_le\_mul\_abs\_self\_of\_eq\_zero\_right}
+in Mathlib, gives $\Phi\equiv0$); $E:=\epsi(K)$ satisfies $0<E<K$ because
+$\epsi'=\dn^2>0$ and $(p-\epsi)'=k^2\sn^2>0$ on $(0,K)$; the phase lift
+$F(\arcsin\sqrt r)$ is constructed as the inverse of $\sn^2$ on $[0,K]$,
+with its derivative from the inverse function rule and its continuity from
+the strict monotonicity; and $\sn^2x=\sn^2y\iff x\equiv\pm y\pmod{2K}$ from
+the oddness of $\sn$, the $2K$-periodicity of $\sn^2$ and the injectivity
+of $\sn^2$ on $[0,K]$.
+
+\paragraph{Concrete construction.}
+For $0<k<1$ define the oriented real integrals
+\[
+ F_k(\varphi)=\int_0^\varphi\frac{dt}{\sqrt{1-k^2\sin^2t}},
+ \qquad G_k(\varphi)=\int_0^\varphi\sqrt{1-k^2\sin^2t}\,dt.
+\]
+Since $0<1-k^2\sin^2t\le1$, we have $F_k'\ge1$. Thus $F_k$ is strictly increasing,
+with $F_k(\varphi)\ge\varphi$ for $\varphi\ge0$ and
+$F_k(\varphi)\le\varphi$ for $\varphi\le0$; the intermediate value theorem
+makes it a bijection of $\mathbb R$. Let $\phi_k=F_k^{-1}$ be its unwrapped
+real inverse. The definitions
+\[
+ s(p)=\sin\phi_k(p),\quad c(p)=\cos\phi_k(p),\quad
+ d(p)=\sqrt{1-k^2s(p)^2},\quad \epsi(p)=G_k(\phi_k(p))
+\]
+satisfy all four differential equations and initial values by the inverse
+function rule and the fundamental theorem of calculus. Moreover,
+$K=F_k(\pi/2)>0$, $c(K)=0$ and $c>0$ on $[0,K)$, while
+$E=\epsi(K)=G_k(\pi/2)$. These are the classical real Jacobi functions
+\cite[\S19.2(ii), \S22.16]{DLMF}; the contribution here is their formal
+construction, not a new special-function identity.
+
+In the namespace \texttt{JacobiConcrete}, \texttt{core} and \texttt{full}
+construct the two interfaces; \texttt{full\_K} and \texttt{full\_E} identify
+their constants with the complete elliptic integrals.
+The exported \texttt{first\_time\_unique} needs only $0<k<1$ and the phase.
+The exported \texttt{two\_per\_cell} and \texttt{roots\_ncard} additionally
+require $F_k(\pi/2)\ne2G_k(\pi/2)$, preserving the critical-modulus exception.
+Their axiom audit uses only the three logical axioms listed above.
+An independent numerical comparison of quadrature and inversion with SciPy's
+Jacobi functions agrees in 72 samples, including negative and multi-period
+amplitudes, to absolute error below $1.1\times10^{-13}$
+(\path{research/e144_inverse_integral_check.py}); this is sampled
+corroboration, whereas Lean proves the global construction.
+
+\begin{table}[H]
+\small\centering
+\caption{The 13 conditions of \texttt{JacobiCore}. \texttt{Construction}
+proves them from $0<k<1$; \texttt{Reduction} then constructs \texttt{JacobiFull}.}
+\label{tab:lean-core}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.46\textwidth}>{\raggedright\arraybackslash}p{0.46\textwidth}}
+\hline
+Condition & Field(s)\\
+\hline
+$0<k<1$ & \texttt{k\_pos}, \texttt{k\_lt\_one}\\
+$\sn'=\cn\dn$, $\cn'=-\sn\dn$, $\dn'=-k^2\sn\cn$, $\epsi'=\dn^2$ & \texttt{hs}, \texttt{hc}, \texttt{hd}, \texttt{heps}\\
+$\sn0=0$, $\cn0=1$, $\dn0=1$, $\epsi(0)=0$ & \texttt{s0}, \texttt{c0}, \texttt{d0}, \texttt{eps0}\\
+$K>0$, $\cn K=0$, $\cn>0$ on $[0,K)$ & \texttt{K\_pos}, \texttt{cK}, \texttt{c\_pos}\\
+\hline
+\end{tabular}
+\end{table}
+
+The module \texttt{Endpoint} verifies the concrete endpoint formulas
+against all five pendulum/horizontal equations, their zero-time endpoint,
+and unit control norm for either rotation sign. It also proves positivity of
+the denominator in \eqref{eq:full-jacobian} and equivalence of zeros for
+its scalar right-hand side and $J_2$. The distinction matters:
+\texttt{jacobianExpression} denotes that expression, not a formally
+computed endpoint determinant. The theorem
+\texttt{JacobiConcrete.endpoint\_hamiltonian\_system} combines the five
+trajectory equations without an extra trajectory hypothesis.
+
+The module \texttt{Modulus} proves the modulus derivatives of the real
+first- and second-kind integrals for every $0<k<1$ and every real amplitude.
+It supplies local uniform bounds for differentiation under the integral,
+evaluates the derivative integrals by the fundamental theorem of calculus,
+and proves joint strict Fr\'echet differentiability in modulus and amplitude.
+The coordinate order is $(k,a)$: differentiation is in the modulus $k$,
+not the parameter $m=k^2$. The complete-integral derivative formulas
+follow at $a=\pi/2$.
+These are formal reproductions of classical identities, not new
+special-function results. The 16-declaration audit uses only the standard
+logical axioms. Independent 50-digit checks of 48 modulus and 48 joint
+directional derivatives have scaled error below $2.0\times10^{-48}$;
+the sampled check does not replace the formal proof.
+
+The module \texttt{AmplitudeChart} assembles the actual Fr\'echet
+differential of the endpoint in the unwrapped coordinates $(a,b,k)$ of
+Appendix~\ref{app:endpoint}. Its endpoint agrees with the concrete
+trajectory above. The source map to $(t,\varphi,k)$ has nonzero determinant,
+and positive time is equivalent to $a<b$. Rotating the planar derivative
+rows and applying a checked polynomial identity proves the signed
+amplitude-chart determinant, including either rotation sign and all
+quarter-period arguments. The resulting quotient of determinants is
+also proved. Seventeen new axiom audits use only the standard logical
+axioms. Independent 50-digit differentiation checks 48 signed cases,
+including 432 matrix entries, with maximum scaled error below
+$3.5\times10^{-48}$; this remains sampled corroboration.
+
+The module \texttt{RectifiedEndpoint} constructs the explicit inverse
+source chart and proves both inverse identities. An explicit inverse of
+the source differential and the inverse function theorem give its joint
+strict derivative, without an extra inverse-regularity assumption.
+Composition then proves the actual $(t,\varphi,k)$ endpoint differential
+and its compact determinant, and identifies the map with the concrete
+trajectory formulas. Fourteen new axiom audits use only the standard
+logical axioms.
+
+The module \texttt{Addition} derives the real Jacobi addition formulas
+from the ODE and two-sided uniqueness. Its rational denominator is at
+least $1-k^2>0$. The rational triple satisfies both first integrals,
+unit bounds, the ODE and the correct initial values; no addition identity
+is assumed. Differentiation and a value at zero then give the epsilon
+addition formula and its midpoint increment. The module \texttt{Midpoint}
+checks the polynomial substitution $\mathcal B=-4J_2/\Delta$ and identifies
+this $J_2$ with the counting library's definition. Thus
+\texttt{rectified\_det\_J2} proves \eqref{eq:full-jacobian} for the actual
+endpoint differential in $(t,\varphi,k)$ coordinates; the corresponding
+zero-set equivalence is also formal. Twenty new axiom audits use only
+standard logical axioms. These are formal reproductions of classical
+identities, with no new special-function novelty claim.
+
+The module \texttt{CovectorChart} proves that the initial-covector
+coordinates $(t,\gamma_0,w_0)$ form a genuine local chart: its strict
+differential has determinant $-4/k^3$, and the inverse function theorem
+provides a local inverse. The normalized source and the endpoint are
+embedded using their actual circle coordinates. Both embeddings have
+injective differentials, so the formal theorem
+\texttt{stationaryVariation\_iff\_J2} equates $J_2=0$ with a nonzero
+variation of time and normalized initial covector whose endpoint variation
+vanishes. This predicate is defined using the two embedded differentials,
+not using $J_2$ or a determinant. The unique first scalar root is also
+transferred to a unique positive physical time with this property.
+Twenty-seven new axiom audits use only standard logical axioms.
+
+The modules \texttt{HamiltonianFlow} and \texttt{RadialTime} verify
+all six published Hamiltonian equations in a real heading lift, their
+uniqueness on compact time intervals, and radial-time scaling. The source
+map to the full initial covector has determinant $-t^2/k^3$ and a local
+inverse for $t\ne0$. The theorem \texttt{unitTime\_endpoint} identifies
+the explicit endpoint with every solution on $[0,1]$ having the scaled
+initial covector. Thus the coordinate ODE identification and radial-time
+normalization are formal, with twenty-three new axiom audits using only
+standard logical axioms.
+
+The geometric derivation of this coordinate ODE from the normal
+Hamiltonian, and the equivalence of exponential-map degeneracy with the
+second-variation definition of conjugacy, remain imported classical
+results \cite[pp.~383--384]{MoiseevSachkov2010Maxwell},
+\cite[\S2.1]{Sachkov2010Conjugate}. Appendix~\ref{app:variational} checks the variational hypotheses
+analytically and derives the coordinate equations in canonical variables.
+The adjoint zero-response criterion for the rotating controls is now
+formalized, as is the annihilator of the augmented linear map under the
+normal factorization. The Hilbert-space identification and second-variation
+theorem remain analytic. Appendix~\ref{app:endpoint} details the local source
+charts and embedded differential criterion.
+
+The formal development also proves uniqueness of $k_0$, the quartic
+coefficient at the coalescence and the signed fixed-cell splitting
+\eqref{eq:critical-coalescence}, with a fifth-order error bound.
+The module \texttt{Splitting} proves existence and local uniqueness for the
+concrete determinant and the signed two-sided limit in modulus units.
+In Section~\ref{sec:large}, \texttt{FloquetGeometry} derives the coefficients of the period polynomial
+from the endpoint and its translation drift in phase, modulus and time coordinates.
+The time shift has determinant one even though the period depends on the modulus.
+\texttt{FloquetProfile} proves the two uniform profile estimates, convergence
+of both real branches and their inverse-index rate away from the corners. The module \texttt{ExceptionalPhase} identifies the exceptional offset
+by its integral equation, proves both simple-root ranks and the critical
+singleton rank, and verifies its signed, locally uniform endpoint correction.
+The module \texttt{FirstRootDependence} proves joint continuity of $p_*$
+and $2kp_*$, characterizes both extreme phases modulo $2K$, and derives
+the cut-time inequality and its equality case from Sachkov's geometric
+formula for $t_{\rm cut}$. The analytic extension at the shared critical
+endpoint and geometric fold recognition retain steps outside Lean. The module \texttt{LargeIndex} proves the ordered-root law, its joint compact uniformity and the critical quadratic rate. The module \texttt{TangencyCount} verifies Proposition~\ref{prop:tangency-count} for the concrete rotating cells, including equality at the critical modulus. The module \texttt{ExactCellCount} proves the concrete cardinality for every modulus and phase and identifies the exceptional singleton. The module \texttt{CellEndpointOrder} applies the corner criterion to all indexed ordinary endpoints and proves simplicity for the reduced Jacobian itself. The module \texttt{CornerFiniteness} verifies the ordinary one-sided corner orders, both finiteness alternatives, and the crossing count for either orientation directly from the analytic hypotheses of Lemma~\ref{lem:crossing}. The module \texttt{CrossingOrder} verifies the general odd-order statement for the analytic phase gap and the exact linear or cubic order of the scalar crossing and reduced Jacobian inside the rotating brackets. The module \texttt{RiccatiDeficit} verifies the exact phase-slope deficit and its equality condition in Lemma~\ref{lem:riccati}. The module \texttt{SignChart} proves the simplicity of the indexed alpha endpoint and completes the coefficient sign chart of Lemma~\ref{lem:identities}(iv), including the first upper bracket in all three modulus regimes. The module \texttt{EndpointExpansion} verifies all three indexed endpoint expansions in \eqref{eq:endpoints-n} with one compact-uniform remainder bound.
+
+
+\section{Endpoint coordinates and the signed determinant}\label{app:endpoint}
+
+This appendix reconstructs the classical formula
+\eqref{eq:full-jacobian} in a regular source chart. It is a reproducibility
+check of \cite[\S3.3]{MoiseevSachkov2010Maxwell} and
+\cite[eq.~(2.10)]{Sachkov2010Conjugate}, not a new determinant formula.
+Throughout, $0<k<1$, $t>0$, $\psi\in\mathbb R$ and $\sigma=s_2\in\{-1,1\}$.
+Let $F(a,k)$ and $G(a,k)$ be the oriented real first- and second-kind
+integrals, and set
+\[
+ a=\am(\psi,k),\qquad b=\am(\psi+t/k,k),\qquad
+ s_a=\sin a,\ c_a=\cos a,\ d_a=\sqrt{1-k^2s_a^2},
+\]
+with analogous notation at $b$. The amplitudes are unwrapped. Define
+\[
+ V=G(b,k)-G(a,k),\quad W=F(b,k)-F(a,k)-V,\quad Q=k(c_a-c_b),
+\]
+\[
+ A=\arcsin(k s_a),\qquad B=\arcsin(k s_b).
+\]
+Here the arcsines are principal: their arguments have absolute value
+strictly below one. Thus $A,B$ are globally smooth real functions and
+$\cos A=d_a$, $\sin A=k s_a$. The endpoint is
+\begin{equation}\label{eq:endpoint-reconstruction}
+ x=\sigma(Q\cos A+W\sin A),\qquad
+ y=\sigma(Q\sin A-W\cos A),\qquad \theta=A-B\pmod{2\pi}.
+\end{equation}
+The displayed real lift of $\theta$ avoids differentiation of a wrapped
+angle. Direct time differentiation gives the three horizontal equations
+in Section~\ref{sec:setting}, with
+$\gamma=2\sigma\am(\psi+t/k,k)$ and $w=2\sigma\dn(\psi+t/k,k)/k$.
+These satisfy $\dot\gamma=w$, $\dot w=-\sin\gamma$ and
+$w^2/2-\cos\gamma=2/k^2-1>1$. At $t=0$ the endpoint is the identity.
+Uniqueness of this smooth ODE identifies \eqref{eq:endpoint-reconstruction}
+with the rotating normal exponential map.
+
+\paragraph{Regular charts and orientation.}
+The initial covector is $(\gamma_0,w_0)=(2\sigma a,2\sigma d_a/k)$.
+At fixed $a$, $\partial_k(2\sigma d_a/k)=-2\sigma/(k^2d_a)$;
+$\partial_\psi a=d_a>0$. Hence, for either rotation sign,
+\[
+ \det\frac{\partial(\gamma_0,w_0)}{\partial(\psi,k)}=-\frac4{k^2},\qquad
+ \det\frac{\partial(a,b,k)}{\partial(\psi,k,t)}=-\frac{d_a d_b}{k},\qquad
+ \det\frac{\partial(\psi,k,t)}{\partial(t,\varphi,k)}=\frac1k.
+\]
+The phase is understood locally on its circle; these determinants never
+vanish. Changing $\sigma$ negates both planar output rows, preserving the
+endpoint determinant. Thus neither reflection nor a quarter-period phase
+changes the sign convention in \eqref{eq:full-jacobian}.
+
+To make the differential criterion independent of angle lifts, let
+\[
+ C_\sigma(t,\varphi,k)=\left(t,2\sigma\am(\varphi/k,k),
+                 \frac{2\sigma\dn(\varphi/k,k)}k\right).
+\]
+Its strict differential satisfies $\det DC_\sigma=-4/k^3\ne0$.
+Here $\gamma_0$ has period $4\pi$, whereas the endpoint heading has
+period $2\pi$ \cite[pp.~383--384]{MoiseevSachkov2010Maxwell}.
+Use the embeddings
+\[
+ I(t,\gamma,w)=(t,\sin(\gamma/2),-\cos(\gamma/2),w/2),\qquad
+ P(x,y,\theta)=(x,y,\cos\theta,\sin\theta).
+\]
+The last three coordinates of $I$ are $(h_1,h_2,h_3)$; hence
+$h_1^2+h_2^2=1$ and the Hamiltonian energy is $1/2$.
+The chart also satisfies $w_0^2/2-\cos\gamma_0=2/k^2-1>1$.
+Both $DI$ and $DP$ are injective, by $\sin^2+\cos^2=1$.
+Writing $\widehat S=I\circ C_\sigma$ and $\widehat Q=P\circ\operatorname{Exp}_\sigma$
+in the original elliptic source coordinates, it follows that
+\[
+ \exists v\;(D\widehat S\,v\ne0\ \text{and}\ D\widehat Q\,v=0)
+ \quad\Longleftrightarrow\quad J_2(\tau,p)=0.
+\]
+The module \texttt{CovectorChart} proves these statements for either sign
+and every real phase, without choosing a global angle chart. It also
+transfers the first-root uniqueness theorem to physical time
+$t\in(0,2kp_1]$. This verifies the normalized endpoint differential
+criterion. Its interpretation as variational conjugacy uses the classical
+theorem recalled in \cite[\S2.1]{Sachkov2010Conjugate}, rather than a Lean
+formalization of second variations.
+
+\paragraph{From travel time to a full initial covector.}
+Write $\mathcal H=(h_1^2+h_2^2)/2$ for the normal Hamiltonian,
+distinct from the pendulum energy $H=w^2/2-\cos\gamma$.
+In the published convention its equations are
+\[
+ \dot x=h_1\cos\theta,\quad \dot y=h_1\sin\theta,\quad
+ \dot\theta=h_2,\qquad
+ \dot h_1=-h_2h_3,\quad \dot h_2=h_1h_3,\quad \dot h_3=h_1h_2
+\]
+\cite[eqs.~(2.5)--(2.6)]{MoiseevSachkov2010Maxwell}.
+The explicit trajectory together with
+$(h_1,h_2,h_3)=(\sigma\sn(\psi+s/k),-\cn(\psi+s/k),
+\sigma\dn(\psi+s/k)/k)$ solves all six equations. Their vector field is
+smooth; on a compact interval the images of any two solutions lie in a
+common compact ball, where the field is Lipschitz. Gronwall's inequality
+then gives uniqueness for equal initial data. The Lean theorem
+\texttt{hamiltonian\_unique\_on} needs the ODE only on the comparison
+interval and continuity at its endpoints.
+
+For a solution $(q(s),h(s))$, direct substitution shows that
+$(q(ts),t h(ts))$ is a solution with initial covector $t h(0)$.
+Consequently the endpoint at travel time $t$ of the normalized solution
+is the endpoint at time one of the solution with full initial covector
+\[
+ \Lambda(t,\gamma,w)=
+ \bigl(t\sin(\gamma/2),-t\cos(\gamma/2),tw/2\bigr).
+\]
+Its differential satisfies
+\[
+ \det D\Lambda=\frac{t^2}{4},\qquad
+ \mathcal H(\Lambda)=\frac{t^2}{2},\qquad
+ \det D(\Lambda\circ C_\sigma)=-\frac{t^2}{k^3}.
+\]
+Thus for $t>0$ this is a regular local change of source coordinates.
+Time zero is excluded: the radial differential is singular there.
+The inverse function theorem supplies an actual local inverse; no
+inverse-regularity hypothesis is added. The kernel criterion above is
+unchanged if $D\widehat S\,v\ne0$ is replaced by
+$D(\Lambda\circ C_\sigma)\,v\ne0$. Together with uniqueness and the
+injective heading embedding, this justifies passage to the fixed-time
+full-covector exponential map. These coordinate statements reproduce
+classical Hamiltonian homogeneity; they are not a new geometric theorem
+or a formal proof of the second-variation criterion.
+
+\paragraph{Parameter derivatives and algebra.}
+For a fixed $k\in(0,1)$ choose $r=(k+1)/2$ and
+$\delta=\sqrt{1-r^2}>0$. At every real $u$ and $0<q<r$,
+\[
+ \sqrt{1-q^2\sin^2u}\ge\delta,\qquad
+ \left|\partial_q\sqrt{1-q^2\sin^2u}\right|\le\delta^{-1},\qquad
+ \left|\partial_q\frac1{\sqrt{1-q^2\sin^2u}}\right|\le\delta^{-3}.
+\]
+These constant bounds are integrable on each finite amplitude interval,
+justifying differentiation under the oriented integral locally in $k$.
+The resulting partial derivatives are jointly continuous in $(k,a)$;
+thus they give the full differential, not only separate derivatives.
+With $S(a)=s_ac_a/d_a$, the formulas are
+\[
+ F_k=\frac{G}{k(1-k^2)}-\frac{F}{k}-\frac{kS(a)}{1-k^2},
+ \qquad G_k=\frac{G-F}{k}.
+\]
+These classical identities \cite[eqs.~(19.4.5)--(19.4.6)]{DLMF}
+also follow by differentiation in $a$ and their value zero at $a=0$;
+they therefore hold for negative and multi-period amplitudes. In the
+independent coordinates $(a,b,k)$ they give
+\[
+ W_a=-\frac{k^2s_a^2}{d_a},\qquad W_b=\frac{k^2s_b^2}{d_b},\qquad
+ W_k=\frac{k}{1-k^2}\left(V-\frac{s_bc_b}{d_b}+\frac{s_ac_a}{d_a}\right).
+\]
+It suffices to compute for $\sigma=1$. For each source coordinate $i$,
+rotate the planar derivative
+rows by $-A$. They become $Q_i+WA_i$ and $-W_i+QA_i$; the third row is
+$A_i-B_i$. This row rotation has determinant one and retains the terms
+from differentiating $A$. Expanding this matrix and applying the two
+source-coordinate factors above gives
+\[
+ \det\frac{\partial(x,y,\theta)}{\partial(t,\varphi,k)}
+ =\frac{k}{1-k^2}\,\mathcal B,
+\]
+\[
+ \begin{split}
+ \mathcal B={}&(VW+d_a^2+d_b^2-2k^2)c_ac_b
+ +(V-W)(c_as_bd_b-c_bs_ad_a)\\
+ &+2s_as_bd_ad_b-2(1-k^2).
+ \end{split}
+\]
+More explicitly, for the source map
+$\mathcal S(a,b,k)=(k(F(b,k)-F(a,k)),kF(a,k),k)$ and the endpoint map
+$\mathcal E_\sigma$ in \eqref{eq:endpoint-reconstruction},
+\[
+ \det D\mathcal S=-\frac{k^2}{d_a d_b}\ne0,\qquad
+ \det D\mathcal E_\sigma=-\frac{k^3\mathcal B}{(1-k^2)d_a d_b}
+ \quad(\sigma^2=1).
+\]
+The module \texttt{AmplitudeChart} proves both actual differential
+formulas and these determinants. The inverse source chart is
+\[
+ \mathcal S^{-1}(t,\varphi,k)=
+ \bigl(\am(\varphi/k,k),\am((\varphi+t)/k,k),k\bigr).
+\]
+Its differential sends $(\delta t,\delta\varphi,\delta k)$ to
+$(\delta a,\delta b,\delta k)$, where
+\[
+ \begin{aligned}
+ \delta a&=\frac{d_a}{k}\bigl(\delta\varphi-(F(a,k)+kF_k(a,k))\delta k\bigr),\\
+ \delta b&=\frac{d_b}{k}\bigl(\delta t+\delta\varphi-(F(b,k)+kF_k(b,k))\delta k\bigr).
+ \end{aligned}
+\]
+These formulas follow by inverting $D\mathcal S$; the inverse function
+theorem justifies differentiating the inverse map. The module
+\texttt{RectifiedEndpoint} proves both inverse identities, this derivative,
+and its composition with the endpoint differential. Taking determinants
+therefore proves the preceding $(t,\varphi,k)$ formula, including its sign.
+The modules \texttt{Addition} and \texttt{Midpoint} complete the formal
+midpoint reduction below.
+
+Put $p=t/(2k)$, $\tau=\psi+p$ and
+$\Delta=1-k^2\sn^2p\,\sn^2\tau$. The Jacobi addition formulas
+\cite[\S22.8]{DLMF} express $s_a,c_a,d_a,s_b,c_b,d_b$ in the midpoint
+variables with denominator $\Delta$; the epsilon addition formula
+\cite[eq.~(22.16.27)]{DLMF} gives
+\[
+ V=2\epsi(p)-\frac{2k^2\sn^2\tau\,\sn p\,\cn p\,\dn p}{\Delta},
+ \qquad W=2p-V.
+\]
+Substitution yields $\mathcal B=-4J_2/\Delta$, proving
+\eqref{eq:full-jacobian} with its stated orientation. In Lean, six exact
+polynomial identities establish the rational addition ODE and first
+integrals and the epsilon derivative; a seventh checks this substitution.
+The coefficients supplied by symbolic reduction are checked by the Lean
+kernel, rather than trusted as symbolic-software output. The exact checker
+\path{research/e145_endpoint_algebra.py} expands the derivative matrix
+and reduces this identity using only the sine/cosine and $d^2$ relations.
+All canceled factors are among $k$, $1-k^2$, $d_a$, $d_b$ and $\Delta$;
+they are nonzero throughout the stated domain. No division by $\sn p$,
+$\cn p$ or $\sn\tau$ is used. The sign and zero-set equivalence therefore
+include the critical coalescence and bracket endpoints.
+
+As a separate check, direct 50-digit endpoint differentiation at 32
+signed samples, including negative phases and quarter-period arguments,
+agrees with the predicted determinant in the column order $(\psi,k,t)$:
+$-4k^2J_2/((1-k^2)\Delta)$. The maximum discrepancy divided by one plus
+the absolute prediction is below $1.2\times10^{-49}$
+(\path{research/e145_signed_endpoint_check.py}). This check compares
+signed values; it does not accept a choice of sign. It corroborates the
+exact calculation rather than certifying a sampled domain.
+
+A further independent check differentiates the original endpoint directly
+in $(t,\varphi,k)$ and compares it with the signed $J_2$ formula at
+48 cases, including negative initial phases and quarter-period arguments.
+At 50-digit precision the maximum scaled discrepancy is below
+$1.5\times10^{-49}$ (\path{research/e149_determinant_check.py}).
+A separate 60-digit check of the three Jacobi additions, epsilon addition
+and midpoint increment makes 200 comparisons over 40 argument pairs,
+with maximum absolute discrepancy below $1.9\times10^{-60}$
+(\path{research/e149_addition_check.py}). These finite checks corroborate
+the formal identities; they do not prove geometric conjugacy or classify
+singularities of the endpoint map.
+
+The source-coordinate determinant and the Gram determinant of $D\widehat S$ were
+also checked independently at 50 digits in 48 signed cases, with scaled
+discrepancy below $9.9\times10^{-48}$
+(\path{research/e150_covector_check.py}). At six selected Maxwell-phase
+roots, direct 60-digit differentiation gives a nonzero source variation
+with normalized endpoint residual below $4.0\times10^{-62}$
+(\path{research/e150_variation_check.py}). These selected checks do not
+enumerate all roots or prove the second-variation criterion.
+
+An independent radial-time check differentiates $\Lambda$ at 50 digits
+in 48 cases, with scaled determinant discrepancy below $2.4\times10^{-51}$.
+Separate direct integration of the six Hamiltonian equations agrees with
+radial-time scaling in three cases to $8.0\times10^{-14}$ and with the
+elliptic endpoint and covector in eight signed cases to
+$3.7\times10^{-13}$ (\path{research/e151_radial_flow_check.py}).
+These are sampled floating-point checks, separate from the formal proof.
+
+\section{Applicability of the variational criterion}\label{app:variational}
+
+We spell out the hypotheses behind the passage from a Jacobian zero to
+variational conjugacy. Use the fixed-time energy functional
+\[
+ \mathcal J_T(u)=\frac12\int_0^T(u_1^2+u_2^2)\,ds,\qquad
+ u\in L^2([0,T],\mathbb R^2).
+\]
+For length $L(u)$, Cauchy--Schwarz gives
+$\mathcal J_T(u)\ge L(u)^2/(2T)$, with equality at constant speed.
+The normal trajectories used here have unit speed. The energy formulation
+provides the smooth variational setting; the norm integrand in the length
+functional is not used to assert the strengthened Legendre condition at
+zero control. The extremals and their controls are smooth and bounded
+on compact intervals, so they also meet the admissibility convention of
+\cite[\S2.1]{Sachkov2010Conjugate}.
+
+\paragraph{Legendre condition and maximization (H1--H2).}
+The control Hamiltonian and its maximum are
+\[
+ \mathcal H_u=h_1u_1+h_2u_2-\tfrac12(u_1^2+u_2^2)
+ =\mathcal H-\tfrac12\bigl((u_1-h_1)^2+(u_2-h_2)^2\bigr).
+\]
+Thus $\partial_u^2\mathcal H_u=-I_2$ and the unique maximizer on
+$U=\mathbb R^2$ is $(u_1,u_2)=(h_1,h_2)$.
+For clarity, in canonical cotangent coordinates $(p_x,p_y,p_\theta)$,
+\[
+ h_1=p_x\cos\theta+p_y\sin\theta,\quad h_2=p_\theta,\quad
+ h_3=p_x\sin\theta-p_y\cos\theta.
+\]
+Hamilton's equations for $\mathcal H$ give $\dot p_x=\dot p_y=0$,
+$\dot p_\theta=h_1h_3$; differentiation gives exactly the six coordinate
+equations in Appendix~\ref{app:endpoint}.
+
+\paragraph{Normal multiplier and corank (H3).}
+Let $E_T(u)=q_u(T)$ be the endpoint map on controls. An abnormal lift
+would annihilate the horizontal fields, so its momentum components
+$\ell_1,\ell_2$ vanish identically. Its adjoint equations imply
+$0=\dot\ell_1=-u_2\ell_3$ and
+$0=\dot\ell_2=u_1\ell_3$. Since $u_1^2+u_2^2=1$ along the trajectories
+under consideration, $\ell_3=0$ also. The three fields
+$X_1=(\cos\theta,\sin\theta,0)$, $X_2=(0,0,1)$ and
+$[X_1,X_2]=(\sin\theta,-\cos\theta,0)$ form a basis, so the lift would
+be zero, a contradiction. This applies on every nontrivial subinterval;
+there are no abnormal segments. It is also the contact case of
+\cite[Proposition~4.38, p.~116]{AgrachevBarilariBoscain2019Draft}.
+
+Consequently $DE_T$ is surjective. The normal multiplier satisfies
+$D\mathcal J_T=\lambda_T DE_T$, and is unique: the difference of two
+such multipliers would annihilate $DE_T$. Hence the augmented map
+$u\mapsto(E_T(u),\mathcal J_T(u))$ has differential of corank one
+(cf.\ the endpoint-and-cost map in
+\cite[p.~350]{AgrachevBarilariBoscain2019Draft}).
+This makes the endpoint-and-cost interpretation of H3 explicit; the
+position endpoint map itself is regular. Neither statement prescribes
+the corank of the finite-dimensional exponential map at a conjugate time.
+
+\paragraph{Completeness (H4).}
+For arbitrary initial covectors, $\mathcal H$ is conserved, as follows
+from $h_1\dot h_1+h_2\dot h_2=0$.
+Writing $C=\mathcal H(0)\ge0$, one has
+\[
+ |h_1|,|h_2|\le\sqrt{2C},\qquad
+ |\dot h_3|=|h_1h_2|\le C,\qquad
+ |\dot x|,|\dot y|,|\dot\theta|\le\sqrt{2C}.
+\]
+Thus all six lifted coordinates remain bounded on each finite time
+interval, including when $C=0$. The vector field is smooth on
+$\mathbb R^6$, so the continuation theorem for ordinary differential
+equations excludes a finite maximal forward time. Projection of the real
+heading lift gives completeness on $T^*\SE$.
+
+These checks justify use of the classical criterion in
+\cite[\S2.1, pp.~1021--1022]{Sachkov2010Conjugate}. Equivalently,
+\cite[Proposition~8.54, p.~239]{AgrachevBarilariBoscain2019Draft}
+identifies exponential-map degeneracy with degeneracy of the constrained
+energy Hessian along normal trajectories without abnormal segments.
+Together with the regular radial-time chart, this applies to the
+normalized $J_2$ criterion for every $t>0$, including the exceptional
+phase and modulus. The criterion itself is an imported theorem.
+
+As an independent check of the distinction between the two control maps,
+\path{research/e152_variational_check.py} integrates their linearized
+Gramians in 24 signed cases, including critical-coalescence times.
+The position Gramian has positive least eigenvalue in every sample;
+the augmented Gramian has one numerically zero eigenvalue and three
+positive ones. Its normalized residual against the normal multiplier is
+below $9.6\times10^{-13}$. These floating-point samples corroborate the
+analytic corank argument and do not establish it for all controls.
+
+\section*{AI assistance}
+
+This paper was prepared with the assistance of Claude (Anthropic), a large
+language model used through the Claude Code agent in September 2026.  The
+model drafted and restructured the text and the proofs, wrote the figure and
+verification code, ran the checks of Section~\ref{sec:numerics} and wrote
+the Lean formalization; the
+identity for $\alpha_1/\dn p$ in Lemma~\ref{lem:identities}, the large-index
+law, the Floquet form and the separatrix limits were first found with its
+help; the text was further revised with OpenAI Codex, which also assisted
+the October 2026 tangency argument and its Lean implementation, and the
+concrete inverse-integral construction of the Jacobi functions in Lean,
+the endpoint trajectory formalization and signed determinant audit,
+the joint elliptic-integral derivative formalization, and the
+amplitude-chart differential, determinant and inverse-coordinate proofs.  The scope of the
+formal, symbolic and numerical checks is described above.  Responsibility
+for the final statements and submission remains with the author.
+
+\bibliographystyle{plain}
+\bibliography{../references/references}
+
+\end{document}
