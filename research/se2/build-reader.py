@@ -16,6 +16,14 @@ PAPERS = {
     'inversion_counts_se2': ('Geodesic counts', 'se2-geodesic-counts'),
 }
 NAMES = {
+    'long_chart_seam_tangent': 'The tangent at the long seam',
+    'long_chart_mixed_derivative': 'How the transverse slope changes with modulus',
+    'long_chart_angular_curvature': 'The longitudinal curvature at a singular radius',
+
+    'cusp_slope_identity': 'An elliptic integral for the boundary term',
+    'long_cusp_slope_gap': 'The strict slope inequality',
+    'long_cusp_reduced_cubic': 'Why the cusp coefficient is negative',
+
     'short_period_window_nhds': 'An interior time in the actual period',
     'short_physical_partition': 'Only seam sources near the minimum',
     'short_physical_local_count': 'Physical sources on either side of the minimum',

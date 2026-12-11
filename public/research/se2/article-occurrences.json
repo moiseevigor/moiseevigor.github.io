@@ -3656,7 +3656,16 @@
           "id": "cor:seam-cusps",
           "kind": "corollary",
           "line": 1066,
-          "statement_sha256": "673d5c3680c464cb865cb265af0523a64fdb0bfb7112a31fac07463e85c80178"
+          "statement_sha256": "673d5c3680c464cb865cb265af0523a64fdb0bfb7112a31fac07463e85c80178",
+          "evidence": [
+            "JacobiConcrete.Seam.cusp_slope_identity",
+            "JacobiConcrete.Seam.long_cusp_slope_gap",
+            "JacobiConcrete.Seam.long_cusp_reduced_cubic",
+            "JacobiConcrete.Seam.long_chart_seam_tangent",
+            "JacobiConcrete.Seam.long_chart_mixed_derivative",
+            "JacobiConcrete.Seam.long_chart_angular_curvature"
+          ],
+          "coverage": "Lean proves the mixed transverse derivative and second angular derivative of the longitudinal component of the explicit quadrature chart. It verifies the sign of the reduced cubic from the three displayed derivative formulas. The transverse third derivative, identification of the chart with the physical map, and application of the ordinary cusp criterion remain open."
         },
         {
           "id": "prop:seam-local-counts",
@@ -8750,6 +8759,54 @@
             "JacobiConcrete.short_fold_neighborhood_count"
           ],
           "scope": "Within the period neighborhood the same zero, one and two counts hold after intersection with any prescribed neighborhood of the minimizing physical source, for radii sufficiently close to the minimum."
+        },
+        {
+          "id": "cor:seam-cusps",
+          "line": 1102,
+          "terms": [
+            "JacobiConcrete.Seam.cusp_slope_identity"
+          ],
+          "scope": "Integrating a boundary derivative expresses the slope of the short quadrature in terms of an incomplete elliptic integral of the second kind."
+        },
+        {
+          "id": "cor:seam-cusps",
+          "line": 1091,
+          "terms": [
+            "JacobiConcrete.Seam.long_cusp_slope_gap"
+          ],
+          "scope": "For every period and every interior long-branch modulus, the exact difference controlling the cubic sign is strictly negative. The slope is the derivative of the long radius."
+        },
+        {
+          "id": "cor:seam-cusps",
+          "line": 1078,
+          "terms": [
+            "JacobiConcrete.Seam.long_cusp_reduced_cubic"
+          ],
+          "scope": "Substitution of the three displayed endpoint derivative formulas gives a strictly negative cubic coefficient and a positive mixed derivative expression, including in period zero."
+        },
+        {
+          "id": "cor:seam-cusps",
+          "line": 1071,
+          "terms": [
+            "JacobiConcrete.Seam.long_chart_seam_tangent"
+          ],
+          "scope": "Differentiating the explicit angular quadrature chart gives zero longitudinal slope and the long radius minus the signed transverse correction for the transverse slope."
+        },
+        {
+          "id": "cor:seam-cusps",
+          "line": 1078,
+          "terms": [
+            "JacobiConcrete.Seam.long_chart_mixed_derivative"
+          ],
+          "scope": "The derivative with respect to squared modulus of the transverse angular slope at the seam equals the slope of the long radius plus the stated positive correction."
+        },
+        {
+          "id": "cor:seam-cusps",
+          "line": 1083,
+          "terms": [
+            "JacobiConcrete.Seam.long_chart_angular_curvature"
+          ],
+          "scope": "Twice differentiating the longitudinal component of the explicit chart at a singular radius gives minus twice the product of sine, cosine and squared modulus divided by the cube of the positive signed-cosine magnitude."
         }
       ]
     }
@@ -21934,6 +21991,66 @@
       "dependency": "JacobiConcrete.short_fold_concentration",
       "path": "value/body/body/body/body/body/body/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/body/arg/arg/arg/body/body/value/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
       "scope": "Within the period neighborhood the same zero, one and two counts hold after intersection with any prescribed neighborhood of the minimizing physical source, for radii sufficiently close to the minimum."
+    },
+    "JacobiConcrete.Seam.cusp_slope_identity": {
+      "module": "SE2Conjugate.SeamCuspCoefficient",
+      "article": "inversion_counts_se2",
+      "claim": "cor:seam-cusps",
+      "line": 1102,
+      "line_end": 1112,
+      "dependency": "JacobiConcrete.Seam.short_modulus_derivative",
+      "path": "value/body/body/body/body/body/body/body/body/fn/arg/arg/arg/arg/fn/fn/fn/fn/fn",
+      "scope": "Integrating a boundary derivative expresses the slope of the short quadrature in terms of an incomplete elliptic integral of the second kind."
+    },
+    "JacobiConcrete.Seam.long_cusp_slope_gap": {
+      "module": "SE2Conjugate.SeamCuspCoefficient",
+      "article": "inversion_counts_se2",
+      "claim": "cor:seam-cusps",
+      "line": 1091,
+      "line_end": 1115,
+      "dependency": "JacobiConcrete.Seam.cusp_slope_identity",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/fn/arg/body/value/fn/fn/fn/fn/fn",
+      "scope": "For every period and every interior long-branch modulus, the exact difference controlling the cubic sign is strictly negative. The slope is the derivative of the long radius."
+    },
+    "JacobiConcrete.Seam.long_cusp_reduced_cubic": {
+      "module": "SE2Conjugate.SeamCuspCoefficient",
+      "article": "inversion_counts_se2",
+      "claim": "cor:seam-cusps",
+      "line": 1078,
+      "line_end": 1116,
+      "dependency": "JacobiConcrete.Seam.long_cusp_slope_gap",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/value/fn/fn/fn/fn/fn/fn",
+      "scope": "Substitution of the three displayed endpoint derivative formulas gives a strictly negative cubic coefficient and a positive mixed derivative expression, including in period zero."
+    },
+    "JacobiConcrete.Seam.long_chart_seam_tangent": {
+      "module": "SE2Conjugate.SeamCuspChart",
+      "article": "inversion_counts_se2",
+      "claim": "cor:seam-cusps",
+      "line": 1071,
+      "line_end": 1080,
+      "dependency": "Real.hasDerivAt_cos",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/fn/arg/fn/arg/fn/arg/arg/fn",
+      "scope": "Differentiating the explicit angular quadrature chart gives zero longitudinal slope and the long radius minus the signed transverse correction for the transverse slope."
+    },
+    "JacobiConcrete.Seam.long_chart_mixed_derivative": {
+      "module": "SE2Conjugate.SeamCuspChart",
+      "article": "inversion_counts_se2",
+      "claim": "cor:seam-cusps",
+      "line": 1078,
+      "line_end": 1089,
+      "dependency": "JacobiConcrete.Seam.long_chart_seam_tangent",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/arg/arg/arg/arg/body/body/arg/arg/fn/fn/fn/fn/fn",
+      "scope": "The derivative with respect to squared modulus of the transverse angular slope at the seam equals the slope of the long radius plus the stated positive correction."
+    },
+    "JacobiConcrete.Seam.long_chart_angular_curvature": {
+      "module": "SE2Conjugate.SeamCuspChart",
+      "article": "inversion_counts_se2",
+      "claim": "cor:seam-cusps",
+      "line": 1083,
+      "line_end": 1089,
+      "dependency": "Real.hasDerivAt_cos",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/value/arg/arg/arg/body/body/arg/body/body/arg/fn/arg/fn/arg/arg/fn",
+      "scope": "Twice differentiating the longitudinal component of the explicit chart at a singular radius gives minus twice the product of sine, cosine and squared modulus divided by the cube of the positive signed-cosine magnitude."
     }
   },
   "modules": {
@@ -22221,7 +22338,9 @@
     "SE2Conjugate.SeamCuspPhase": "cab6d9bf6db20e68f66e0bf6f52107bd72efe4b7bf44aab2b591dbc63703c15d",
     "SE2Conjugate.SeamCuspLift": "062201c4da18bb1465c100e5de935adc5e4b7292963b98dc0c722f0ba3d34bbe",
     "SE2Conjugate.SeamCuspNeighborhood": "e94cddc703ba74cb6e205641cd23e0dac560a8bde325aed5cf43b2d76270364c",
-    "SE2Conjugate.SeamShortNeighborhood": "e7682db7b5349fbb7a202c7c2ae825519f1ee09e21239a721aa5cf62d430b8e1"
+    "SE2Conjugate.SeamShortNeighborhood": "e7682db7b5349fbb7a202c7c2ae825519f1ee09e21239a721aa5cf62d430b8e1",
+    "SE2Conjugate.SeamCuspCoefficient": "5d52cacf0d883ea77a2d3acde3b34dd1dc49b041884f93d8e332b31faaddc126",
+    "SE2Conjugate.SeamCuspChart": "2c292a8f45ee3b8fc148841469f45521e874483f10e696a3bb9edfb01716eb90"
   },
   "compiled_supplement": {
     "file": "se2-cusp-certificate-objects.zip",
