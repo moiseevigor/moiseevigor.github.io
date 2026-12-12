@@ -16,6 +16,8 @@ PAPERS = {
     'inversion_counts_se2': ('Geodesic counts', 'se2-geodesic-counts'),
 }
 NAMES = {
+    'central_unfolding_rate': 'The central cusp unfolding derivative',
+
     'cell_map_analytic': 'Analyticity of the full cell chart',
     'central_midpoint_parity': 'Reflection about the central midpoint',
     'central_horizontal_graph': 'Recovering modulus and amplitude',

@@ -5082,7 +5082,7 @@
           "kind": "proposition",
           "line": 5265,
           "statement_sha256": "aa115ebeb4e809c5845d9fc3f32674848153e8255784ee75bec64a55be4409d5",
-          "coverage": "At the critical target both threshold indices equal n and the winding-zero fiber has exactly 4n−2 sources. In every positive cell and all reflected sign representatives the central differential has rank one at K=2E and rank two otherwise. On each fixed-V critical fiber the displacement is a positive square. When the critical amplitude has nonzero sine, the full endpoint has smooth local coordinates (k,V,W). The critical modulus and its level depend smoothly on (V,W). After subtracting the level, the oriented horizontal coordinate is exactly a square in a jointly smooth signed modulus coordinate with a jointly smooth local inverse. At the regular central representative the horizontal target and midpoint offset determine a unique analytic modulus and amplitude. Both are even in the offset. The reduced heading coordinate is odd and its differential vanishes at the base point. The cubic coefficient, unfolding derivative and cusp classification remain open.",
+          "coverage": "At the critical target both threshold indices equal n and the winding-zero fiber has exactly 4n−2 sources. In every positive cell and all reflected sign representatives the central differential has rank one at K=2E and rank two otherwise. On each fixed-V critical fiber the displacement is a positive square. When the critical amplitude has nonzero sine, the full endpoint has smooth local coordinates (k,V,W). The critical modulus and its level depend smoothly on (V,W). After subtracting the level, the oriented horizontal coordinate is exactly a square in a jointly smooth signed modulus coordinate with a jointly smooth local inverse. At the regular central representative the horizontal target and midpoint offset determine a unique analytic modulus and amplitude. Both are even in the offset. The reduced heading coordinate is odd and its differential vanishes at the base point. At fixed U the vertical derivative of the midpoint heading slope is exactly −1. The nonzero cubic coefficient and cusp classification remain open.",
           "evidence": [
             "SE2Inverse.ZeroHeading.critical_overlap_physical_count",
             "SE2Inverse.ZeroHeading.critical_target_minimum",
@@ -5115,7 +5115,8 @@
             "SE2Inverse.ZeroHeading.cell_map_analytic",
             "SE2Inverse.ZeroHeading.central_midpoint_parity",
             "SE2Inverse.ZeroHeading.central_horizontal_graph",
-            "SE2Inverse.ZeroHeading.central_reduced_parity"
+            "SE2Inverse.ZeroHeading.central_reduced_parity",
+            "SE2Inverse.ZeroHeading.central_unfolding_rate"
           ]
         },
         {
@@ -9616,7 +9617,15 @@
           "terms": [
             "SE2Inverse.ZeroHeading.central_reduced_parity"
           ],
-          "scope": "The recovered modulus and amplitude are even in midpoint offset. The reduced third coordinate is analytic and odd for nearby horizontal targets, and its full first derivative vanishes at the central source. The cubic coefficient and unfolding slope still require separate verification."
+          "scope": "The recovered modulus and amplitude are even in midpoint offset. The reduced third coordinate is analytic and odd for nearby horizontal targets, and its full first derivative vanishes at the central source."
+        },
+        {
+          "id": "prop:zero-rank",
+          "line": 5304,
+          "terms": [
+            "SE2Inverse.ZeroHeading.central_unfolding_rate"
+          ],
+          "scope": "Holding U fixed, the recovered amplitude has vertical derivative 1/[−(−1)^n k]. The derivative in V of the midpoint slope of the physical reduced heading is exactly −1 at the regular positive central representative."
         }
       ]
     }
@@ -23750,7 +23759,17 @@
       "line_end": 5303,
       "dependency": "SE2Inverse.ZeroHeading.central_horizontal_graph",
       "path": "value/body/body/body/body/body/body/fn/arg/fn/fn/fn/fn/fn",
-      "scope": "The recovered modulus and amplitude are even in midpoint offset. The reduced third coordinate is analytic and odd for nearby horizontal targets, and its full first derivative vanishes at the central source. The cubic coefficient and unfolding slope still require separate verification."
+      "scope": "The recovered modulus and amplitude are even in midpoint offset. The reduced third coordinate is analytic and odd for nearby horizontal targets, and its full first derivative vanishes at the central source."
+    },
+    "SE2Inverse.ZeroHeading.central_unfolding_rate": {
+      "module": "SE2Conjugate.CentralCuspUnfolding",
+      "article": "inversion_counts_se2",
+      "claim": "prop:zero-rank",
+      "line": 5304,
+      "line_end": 5307,
+      "dependency": "SE2Inverse.ZeroHeading.central_endpoint_columns",
+      "path": "value/body/body/body/body/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/fn/arg/body/body/body/body/body/body/body/body/body/body/value/arg/arg/fn/fn/fn",
+      "scope": "Holding U fixed, the recovered amplitude has vertical derivative 1/[−(−1)^n k]. The derivative in V of the midpoint slope of the physical reduced heading is exactly −1 at the regular positive central representative."
     }
   },
   "modules": {
@@ -24108,7 +24127,8 @@
     "SE2Conjugate.RectifiedEndpoint": "b2309dd2b094fc3d5b08c7c27df77040ef9201457a9d048fa3bf55911975f056",
     "SE2Conjugate.Modulus": "a369623db81a3d7dff9b87ca1a143cd49b7eb89a85ad7d1ea9da121f8ca10fb6",
     "SE2Conjugate.SignedBracket": "389d57ff9d8a1b10de45bb20cac8f140522925b96f7ff222469c11a8bc2e0f23",
-    "SE2Conjugate.CentralCuspGraph": "1f189b9f797f1c0ee2a05cfbdf046ec1bd880dad063f17dfc9ef0233134b1452"
+    "SE2Conjugate.CentralCuspGraph": "1f189b9f797f1c0ee2a05cfbdf046ec1bd880dad063f17dfc9ef0233134b1452",
+    "SE2Conjugate.CentralCuspUnfolding": "3b14fe2ddd3a5179b143dc0f8a7e242f104257b0ba89429f836ee8ba3d6b3dea"
   },
   "compiled_supplement": {
     "file": "se2-cusp-certificate-objects.zip",
