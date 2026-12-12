@@ -16,6 +16,12 @@ PAPERS = {
     'inversion_counts_se2': ('Geodesic counts', 'se2-geodesic-counts'),
 }
 NAMES = {
+    'height_asymptote_bound': 'A finite error bound for the slant asymptote',
+    'height_slope_asymptote': 'How fast the boundary and its tangent approach the asymptote',
+    'ray_slope_endpoint_limits': 'The two endpoint limits of the polar slope',
+    'tangent_intercept_falls': 'Why the tangent intercept decreases',
+    'unique_radial_tangent': 'Exactly one tangent line through the origin',
+
     'plane_chart_unit': 'Length of a rectified unit ray',
     'plane_sheet_open_convex': 'Convexity in the physical plane',
     'plane_sheet_components': 'Two fixed-heading target components',
@@ -1033,6 +1039,7 @@ NAMES = {
 }
 # Reader titles and inclusive excerpt ranges in the edition checked against the ledger.
 PASSAGES = {
+    'eq:image-asymptote': ('The fixed-heading slant asymptote', 2298, 2304, 'cba6b03ce01e9954a68893ec88e2edabde0b35064161bd9463cd5a12b3b88470'),
     'eq:orientation': ('Orientation in atlas coordinates', 695, 701, 'a9f43d08932df0cb43d503396aa1b16ab173381f84b559c7b7a5daa6e2aaf718'),
     'eq:app-projection-reduction': ('The projection certificate polynomial', 3053, 3061, 'ce16a3269e98cf5253adeb30273911baa941ab6b49059e0dcd70bad3173a303d'),
     'eq:j2': ('The reduced Jacobian in amplitude coordinates', 216, 220, '19f8626efc441726c86b38153c22d5b7b26e6c6e6f047fc2a032fc85f25781d2'),

@@ -4512,7 +4512,7 @@
           "kind": "lemma",
           "line": 2254,
           "statement_sha256": "0433644fccb34de9fc3d0ad680d7b02918ceee0239f91e095f17730a1637a823",
-          "coverage": "At fixed nonzero heading the strict target inequality has exactly two nonempty open convex components in the physical plane. The signed height is strictly convex, and its polar slope strictly decreases to one minimizing radius and increases thereafter. Analytic dependence on heading and surjectivity of the rotating endpoint map onto the region are separate obligations.",
+          "coverage": "At each strict heading Lean verifies the two open convex components of the strict target inequality, strict convexity of the signed height, a unique positive tangency radius, strict monotonicity on either side of the polar-slope minimum, and both endpoint limits. Both exponential remainder estimates are verified. Analytic dependence on heading and surjectivity of the rotating endpoint map onto the region are separate obligations.",
           "evidence": [
             "SE2Inverse.Separatrix.hyperbolic_deficit_pos",
             "SE2Inverse.Separatrix.radial_bracket_neg",
@@ -4523,7 +4523,12 @@
             "SE2Inverse.Separatrix.signed_height_strict_convex",
             "SE2Inverse.Separatrix.ray_slope_branches",
             "SE2Inverse.Separatrix.plane_sheet_open_convex",
-            "SE2Inverse.Separatrix.plane_sheet_components"
+            "SE2Inverse.Separatrix.plane_sheet_components",
+            "SE2Inverse.Separatrix.height_asymptote_bound",
+            "SE2Inverse.Separatrix.height_slope_asymptote",
+            "SE2Inverse.Separatrix.ray_slope_endpoint_limits",
+            "SE2Inverse.Separatrix.tangent_intercept_falls",
+            "SE2Inverse.Separatrix.unique_radial_tangent"
           ]
         },
         {
@@ -9887,6 +9892,55 @@
             "JacobiConcrete.Winding.boundary_heading_no_equilibria"
           ],
           "scope": "At every nonzero boundary displacement and strict nonzero principal heading neither equilibrium flow can reach the target, at any nonnegative time or in any winding class."
+        },
+        {
+          "id": "lem:image-convexity",
+          "line": 2298,
+          "terms": [
+            "SE2Inverse.Separatrix.height_asymptote_bound"
+          ],
+          "scope": "For V≥1 the positive height remainder above w(V−1) is bounded by an explicit multiple of V exp(−2V) depending only on w."
+        },
+        {
+          "id": "lem:image-convexity",
+          "line": 2301,
+          "terms": [
+            "SE2Inverse.Separatrix.height_slope_asymptote"
+          ],
+          "scope": "Both the height remainder above w(V−1) and the slope error relative to w are O(V exp(−2V)) at infinity for fixed w>0. Convexity compares the derivative with the preceding unit secant."
+        },
+        {
+          "id": "lem:image-convexity",
+          "line": 2261,
+          "terms": [
+            "SE2Inverse.Separatrix.ray_slope_endpoint_limits"
+          ],
+          "scope": "The ratio of boundary height to positive radius tends to infinity at the origin and to w at infinity."
+        },
+        {
+          "id": "lem:image-convexity",
+          "line": 2306,
+          "terms": [
+            "SE2Inverse.Separatrix.tangent_intercept_falls"
+          ],
+          "scope": "The vertical intercept of the tangent line decreases strictly on the positive axis."
+        },
+        {
+          "id": "lem:image-convexity",
+          "line": 2257,
+          "terms": [
+            "SE2Inverse.Separatrix.unique_radial_tangent"
+          ],
+          "scope": "There is exactly one positive radius where the height equals radius times the derivative of height."
+        },
+        {
+          "id": "eq:image-asymptote",
+          "line": 2301,
+          "terms": [
+            "SE2Inverse.Separatrix.height_asymptote_bound",
+            "SE2Inverse.Separatrix.height_slope_asymptote"
+          ],
+          "scope": "The two error estimates for the fixed-heading boundary and its tangent."
         }
       ]
     }
@@ -24311,6 +24365,56 @@
       "dependency": "JacobiConcrete.Winding.equilibrium_excludes_target",
       "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
       "scope": "At every nonzero boundary displacement and strict nonzero principal heading neither equilibrium flow can reach the target, at any nonnegative time or in any winding class."
+    },
+    "SE2Inverse.Separatrix.height_asymptote_bound": {
+      "module": "SE2Conjugate.BoundaryAsymptote",
+      "article": "inversion_counts_se2",
+      "claim": "lem:image-convexity",
+      "line": 2298,
+      "line_end": 2304,
+      "dependency": "SE2Inverse.Separatrix.ray_height_lower_line",
+      "path": "value/body/body/body/body/body/body/body/fn/arg/body/body/body/body/body/body/body/fn/arg/body/body/body/fn/arg/body/body/body/body/body/body/body/fn/arg/arg/fn/fn/fn",
+      "scope": "For V≥1 the positive height remainder above w(V−1) is bounded by an explicit multiple of V exp(−2V) depending only on w."
+    },
+    "SE2Inverse.Separatrix.height_slope_asymptote": {
+      "module": "SE2Conjugate.BoundaryAsymptote",
+      "article": "inversion_counts_se2",
+      "claim": "lem:image-convexity",
+      "line": 2301,
+      "line_end": 2304,
+      "dependency": "SE2Inverse.Separatrix.height_asymptote_bound",
+      "path": "value/body/body/body/body/body/fn/arg/arg/arg/arg/arg/arg/body/body/value/fn/fn/fn/fn",
+      "scope": "Both the height remainder above w(V−1) and the slope error relative to w are O(V exp(−2V)) at infinity for fixed w>0. Convexity compares the derivative with the preceding unit secant."
+    },
+    "SE2Inverse.Separatrix.ray_slope_endpoint_limits": {
+      "module": "SE2Conjugate.BoundaryAsymptote",
+      "article": "inversion_counts_se2",
+      "claim": "lem:image-convexity",
+      "line": 2261,
+      "line_end": 2264,
+      "dependency": "SE2Inverse.Separatrix.height_lt_asymptotic_line",
+      "path": "value/body/body/arg/body/arg/arg/arg/arg/body/body/arg/arg/fn/fn/fn/fn",
+      "scope": "The ratio of boundary height to positive radius tends to infinity at the origin and to w at infinity."
+    },
+    "SE2Inverse.Separatrix.tangent_intercept_falls": {
+      "module": "SE2Conjugate.BoundaryAsymptote",
+      "article": "inversion_counts_se2",
+      "claim": "lem:image-convexity",
+      "line": 2306,
+      "line_end": 2309,
+      "dependency": "SE2Inverse.Separatrix.radial_height_slope_rises",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/value/fn/arg/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "The vertical intercept of the tangent line decreases strictly on the positive axis."
+    },
+    "SE2Inverse.Separatrix.unique_radial_tangent": {
+      "module": "SE2Conjugate.BoundaryAsymptote",
+      "article": "inversion_counts_se2",
+      "claim": "lem:image-convexity",
+      "line": 2257,
+      "line_end": 2261,
+      "dependency": "SE2Inverse.Separatrix.tangent_intercept_falls",
+      "path": "value/body/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/body/fn/arg/body/body/body/arg/arg/body/body/fn/fn/fn/fn/fn/arg/fn/fn",
+      "scope": "There is exactly one positive radius where the height equals radius times the derivative of height."
     }
   },
   "modules": {
@@ -24685,7 +24789,8 @@
     "SE2Conjugate.BoundaryEquilibria": "4a8c9867849587f95afb06c6e0b3baef6919d5a587000261e8cbfa321fe86183",
     "SE2Conjugate.Zeros": "f6f233eeae18a5b77d068d607d7a3cd497beed86a4d90d915ec607219f96bbd8",
     "SE2Conjugate.BeforeFirst": "5dd8f6e34193f0be4a2b97fa01c14a365e6eec10ec910d22a0930aca16063ec8",
-    "SE2Conjugate.FirstRootDependence": "1fef77c28bc5f543b262a1d64a63e64931a2214a2675d3e305913422b99aeaee"
+    "SE2Conjugate.FirstRootDependence": "1fef77c28bc5f543b262a1d64a63e64931a2214a2675d3e305913422b99aeaee",
+    "SE2Conjugate.BoundaryAsymptote": "28d0bf95e67f53e44164a8024ffc808d17ed1db585db2785a1319147a78acf32"
   },
   "compiled_supplement": {
     "file": "se2-cusp-certificate-objects.zip",
