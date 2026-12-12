@@ -16,6 +16,11 @@ PAPERS = {
     'inversion_counts_se2': ('Geodesic counts', 'se2-geodesic-counts'),
 }
 NAMES = {
+    'peak_offset_hessian': 'Identify the offset curvature',
+    'peak_time_hessian': 'Identify the mixed and inverse-scale entries',
+    'stationary_height_hessian': 'Differentiate along the stationary graph',
+    'critical_peak_coefficient': 'The peak velocity and quadratic height coefficient',
+
     'square_factor_curvature': 'Recover curvature from the quadratic factor',
     'critical_target_analytic': 'Joint analyticity at the critical target',
     'critical_residual_curvature': 'The exact critical curvature',

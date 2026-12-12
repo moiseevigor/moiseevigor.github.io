@@ -4880,7 +4880,7 @@
           "line": 4157,
           "statement_sha256": "a1a04a35b3cc8712cf96247e35512c8cb856da8696789cb97f57d25b79986d03",
           "previous_id": "source-line-4157",
-          "coverage": "Lean verifies the local two-or-zero count for a strictly concave residual under the stationary-point, regularity and endpoint hypotheses, including simplicity of both roots. It proves the exact displacements and simplicity for the two limiting quadratics and excludes roots at negative limiting height. For the concrete elliptic residual at zero inverse scale Lean proves the unique admissible root, its zero slope, strict local maximum and exact quadratic factor with the stated center coefficient. All sufficiently large physical sources of both selected families lie in any prescribed neighborhood of that offset. Lean verifies the exact second derivative, continuation of the stationary offset as a locally unique analytic graph, strict negative curvature nearby and the first derivative of the peak height. The quadratic height coefficient, finite-scale family counts and asymptotic root errors remain separate obligations.",
+          "coverage": "Lean verifies the local two-or-zero count for a strictly concave residual under the stationary-point, regularity and endpoint hypotheses, including simplicity of both roots. It proves the exact displacements and simplicity for the two limiting quadratics and excludes roots at negative limiting height. For the concrete elliptic residual at zero inverse scale Lean proves the unique admissible root, its zero slope, strict local maximum and exact quadratic factor with the stated center coefficient. All sufficiently large physical sources of both selected families lie in any prescribed neighborhood of that offset. Lean verifies the exact second derivative, continuation of the stationary offset as a locally unique analytic graph, strict negative curvature nearby and the first derivative of the peak height. On that graph Lean proves the offset velocity b/(2A) and the quadratic height coefficient c₂+b²/(4A) using the partial derivatives of the original residual. Finite-scale family counts and the stated asymptotic remainder estimates remain separate obligations.",
           "evidence": [
             "SE2Inverse.CriticalSplit.linear_split",
             "SE2Inverse.CriticalSplit.quadratic_split",
@@ -4900,7 +4900,11 @@
             "JacobiConcrete.HalfTurn.critical_residual_curvature",
             "JacobiConcrete.HalfTurn.analytic_peak_graph",
             "JacobiConcrete.HalfTurn.critical_moving_peak",
-            "JacobiConcrete.HalfTurn.critical_height_rate"
+            "JacobiConcrete.HalfTurn.critical_height_rate",
+            "JacobiConcrete.HalfTurn.peak_offset_hessian",
+            "JacobiConcrete.HalfTurn.peak_time_hessian",
+            "JacobiConcrete.HalfTurn.stationary_height_hessian",
+            "JacobiConcrete.HalfTurn.critical_peak_coefficient"
           ]
         },
         {
@@ -10946,6 +10950,38 @@
             "JacobiConcrete.HalfTurn.critical_height_rate"
           ],
           "scope": "Along any differentiable path through the critical offset, the derivative of the residual height equals its inverse-scale partial derivative at the center. This applies to the analytic peak graph."
+        },
+        {
+          "id": "thm:dilation-critical",
+          "line": 4161,
+          "terms": [
+            "JacobiConcrete.HalfTurn.peak_offset_hessian"
+          ],
+          "scope": "The second offset derivative on a fixed inverse-scale slice equals the offset-offset entry of the joint Hessian."
+        },
+        {
+          "id": "thm:dilation-critical",
+          "line": 4161,
+          "terms": [
+            "JacobiConcrete.HalfTurn.peak_time_hessian"
+          ],
+          "scope": "The mixed entry differentiates the offset slope with respect to inverse scale. The pure entry is the ordinary second derivative along a fixed offset."
+        },
+        {
+          "id": "thm:dilation-critical",
+          "line": 4189,
+          "terms": [
+            "JacobiConcrete.HalfTurn.stationary_height_hessian"
+          ],
+          "scope": "Differentiating stationarity gives the peak velocity. Hessian symmetry then gives the quadratic coefficient of its height from the mixed and pure partial derivatives."
+        },
+        {
+          "id": "thm:dilation-critical",
+          "line": 4189,
+          "terms": [
+            "JacobiConcrete.HalfTurn.critical_peak_coefficient"
+          ],
+          "scope": "On the locally unique analytic critical graph of the actual signed residual, the offset velocity is b/(2A) and half the second height derivative equals c₂+b²/(4A)."
         }
       ]
     }
@@ -26510,6 +26546,46 @@
       "dependency": "JacobiConcrete.HalfTurn.critical_residual_maximum",
       "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/value/arg/arg/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
       "scope": "Along any differentiable path through the critical offset, the derivative of the residual height equals its inverse-scale partial derivative at the center. This applies to the analytic peak graph."
+    },
+    "JacobiConcrete.HalfTurn.peak_offset_hessian": {
+      "module": "SE2Conjugate.PeakHessian",
+      "article": "inversion_counts_se2",
+      "claim": "thm:dilation-critical",
+      "line": 4161,
+      "line_end": 4165,
+      "dependency": "JacobiConcrete.HalfTurn.hessian_column_rate",
+      "path": "value/body/body/body/body/body/body/body/fn/arg/arg/arg/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "The second offset derivative on a fixed inverse-scale slice equals the offset-offset entry of the joint Hessian."
+    },
+    "JacobiConcrete.HalfTurn.peak_time_hessian": {
+      "module": "SE2Conjugate.PeakHessian",
+      "article": "inversion_counts_se2",
+      "claim": "thm:dilation-critical",
+      "line": 4161,
+      "line_end": 4165,
+      "dependency": "JacobiConcrete.HalfTurn.hessian_column_rate",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/fn/arg/fn/arg/arg/arg/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "The mixed entry differentiates the offset slope with respect to inverse scale. The pure entry is the ordinary second derivative along a fixed offset."
+    },
+    "JacobiConcrete.HalfTurn.stationary_height_hessian": {
+      "module": "SE2Conjugate.PeakHessian",
+      "article": "inversion_counts_se2",
+      "claim": "thm:dilation-critical",
+      "line": 4189,
+      "line_end": 4192,
+      "dependency": "ContDiffAt.isSymmSndFDerivAt",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/fn/arg/body/body/body/body/fn/arg/body/fn/arg/body/value/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "Differentiating stationarity gives the peak velocity. Hessian symmetry then gives the quadratic coefficient of its height from the mixed and pure partial derivatives."
+    },
+    "JacobiConcrete.HalfTurn.critical_peak_coefficient": {
+      "module": "SE2Conjugate.CriticalPeakCoefficient",
+      "article": "inversion_counts_se2",
+      "claim": "thm:dilation-critical",
+      "line": 4189,
+      "line_end": 4192,
+      "dependency": "JacobiConcrete.HalfTurn.stationary_height_hessian",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/body/body/value/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "On the locally unique analytic critical graph of the actual signed residual, the offset velocity is b/(2A) and half the second height derivative equals c₂+b²/(4A)."
     }
   },
   "modules": {
@@ -26957,11 +27033,13 @@
     "SE2Conjugate.CriticalSquareCurvature": "0ff137184d442bb7d69943c2dc7072ad92b3b01e65e0d9ed265a4b8eba46b85b",
     "SE2Conjugate.CriticalResidualCurvature": "aee19aeb6fbcc2f182829b00084af7ab4eaaea8ea8bb8fb2a0384380b506ccc7",
     "SE2Conjugate.AnalyticPeakGraph": "25be1ebc9738b24ea617d281644684f916f9642057df82407ca607c4e2a89ec8",
-    "SE2Conjugate.CriticalMovingPeak": "044c63656bd16d12745084ffb81dcbb06be93ad377fa3d6071214106cdbf5b0b"
+    "SE2Conjugate.CriticalMovingPeak": "044c63656bd16d12745084ffb81dcbb06be93ad377fa3d6071214106cdbf5b0b",
+    "SE2Conjugate.PeakHessian": "e3bb8e3a3a6c4fdb89d8518665f161cfeffa2e01968ca4a1b81ccb10e51d18e0",
+    "SE2Conjugate.CriticalPeakCoefficient": "0d98c24fe961f748a57499b770b0364bda64073d8ebe3863055801f204a73949"
   },
   "compiled_supplement": {
     "file": "se2-cusp-certificate-objects.zip",
-    "sha256": "40fbcf6e616ea0dbd54027a184374ea374c428285b621fa999ec5e0ef5a4edd2",
+    "sha256": "01734abc31b16288f5571293ed0b4918469b824c8b2f82f7f65afd6efa387c24",
     "modules": [
       "SE2Conjugate.RightCuspHighCertificate",
       "SE2Conjugate.RightCuspLowCertificate",
@@ -27048,7 +27126,9 @@
       "SE2Conjugate.CriticalSquareCurvature",
       "SE2Conjugate.CriticalResidualCurvature",
       "SE2Conjugate.AnalyticPeakGraph",
-      "SE2Conjugate.CriticalMovingPeak"
+      "SE2Conjugate.CriticalMovingPeak",
+      "SE2Conjugate.PeakHessian",
+      "SE2Conjugate.CriticalPeakCoefficient"
     ]
   }
 }
