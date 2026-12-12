@@ -1090,9 +1090,11 @@
             "DoubleFlip.moving_circle_smooth",
             "DoubleFlip.moving_modulus_second_limit",
             "DoubleFlip.signed_angle_lifts",
-            "DoubleFlip.moving_angle_rates"
+            "DoubleFlip.moving_angle_rates",
+            "DoubleFlip.elliptic_arc_rate",
+            "DoubleFlip.moving_arc_first"
           ],
-          "coverage": "Lean verifies uniform convergence of the critical quadratic, the critical level bound, and the limiting level profile and its first two derivatives. The modulus correction converges after two angular derivatives at each fixed angle of nonzero limiting width. Both endpoint lifts select the forward arc. Their two linear coefficients are proved, and their cubic remainder estimates are open. On each admissible principal slice the exact scaled curvature is cubic in displacement. The physical polynomial covers every positive displacement. The sign criterion for a cubic uses only the four admissible samples at 1, 2, 3 and 4. These limits and the claimed second-order rates for the two lower critical coefficients remain open."
+          "coverage": "Lean verifies uniform convergence of the critical quadratic, the critical level bound, and the limiting level profile and its first two derivatives. The modulus correction converges after two angular derivatives at each fixed angle of nonzero limiting width. Both endpoint lifts select the forward arc. Their two linear coefficients are proved, and their cubic remainder estimates are open. The constant and linear terms of the reconstructed elliptic residual are verified. Its cubic remainder remains open. On each admissible principal slice the exact scaled curvature is cubic in displacement. The physical polynomial covers every positive displacement. The sign criterion for a cubic uses only the four admissible samples at 1, 2, 3 and 4. These limits and the claimed second-order rates for the two lower critical coefficients remain open."
         },
         {
           "id": "prop:double-flip-neighborhood",
@@ -3593,6 +3595,22 @@
             "DoubleFlip.moving_angle_rates"
           ],
           "scope": "At fixed rescaled angle and nonzero limiting width the scale derivatives at zero are C₀/k and −C₁/k. This verifies the linear coefficients. The cubic remainder estimate is open."
+        },
+        {
+          "id": "prop:double-flip-cone",
+          "line": 2126,
+          "terms": [
+            "DoubleFlip.elliptic_arc_rate"
+          ],
+          "scope": "At endpoints −π/2 and π/2, if the squared modulus is stationary to first order, the arc derivative is the difference of the endpoint velocities times k²/√(1−k²)."
+        },
+        {
+          "id": "prop:double-flip-cone",
+          "line": 2126,
+          "terms": [
+            "DoubleFlip.moving_arc_first"
+          ],
+          "scope": "For fixed rescaled angle and nonzero limiting width the reconstructed elliptic arc starts at half the cell drift. Its first scale derivative is −ku(w)/√(1−k²). The cubic remainder estimate remains open."
         }
       ]
     },
@@ -22909,6 +22927,26 @@
       "dependency": "DoubleFlip.moving_left_cosine_limit",
       "path": "value/body/body/body/body/body/body/body/body/body/body/body/value/arg/fn/fn/fn/fn/fn",
       "scope": "At fixed rescaled angle and nonzero limiting width the scale derivatives at zero are C₀/k and −C₁/k. This verifies the linear coefficients. The cubic remainder estimate is open."
+    },
+    "DoubleFlip.elliptic_arc_rate": {
+      "module": "SE2Conjugate.DoubleFlipArcRate",
+      "article": "first_caustic_se2",
+      "claim": "prop:double-flip-cone",
+      "line": 2126,
+      "line_end": 2130,
+      "dependency": "SE2Inverse.Trial.Chart.short_primitive_rate",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/fn/arg/fn/arg/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "At endpoints −π/2 and π/2, if the squared modulus is stationary to first order, the arc derivative is the difference of the endpoint velocities times k²/√(1−k²)."
+    },
+    "DoubleFlip.moving_arc_first": {
+      "module": "SE2Conjugate.DoubleFlipMovingArc",
+      "article": "first_caustic_se2",
+      "claim": "prop:double-flip-cone",
+      "line": 2126,
+      "line_end": 2130,
+      "dependency": "DoubleFlip.elliptic_arc_rate",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/arg/fn/arg/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "For fixed rescaled angle and nonzero limiting width the reconstructed elliptic arc starts at half the cell drift. Its first scale derivative is −ku(w)/√(1−k²). The cubic remainder estimate remains open."
     }
   },
   "modules": {
@@ -23230,7 +23268,9 @@
     "SE2Conjugate.PhysicalPositiveSamples": "eafe48ca73aea52682408aa6032d3902336c92d712a658b45add54c733879358",
     "SE2Conjugate.DoubleFlipSmoothCircle": "04725e72eb25394551da24e806e752ceb4ab246f5e27d1e43025dd60fe000e8f",
     "SE2Conjugate.DoubleFlipModulusJet": "55b8275bf8dd4039522354af3fb8c7efd60802fd65e4fc3959c6dcaf8a1a691e",
-    "SE2Conjugate.DoubleFlipAngleLift": "3fa9d69330e9ace3b4d7427ddf3357decb5ddb4fee3307797955f4ab1c7ff6ca"
+    "SE2Conjugate.DoubleFlipAngleLift": "3fa9d69330e9ace3b4d7427ddf3357decb5ddb4fee3307797955f4ab1c7ff6ca",
+    "SE2Conjugate.DoubleFlipArcRate": "a2e3611621ba10620c4ca833bbc863a30873686248a398e38e8574d5fc33e61b",
+    "SE2Conjugate.DoubleFlipMovingArc": "48544c9bc29fb5b9ebfe9af22de25463b75e758a24443214f7e46a928db2aade"
   },
   "compiled_supplement": {
     "file": "se2-cusp-certificate-objects.zip",

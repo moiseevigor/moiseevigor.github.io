@@ -16,6 +16,9 @@ PAPERS = {
     'inversion_counts_se2': ('Geodesic counts', 'se2-geodesic-counts'),
 }
 NAMES = {
+    'elliptic_arc_rate': 'How endpoint motion changes the elliptic arc',
+    'moving_arc_first': 'The constant and linear terms of the elliptic residual',
+
     'signed_angle_lifts': 'Choosing the forward endpoint angles',
     'moving_angle_rates': 'First scale derivatives of the endpoint angles',
 
