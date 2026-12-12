@@ -16,6 +16,8 @@ PAPERS = {
     'inversion_counts_se2': ('Geodesic counts', 'se2-geodesic-counts'),
 }
 NAMES = {
+    'weighted_drift_strictMono': 'Why the weighted drift increases',
+
     'full_angle_rises': 'The full angle rises on both signed arcs',
     'target_drift_falls': 'The required drift falls',
     'signed_source_modulus_order': 'The second source has smaller modulus',

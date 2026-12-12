@@ -4728,7 +4728,11 @@
           "kind": "proposition",
           "line": 3565,
           "statement_sha256": "b37f5e8ba293271161afdcf627b6343de94086b1017f4208520fdd3f0e9a91b0",
-          "previous_id": "source-line-3565"
+          "previous_id": "source-line-3565",
+          "coverage": "Lean proves strict increase of the weighted incomplete drift from its transformed integral at fixed cutoff. The signed graph limits, exhaustive critical-source cover, fold classification and resulting physical counts remain separate obligations.",
+          "evidence": [
+            "SE2Inverse.WeightedDrift.weighted_drift_strictMono"
+          ]
         },
         {
           "id": "thm:general-pair-order",
@@ -10325,6 +10329,14 @@
             "SE2Inverse.PairOrder.new_clock_anchor_margins"
           ],
           "scope": "The recorded lower clock bound from the E125 positive period-three fold exceeds each earlier upper clock by more than 2.524 after the 4/3 allowance."
+        },
+        {
+          "id": "prop:nine-source-interval",
+          "line": 3625,
+          "terms": [
+            "SE2Inverse.WeightedDrift.weighted_drift_strictMono"
+          ],
+          "scope": "With the cutoff fixed between zero and one, the transformed incomplete drift multiplied by the square root of the modulus gap increases strictly. The proof compares integrands directly."
         }
       ]
     }
@@ -25209,6 +25221,16 @@
       "dependency": "SE2Inverse.PairOrder.new_clock_anchor_margins._proof_1_1",
       "path": "value",
       "scope": "The recorded lower clock bound from the E125 positive period-three fold exceeds each earlier upper clock by more than 2.524 after the 4/3 allowance."
+    },
+    "SE2Inverse.WeightedDrift.weighted_drift_strictMono": {
+      "module": "SE2Conjugate.WeightedDriftOrder",
+      "article": "inversion_counts_se2",
+      "claim": "prop:nine-source-interval",
+      "line": 3625,
+      "line_end": 3638,
+      "dependency": "SE2Inverse.WeightedDrift.weighted_integral_increases",
+      "path": "value/body/body/body/body/body/body/body/body/arg/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "With the cutoff fixed between zero and one, the transformed incomplete drift multiplied by the square root of the modulus gap increases strictly. The proof compares integrands directly."
     }
   },
   "modules": {
@@ -25605,11 +25627,12 @@
     "SE2Conjugate.PairSourceOrder": "4e80c6a605a37ae8ed41fda2d8ca683d98bee6c31f59e0bc0837085477a1b1e0",
     "SE2Conjugate.PairClockOrder": "6f56bca589bbe2a9103a72e71984832bab72e182250468ef756fb2c45cb67c46",
     "SE2Conjugate.PairClockBound": "e82fb7946ca903a69eb335f5f352e33553a00a2bd8beb4e0c1752f95de338690",
-    "SE2Conjugate.PairClockAnchors": "3588886f2decba230a486b84524eedfef5a1ca95e2624650943e5277c614c589"
+    "SE2Conjugate.PairClockAnchors": "3588886f2decba230a486b84524eedfef5a1ca95e2624650943e5277c614c589",
+    "SE2Conjugate.WeightedDriftOrder": "6b32d7e2aee03de7ca2c5661453452c0a2393866a3158355bdc0c832cdd71919"
   },
   "compiled_supplement": {
     "file": "se2-cusp-certificate-objects.zip",
-    "sha256": "401aa45d93058323d0e5eda43d4669394fde476502bc579cf496870c011b51a7",
+    "sha256": "904079481a98ad558592571722f32bdcac832088665db32e3d194e92a23cc58b",
     "modules": [
       "SE2Conjugate.RightCuspHighCertificate",
       "SE2Conjugate.RightCuspLowCertificate",
@@ -25645,7 +25668,8 @@
       "SE2Conjugate.PairSourceOrder",
       "SE2Conjugate.PairClockOrder",
       "SE2Conjugate.PairClockBound",
-      "SE2Conjugate.PairClockAnchors"
+      "SE2Conjugate.PairClockAnchors",
+      "SE2Conjugate.WeightedDriftOrder"
     ]
   }
 }
