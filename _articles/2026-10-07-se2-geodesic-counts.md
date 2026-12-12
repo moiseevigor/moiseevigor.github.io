@@ -30,7 +30,7 @@ A source is an initial normal covector of Hamiltonian energy $1/2$ and a positiv
 
 For a strict heading $0<\lvert\theta\rvert<\pi$, distinguish the finite **rotating fiber** from the **full normal fiber**, which can be countably infinite because it also contains nonzero heading-winding classes. Neither is the count of minimizing paths. The latter uses the known optimal synthesis.
 
-<span id="nine-source-arcs"></span>At the nine-source target, the rotating calculation reduces to [two signed intervals](/projects/proof-atlas/se2-articles/#nine_admissible_arcs). Squaring a spatial equation loses the sign of a cosine. [Restoring that sign](/projects/proof-atlas/se2-articles/#nine_signed_midpoint) recovers the original equation. Along either arc, the spatial residual has a strictly negative normal derivative. This makes [a simple scalar root sufficient for a nonsingular residual Jacobian](/projects/proof-atlas/se2-articles/#nine_scalar_regular).
+<span id="nine-source-arcs"></span>At the nine-source target, the rotating calculation reduces to [two signed intervals](/projects/proof-atlas/se2-articles/#nine_admissible_arcs). Squaring a spatial equation loses the sign of a cosine. [Restoring that sign](/projects/proof-atlas/se2-articles/#nine_signed_midpoint) recovers the original equation. The [source coordinates have positive determinant](/projects/proof-atlas/se2-articles/#nine_source_coordinate_det) on both arcs. In these coordinates a [simple scalar root gives a nonsingular spatial Jacobian](/projects/proof-atlas/se2-articles/#nine_spatial_rank_iff).
 
 <details markdown="1">
 <summary>How the separatrix determines a source</summary>

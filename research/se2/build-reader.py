@@ -16,6 +16,13 @@ PAPERS = {
     'inversion_counts_se2': ('Geodesic counts', 'se2-geodesic-counts'),
 }
 NAMES = {
+    'nine_angle_derivative': 'Angle derivative on the two signed arcs',
+    'nine_source_coordinate_det': 'Positive source-coordinate determinant',
+    'nine_heading_rate': 'Heading derivative in the midpoint angle',
+    'nine_heading_local_inverse': 'Recover the midpoint angle from heading',
+    'nine_residual_change_det': 'Residual changes preserve nonsingularity',
+    'nine_spatial_rank_iff': 'Transfer the scalar test to the two spatial errors',
+
     'nine_residual_on_arc': 'The spatial residual vanishes on the arc',
     'nine_residual_transverse': 'Transversality of the spatial equation',
     'nine_scalar_regular': 'Simple roots and the residual Jacobian',

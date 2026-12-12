@@ -4657,7 +4657,7 @@
           "line": 3374,
           "statement_sha256": "8db27c78b6ce5c3dd2751a0e77c8dec7df56022cbd4e3488625c31f90fa5cd78",
           "previous_id": "source-line-3374",
-          "coverage": "At the prescribed target Lean verifies the countably infinite nonzero-winding family. For the zero-winding calculation it verifies the two signed parameter intervals, strict positivity of the reconstructed radicals, the modulus identity and the sign needed to reverse the squaring step in the spatial midpoint equation. The nine roots, their regularity, period counts and time ordering still require the manuscript certificates. The signed spatial residual vanishes on the explicit arc and has strictly negative normal derivative. A simple scalar root gives a nonsingular two-dimensional residual Jacobian. Passing to the full physical exponential map requires the remaining coordinate changes.",
+          "coverage": "At the prescribed target Lean verifies the countably infinite nonzero-winding family. For the zero-winding calculation it verifies the two signed parameter intervals, strict positivity of the reconstructed radicals, the modulus identity and the sign needed to reverse the squaring step in the spatial midpoint equation. The nine roots, their regularity, period counts and time ordering still require the manuscript certificates. The signed spatial residual vanishes on the explicit arc and has strictly negative normal derivative. A simple scalar root gives a nonsingular two-dimensional residual Jacobian. The signed (a,σ) to (m,α) coordinate determinant is positive. At fixed modulus and amplitude the midpoint heading has a two-sided local inverse; its derivative times the amplitude derivative of p is −1/a. The triangular residual change transfers the scalar test to the two spatial errors. Identifying the concrete elliptic residual and the full physical differential at each certified root remains open in Lean.",
           "evidence": [
             "JacobiConcrete.Winding.nine_source_nonzero_windings",
             "SE2Inverse.NineSource.nine_modulus_deficit",
@@ -4666,7 +4666,13 @@
             "SE2Inverse.NineSource.nine_radicals_and_modulus",
             "SE2Inverse.NineSource.nine_residual_on_arc",
             "SE2Inverse.NineSource.nine_residual_transverse",
-            "SE2Inverse.NineSource.nine_scalar_regular"
+            "SE2Inverse.NineSource.nine_scalar_regular",
+            "SE2Inverse.NineSource.nine_angle_derivative",
+            "SE2Inverse.NineSource.nine_source_coordinate_det",
+            "SE2Inverse.NineSource.nine_heading_rate",
+            "SE2Inverse.NineSource.nine_heading_local_inverse",
+            "SE2Inverse.NineSource.nine_residual_change_det",
+            "SE2Inverse.NineSource.nine_spatial_rank_iff"
           ]
         },
         {
@@ -10109,6 +10115,54 @@
             "SE2Inverse.NineSource.nine_scalar_regular"
           ],
           "scope": "The two-dimensional residual Jacobian is nonsingular exactly when the negative restricted first residual has nonzero derivative. Its determinant equals minus the spatial normal derivative times the scalar derivative."
+        },
+        {
+          "id": "prop:period-action-example",
+          "line": 3494,
+          "terms": [
+            "SE2Inverse.NineSource.nine_angle_derivative"
+          ],
+          "scope": "The derivative of the endpoint angle as a function of its squared sine has opposite signs on the two cosine branches."
+        },
+        {
+          "id": "prop:period-action-example",
+          "line": 3494,
+          "terms": [
+            "SE2Inverse.NineSource.nine_source_coordinate_det"
+          ],
+          "scope": "On either arc the coordinate determinant for (a,σ) to (m,α) is |a| divided by (1+w²) σ √σ √(1−σ). It is positive for every nonzero a and every 0<σ<1."
+        },
+        {
+          "id": "prop:period-action-example",
+          "line": 3507,
+          "terms": [
+            "SE2Inverse.NineSource.nine_heading_rate"
+          ],
+          "scope": "At fixed modulus, elliptic amplitude and period the derivative of the rotating heading coordinate w in the midpoint angle η is −a/d."
+        },
+        {
+          "id": "prop:period-action-example",
+          "line": 3507,
+          "terms": [
+            "SE2Inverse.NineSource.nine_heading_local_inverse"
+          ],
+          "scope": "For a≠0 the heading has a two-sided local inverse at fixed modulus and amplitude. Its derivative is −d/a. The product with the amplitude derivative of the flight parameter p is −1/a."
+        },
+        {
+          "id": "prop:period-action-example",
+          "line": 3499,
+          "terms": [
+            "SE2Inverse.NineSource.nine_residual_change_det"
+          ],
+          "scope": "At a solution the source derivatives of the row factors cancel. Scaling the first error by a positive factor b and subtracting a multiple of that error from the second multiplies the Jacobian determinant by b."
+        },
+        {
+          "id": "prop:period-action-example",
+          "line": 3504,
+          "terms": [
+            "SE2Inverse.NineSource.nine_spatial_rank_iff"
+          ],
+          "scope": "In signed coordinates the U,V error Jacobian is nonsingular exactly when the restricted scalar derivative is nonzero, given differentiability of the first error and positive differentiable rescaling. The V error is constructed from the signed spatial formula."
         }
       ]
     }
@@ -24763,6 +24817,66 @@
       "dependency": "SE2Inverse.NineSource.nine_residual_transverse",
       "path": "value/body/body/body/body/body/body/body/body/body/arg/body/body/arg/body/body/body/body/body/body/body/body/body/body/body/body/body/body/value/fn/fn/fn/fn/fn/fn",
       "scope": "The two-dimensional residual Jacobian is nonsingular exactly when the negative restricted first residual has nonzero derivative. Its determinant equals minus the spatial normal derivative times the scalar derivative."
+    },
+    "SE2Inverse.NineSource.nine_angle_derivative": {
+      "module": "SE2Conjugate.NineSourceCoordinates",
+      "article": "inversion_counts_se2",
+      "claim": "prop:period-action-example",
+      "line": 3494,
+      "line_end": 3497,
+      "dependency": "Real.hasDerivAt_arcsin",
+      "path": "value/body/body/body/body/body/body/body/value/fn/arg/fn/fn/fn",
+      "scope": "The derivative of the endpoint angle as a function of its squared sine has opposite signs on the two cosine branches."
+    },
+    "SE2Inverse.NineSource.nine_source_coordinate_det": {
+      "module": "SE2Conjugate.NineSourceCoordinates",
+      "article": "inversion_counts_se2",
+      "claim": "prop:period-action-example",
+      "line": 3494,
+      "line_end": 3498,
+      "dependency": "SE2Inverse.NineSource.nine_angle_derivative",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/value/arg/fn/fn/fn/fn",
+      "scope": "On either arc the coordinate determinant for (a,σ) to (m,α) is |a| divided by (1+w²) σ √σ √(1−σ). It is positive for every nonzero a and every 0<σ<1."
+    },
+    "SE2Inverse.NineSource.nine_heading_rate": {
+      "module": "SE2Conjugate.NineHeadingCoordinates",
+      "article": "inversion_counts_se2",
+      "claim": "prop:period-action-example",
+      "line": 3507,
+      "line_end": 3510,
+      "dependency": "Real.hasStrictDerivAt_cos",
+      "path": "value/body/body/body/body/value/fn/arg/arg/fn",
+      "scope": "At fixed modulus, elliptic amplitude and period the derivative of the rotating heading coordinate w in the midpoint angle η is −a/d."
+    },
+    "SE2Inverse.NineSource.nine_heading_local_inverse": {
+      "module": "SE2Conjugate.NineHeadingCoordinates",
+      "article": "inversion_counts_se2",
+      "claim": "prop:period-action-example",
+      "line": 3507,
+      "line_end": 3510,
+      "dependency": "SE2Inverse.NineSource.nine_heading_rate",
+      "path": "value/body/body/body/body/body/body/body/body/body/value/fn/fn/fn/fn",
+      "scope": "For a≠0 the heading has a two-sided local inverse at fixed modulus and amplitude. Its derivative is −d/a. The product with the amplitude derivative of the flight parameter p is −1/a."
+    },
+    "SE2Inverse.NineSource.nine_residual_change_det": {
+      "module": "SE2Conjugate.NineResidualChange",
+      "article": "inversion_counts_se2",
+      "claim": "prop:period-action-example",
+      "line": 3499,
+      "line_end": 3503,
+      "dependency": "HasFDerivAt.mul",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/value/body/body/arg/arg/arg/arg/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "At a solution the source derivatives of the row factors cancel. Scaling the first error by a positive factor b and subtracting a multiple of that error from the second multiplies the Jacobian determinant by b."
+    },
+    "SE2Inverse.NineSource.nine_spatial_rank_iff": {
+      "module": "SE2Conjugate.NineResidualChange",
+      "article": "inversion_counts_se2",
+      "claim": "prop:period-action-example",
+      "line": 3504,
+      "line_end": 3509,
+      "dependency": "SE2Inverse.NineSource.nine_scalar_regular",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/arg/body/body/arg/body/body/body/body/body/body/body/body/body/body/arg/arg/fn/fn/fn/fn/fn",
+      "scope": "In signed coordinates the U,V error Jacobian is nonsingular exactly when the restricted scalar derivative is nonzero, given differentiability of the first error and positive differentiable rescaling. The V error is constructed from the signed spatial formula."
     }
   },
   "modules": {
@@ -25150,7 +25264,10 @@
     "SE2Conjugate.PhaseDistribution": "88110dd0d2335e9a80893580d638b6cd7ba55e4867ff1f0e6a891b00595c7b96",
     "SE2Conjugate.FirstCell": "76c3a476df22c855c5e02353c64f08e3e368f38d3289206f5dd9c97c69bbe43c",
     "SE2Conjugate.EndpointPeriods": "e8a10df37770cedccd6f7c5e400a6693ae40f8108eaee3c57fd40da76ee4c3de",
-    "SE2Conjugate.NineResidualRank": "bcf883c3ca6065072b9225e384a89c617de8aedf28915946a8485bfe7909eb00"
+    "SE2Conjugate.NineResidualRank": "bcf883c3ca6065072b9225e384a89c617de8aedf28915946a8485bfe7909eb00",
+    "SE2Conjugate.NineSourceCoordinates": "2f95570811bf389b2049accb6b71cb1175db3a8440d99adbce0da63ded8df22c",
+    "SE2Conjugate.NineHeadingCoordinates": "e1334e7e33af282884b615f2165c0fe73bfc2af1a04308a8e252bc08677ee919",
+    "SE2Conjugate.NineResidualChange": "277d555ddc81104a3c57ba44dffe4041344c86da53593e312175ddb3d93d2f80"
   },
   "compiled_supplement": {
     "file": "se2-cusp-certificate-objects.zip",
