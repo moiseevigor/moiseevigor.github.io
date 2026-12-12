@@ -4729,7 +4729,7 @@
           "line": 3565,
           "statement_sha256": "b37f5e8ba293271161afdcf627b6343de94086b1017f4208520fdd3f0e9a91b0",
           "previous_id": "source-line-3565",
-          "coverage": "At fixed cutoff Lean verifies both weighted drift comparisons and existence and uniqueness of the squared modulus at every positive level on the positive arc for periods one and above and on the negative arc for all periods. The positive period-zero arc takes exactly the open interval up to its explicit finite ceiling. Lean verifies the displayed weighted drift derivative and strict positivity of the squared-modulus derivative on both signed levels in every period. Lean proves joint real analyticity of the unique modulus in cutoff and level and a single analytic longitudinal graph on each full-range signed scalar arm. The reconstructed longitudinal coordinate has strictly negative modulus derivative. The residual derivative in target coordinates, the exhaustive critical-source cover, fold classification and resulting physical counts remain separate obligations.",
+          "coverage": "At fixed cutoff Lean verifies both weighted drift comparisons and existence and uniqueness of the squared modulus at every positive level on the positive arc for periods one and above and on the negative arc for all periods. The positive period-zero arc takes exactly the open interval up to its explicit finite ceiling. Lean verifies the displayed weighted drift derivative and strict positivity of the squared-modulus derivative on both signed levels in every period. Lean proves joint real analyticity of the unique modulus in cutoff and level and a single analytic longitudinal graph on each full-range signed scalar arm. The reconstructed longitudinal coordinate has strictly negative modulus derivative. The original residual in the longitudinal coordinate has positive derivative at each root. The weighted residual has positive derivative throughout the open arc, and the graph gives the unique positive admissible longitudinal root at fixed signed parameter in every full-range family. The exhaustive critical-source cover, fold classification and resulting physical counts remain separate obligations.",
           "evidence": [
             "SE2Inverse.WeightedDrift.weighted_drift_strictMono",
             "SE2Inverse.ComplementDrift.complementary_level_strictMono",
@@ -4761,7 +4761,17 @@
             "SE2Inverse.SignedBranch.branch_inputs",
             "SE2Inverse.SignedBranch.signed_graph_of_inverse",
             "SE2Inverse.SignedBranch.axial_rate_negative",
-            "SE2Inverse.SignedBranch.signed_line_graph"
+            "SE2Inverse.SignedBranch.signed_line_graph",
+            "SE2Inverse.SignedBranch.target_modulus_gap",
+            "SE2Inverse.SignedBranch.target_modulus_rate",
+            "SE2Inverse.SignedBranch.target_modulus_domain",
+            "SE2Inverse.SignedBranch.signed_target_intervals",
+            "SE2Inverse.SignedBranch.weighted_required_drift",
+            "SE2Inverse.SignedBranch.weighted_residual_identity",
+            "SE2Inverse.SignedBranch.target_rates_of_modulus_rate",
+            "SE2Inverse.SignedBranch.signed_target_rates",
+            "SE2Inverse.SignedBranch.target_axial_inverse",
+            "SE2Inverse.SignedBranch.target_root_unique"
           ]
         },
         {
@@ -10607,6 +10617,86 @@
             "SE2Inverse.SignedBranch.signed_line_graph"
           ],
           "scope": "In each full-range period the unique squared modulus and the reconstructed longitudinal coordinate are single real analytic functions of the signed parameter on its open arm."
+        },
+        {
+          "id": "prop:nine-source-interval",
+          "line": 3607,
+          "terms": [
+            "SE2Inverse.SignedBranch.target_modulus_gap"
+          ],
+          "scope": "Subtracting the cutoff leaves a positive factor independent of the longitudinal coordinate divided by the squared spatial distance."
+        },
+        {
+          "id": "prop:nine-source-interval",
+          "line": 3618,
+          "terms": [
+            "SE2Inverse.SignedBranch.target_modulus_rate"
+          ],
+          "scope": "The explicit target modulus has strictly negative longitudinal derivative throughout the positive target chart."
+        },
+        {
+          "id": "prop:nine-source-interval",
+          "line": 3604,
+          "terms": [
+            "SE2Inverse.SignedBranch.target_modulus_domain"
+          ],
+          "scope": "The reconstructed modulus is strictly between cutoff and one exactly when u times the absolute signed parameter exceeds w times the transverse gap."
+        },
+        {
+          "id": "prop:nine-source-interval",
+          "line": 3604,
+          "terms": [
+            "SE2Inverse.SignedBranch.signed_target_intervals"
+          ],
+          "scope": "Solving the unsquared domain inequality recovers exactly the two printed open intervals when u exceeds w."
+        },
+        {
+          "id": "prop:nine-source-interval",
+          "line": 3618,
+          "terms": [
+            "SE2Inverse.SignedBranch.weighted_required_drift"
+          ],
+          "scope": "At fixed signed parameter the product of the target drift with the square root of the modulus gap equals the printed level, independently of u."
+        },
+        {
+          "id": "prop:nine-source-interval",
+          "line": 3612,
+          "terms": [
+            "SE2Inverse.SignedBranch.weighted_residual_identity"
+          ],
+          "scope": "With both residuals written in the original acute quarter integrals, their weighted versions equal the required level minus the signed modulus level."
+        },
+        {
+          "id": "prop:nine-source-interval",
+          "line": 3643,
+          "terms": [
+            "SE2Inverse.SignedBranch.target_rates_of_modulus_rate"
+          ],
+          "scope": "The positive signed modulus rate and negative target modulus rate give a positive longitudinal derivative of the weighted residual. Dividing by the weight at a root preserves strict positivity."
+        },
+        {
+          "id": "prop:nine-source-interval",
+          "line": 3643,
+          "terms": [
+            "SE2Inverse.SignedBranch.signed_target_rates"
+          ],
+          "scope": "For either signed period formula and every admissible positive longitudinal target the weighted residual increases strictly to first order. The original residual has positive longitudinal derivative at every root."
+        },
+        {
+          "id": "prop:nine-source-interval",
+          "line": 3618,
+          "terms": [
+            "SE2Inverse.SignedBranch.target_axial_inverse"
+          ],
+          "scope": "At positive longitudinal coordinate and interior modulus the reconstruction equation for u is equivalent in both directions to the explicit target modulus equation."
+        },
+        {
+          "id": "prop:nine-source-interval",
+          "line": 3643,
+          "terms": [
+            "SE2Inverse.SignedBranch.target_root_unique"
+          ],
+          "scope": "For each fixed signed parameter in a full-range period exactly one positive admissible longitudinal coordinate solves the original residual."
         }
       ]
     }
@@ -25801,6 +25891,106 @@
       "dependency": "SE2Inverse.SignedBranch.signed_analytic_inverse",
       "path": "value/body/body/body/body/body/body/body/fn/arg/fn/fn/fn",
       "scope": "In each full-range period the unique squared modulus and the reconstructed longitudinal coordinate are single real analytic functions of the signed parameter on its open arm."
+    },
+    "SE2Inverse.SignedBranch.target_modulus_gap": {
+      "module": "SE2Conjugate.TargetModulus",
+      "article": "inversion_counts_se2",
+      "claim": "prop:nine-source-interval",
+      "line": 3607,
+      "line_end": 3624,
+      "dependency": "SE2Inverse.SignedBranch.gapFactor",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/fn/arg/expr/arg/fn/arg/fn/fn/fn",
+      "scope": "Subtracting the cutoff leaves a positive factor independent of the longitudinal coordinate divided by the squared spatial distance."
+    },
+    "SE2Inverse.SignedBranch.target_modulus_rate": {
+      "module": "SE2Conjugate.TargetModulus",
+      "article": "inversion_counts_se2",
+      "claim": "prop:nine-source-interval",
+      "line": 3618,
+      "line_end": 3624,
+      "dependency": "SE2Inverse.SignedBranch.target_modulus_gap",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/arg/arg/arg/arg/body/arg/fn/arg/arg/body/arg/arg/arg/arg/arg/arg/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "The explicit target modulus has strictly negative longitudinal derivative throughout the positive target chart."
+    },
+    "SE2Inverse.SignedBranch.target_modulus_domain": {
+      "module": "SE2Conjugate.TargetArcDomain",
+      "article": "inversion_counts_se2",
+      "claim": "prop:nine-source-interval",
+      "line": 3604,
+      "line_end": 3609,
+      "dependency": "SE2Inverse.SignedBranch.target_modulus_gap",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/value/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "The reconstructed modulus is strictly between cutoff and one exactly when u times the absolute signed parameter exceeds w times the transverse gap."
+    },
+    "SE2Inverse.SignedBranch.signed_target_intervals": {
+      "module": "SE2Conjugate.TargetArcIntervals",
+      "article": "inversion_counts_se2",
+      "claim": "prop:nine-source-interval",
+      "line": 3604,
+      "line_end": 3609,
+      "dependency": "SE2Inverse.SignedBranch.target_modulus_domain",
+      "path": "value/body/body/body/body/body/body/body/body/body/fn/arg/arg/arg/arg/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "Solving the unsquared domain inequality recovers exactly the two printed open intervals when u exceeds w."
+    },
+    "SE2Inverse.SignedBranch.weighted_required_drift": {
+      "module": "SE2Conjugate.TargetWeight",
+      "article": "inversion_counts_se2",
+      "claim": "prop:nine-source-interval",
+      "line": 3618,
+      "line_end": 3624,
+      "dependency": "SE2Inverse.SignedBranch.target_modulus_gap",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/arg/body/body/arg/body/body/value/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "At fixed signed parameter the product of the target drift with the square root of the modulus gap equals the printed level, independently of u."
+    },
+    "SE2Inverse.SignedBranch.weighted_residual_identity": {
+      "module": "SE2Conjugate.TargetResidualIdentity",
+      "article": "inversion_counts_se2",
+      "claim": "prop:nine-source-interval",
+      "line": 3612,
+      "line_end": 3615,
+      "dependency": "SE2Inverse.ComplementDrift.reflected_drift",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/arg/fn/arg/body/fn/fn/arg/arg/arg/fn/arg/arg/arg/fn/fn/fn",
+      "scope": "With both residuals written in the original acute quarter integrals, their weighted versions equal the required level minus the signed modulus level."
+    },
+    "SE2Inverse.SignedBranch.target_rates_of_modulus_rate": {
+      "module": "SE2Conjugate.TargetResidualChain",
+      "article": "inversion_counts_se2",
+      "claim": "prop:nine-source-interval",
+      "line": 3643,
+      "line_end": 3646,
+      "dependency": "SE2Inverse.SignedBranch.weighted_residual_identity",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/arg/body/body/arg/body/body/body/body/value/arg/arg/body/body/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "The positive signed modulus rate and negative target modulus rate give a positive longitudinal derivative of the weighted residual. Dividing by the weight at a root preserves strict positivity."
+    },
+    "SE2Inverse.SignedBranch.signed_target_rates": {
+      "module": "SE2Conjugate.TargetResidualRate",
+      "article": "inversion_counts_se2",
+      "claim": "prop:nine-source-interval",
+      "line": 3643,
+      "line_end": 3646,
+      "dependency": "SE2Inverse.SignedBranch.signed_scalar_rate",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/arg/fn/fn/fn/fn/fn/fn",
+      "scope": "For either signed period formula and every admissible positive longitudinal target the weighted residual increases strictly to first order. The original residual has positive longitudinal derivative at every root."
+    },
+    "SE2Inverse.SignedBranch.target_axial_inverse": {
+      "module": "SE2Conjugate.TargetAxialInverse",
+      "article": "inversion_counts_se2",
+      "claim": "prop:nine-source-interval",
+      "line": 3618,
+      "line_end": 3624,
+      "dependency": "SE2Inverse.SignedBranch.target_modulus_gap",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/value/arg/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "At positive longitudinal coordinate and interior modulus the reconstruction equation for u is equivalent in both directions to the explicit target modulus equation."
+    },
+    "SE2Inverse.SignedBranch.target_root_unique": {
+      "module": "SE2Conjugate.TargetGraphRoot",
+      "article": "inversion_counts_se2",
+      "claim": "prop:nine-source-interval",
+      "line": 3643,
+      "line_end": 3647,
+      "dependency": "SE2Inverse.SignedBranch.target_root_iff",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/arg/body/body/arg/body/body/arg/body/body/body/body/body/body/arg/fn/arg/arg/arg/fn/arg/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "For each fixed signed parameter in a full-range period exactly one positive admissible longitudinal coordinate solves the original residual."
     }
   },
   "modules": {
@@ -26229,11 +26419,20 @@
     "SE2Conjugate.SignedBranchChart": "e88ca14cdc41b9c5246afaf1ea671e38d499cf91ff2e0ef5cf400dc4a26b3c01",
     "SE2Conjugate.SignedGraphComposition": "4355792b77cce43c7e15131a38886446e18905aa370a43cbef143076317133d1",
     "SE2Conjugate.SignedAxialRate": "1168e2a3c31dc84b09d2262338914b5404d02ac1ba31b46cc5dc810736bab90c",
-    "SE2Conjugate.SignedBranchGraph": "ab2b96a59130b4f9151b0a2a25f6ab39912a07382377d30a8511f167aa4d785d"
+    "SE2Conjugate.SignedBranchGraph": "ab2b96a59130b4f9151b0a2a25f6ab39912a07382377d30a8511f167aa4d785d",
+    "SE2Conjugate.TargetModulus": "911213d3fa6703ec170ac485e7814c8c4caac3b292c332d54501598a4802ac55",
+    "SE2Conjugate.TargetArcDomain": "d2db40de3bea7fd125a2441189ae472ac0061d5c21b445e1c5408564d8a2e32b",
+    "SE2Conjugate.TargetArcIntervals": "58ccb6acc52d31067b9f07261ca3e3c30c282291edaeb69b04dcd96cb2b7277f",
+    "SE2Conjugate.TargetWeight": "805e7dc62106225aaf80abe2db96508dea77905d86a5dff7bd8d8504cc5ce567",
+    "SE2Conjugate.TargetResidualIdentity": "7b4321e20f985e963560df7c74afef29ef48842dac49cd5fdf09d29932e9c7ad",
+    "SE2Conjugate.TargetResidualChain": "9b517c86129ee0379977bb2b4b88eff1a715eeea8a0b83a41885611482d4a28f",
+    "SE2Conjugate.TargetResidualRate": "0b2e43f5890bbcd186f0f9dd831fbe6354300f28c14af0f9a87da653a80a5840",
+    "SE2Conjugate.TargetAxialInverse": "d9b6f1b68a11624d0cbbecc8e04e91068703f5868b0bdfd503c17e6ad087cd64",
+    "SE2Conjugate.TargetGraphRoot": "0df8107943892a739ec11fb7e4c20dfc7548a3329245a70b00f342f580119467"
   },
   "compiled_supplement": {
     "file": "se2-cusp-certificate-objects.zip",
-    "sha256": "55ac3a27c185d163d7b6e1d33d49e2a8eef5de1f966827ed1b56224e3fce5e3d",
+    "sha256": "3f6c3d3dcd418b1709342024cda19da2e8b1ab8ef9c22567f9d6fbdec6d38259",
     "modules": [
       "SE2Conjugate.RightCuspHighCertificate",
       "SE2Conjugate.RightCuspLowCertificate",
@@ -26301,7 +26500,16 @@
       "SE2Conjugate.SignedBranchChart",
       "SE2Conjugate.SignedGraphComposition",
       "SE2Conjugate.SignedAxialRate",
-      "SE2Conjugate.SignedBranchGraph"
+      "SE2Conjugate.SignedBranchGraph",
+      "SE2Conjugate.TargetModulus",
+      "SE2Conjugate.TargetArcDomain",
+      "SE2Conjugate.TargetArcIntervals",
+      "SE2Conjugate.TargetWeight",
+      "SE2Conjugate.TargetResidualIdentity",
+      "SE2Conjugate.TargetResidualChain",
+      "SE2Conjugate.TargetResidualRate",
+      "SE2Conjugate.TargetAxialInverse",
+      "SE2Conjugate.TargetGraphRoot"
     ]
   }
 }

@@ -16,6 +16,17 @@ PAPERS = {
     'inversion_counts_se2': ('Geodesic counts', 'se2-geodesic-counts'),
 }
 NAMES = {
+    'target_modulus_gap': 'Separate the modulus gap',
+    'target_modulus_rate': 'The squared modulus falls as u increases',
+    'target_modulus_domain': 'The unsquared domain test',
+    'signed_target_intervals': 'Recover both signed arc intervals',
+    'weighted_required_drift': 'The weighted target drift is constant',
+    'weighted_residual_identity': 'Recover the original signed residuals',
+    'target_rates_of_modulus_rate': 'Transfer the derivative to the target coordinate',
+    'signed_target_rates': 'Positive target derivative at every root',
+    'target_axial_inverse': 'Invert the target and modulus coordinates',
+    'target_root_unique': 'Count the original residual on a fixed signed parameter',
+
     'signed_level_analytic': 'Joint analyticity of the signed level',
     'analytic_inverse_of_simple': 'Glue the local inverse branches',
     'signed_parameter_root': 'Unique modulus for both period regimes',
