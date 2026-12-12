@@ -16,6 +16,10 @@ PAPERS = {
     'inversion_counts_se2': ('Geodesic counts', 'se2-geodesic-counts'),
 }
 NAMES = {
+    'scaled_curvature_cubic': 'Why angle differentiation gives a cubic',
+    'affine_representation': 'Smooth coefficients of the physical level',
+    'physical_curvature_cubic': 'The exact physical curvature is cubic',
+
     'residual_eq_of_transverse': 'The forward displacement is constant along a longitudinal slice',
     'physical_level_longitudinal_difference': 'The physical level is affine in longitudinal displacement',
 

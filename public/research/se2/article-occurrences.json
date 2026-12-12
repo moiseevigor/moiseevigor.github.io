@@ -1080,9 +1080,12 @@
             "DoubleFlip.moving_modulus_identity",
             "DoubleFlip.moving_modulus_limit",
             "SE2Inverse.Trial.residual_eq_of_transverse",
-            "SE2Inverse.Trial.physical_level_longitudinal_difference"
+            "SE2Inverse.Trial.physical_level_longitudinal_difference",
+            "RotatingLevel.scaled_curvature_cubic",
+            "SE2Inverse.Trial.Frame.affine_representation",
+            "SE2Inverse.Trial.Frame.physical_curvature_cubic"
           ],
-          "coverage": "Lean proves uniform convergence of the physical critical quadratic and the critical level bound. It verifies the rescaled target rotation, the limits of the moving left cosine and squared-modulus correction, and both derivatives of the limiting level profile. At fixed heading, slope and transverse displacement, the exact level is affine in longitudinal displacement, including at a cosine zero. Four curvature samples suffice for sign transfer provided the exact curvature is cubic. Identifying that exact cubic and proving its physical sample limits remain open, as do the claimed second-order rates for the two lower critical coefficients."
+          "coverage": "Lean verifies uniform convergence of the critical quadratic, the critical level bound, and the limiting level profile and its first two derivatives. On each admissible principal slice the exact scaled curvature is cubic in displacement. Four sample limits would give uniform sign transfer. These limits and the claimed second-order rates for the two lower critical coefficients remain open."
         },
         {
           "id": "prop:double-flip-neighborhood",
@@ -3470,7 +3473,7 @@
           "terms": [
             "DoubleFlip.four_sample_critical_sign"
           ],
-          "scope": "Uniformly on compact sets of physical parameters, closeness of a cubic to the scaled limiting curvature at drifts 0,1,2,3 suffices for negativity at every nonnegative root of the exact critical numerator. Identifying the physical curvature and proving its four sample limits remain separate obligations."
+          "scope": "Uniformly on compact sets of physical parameters, closeness of a cubic to the scaled limiting curvature at drifts 0,1,2,3 suffices for negativity at every nonnegative root of the exact critical numerator. The sample limits for the physical curvature polynomial remain open."
         },
         {
           "id": "prop:double-flip-cone",
@@ -3503,6 +3506,30 @@
             "SE2Inverse.Trial.physical_level_longitudinal_difference"
           ],
           "scope": "On each admissible slice the difference between physical levels is exactly the difference in longitudinal displacement divided by the cell drift. This supplies the single linear factor in the curvature argument."
+        },
+        {
+          "id": "prop:double-flip-cone",
+          "line": 2162,
+          "terms": [
+            "RotatingLevel.scaled_curvature_cubic"
+          ],
+          "scope": "For a smooth level affine in longitudinal displacement, two fixed-target angle derivatives give degree at most three in the scaled displacement at each nonzero scale."
+        },
+        {
+          "id": "prop:double-flip-cone",
+          "line": 2163,
+          "terms": [
+            "SE2Inverse.Trial.Frame.affine_representation"
+          ],
+          "scope": "The physical levels at longitudinal displacements one and two determine smooth affine coefficients across each admissible principal slice."
+        },
+        {
+          "id": "prop:double-flip-cone",
+          "line": 2162,
+          "terms": [
+            "SE2Inverse.Trial.Frame.physical_curvature_cubic"
+          ],
+          "scope": "Fix the heading, transverse displacement, principal half-angle and nonzero scale, with an admissible reference target at longitudinal displacement one. A single polynomial of degree at most three equals the scaled fixed-target curvature at every admissible displacement on that slice."
         }
       ]
     },
@@ -22678,7 +22705,7 @@
       "line_end": 2177,
       "dependency": "DoubleFlip.four_sample_transfer",
       "path": "value/body/body/body/arg/body/body/arg/body/body/arg/arg/arg/arg/arg/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/fn/arg/body/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
-      "scope": "Uniformly on compact sets of physical parameters, closeness of a cubic to the scaled limiting curvature at drifts 0,1,2,3 suffices for negativity at every nonnegative root of the exact critical numerator. Identifying the physical curvature and proving its four sample limits remain separate obligations."
+      "scope": "Uniformly on compact sets of physical parameters, closeness of a cubic to the scaled limiting curvature at drifts 0,1,2,3 suffices for negativity at every nonnegative root of the exact critical numerator. The sample limits for the physical curvature polynomial remain open."
     },
     "DoubleFlip.moving_modulus_identity": {
       "module": "SE2Conjugate.DoubleFlipMovingCircle",
@@ -22719,6 +22746,36 @@
       "dependency": "SE2Inverse.Trial.residual_eq_of_transverse",
       "path": "value/body/body/body/body/body/body/body/fn/arg/fn/fn/fn/fn/fn/fn/fn",
       "scope": "On each admissible slice the difference between physical levels is exactly the difference in longitudinal displacement divided by the cell drift. This supplies the single linear factor in the curvature argument."
+    },
+    "RotatingLevel.scaled_curvature_cubic": {
+      "module": "SE2Conjugate.RotatingLevelDegree",
+      "article": "first_caustic_se2",
+      "claim": "prop:double-flip-cone",
+      "line": 2162,
+      "line_end": 2166,
+      "dependency": "RotatingLevel.curvature_cubic",
+      "path": "value/body/body/body/body/body/body/body/body/fn/arg/fn/fn/fn/fn/fn/fn",
+      "scope": "For a smooth level affine in longitudinal displacement, two fixed-target angle derivatives give degree at most three in the scaled displacement at each nonzero scale."
+    },
+    "SE2Inverse.Trial.Frame.affine_representation": {
+      "module": "SE2Conjugate.PhysicalFrameLevel",
+      "article": "first_caustic_se2",
+      "claim": "prop:double-flip-cone",
+      "line": 2163,
+      "line_end": 2166,
+      "dependency": "SE2Inverse.Trial.physical_level_longitudinal_difference",
+      "path": "value/body/body/body/body/body/body/body/body/body/arg/arg/value/body/body/value/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "The physical levels at longitudinal displacements one and two determine smooth affine coefficients across each admissible principal slice."
+    },
+    "SE2Inverse.Trial.Frame.physical_curvature_cubic": {
+      "module": "SE2Conjugate.PhysicalFrameCurvature",
+      "article": "first_caustic_se2",
+      "claim": "prop:double-flip-cone",
+      "line": 2162,
+      "line_end": 2166,
+      "dependency": "RotatingLevel.scaled_curvature_cubic",
+      "path": "value/body/body/body/body/body/body/body/body/body/arg/body/body/arg/body/body/fn/arg/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "Fix the heading, transverse displacement, principal half-angle and nonzero scale, with an admissible reference target at longitudinal displacement one. A single polynomial of degree at most three equals the scaled fixed-target curvature at every admissible displacement on that slice."
     }
   },
   "modules": {
@@ -23031,7 +23088,10 @@
     "SE2Conjugate.DoubleFlipMovingCircle": "59c19c99288a0ffb04761d2bf61e0ace6260a3e59b1fd010e09dd9afa2420b34",
     "SE2Conjugate.DoubleFlipInterpolation": "5dabc83cb3e3e9d3bef7394e084f36b7e8259751837a1f842353b898e02825bd",
     "SE2Conjugate.DoubleFlipFourSamples": "d5460c76ae05d05c6e37ba7a60f8c5bf16fc6ed2839ad7f394ae803d8bebdcd0",
-    "SE2Conjugate.LongitudinalLevel": "71765219fbde3a84630d5a4aee6fbff57a1e35f26079d6dda31717d267eec1b2"
+    "SE2Conjugate.LongitudinalLevel": "71765219fbde3a84630d5a4aee6fbff57a1e35f26079d6dda31717d267eec1b2",
+    "SE2Conjugate.RotatingLevelDegree": "2bd5fca657c14a5a298c697d23fd64c1f3b8556c1c0df0bb11b70d3afb41b2ff",
+    "SE2Conjugate.PhysicalFrameLevel": "7d382ee7d4e6b3cd9beead6334f370fe1836d61cad4f148894603fafb1da6bc3",
+    "SE2Conjugate.PhysicalFrameCurvature": "aceb25aefda3a37ee97bd7974a5c1014bbed2a427adbf1807bf3974bd5088a99"
   },
   "compiled_supplement": {
     "file": "se2-cusp-certificate-objects.zip",
