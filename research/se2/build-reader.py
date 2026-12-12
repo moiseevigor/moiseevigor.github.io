@@ -16,6 +16,11 @@ PAPERS = {
     'inversion_counts_se2': ('Geodesic counts', 'se2-geodesic-counts'),
 }
 NAMES = {
+    'radial_height_curvature': 'Strictly positive radial curvature',
+    'radial_intercept_simple': 'The tangency equation is nondegenerate',
+    'radial_tangency_analytic': 'Analytic motion of the tangency',
+    'analytic_slope_is_minimum': 'Identification of the analytic minimum',
+
     'height_asymptote_bound': 'A finite error bound for the slant asymptote',
     'height_slope_asymptote': 'How fast the boundary and its tangent approach the asymptote',
     'ray_slope_endpoint_limits': 'The two endpoint limits of the polar slope',
