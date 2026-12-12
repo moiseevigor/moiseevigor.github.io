@@ -5030,7 +5030,7 @@
           "kind": "proposition",
           "line": 4575,
           "statement_sha256": "f9ab28d8860256bc26f943409766bc7cc6e936abb65816f35240720387b927ba",
-          "coverage": "Lean verifies the inverse Cartesian target and exactly one regular oscillating physical source per nonzero winding. At winding zero the seam scalar has one simple modulus at every positive level. The compatible orientation, midpoint and half-time give exactly one normalized cell-zero oscillating chart source across both signs. Both coordinate Jacobians at the normalized cell-zero oscillating source are nonsingular. Identifying the entire physical zero-winding fiber and proving minimality remain separate obligations.",
+          "coverage": "Lean verifies one regular oscillating physical source in each nonzero winding and exactly one oscillating physical source at winding zero. For cell zero the modulus is simple, the orientation is forced, the midpoint and travel time are unique and both coordinate Jacobians are nonsingular. Rotating Hamiltonian trajectories and the lower equilibrium energy are excluded. The full physical count reduces exactly to exclusion of the upper energy boundary. Its signed separatrix chart has nonzero first coordinate, but connecting every boundary-energy physical trajectory to this exclusion and proving minimality remain separate obligations.",
           "evidence": [
             "JacobiConcrete.Winding.useam_regular_nonzero_windings",
             "JacobiConcrete.Winding.zero_seam_level_rate",
@@ -5042,7 +5042,15 @@
             "JacobiConcrete.Winding.zero_seam_orientation",
             "JacobiConcrete.Winding.zero_seam_complete_chart_count",
             "JacobiConcrete.Winding.zero_cell_jacobian_neg",
-            "JacobiConcrete.Winding.zero_seam_endpoint_regular"
+            "JacobiConcrete.Winding.zero_seam_endpoint_regular",
+            "JacobiConcrete.Winding.zero_seam_lift_iff",
+            "JacobiConcrete.Winding.zero_seam_data_reaches",
+            "JacobiConcrete.Winding.zero_seam_data_surjective",
+            "JacobiConcrete.Winding.zero_seam_unique_oscillating_physical",
+            "JacobiConcrete.Winding.rotating_flow_nonzero_u",
+            "JacobiConcrete.Winding.zero_seam_energy_range",
+            "JacobiConcrete.Winding.zero_seam_full_count_iff",
+            "SE2Inverse.Separatrix.separatrix_chart_nonzero_u"
           ]
         },
         {
@@ -11294,6 +11302,70 @@
             "JacobiConcrete.Winding.oscillating_cartesian_flow_endpoint"
           ],
           "scope": "The reconstructed position equals the two physical flow coordinates. The heading is the principal representative of the lifted flow heading. The Jacobian of this map is positive in amplitude parameters."
+        },
+        {
+          "id": "prop:Useam-full",
+          "line": 4583,
+          "terms": [
+            "JacobiConcrete.Winding.zero_seam_lift_iff"
+          ],
+          "scope": "Throughout cell zero the lifted heading stays in the principal interval. The signed seam equations are therefore equivalent to the two Cartesian endpoint equations and the specified real heading."
+        },
+        {
+          "id": "prop:Useam-full",
+          "line": 4583,
+          "terms": [
+            "JacobiConcrete.Winding.zero_seam_data_reaches"
+          ],
+          "scope": "A normalized chart solution yields unit initial momentum, positive time and oscillating energy, with the exact Cartesian seam endpoint at winding zero."
+        },
+        {
+          "id": "prop:Useam-full",
+          "line": 4583,
+          "terms": [
+            "JacobiConcrete.Winding.zero_seam_data_surjective"
+          ],
+          "scope": "Every oscillating physical solution is represented by the oscillating flow. Its principal clock puts it in cell zero, and wrapping the midpoint preserves its initial momentum and travel time."
+        },
+        {
+          "id": "prop:Useam-full",
+          "line": 4575,
+          "terms": [
+            "JacobiConcrete.Winding.zero_seam_unique_oscillating_physical"
+          ],
+          "scope": "The zero-winding physical fiber has exactly one source in the strict oscillating energy interval, counting initial momentum and travel time."
+        },
+        {
+          "id": "prop:Useam-full",
+          "line": 4593,
+          "terms": [
+            "JacobiConcrete.Winding.rotating_flow_nonzero_u"
+          ],
+          "scope": "At positive travel time the first rectified spatial coordinate of every rotating Hamiltonian trajectory is nonzero, including when the principal heading is zero."
+        },
+        {
+          "id": "prop:Useam-full",
+          "line": 4593,
+          "terms": [
+            "JacobiConcrete.Winding.zero_seam_energy_range"
+          ],
+          "scope": "Rotation and the lower equilibrium energy are impossible at a displaced seam target with nonzero heading. Every zero-winding physical source has energy greater than minus one and at most one."
+        },
+        {
+          "id": "prop:Useam-full",
+          "line": 4575,
+          "terms": [
+            "JacobiConcrete.Winding.zero_seam_full_count_iff"
+          ],
+          "scope": "The full physical zero-winding fiber has exactly one source if and only if the upper energy boundary has none. A boundary source would be distinct from the known oscillating source."
+        },
+        {
+          "id": "prop:Useam-full",
+          "line": 4598,
+          "terms": [
+            "SE2Inverse.Separatrix.separatrix_chart_nonzero_u"
+          ],
+          "scope": "The strict inequality tanh(p) < p at positive half-time makes the first rectified coordinate nonzero in the signed separatrix endpoint equations."
         }
       ]
     }
@@ -27238,6 +27310,86 @@
       "dependency": "JacobiConcrete.Winding.oscillating_cartesian_det_pos",
       "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/arg/fn/fn/fn/fn/fn/fn/fn/fn",
       "scope": "The reconstructed position equals the two physical flow coordinates. The heading is the principal representative of the lifted flow heading. The Jacobian of this map is positive in amplitude parameters."
+    },
+    "JacobiConcrete.Winding.zero_seam_lift_iff": {
+      "module": "SE2Conjugate.ZeroSeamLift",
+      "article": "inversion_counts_se2",
+      "claim": "prop:Useam-full",
+      "line": 4583,
+      "line_end": 4591,
+      "dependency": "JacobiConcrete.Winding.oscillating_flow_target",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/value/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "Throughout cell zero the lifted heading stays in the principal interval. The signed seam equations are therefore equivalent to the two Cartesian endpoint equations and the specified real heading."
+    },
+    "JacobiConcrete.Winding.zero_seam_data_reaches": {
+      "module": "SE2Conjugate.ZeroSeamRaw",
+      "article": "inversion_counts_se2",
+      "claim": "prop:Useam-full",
+      "line": 4583,
+      "line_end": 4591,
+      "dependency": "JacobiConcrete.Winding.zero_seam_lift_iff",
+      "path": "value/body/body/body/body/fn/arg/body/body/body/fn/arg/body/body/body/fn/arg/body/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/fn/arg/body/fn/arg/body/body/body/arg/arg/value/fn/arg/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "A normalized chart solution yields unit initial momentum, positive time and oscillating energy, with the exact Cartesian seam endpoint at winding zero."
+    },
+    "JacobiConcrete.Winding.zero_seam_data_surjective": {
+      "module": "SE2Conjugate.ZeroSeamRaw",
+      "article": "inversion_counts_se2",
+      "claim": "prop:Useam-full",
+      "line": 4583,
+      "line_end": 4591,
+      "dependency": "JacobiConcrete.Winding.oscillating_wrap_initial",
+      "path": "value/body/body/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/body/body/fn/arg/fn/fn/fn/fn/fn",
+      "scope": "Every oscillating physical solution is represented by the oscillating flow. Its principal clock puts it in cell zero, and wrapping the midpoint preserves its initial momentum and travel time."
+    },
+    "JacobiConcrete.Winding.zero_seam_unique_oscillating_physical": {
+      "module": "SE2Conjugate.ZeroSeamRaw",
+      "article": "inversion_counts_se2",
+      "claim": "prop:Useam-full",
+      "line": 4575,
+      "line_end": 4580,
+      "dependency": "JacobiConcrete.Winding.zero_seam_data_surjective",
+      "path": "value/body/body/body/body/arg/body/body/arg/body/body/arg/arg/body/body/fn/arg/fn/fn/fn/fn",
+      "scope": "The zero-winding physical fiber has exactly one source in the strict oscillating energy interval, counting initial momentum and travel time."
+    },
+    "JacobiConcrete.Winding.rotating_flow_nonzero_u": {
+      "module": "SE2Conjugate.ZeroSeamRotating",
+      "article": "inversion_counts_se2",
+      "claim": "prop:Useam-full",
+      "line": 4593,
+      "line_end": 4598,
+      "dependency": "JacobiCore.half_angle_atlas",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/body/body/value/arg/fn/fn/fn/fn",
+      "scope": "At positive travel time the first rectified spatial coordinate of every rotating Hamiltonian trajectory is nonzero, including when the principal heading is zero."
+    },
+    "JacobiConcrete.Winding.zero_seam_energy_range": {
+      "module": "SE2Conjugate.ZeroSeamRotating",
+      "article": "inversion_counts_se2",
+      "claim": "prop:Useam-full",
+      "line": 4593,
+      "line_end": 4600,
+      "dependency": "JacobiConcrete.Winding.rotating_flow_nonzero_u",
+      "path": "value/body/body/body/body/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/body/value/arg/body/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "Rotation and the lower equilibrium energy are impossible at a displaced seam target with nonzero heading. Every zero-winding physical source has energy greater than minus one and at most one."
+    },
+    "JacobiConcrete.Winding.zero_seam_full_count_iff": {
+      "module": "SE2Conjugate.ZeroSeamFiberSplit",
+      "article": "inversion_counts_se2",
+      "claim": "prop:Useam-full",
+      "line": 4575,
+      "line_end": 4580,
+      "dependency": "JacobiConcrete.Winding.zero_seam_unique_oscillating_physical",
+      "path": "value/body/body/body/body/body/fn/arg/fn/fn/fn/fn",
+      "scope": "The full physical zero-winding fiber has exactly one source if and only if the upper energy boundary has none. A boundary source would be distinct from the known oscillating source."
+    },
+    "SE2Inverse.Separatrix.separatrix_chart_nonzero_u": {
+      "module": "SE2Conjugate.ZeroSeamSeparatrixChart",
+      "article": "inversion_counts_se2",
+      "claim": "prop:Useam-full",
+      "line": 4598,
+      "line_end": 4600,
+      "dependency": "SE2Inverse.Separatrix.hyperbolic_deficit_pos",
+      "path": "value/body/body/body/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/value/arg/body/arg/arg/fn/arg/arg/arg/fn/fn",
+      "scope": "The strict inequality tanh(p) < p at positive half-time makes the first rectified coordinate nonzero in the signed separatrix endpoint equations."
     }
   },
   "modules": {
@@ -27708,11 +27860,16 @@
     "SE2Conjugate.ZeroSeamOrientation": "3e33ba3cf182dcc89769003b0ebab45e5a5b4734a669128cbc2c81b4ca3129bd",
     "SE2Conjugate.ZeroCellJacobian": "af09657ac64095a153dc6d07857f4ddaa3863ade88403044e603c5ce4fbc6593",
     "SE2Conjugate.ZeroSeamEndpointRegular": "7ac67e182edd04fb4fadb74ed65f0c51cccb55787e8fcb935cdb11ff6a204a0e",
-    "SE2Conjugate.OscillatingCartesianRegular": "8acd1f41840b1a73601a1382b61326375b1150585d3f1aea7037a8c6f1cb30a8"
+    "SE2Conjugate.OscillatingCartesianRegular": "8acd1f41840b1a73601a1382b61326375b1150585d3f1aea7037a8c6f1cb30a8",
+    "SE2Conjugate.ZeroSeamLift": "0b124843c80bc8555f31052436aae04c0721d0498fe896368de09737c12fa1c0",
+    "SE2Conjugate.ZeroSeamRaw": "62977f9827a5223c73899e5abcc97953864081bb96e20209201eb33925d58ab9",
+    "SE2Conjugate.ZeroSeamRotating": "fcd235f7fb5154ee7edecdd2cb610103d079354589f587209dd4162ad18f79e7",
+    "SE2Conjugate.ZeroSeamFiberSplit": "6ae4189648c0352ae39a1c7452af5cb656bb745a0dd2004a197a8b97628546ad",
+    "SE2Conjugate.ZeroSeamSeparatrixChart": "07da27a331639943d81d7f2033057c15665516055233d4e979cb84efcdd22ec5"
   },
   "compiled_supplement": {
     "file": "se2-cusp-certificate-objects.zip",
-    "sha256": "9641131b88a3f90181e28e7709891147dc244b85db51dcd823bf4cd839588c98",
+    "sha256": "649a9ea5c8f96a3122e2b4973c1d8526c2ad750087caba424440467cf035da9c",
     "modules": [
       "SE2Conjugate.RightCuspHighCertificate",
       "SE2Conjugate.RightCuspLowCertificate",
@@ -27822,7 +27979,12 @@
       "SE2Conjugate.ZeroSeamOrientation",
       "SE2Conjugate.ZeroCellJacobian",
       "SE2Conjugate.ZeroSeamEndpointRegular",
-      "SE2Conjugate.OscillatingCartesianRegular"
+      "SE2Conjugate.OscillatingCartesianRegular",
+      "SE2Conjugate.ZeroSeamLift",
+      "SE2Conjugate.ZeroSeamRaw",
+      "SE2Conjugate.ZeroSeamRotating",
+      "SE2Conjugate.ZeroSeamFiberSplit",
+      "SE2Conjugate.ZeroSeamSeparatrixChart"
     ]
   }
 }

@@ -16,6 +16,15 @@ PAPERS = {
     'inversion_counts_se2': ('Geodesic counts', 'se2-geodesic-counts'),
 }
 NAMES = {
+    'zero_seam_lift_iff': 'Recover the Cartesian position and real heading',
+    'zero_seam_data_reaches': 'Reconstruct physical momentum and travel time',
+    'zero_seam_data_surjective': 'Recover the chart from every oscillating physical source',
+    'zero_seam_unique_oscillating_physical': 'Count the oscillating physical sources at winding zero',
+    'rotating_flow_nonzero_u': 'Exclude every rotating Hamiltonian trajectory',
+    'zero_seam_energy_range': 'Restrict the energy of every physical seam source',
+    'zero_seam_full_count_iff': 'Reduce the full physical count to the upper energy boundary',
+    'separatrix_chart_nonzero_u': 'Exclude all signed separatrix chart sources',
+
     'zero_cell_jacobian_neg': 'Strict determinant sign before the first quarter period',
     'oscillating_all_cells_jacobian_neg': 'Negative determinant in every finite-heading oscillating cell',
     'oscillating_flow_chart_regular': 'Regularity at the Hamiltonian endpoint',
