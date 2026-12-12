@@ -16,6 +16,14 @@ PAPERS = {
     'inversion_counts_se2': ('Geodesic counts', 'se2-geodesic-counts'),
 }
 NAMES = {
+    'signed_arm_geometry': 'Separate the four signed endpoints',
+    'signed_arm_occupancy': 'Locate one root in each occupied neighborhood',
+    'signed_arm_wrap_stable': 'Identify the wrap near a limiting cut',
+    'signed_arm_zero_empty': 'Empty the zero-wrap neighborhood',
+    'occupied_arms_card': 'Count the occupied signed endpoints',
+    'fixed_cell_root_count': 'Count all transverse roots in a fixed cell',
+    'fixed_cell_source_count': 'Count rotating sources in every fixed cell',
+
     'ray_source_offset_chart': 'Recover the transverse offset from the source',
     'ray_source_root_bijection': 'Match transverse roots with physical sources',
     'ray_source_root_ncard': 'Transfer the scalar count to physical sources',

@@ -4338,7 +4338,7 @@
           "kind": "proposition",
           "line": 1649,
           "statement_sha256": "292b80d28a70cabf04f5255ff1c7e0ed82706b9016ceb5f9bbc02336b28738cf",
-          "coverage": "For each fixed cell on an existing admissible arm of the bounded chart with positive shifted level and stabilized signs, Lean proves the modulus formula with its exact prefactor and relative inverse-radius error. It derives both the physical longitudinal estimate and the logarithmic elliptic remainder. For principal angles and each nonzero signed cut with positive shifted level, Lean proves eventual existence and uniqueness of the physical transverse root in a fixed neighborhood. Every bounded nonzero chart root eventually lies in the prescribed neighborhoods of the four limiting cuts. Zero wrap is excluded in cell zero at large radius. For generic principal angles, the positive rotating sources in each actual cell are in bijection with these bounded roots at sufficiently large radius, and the negative spatial sign is excluded for R cos(a)>2. It remains to count the occupied disjoint cut neighborhoods.",
+          "coverage": "For each fixed cell on an existing admissible arm of the bounded chart with positive shifted level and stabilized signs, Lean proves the modulus formula with its exact prefactor and relative inverse-radius error. It derives both the physical longitudinal estimate and the logarithmic elliptic remainder. For principal angles and each nonzero signed cut with positive shifted level, Lean proves eventual existence and uniqueness of the physical transverse root in a fixed neighborhood. Every bounded nonzero chart root eventually lies in the prescribed neighborhoods of the four limiting cuts. Zero wrap is excluded in cell zero at large radius. For generic principal angles, the positive rotating sources in each actual cell are in bijection with these bounded roots at sufficiently large radius, and the negative spatial sign is excluded for R cos(a)>2. The physical source count is eventually exactly three in cell zero and four in each fixed positive cell. The proof uses disjoint neighborhoods of the four signed cuts, the stabilized wrap and the bijection with physical sources.",
           "evidence": [
             "SE2Inverse.Trial.fixed_cell_drift_offset",
             "SE2Inverse.Trial.fixed_cell_scale_identity",
@@ -4377,7 +4377,14 @@
             "SE2Inverse.RayProfile.ray_source_offset_chart",
             "SE2Inverse.RayProfile.ray_source_root_bijection",
             "SE2Inverse.RayProfile.ray_source_root_ncard",
-            "SE2Inverse.RayProfile.ray_negative_source_excluded"
+            "SE2Inverse.RayProfile.ray_negative_source_excluded",
+            "SE2Inverse.RayProfile.signed_arm_geometry",
+            "SE2Inverse.RayProfile.signed_arm_occupancy",
+            "SE2Inverse.RayProfile.signed_arm_wrap_stable",
+            "SE2Inverse.RayProfile.signed_arm_zero_empty",
+            "SE2Inverse.RayProfile.occupied_arms_card",
+            "SE2Inverse.RayProfile.fixed_cell_root_count",
+            "SE2Inverse.RayProfile.fixed_cell_source_count"
           ]
         },
         {
@@ -11774,6 +11781,62 @@
             "SE2Inverse.RayProfile.ray_negative_source_excluded"
           ],
           "scope": "If the target has y-coordinate below minus two, no canonical rotating source of negative spatial sign hits it: its longitudinal contribution is nonnegative and its transverse contribution has magnitude at most two."
+        },
+        {
+          "id": "prop:scale",
+          "line": 1646,
+          "terms": [
+            "SE2Inverse.RayProfile.signed_arm_geometry"
+          ],
+          "scope": "Generic principal angles give four distinct, nonzero limiting cuts strictly inside the bounded transverse chart."
+        },
+        {
+          "id": "prop:scale",
+          "line": 1650,
+          "terms": [
+            "SE2Inverse.RayProfile.signed_arm_occupancy"
+          ],
+          "scope": "Each cut with positive shifted level has exactly one bounded physical root in every sufficiently small neighborhood, for all sufficiently large radii."
+        },
+        {
+          "id": "prop:scale",
+          "line": 1646,
+          "terms": [
+            "SE2Inverse.RayProfile.signed_arm_wrap_stable"
+          ],
+          "scope": "The physical wrap coefficient agrees with the arm label on a joint neighborhood in transverse offset and positive inverse radius, including the zero-wrap arm."
+        },
+        {
+          "id": "prop:scale",
+          "line": 1662,
+          "terms": [
+            "SE2Inverse.RayProfile.signed_arm_zero_empty"
+          ],
+          "scope": "A sufficiently small neighborhood of the zero-wrap cut eventually contains no bounded cell-zero root."
+        },
+        {
+          "id": "prop:scale",
+          "line": 1662,
+          "terms": [
+            "SE2Inverse.RayProfile.occupied_arms_card"
+          ],
+          "scope": "The two opposite-sign cuts have half wrap. Of the equal-sign cuts, exactly one has positive wrap. This leaves three occupied cuts in cell zero and all four in every positive cell."
+        },
+        {
+          "id": "prop:scale",
+          "line": 1662,
+          "terms": [
+            "SE2Inverse.RayProfile.fixed_cell_root_count"
+          ],
+          "scope": "Disjoint neighborhoods, local occupancy and exhaustion give exactly three transverse roots in cell zero and four in each fixed positive cell at sufficiently large radius."
+        },
+        {
+          "id": "prop:scale",
+          "line": 1662,
+          "terms": [
+            "SE2Inverse.RayProfile.fixed_cell_source_count"
+          ],
+          "scope": "For generic principal angles the canonical positive rotating source count is eventually three for cell zero and four for each fixed positive cell. The radius threshold may depend on the cell."
         }
       ]
     }
@@ -28248,6 +28311,76 @@
       "dependency": "JacobiCore.endpoint_components",
       "path": "value/body/body/body/body/body/body/body/body/body/body/fn/arg/body/body/body/body/body/value/arg/fn/fn/fn/fn",
       "scope": "If the target has y-coordinate below minus two, no canonical rotating source of negative spatial sign hits it: its longitudinal contribution is nonnegative and its transverse contribution has magnitude at most two."
+    },
+    "SE2Inverse.RayProfile.signed_arm_geometry": {
+      "module": "SE2Conjugate.FixedCellOccupancy",
+      "article": "inversion_counts_se2",
+      "claim": "prop:scale",
+      "line": 1646,
+      "line_end": 1652,
+      "dependency": "Real.cos_pos_of_mem_Ioo",
+      "path": "value/body/body/body/body/body/value/fn/fn",
+      "scope": "Generic principal angles give four distinct, nonzero limiting cuts strictly inside the bounded transverse chart."
+    },
+    "SE2Inverse.RayProfile.signed_arm_occupancy": {
+      "module": "SE2Conjugate.FixedCellOccupancy",
+      "article": "inversion_counts_se2",
+      "claim": "prop:scale",
+      "line": 1650,
+      "line_end": 1652,
+      "dependency": "SE2Inverse.RayProfile.fixed_cell_implicit_branch",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/arg/body/body/body/body/body/body/fn/arg/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "Each cut with positive shifted level has exactly one bounded physical root in every sufficiently small neighborhood, for all sufficiently large radii."
+    },
+    "SE2Inverse.RayProfile.signed_arm_wrap_stable": {
+      "module": "SE2Conjugate.FixedCellInactive",
+      "article": "inversion_counts_se2",
+      "claim": "prop:scale",
+      "line": 1646,
+      "line_end": 1652,
+      "dependency": "SE2Inverse.Trial.Chart.angle_circles",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/arg/arg/arg/arg/arg/arg/arg/body/body/body/body/body/body/fn/arg/body/fn/arg/body/body/body/body/body/body/body/body/body/body/arg/body/body/arg/body/body/fn/arg/body/body/body/body/fn/arg/fn/fn",
+      "scope": "The physical wrap coefficient agrees with the arm label on a joint neighborhood in transverse offset and positive inverse radius, including the zero-wrap arm."
+    },
+    "SE2Inverse.RayProfile.signed_arm_zero_empty": {
+      "module": "SE2Conjugate.FixedCellInactive",
+      "article": "inversion_counts_se2",
+      "claim": "prop:scale",
+      "line": 1662,
+      "line_end": 1665,
+      "dependency": "SE2Inverse.RayProfile.ray_zero_wrap_exclusion",
+      "path": "value/body/body/body/body/body/body/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/body/arg/arg/arg/body/body/fn/arg/fn/fn/fn/fn",
+      "scope": "A sufficiently small neighborhood of the zero-wrap cut eventually contains no bounded cell-zero root."
+    },
+    "SE2Inverse.RayProfile.occupied_arms_card": {
+      "module": "SE2Conjugate.FixedCellCount",
+      "article": "inversion_counts_se2",
+      "claim": "prop:scale",
+      "line": 1662,
+      "line_end": 1665,
+      "dependency": "Set.ncard_eq_three",
+      "path": "value/body/body/body/body/fn/fn/arg/body/fn/fn/arg/arg/fn/arg/fn/fn",
+      "scope": "The two opposite-sign cuts have half wrap. Of the equal-sign cuts, exactly one has positive wrap. This leaves three occupied cuts in cell zero and all four in every positive cell."
+    },
+    "SE2Inverse.RayProfile.fixed_cell_root_count": {
+      "module": "SE2Conjugate.FixedCellCount",
+      "article": "inversion_counts_se2",
+      "claim": "prop:scale",
+      "line": 1662,
+      "line_end": 1665,
+      "dependency": "SE2Inverse.RayProfile.ray_fixed_cell_confinement",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/arg/body/body/arg/body/body/arg/body/body/fn/arg/fn/fn/fn/fn/fn/fn",
+      "scope": "Disjoint neighborhoods, local occupancy and exhaustion give exactly three transverse roots in cell zero and four in each fixed positive cell at sufficiently large radius."
+    },
+    "SE2Inverse.RayProfile.fixed_cell_source_count": {
+      "module": "SE2Conjugate.FixedCellCount",
+      "article": "inversion_counts_se2",
+      "claim": "prop:scale",
+      "line": 1662,
+      "line_end": 1665,
+      "dependency": "SE2Inverse.RayProfile.ray_source_root_ncard",
+      "path": "value/body/body/body/body/body/body/arg/fn/arg/fn/fn/fn/fn/fn",
+      "scope": "For generic principal angles the canonical positive rotating source count is eventually three for cell zero and four for each fixed positive cell. The radius threshold may depend on the cell."
     }
   },
   "modules": {
@@ -28742,11 +28875,14 @@
     "SE2Conjugate.FixedCellCutSource": "5e61cc4f96e3e05a4cdd7766eacc9473a31f7b385fae62d955395b19bb45ebe2",
     "SE2Conjugate.FixedCellZeroWrap": "69dfda085ac1e2529412be101838e294fc7b0cb8a7428a826f7d1aeff07bc3ce",
     "SE2Conjugate.FixedCellConfinement": "c482048af6acf8efa48da76a196b731635197d8719d661605e43b74395b3510d",
-    "SE2Conjugate.FixedCellSourceFiber": "c3f48d5382a99c1b0c1f05d4e2e4c49e08e4e17120b6dface412eb0e1647e607"
+    "SE2Conjugate.FixedCellSourceFiber": "c3f48d5382a99c1b0c1f05d4e2e4c49e08e4e17120b6dface412eb0e1647e607",
+    "SE2Conjugate.FixedCellOccupancy": "9610487cd2d185b7de3802799bdfe8d911a344434de4e6ad29e312170faa3522",
+    "SE2Conjugate.FixedCellInactive": "742b9dfed0a2d61abb684a0b252b4bb3b22781f00d702b8c44ee42e677f1bcbc",
+    "SE2Conjugate.FixedCellCount": "1c9e9d4ff20ce9fb9eb3207bd29a602cc041ae732306d7b2b6d9c3beb60d45e6"
   },
   "compiled_supplement": {
     "file": "se2-cusp-certificate-objects.zip",
-    "sha256": "77f29a58f9869ed77239360e486afea4d420d80c4711ce1a0a14bb67e4db76f2",
+    "sha256": "d006ebc93569736b12e1709a2cb763e4010dbc41d3e2b7d5940ba4333e0a631c",
     "modules": [
       "SE2Conjugate.RightCuspHighCertificate",
       "SE2Conjugate.RightCuspLowCertificate",
@@ -28880,7 +29016,10 @@
       "SE2Conjugate.FixedCellCutSource",
       "SE2Conjugate.FixedCellZeroWrap",
       "SE2Conjugate.FixedCellConfinement",
-      "SE2Conjugate.FixedCellSourceFiber"
+      "SE2Conjugate.FixedCellSourceFiber",
+      "SE2Conjugate.FixedCellOccupancy",
+      "SE2Conjugate.FixedCellInactive",
+      "SE2Conjugate.FixedCellCount"
     ]
   }
 }
