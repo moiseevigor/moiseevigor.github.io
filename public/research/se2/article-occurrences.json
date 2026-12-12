@@ -3759,9 +3759,12 @@
             "JacobiConcrete.Winding.winding_forces_oscillating_energy",
             "JacobiConcrete.Winding.oscillating_hamiltonian_winding_count",
             "JacobiConcrete.Winding.physical_winding_label_unique",
-            "JacobiConcrete.Winding.nonzero_winding_countably_infinite"
+            "JacobiConcrete.Winding.nonzero_winding_countably_infinite",
+            "JacobiConcrete.Winding.oscillating_all_cells_jacobian_neg",
+            "JacobiConcrete.Winding.oscillating_flow_chart_regular",
+            "JacobiConcrete.Winding.oscillating_cartesian_flow_endpoint"
           ],
-          "coverage": "At every displaced strict-heading target the physical nonzero-winding fiber is in bijection with the nonzero integers. Each such source is oscillating and regular. The separatrix endpoint model also has an explicit eventual radius exclusion. The full zero-winding rotating count and the minimizing clauses still need evidence here."
+          "coverage": "At every displaced strict-heading target the physical nonzero-winding fiber is in bijection with the nonzero integers. Each such source is oscillating and regular. The separatrix endpoint model also has an explicit eventual radius exclusion. The full zero-winding rotating count and the minimizing clauses still need evidence here. For all positive half-times in the finite-heading oscillating chart, the Cartesian position and principal heading have positive Jacobian in amplitude parameters."
         },
         {
           "id": "thm:directions",
@@ -5027,7 +5030,7 @@
           "kind": "proposition",
           "line": 4575,
           "statement_sha256": "f9ab28d8860256bc26f943409766bc7cc6e936abb65816f35240720387b927ba",
-          "coverage": "Lean verifies the inverse Cartesian target and exactly one regular oscillating physical source per nonzero winding. At winding zero the seam scalar has one simple modulus at every positive level. The compatible orientation, midpoint and half-time give exactly one normalized cell-zero oscillating chart source across both signs. The full physical fiber at winding zero, its endpoint regularity and its minimizing property require separate verification.",
+          "coverage": "Lean verifies the inverse Cartesian target and exactly one regular oscillating physical source per nonzero winding. At winding zero the seam scalar has one simple modulus at every positive level. The compatible orientation, midpoint and half-time give exactly one normalized cell-zero oscillating chart source across both signs. Both coordinate Jacobians at the normalized cell-zero oscillating source are nonsingular. Identifying the entire physical zero-winding fiber and proving minimality remain separate obligations.",
           "evidence": [
             "JacobiConcrete.Winding.useam_regular_nonzero_windings",
             "JacobiConcrete.Winding.zero_seam_level_rate",
@@ -5037,7 +5040,9 @@
             "JacobiConcrete.Winding.zero_seam_chart_exists",
             "JacobiConcrete.Winding.zero_seam_unique_source",
             "JacobiConcrete.Winding.zero_seam_orientation",
-            "JacobiConcrete.Winding.zero_seam_complete_chart_count"
+            "JacobiConcrete.Winding.zero_seam_complete_chart_count",
+            "JacobiConcrete.Winding.zero_cell_jacobian_neg",
+            "JacobiConcrete.Winding.zero_seam_endpoint_regular"
           ]
         },
         {
@@ -5045,7 +5050,7 @@
           "kind": "theorem",
           "line": 4604,
           "statement_sha256": "1fc3f124d16c308d706cd75fbbcb5206808af606d3cf2ae14444dff33995b5a3",
-          "coverage": "Lean verifies the positive exterior gap, exclusion of rotating and separatrix endpoints at or above the gap radius, and exclusion of equilibria. At every positive radius each nonzero winding class contains exactly one regular oscillating physical source. Winding zero and the minimizer conclusion remain separate obligations.",
+          "coverage": "Lean verifies the positive exterior gap, exclusion of rotating and separatrix endpoints at or above the gap radius, and exclusion of equilibria. At every positive radius each nonzero winding class contains exactly one regular oscillating physical source. All finite-heading oscillating sources, including those in cell zero, have nonsingular endpoint differential. Existence and uniqueness at winding zero and the minimizer conclusion remain separate obligations.",
           "evidence": [
             "SE2Inverse.Separatrix.exterior_angle_gap",
             "SE2Inverse.Separatrix.exterior_ray_no_separatrix",
@@ -5055,7 +5060,8 @@
             "SE2Inverse.Separatrix.exterior_target_source_exclusions",
             "JacobiConcrete.Winding.exterior_target_no_equilibrium",
             "JacobiConcrete.Winding.unique_regular_nonzero_winding",
-            "JacobiConcrete.Winding.exterior_regular_nonzero_windings"
+            "JacobiConcrete.Winding.exterior_regular_nonzero_windings",
+            "JacobiConcrete.Winding.oscillating_cartesian_det_pos"
           ]
         },
         {
@@ -11240,6 +11246,54 @@
             "JacobiConcrete.Winding.zero_seam_complete_chart_count"
           ],
           "scope": "At every U=0 target with nonzero V and W there is exactly one normalized oscillating chart source across both orientations with half-time strictly below the quarter period."
+        },
+        {
+          "id": "prop:Useam-full",
+          "line": 4576,
+          "terms": [
+            "JacobiConcrete.Winding.zero_cell_jacobian_neg"
+          ],
+          "scope": "For every positive half-time amplitude below the first quarter period, both seam determinants are strictly negative and interpolation gives the same sign at every midpoint."
+        },
+        {
+          "id": "thm:winding",
+          "line": 125,
+          "terms": [
+            "JacobiConcrete.Winding.oscillating_all_cells_jacobian_neg"
+          ],
+          "scope": "The cell-zero sign and the later-cell sign cover every positive amplitude with nonzero cosine, for either orientation and any midpoint phase."
+        },
+        {
+          "id": "thm:winding",
+          "line": 125,
+          "terms": [
+            "JacobiConcrete.Winding.oscillating_flow_chart_regular"
+          ],
+          "scope": "The source coordinates have nonzero determinant and the endpoint has negative determinant at the same amplitude triple. The target coordinates agree with the actual flow position and half-angle heading."
+        },
+        {
+          "id": "prop:Useam-full",
+          "line": 4576,
+          "terms": [
+            "JacobiConcrete.Winding.zero_seam_endpoint_regular"
+          ],
+          "scope": "Every normalized oscillating cell-zero source on the seam has nonsingular source coordinates and strictly negative endpoint determinant at the prescribed target."
+        },
+        {
+          "id": "thm:exterior",
+          "line": 4654,
+          "terms": [
+            "JacobiConcrete.Winding.oscillating_cartesian_det_pos"
+          ],
+          "scope": "The inverse target chart reverses orientation, so the determinant of Cartesian position and principal heading in amplitude parameters is strictly positive wherever the half-angle chart is finite."
+        },
+        {
+          "id": "thm:winding",
+          "line": 125,
+          "terms": [
+            "JacobiConcrete.Winding.oscillating_cartesian_flow_endpoint"
+          ],
+          "scope": "The reconstructed position equals the two physical flow coordinates. The heading is the principal representative of the lifted flow heading. The Jacobian of this map is positive in amplitude parameters."
         }
       ]
     }
@@ -27124,6 +27178,66 @@
       "dependency": "JacobiConcrete.Winding.zero_seam_unique_source",
       "path": "value/body/body/body/body/body/body/body/body/fn/arg/fn/fn/fn/fn/fn/fn",
       "scope": "At every U=0 target with nonzero V and W there is exactly one normalized oscillating chart source across both orientations with half-time strictly below the quarter period."
+    },
+    "JacobiConcrete.Winding.zero_cell_jacobian_neg": {
+      "module": "SE2Conjugate.ZeroCellJacobian",
+      "article": "inversion_counts_se2",
+      "claim": "prop:Useam-full",
+      "line": 4576,
+      "line_end": 4579,
+      "dependency": "JacobiConcrete.Winding.oscillating_jacobian_neg_of_seams",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/fn/arg/body/body/body/body/body/body/body/body/body/body/body/body/body/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "For every positive half-time amplitude below the first quarter period, both seam determinants are strictly negative and interpolation gives the same sign at every midpoint."
+    },
+    "JacobiConcrete.Winding.oscillating_all_cells_jacobian_neg": {
+      "module": "SE2Conjugate.ZeroCellJacobian",
+      "article": "inversion_counts_se2",
+      "claim": "thm:winding",
+      "line": 125,
+      "line_end": 128,
+      "dependency": "JacobiConcrete.Winding.zero_cell_jacobian_neg",
+      "path": "value/body/body/body/body/body/body/body/body/fn/arg/body/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "The cell-zero sign and the later-cell sign cover every positive amplitude with nonzero cosine, for either orientation and any midpoint phase."
+    },
+    "JacobiConcrete.Winding.oscillating_flow_chart_regular": {
+      "module": "SE2Conjugate.ZeroSeamEndpointRegular",
+      "article": "inversion_counts_se2",
+      "claim": "thm:winding",
+      "line": 125,
+      "line_end": 128,
+      "dependency": "JacobiConcrete.Winding.oscillating_all_cells_jacobian_neg",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/arg/arg/arg/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "The source coordinates have nonzero determinant and the endpoint has negative determinant at the same amplitude triple. The target coordinates agree with the actual flow position and half-angle heading."
+    },
+    "JacobiConcrete.Winding.zero_seam_endpoint_regular": {
+      "module": "SE2Conjugate.ZeroSeamEndpointRegular",
+      "article": "inversion_counts_se2",
+      "claim": "prop:Useam-full",
+      "line": 4576,
+      "line_end": 4579,
+      "dependency": "JacobiConcrete.Winding.oscillating_flow_chart_regular",
+      "path": "value/body/body/body/body/fn/arg/body/body/body/fn/arg/body/body/body/fn/arg/body/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/fn/arg/body/fn/arg/body/body/body/body/body/value/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "Every normalized oscillating cell-zero source on the seam has nonsingular source coordinates and strictly negative endpoint determinant at the prescribed target."
+    },
+    "JacobiConcrete.Winding.oscillating_cartesian_det_pos": {
+      "module": "SE2Conjugate.OscillatingCartesianRegular",
+      "article": "inversion_counts_se2",
+      "claim": "thm:exterior",
+      "line": 4654,
+      "line_end": 4656,
+      "dependency": "JacobiConcrete.Winding.winding_target_det",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/value/arg/fn/fn",
+      "scope": "The inverse target chart reverses orientation, so the determinant of Cartesian position and principal heading in amplitude parameters is strictly positive wherever the half-angle chart is finite."
+    },
+    "JacobiConcrete.Winding.oscillating_cartesian_flow_endpoint": {
+      "module": "SE2Conjugate.OscillatingCartesianRegular",
+      "article": "inversion_counts_se2",
+      "claim": "thm:winding",
+      "line": 125,
+      "line_end": 128,
+      "dependency": "JacobiConcrete.Winding.oscillating_cartesian_det_pos",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/arg/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "The reconstructed position equals the two physical flow coordinates. The heading is the principal representative of the lifted flow heading. The Jacobian of this map is positive in amplitude parameters."
     }
   },
   "modules": {
@@ -27591,11 +27705,14 @@
     "SE2Conjugate.ZeroSeamLimits": "7011fec291d192ff8d80d3c93662c282feaf22879505d817fca0fade1acc53d2",
     "SE2Conjugate.ZeroSeamModulus": "31a7f6be32635dc69cd65df1cfff5a08e5419a809f76cb341ea25d54c9851165",
     "SE2Conjugate.ZeroSeamSource": "5f505f6c433be3d4d52ae27743730ddeb0b0771408418dc068d2895f120b7e81",
-    "SE2Conjugate.ZeroSeamOrientation": "3e33ba3cf182dcc89769003b0ebab45e5a5b4734a669128cbc2c81b4ca3129bd"
+    "SE2Conjugate.ZeroSeamOrientation": "3e33ba3cf182dcc89769003b0ebab45e5a5b4734a669128cbc2c81b4ca3129bd",
+    "SE2Conjugate.ZeroCellJacobian": "af09657ac64095a153dc6d07857f4ddaa3863ade88403044e603c5ce4fbc6593",
+    "SE2Conjugate.ZeroSeamEndpointRegular": "7ac67e182edd04fb4fadb74ed65f0c51cccb55787e8fcb935cdb11ff6a204a0e",
+    "SE2Conjugate.OscillatingCartesianRegular": "8acd1f41840b1a73601a1382b61326375b1150585d3f1aea7037a8c6f1cb30a8"
   },
   "compiled_supplement": {
     "file": "se2-cusp-certificate-objects.zip",
-    "sha256": "8d8f3f22741b57067e78d81b45cabf153f00ab9407471001c9abd9cc2963d1da",
+    "sha256": "9641131b88a3f90181e28e7709891147dc244b85db51dcd823bf4cd839588c98",
     "modules": [
       "SE2Conjugate.RightCuspHighCertificate",
       "SE2Conjugate.RightCuspLowCertificate",
@@ -27702,7 +27819,10 @@
       "SE2Conjugate.ZeroSeamLimits",
       "SE2Conjugate.ZeroSeamModulus",
       "SE2Conjugate.ZeroSeamSource",
-      "SE2Conjugate.ZeroSeamOrientation"
+      "SE2Conjugate.ZeroSeamOrientation",
+      "SE2Conjugate.ZeroCellJacobian",
+      "SE2Conjugate.ZeroSeamEndpointRegular",
+      "SE2Conjugate.OscillatingCartesianRegular"
     ]
   }
 }

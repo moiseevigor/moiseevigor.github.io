@@ -16,6 +16,13 @@ PAPERS = {
     'inversion_counts_se2': ('Geodesic counts', 'se2-geodesic-counts'),
 }
 NAMES = {
+    'zero_cell_jacobian_neg': 'Strict determinant sign before the first quarter period',
+    'oscillating_all_cells_jacobian_neg': 'Negative determinant in every finite-heading oscillating cell',
+    'oscillating_flow_chart_regular': 'Regularity at the Hamiltonian endpoint',
+    'zero_seam_endpoint_regular': 'Regularity of the zero-cell seam source',
+    'oscillating_cartesian_det_pos': 'Jacobian sign in principal Cartesian coordinates',
+    'oscillating_cartesian_flow_endpoint': 'Cartesian flow coordinates and their determinant',
+
     'zero_seam_level_rate': 'Positive slope in cell zero',
     'zero_seam_drift_loss': 'Bound the drift lost at the moving endpoint',
     'zero_seam_level_limits': 'Both endpoint limits of the cell-zero scalar',
