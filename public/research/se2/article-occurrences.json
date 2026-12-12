@@ -4880,7 +4880,7 @@
           "line": 4157,
           "statement_sha256": "a1a04a35b3cc8712cf96247e35512c8cb856da8696789cb97f57d25b79986d03",
           "previous_id": "source-line-4157",
-          "coverage": "Lean verifies the local two-or-zero count for a strictly concave residual under the stationary-point, regularity and endpoint hypotheses, including simplicity of both roots. It proves the exact displacements and simplicity for the two limiting quadratics and excludes roots at negative limiting height. For the concrete elliptic residual at zero inverse scale Lean proves the unique admissible root, its zero slope, strict local maximum and exact quadratic factor with the stated center coefficient. All sufficiently large physical sources of both selected families lie in any prescribed neighborhood of that offset. Lean verifies the exact second derivative, continuation of the stationary offset as a locally unique analytic graph, strict negative curvature nearby and the first derivative of the peak height. On that graph Lean proves the offset velocity b/(2A) and the quadratic height coefficient c₂+b²/(4A) using the partial derivatives of the original residual. Finite-scale family counts and the stated asymptotic remainder estimates remain separate obligations.",
+          "coverage": "Lean verifies the local two-or-zero count for a strictly concave residual under the stationary-point, regularity and endpoint hypotheses, including simplicity of both roots. It proves the exact displacements and simplicity for the two limiting quadratics and excludes roots at negative limiting height. For the concrete elliptic residual at zero inverse scale Lean proves the unique admissible root, its zero slope, strict local maximum and exact quadratic factor with the stated center coefficient. All sufficiently large physical sources of both selected families lie in any prescribed neighborhood of that offset. Lean verifies the exact second derivative, continuation of the stationary offset as a locally unique analytic graph, strict negative curvature nearby and the first derivative of the peak height. On that graph Lean proves the offset velocity b/(2A) and the quadratic height coefficient c₂+b²/(4A) using the partial derivatives of the original residual. At sufficiently small positive inverse scale Lean proves the strict peak-height signs for both selected families in all four nondegenerate regimes by reflecting the stationary offset. The exact finite-scale source counts and stated asymptotic remainder estimates remain separate obligations.",
           "evidence": [
             "SE2Inverse.CriticalSplit.linear_split",
             "SE2Inverse.CriticalSplit.quadratic_split",
@@ -4904,7 +4904,11 @@
             "JacobiConcrete.HalfTurn.peak_offset_hessian",
             "JacobiConcrete.HalfTurn.peak_time_hessian",
             "JacobiConcrete.HalfTurn.stationary_height_hessian",
-            "JacobiConcrete.HalfTurn.critical_peak_coefficient"
+            "JacobiConcrete.HalfTurn.critical_peak_coefficient",
+            "JacobiConcrete.HalfTurn.quadratic_height_limit",
+            "JacobiConcrete.HalfTurn.height_sign_cases",
+            "JacobiConcrete.HalfTurn.reflected_stationary_offset",
+            "JacobiConcrete.HalfTurn.critical_signed_height_chart"
           ]
         },
         {
@@ -10982,6 +10986,38 @@
             "JacobiConcrete.HalfTurn.critical_peak_coefficient"
           ],
           "scope": "On the locally unique analytic critical graph of the actual signed residual, the offset velocity is b/(2A) and half the second height derivative equals c₂+b²/(4A)."
+        },
+        {
+          "id": "thm:dilation-critical",
+          "line": 4189,
+          "terms": [
+            "JacobiConcrete.HalfTurn.quadratic_height_limit"
+          ],
+          "scope": "At a stationary zero of a twice continuously differentiable height, the height divided by inverse scale squared tends to half the second derivative."
+        },
+        {
+          "id": "thm:dilation-critical",
+          "line": 4189,
+          "terms": [
+            "JacobiConcrete.HalfTurn.height_sign_cases"
+          ],
+          "scope": "On a punctured neighborhood the height has the sign of the linear term when the slope is nonzero, and of the quadratic coefficient when the slope vanishes and that coefficient is nonzero."
+        },
+        {
+          "id": "thm:dilation-critical",
+          "line": 4194,
+          "terms": [
+            "JacobiConcrete.HalfTurn.reflected_stationary_offset"
+          ],
+          "scope": "Reversing inverse scale identifies the offset derivatives of the two concrete signed residuals at every offset."
+        },
+        {
+          "id": "thm:dilation-critical",
+          "line": 4166,
+          "terms": [
+            "JacobiConcrete.HalfTurn.critical_signed_height_chart"
+          ],
+          "scope": "For all sufficiently small positive inverse scales the two stationary heights have opposite signs in the nonzero-linear regimes. If the linear term vanishes, both heights have the strict sign of the nonzero quadratic coefficient."
         }
       ]
     }
@@ -26586,6 +26622,46 @@
       "dependency": "JacobiConcrete.HalfTurn.stationary_height_hessian",
       "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/body/body/value/fn/fn/fn/fn/fn/fn/fn/fn",
       "scope": "On the locally unique analytic critical graph of the actual signed residual, the offset velocity is b/(2A) and half the second height derivative equals c₂+b²/(4A)."
+    },
+    "JacobiConcrete.HalfTurn.quadratic_height_limit": {
+      "module": "SE2Conjugate.PeakHeightSign",
+      "article": "inversion_counts_se2",
+      "claim": "thm:dilation-critical",
+      "line": 4189,
+      "line_end": 4195,
+      "dependency": "HasDerivAt.lhopital_zero_nhdsNE",
+      "path": "value/body/body/body/body/body/body/body/body/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "At a stationary zero of a twice continuously differentiable height, the height divided by inverse scale squared tends to half the second derivative."
+    },
+    "JacobiConcrete.HalfTurn.height_sign_cases": {
+      "module": "SE2Conjugate.PeakHeightSign",
+      "article": "inversion_counts_se2",
+      "claim": "thm:dilation-critical",
+      "line": 4189,
+      "line_end": 4195,
+      "dependency": "JacobiConcrete.HalfTurn.quadratic_height_limit",
+      "path": "value/body/body/body/body/body/body/body/arg/body/body/value/fn/fn/fn/fn",
+      "scope": "On a punctured neighborhood the height has the sign of the linear term when the slope is nonzero, and of the quadratic coefficient when the slope vanishes and that coefficient is nonzero."
+    },
+    "JacobiConcrete.HalfTurn.reflected_stationary_offset": {
+      "module": "SE2Conjugate.CriticalSignedHeights",
+      "article": "inversion_counts_se2",
+      "claim": "thm:dilation-critical",
+      "line": 4194,
+      "line_end": 4195,
+      "dependency": "JacobiConcrete.HalfTurn.dilation_residual_reflection",
+      "path": "value/body/body/body/body/body/body/arg/arg/fn/arg/fn/arg/arg/fn/arg/arg/arg/body/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "Reversing inverse scale identifies the offset derivatives of the two concrete signed residuals at every offset."
+    },
+    "JacobiConcrete.HalfTurn.critical_signed_height_chart": {
+      "module": "SE2Conjugate.CriticalSignedHeights",
+      "article": "inversion_counts_se2",
+      "claim": "thm:dilation-critical",
+      "line": 4166,
+      "line_end": 4175,
+      "dependency": "JacobiConcrete.HalfTurn.critical_peak_coefficient",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/fn/arg/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "For all sufficiently small positive inverse scales the two stationary heights have opposite signs in the nonzero-linear regimes. If the linear term vanishes, both heights have the strict sign of the nonzero quadratic coefficient."
     }
   },
   "modules": {
@@ -27035,11 +27111,13 @@
     "SE2Conjugate.AnalyticPeakGraph": "25be1ebc9738b24ea617d281644684f916f9642057df82407ca607c4e2a89ec8",
     "SE2Conjugate.CriticalMovingPeak": "044c63656bd16d12745084ffb81dcbb06be93ad377fa3d6071214106cdbf5b0b",
     "SE2Conjugate.PeakHessian": "e3bb8e3a3a6c4fdb89d8518665f161cfeffa2e01968ca4a1b81ccb10e51d18e0",
-    "SE2Conjugate.CriticalPeakCoefficient": "0d98c24fe961f748a57499b770b0364bda64073d8ebe3863055801f204a73949"
+    "SE2Conjugate.CriticalPeakCoefficient": "0d98c24fe961f748a57499b770b0364bda64073d8ebe3863055801f204a73949",
+    "SE2Conjugate.PeakHeightSign": "4f7b0e3aebe21a28fafb291e4963a340788a534b59a5d5200a93841c8d40d9d1",
+    "SE2Conjugate.CriticalSignedHeights": "306ad8904cb1de8c8c3447f4e4917fc34dd7e982cd147245250faefbb62e74d1"
   },
   "compiled_supplement": {
     "file": "se2-cusp-certificate-objects.zip",
-    "sha256": "01734abc31b16288f5571293ed0b4918469b824c8b2f82f7f65afd6efa387c24",
+    "sha256": "fc26d89094af1b0b65b43fa6ab0a5f0d1234efd774ece76d1ab7a20969e9baf3",
     "modules": [
       "SE2Conjugate.RightCuspHighCertificate",
       "SE2Conjugate.RightCuspLowCertificate",
@@ -27128,7 +27206,9 @@
       "SE2Conjugate.AnalyticPeakGraph",
       "SE2Conjugate.CriticalMovingPeak",
       "SE2Conjugate.PeakHessian",
-      "SE2Conjugate.CriticalPeakCoefficient"
+      "SE2Conjugate.CriticalPeakCoefficient",
+      "SE2Conjugate.PeakHeightSign",
+      "SE2Conjugate.CriticalSignedHeights"
     ]
   }
 }

@@ -16,6 +16,11 @@ PAPERS = {
     'inversion_counts_se2': ('Geodesic counts', 'se2-geodesic-counts'),
 }
 NAMES = {
+    'quadratic_height_limit': 'Read the quadratic term from the peak height',
+    'height_sign_cases': 'Strict height signs from the leading coefficient',
+    'reflected_stationary_offset': 'Reflect the stationary offset',
+    'critical_signed_height_chart': 'The four critical peak-height regimes',
+
     'peak_offset_hessian': 'Identify the offset curvature',
     'peak_time_hessian': 'Identify the mixed and inverse-scale entries',
     'stationary_height_hessian': 'Differentiate along the stationary graph',
