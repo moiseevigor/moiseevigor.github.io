@@ -16,6 +16,13 @@ PAPERS = {
     'inversion_counts_se2': ('Geodesic counts', 'se2-geodesic-counts'),
 }
 NAMES = {
+    'linear_split': 'Roots of the first limiting quadratic',
+    'quadratic_split': 'Roots after completing the square',
+    'square_root_rates': 'Simplicity of the two limiting roots',
+    'square_negative': 'A negative quadratic maximum excludes roots',
+    'two_roots_at_peak': 'Locate both roots on the interval',
+    'concave_peak_counts': 'Count the roots of a strictly concave residual',
+
     'bracket_zero': 'Why a bracket contains one zero',
     'low_critical_zero': 'The first critical interval',
     'middle_critical_zero': 'The middle critical interval',

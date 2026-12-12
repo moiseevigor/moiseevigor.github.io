@@ -4879,7 +4879,16 @@
           "kind": "theorem",
           "line": 4157,
           "statement_sha256": "a1a04a35b3cc8712cf96247e35512c8cb856da8696789cb97f57d25b79986d03",
-          "previous_id": "source-line-4157"
+          "previous_id": "source-line-4157",
+          "coverage": "Lean verifies the local two-or-zero count for a strictly concave residual under the stationary-point, regularity and endpoint hypotheses, including simplicity of both roots. It proves the exact displacements and simplicity for the two limiting quadratics and excludes roots at negative limiting height. The analytic reduction of the concrete elliptic residual, persistence, the asymptotic errors and exclusion of other physical sources remain separate obligations.",
+          "evidence": [
+            "SE2Inverse.CriticalSplit.linear_split",
+            "SE2Inverse.CriticalSplit.quadratic_split",
+            "SE2Inverse.CriticalSplit.square_root_rates",
+            "SE2Inverse.CriticalSplit.square_negative",
+            "SE2Inverse.CriticalSplit.two_roots_at_peak",
+            "SE2Inverse.CriticalSplit.concave_peak_counts"
+          ]
         },
         {
           "id": "prop:dilation-critical-examples",
@@ -10772,6 +10781,54 @@
             "SE2Inverse.CriticalExamples.critical_modulus_interior"
           ],
           "scope": "For every positive width and parameter strictly between zero and one the explicit critical squared modulus lies strictly between zero and one."
+        },
+        {
+          "id": "thm:dilation-critical",
+          "line": 4199,
+          "terms": [
+            "SE2Inverse.CriticalSplit.linear_split"
+          ],
+          "scope": "When the signed linear coefficient is positive the two leading displacements are exactly the negative and positive square roots of its ratio to the curvature magnitude."
+        },
+        {
+          "id": "thm:dilation-critical",
+          "line": 4202,
+          "terms": [
+            "SE2Inverse.CriticalSplit.quadratic_split"
+          ],
+          "scope": "For either family sign the second limiting polynomial has exactly the two printed displacements when its maximum height is positive."
+        },
+        {
+          "id": "thm:dilation-critical",
+          "line": 4199,
+          "terms": [
+            "SE2Inverse.CriticalSplit.square_root_rates"
+          ],
+          "scope": "The derivative of the centered limiting quadratic is positive at the left root and negative at the right root whenever its height is positive."
+        },
+        {
+          "id": "thm:dilation-critical",
+          "line": 4169,
+          "terms": [
+            "SE2Inverse.CriticalSplit.square_negative"
+          ],
+          "scope": "A strictly negative height makes the centered limiting quadratic strictly negative everywhere. This is a statement about the limiting polynomial."
+        },
+        {
+          "id": "thm:dilation-critical",
+          "line": 4194,
+          "terms": [
+            "SE2Inverse.CriticalSplit.two_roots_at_peak"
+          ],
+          "scope": "For a continuous residual with negative endpoints, positive peak and strictly signed slopes on either side, the two roots exhaust the closed interval. Their slopes have opposite strict signs."
+        },
+        {
+          "id": "thm:dilation-critical",
+          "line": 4187,
+          "terms": [
+            "SE2Inverse.CriticalSplit.concave_peak_counts"
+          ],
+          "scope": "For a continuous residual with continuous first derivative, negative second derivative, interior stationary point and negative endpoints, a positive stationary height gives exactly two simple roots. A negative height makes the whole interval strictly negative."
         }
       ]
     }
@@ -26146,6 +26203,66 @@
       "dependency": "div_lt_one",
       "path": "value/body/body/body/body/body/body/body/arg/fn/arg/fn/fn/fn/fn/fn/fn/fn",
       "scope": "For every positive width and parameter strictly between zero and one the explicit critical squared modulus lies strictly between zero and one."
+    },
+    "SE2Inverse.CriticalSplit.linear_split": {
+      "module": "SE2Conjugate.CriticalDilationSplit",
+      "article": "inversion_counts_se2",
+      "claim": "thm:dilation-critical",
+      "line": 4199,
+      "line_end": 4201,
+      "dependency": "SE2Inverse.CriticalSplit.square_roots",
+      "path": "value/body/body/body/body/body/body/arg/arg/fn/fn/fn/fn/fn/fn",
+      "scope": "When the signed linear coefficient is positive the two leading displacements are exactly the negative and positive square roots of its ratio to the curvature magnitude."
+    },
+    "SE2Inverse.CriticalSplit.quadratic_split": {
+      "module": "SE2Conjugate.CriticalDilationSplit",
+      "article": "inversion_counts_se2",
+      "claim": "thm:dilation-critical",
+      "line": 4202,
+      "line_end": 4204,
+      "dependency": "SE2Inverse.CriticalSplit.signed_square",
+      "path": "value/body/body/body/body/body/body/body/body/fn/arg/arg/arg/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "For either family sign the second limiting polynomial has exactly the two printed displacements when its maximum height is positive."
+    },
+    "SE2Inverse.CriticalSplit.square_root_rates": {
+      "module": "SE2Conjugate.CriticalDilationSplit",
+      "article": "inversion_counts_se2",
+      "claim": "thm:dilation-critical",
+      "line": 4199,
+      "line_end": 4204,
+      "dependency": "Real.sqrt_pos",
+      "path": "value/body/body/body/body/body/body/arg/arg/value/arg/fn/arg/fn",
+      "scope": "The derivative of the centered limiting quadratic is positive at the left root and negative at the right root whenever its height is positive."
+    },
+    "SE2Inverse.CriticalSplit.square_negative": {
+      "module": "SE2Conjugate.CriticalDilationSplit",
+      "article": "inversion_counts_se2",
+      "claim": "thm:dilation-critical",
+      "line": 4169,
+      "line_end": 4175,
+      "dependency": "mul_nonneg",
+      "path": "value/body/body/body/body/body/body/arg/arg/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "A strictly negative height makes the centered limiting quadratic strictly negative everywhere. This is a statement about the limiting polynomial."
+    },
+    "SE2Inverse.CriticalSplit.two_roots_at_peak": {
+      "module": "SE2Conjugate.CriticalDilationSplit",
+      "article": "inversion_counts_se2",
+      "claim": "thm:dilation-critical",
+      "line": 4194,
+      "line_end": 4195,
+      "dependency": "intermediate_value_Icc",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/fn/arg/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "For a continuous residual with negative endpoints, positive peak and strictly signed slopes on either side, the two roots exhaust the closed interval. Their slopes have opposite strict signs."
+    },
+    "SE2Inverse.CriticalSplit.concave_peak_counts": {
+      "module": "SE2Conjugate.CriticalDilationSplit",
+      "article": "inversion_counts_se2",
+      "claim": "thm:dilation-critical",
+      "line": 4187,
+      "line_end": 4195,
+      "dependency": "SE2Inverse.CriticalSplit.two_roots_at_peak",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/fn/arg/body/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "For a continuous residual with continuous first derivative, negative second derivative, interior stationary point and negative endpoints, a positive stationary height gives exactly two simple roots. A negative height makes the whole interval strictly negative."
     }
   },
   "modules": {
@@ -26585,11 +26702,12 @@
     "SE2Conjugate.TargetAxialInverse": "d9b6f1b68a11624d0cbbecc8e04e91068703f5868b0bdfd503c17e6ad087cd64",
     "SE2Conjugate.TargetGraphRoot": "0df8107943892a739ec11fb7e4c20dfc7548a3329245a70b00f342f580119467",
     "SE2Conjugate.TargetZeroPeriod": "3abd44ec6138ef34066c065bf30dcd0166c88805067aa69bbd37d19d37059e92",
-    "SE2Conjugate.CriticalDilationExamples": "d513dafddecc21c1b53187c138e8cb4d74ef5479f425d1e9ef97fa41bf9c05ab"
+    "SE2Conjugate.CriticalDilationExamples": "d513dafddecc21c1b53187c138e8cb4d74ef5479f425d1e9ef97fa41bf9c05ab",
+    "SE2Conjugate.CriticalDilationSplit": "460bd5467f38f39fb88f47c5478f13001ccb216b767fa7704e63e7c0901cec72"
   },
   "compiled_supplement": {
     "file": "se2-cusp-certificate-objects.zip",
-    "sha256": "84205bfb53ee9c5046355c9eb4e9a4eba61abaf44bf7021dba49873d979a2e23",
+    "sha256": "bd910b98c50aac5d40208de276c0b00233b9230176cc7cca24a1bfbfa4213718",
     "modules": [
       "SE2Conjugate.RightCuspHighCertificate",
       "SE2Conjugate.RightCuspLowCertificate",
@@ -26668,7 +26786,8 @@
       "SE2Conjugate.TargetAxialInverse",
       "SE2Conjugate.TargetGraphRoot",
       "SE2Conjugate.TargetZeroPeriod",
-      "SE2Conjugate.CriticalDilationExamples"
+      "SE2Conjugate.CriticalDilationExamples",
+      "SE2Conjugate.CriticalDilationSplit"
     ]
   }
 }
