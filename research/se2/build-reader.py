@@ -16,6 +16,13 @@ PAPERS = {
     'inversion_counts_se2': ('Geodesic counts', 'se2-geodesic-counts'),
 }
 NAMES = {
+    'ray_height_lower_line': 'A lower line for the boundary',
+    'ray_slope_trap': 'A finite interval for low slopes',
+    'ray_slope_minimum': 'A positive minimum below w',
+    'ray_threshold': 'Exact threshold for a positive radial gap',
+    'ray_two_intersections': 'Two intersections around a point of lower slope',
+    'ray_threshold_contact': 'What happens at the minimum slope',
+
     'height_lt_asymptotic_line': 'A finite point below the asymptote',
     'exterior_gap_rate': 'Why the ray crosses transversely',
     'exterior_radial_crossing': 'One crossing on an exterior ray',

@@ -43,6 +43,8 @@ For example, nine rotating sources can reach the same target even when winding g
 
 <span id="exterior-radial-crossing"></span>**How far out must a ray go to cross the separatrix?** Write $V=Rv$ with $v>0$ and let $b=u/v$. For $b\ge w$, the gap between the ray $bV$ and the boundary height starts negative and [increases strictly](/projects/proof-atlas/se2-articles/#exterior_gap_rate). Already at $V=2+w^2$ the [height is below $wV$](/projects/proof-atlas/se2-articles/#height_lt_asymptotic_line), even when the ray is parallel to the asymptote. Thus there is [exactly one transverse crossing](/projects/proof-atlas/se2-articles/#exterior_radial_crossing). The gap is positive beyond it.
 
+<span id="minimum-radial-slope"></span>**Which rays reach the boundary?** Let $\sigma$ be the least slope of a line from the origin to the separatrix graph. A [finite interval contains every point of sufficiently low slope](/projects/proof-atlas/se2-articles/#ray_slope_trap), so this minimum is attained. Below it every ray lies strictly below the graph. At the minimum a ray [touches the graph at a unique separatrix source](/projects/proof-atlas/se2-articles/#ray_threshold_contact). For $\sigma<b<w$, Lean verifies [at least two intersections](/projects/proof-atlas/se2-articles/#ray_two_intersections). Ruling out additional intersections still requires a proof.
+
 <span id="separatrix-curvature-sign"></span>**A shorter proof of the curvature sign.** In the fixed-heading convexity lemma, the sign of the second derivative of the radial coordinate uses the inequality
 
 $$
@@ -63,7 +65,7 @@ $$
 \sinh^2 P\,(H'-2H\coth P)=-\tfrac12G(2P)<0.
 $$
 
-This proves the interior bracket sign used in the curvature calculation. The treatment of the origin and the assertions about the minimum slope are separate parts of the manuscript lemma. [Hyperbolic inequality](/projects/proof-atlas/se2-articles/#hyperbolic_deficit_pos) · [Radial bracket sign](/projects/proof-atlas/se2-articles/#radial_bracket_neg).
+This proves the interior bracket sign used in the curvature calculation. The full strict convexity and uniqueness of the minimizing radius remain open in Lean. [Hyperbolic inequality](/projects/proof-atlas/se2-articles/#hyperbolic_deficit_pos) · [Radial bracket sign](/projects/proof-atlas/se2-articles/#radial_bracket_neg).
 
 </details>
 

@@ -4512,10 +4512,13 @@
           "kind": "lemma",
           "line": 2254,
           "statement_sha256": "0433644fccb34de9fc3d0ad680d7b02918ceee0239f91e095f17730a1637a823",
-          "coverage": "Lean verifies strict positivity of the hyperbolic deficit by repeated differentiation, and the negative sign of the interior radial bracket. The full strict convexity statement, the behavior at zero, the minimum of the slope and its analytic dependence are further claims.",
+          "coverage": "Lean verifies the strict interior radial bracket sign and proves that the height-to-radius ratio has a positive, attained global minimum below w. Strict convexity on the full domain, uniqueness of the minimizing radius, the two monotone branches and analytic dependence on heading remain open.",
           "evidence": [
             "SE2Inverse.Separatrix.hyperbolic_deficit_pos",
-            "SE2Inverse.Separatrix.radial_bracket_neg"
+            "SE2Inverse.Separatrix.radial_bracket_neg",
+            "SE2Inverse.Separatrix.ray_height_lower_line",
+            "SE2Inverse.Separatrix.ray_slope_trap",
+            "SE2Inverse.Separatrix.ray_slope_minimum"
           ]
         },
         {
@@ -4527,9 +4530,12 @@
           "evidence": [
             "SE2Inverse.Separatrix.height_lt_asymptotic_line",
             "SE2Inverse.Separatrix.exterior_gap_rate",
-            "SE2Inverse.Separatrix.exterior_radial_crossing"
+            "SE2Inverse.Separatrix.exterior_radial_crossing",
+            "SE2Inverse.Separatrix.ray_threshold",
+            "SE2Inverse.Separatrix.ray_two_intersections",
+            "SE2Inverse.Separatrix.ray_threshold_contact"
           ],
-          "coverage": "Lean proves the scalar crossing, transversality and sign interval for v>0 and b≥w, including equality, in the coordinate V=Rv. The other ray regimes and the full source classification are outside this certificate."
+          "coverage": "Lean proves the unique transverse exterior crossing for b≥w, the exact threshold for any positive scalar gap, strict exclusion below it, a stationary contact with a unique separatrix source at the minimum, and at least two intersections for intermediate slopes. Uniqueness of the contact radius, the exact intermediate count, and the full physical source classification remain open."
         },
         {
           "id": "lem:exterior-periods",
@@ -9731,6 +9737,54 @@
             "SE2Inverse.Separatrix.exterior_radial_crossing"
           ],
           "scope": "For b at least w there is exactly one positive crossing of the separatrix height in V. The gap is positive precisely beyond that crossing, and the derivative is positive there."
+        },
+        {
+          "id": "lem:image-convexity",
+          "line": 2257,
+          "terms": [
+            "SE2Inverse.Separatrix.ray_height_lower_line"
+          ],
+          "scope": "For every real V the separatrix height exceeds w(V−1)."
+        },
+        {
+          "id": "lem:image-convexity",
+          "line": 2257,
+          "terms": [
+            "SE2Inverse.Separatrix.ray_slope_trap"
+          ],
+          "scope": "If the positive-radius slope is at most a, with 0<a<w, its radius coordinate V lies between F(0,w)/a and w/(w−a)."
+        },
+        {
+          "id": "lem:image-convexity",
+          "line": 2257,
+          "terms": [
+            "SE2Inverse.Separatrix.ray_slope_minimum"
+          ],
+          "scope": "The physical height-to-radius ratio attains a positive global minimum below w at an interior stationary point."
+        },
+        {
+          "id": "prop:radial-existence",
+          "line": 2327,
+          "terms": [
+            "SE2Inverse.Separatrix.ray_threshold"
+          ],
+          "scope": "A positive gap exists at some radius exactly for slopes above the minimum. Below it the gap is strictly negative everywhere."
+        },
+        {
+          "id": "prop:radial-existence",
+          "line": 2327,
+          "terms": [
+            "SE2Inverse.Separatrix.ray_two_intersections"
+          ],
+          "scope": "For any slope strictly between the minimum and w there are distinct boundary intersections on opposite sides of a minimizer. An upper count and transversality are still open here."
+        },
+        {
+          "id": "prop:radial-existence",
+          "line": 2329,
+          "terms": [
+            "SE2Inverse.Separatrix.ray_threshold_contact"
+          ],
+          "scope": "The signed gap has a global maximum of zero and zero radial derivative at a minimizing radius. Each target with either coordinate sign at that contact has exactly one separatrix source."
         }
       ]
     }
@@ -23985,6 +24039,66 @@
       "dependency": "SE2Inverse.Separatrix.height_lt_asymptotic_line",
       "path": "value/body/body/body/body/body/body/body/body/body/arg/body/body/arg/body/body/body/body/body/body/body/value/arg/fn/arg/fn/fn/fn/fn",
       "scope": "For b at least w there is exactly one positive crossing of the separatrix height in V. The gap is positive precisely beyond that crossing, and the derivative is positive there."
+    },
+    "SE2Inverse.Separatrix.ray_height_lower_line": {
+      "module": "SE2Conjugate.RadialMinimum",
+      "article": "inversion_counts_se2",
+      "claim": "lem:image-convexity",
+      "line": 2257,
+      "line_end": 2264,
+      "dependency": "SE2Inverse.Separatrix.parameter_bounds",
+      "path": "value/body/body/body/body/body/body/value/arg/arg/fn/fn/fn",
+      "scope": "For every real V the separatrix height exceeds w(V−1)."
+    },
+    "SE2Inverse.Separatrix.ray_slope_trap": {
+      "module": "SE2Conjugate.RadialMinimum",
+      "article": "inversion_counts_se2",
+      "claim": "lem:image-convexity",
+      "line": 2257,
+      "line_end": 2264,
+      "dependency": "SE2Inverse.Separatrix.ray_height_lower_line",
+      "path": "value/body/body/body/body/body/body/body/body/body/value/fn/fn/fn",
+      "scope": "If the positive-radius slope is at most a, with 0<a<w, its radius coordinate V lies between F(0,w)/a and w/(w−a)."
+    },
+    "SE2Inverse.Separatrix.ray_slope_minimum": {
+      "module": "SE2Conjugate.RadialMinimum",
+      "article": "inversion_counts_se2",
+      "claim": "lem:image-convexity",
+      "line": 2257,
+      "line_end": 2264,
+      "dependency": "SE2Inverse.Separatrix.ray_slope_trap",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/value/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "The physical height-to-radius ratio attains a positive global minimum below w at an interior stationary point."
+    },
+    "SE2Inverse.Separatrix.ray_threshold": {
+      "module": "SE2Conjugate.RadialMinimum",
+      "article": "inversion_counts_se2",
+      "claim": "prop:radial-existence",
+      "line": 2327,
+      "line_end": 2331,
+      "dependency": "SE2Inverse.Separatrix.ray_slope_minimum",
+      "path": "value/body/body/fn/arg/fn/fn",
+      "scope": "A positive gap exists at some radius exactly for slopes above the minimum. Below it the gap is strictly negative everywhere."
+    },
+    "SE2Inverse.Separatrix.ray_two_intersections": {
+      "module": "SE2Conjugate.RadialMinimum",
+      "article": "inversion_counts_se2",
+      "claim": "prop:radial-existence",
+      "line": 2327,
+      "line_end": 2331,
+      "dependency": "SE2Inverse.Separatrix.ray_slope_trap",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/value/arg/body/body/arg/arg/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "For any slope strictly between the minimum and w there are distinct boundary intersections on opposite sides of a minimizer. An upper count and transversality are still open here."
+    },
+    "SE2Inverse.Separatrix.ray_threshold_contact": {
+      "module": "SE2Conjugate.RadialMinimum",
+      "article": "inversion_counts_se2",
+      "claim": "prop:radial-existence",
+      "line": 2329,
+      "line_end": 2336,
+      "dependency": "SE2Inverse.Separatrix.graph_source_unique",
+      "path": "value/body/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/body/body/body/body/arg/arg/arg/arg/arg/arg/arg/arg/body/body/body/body/fn/fn/fn/fn/fn",
+      "scope": "The signed gap has a global maximum of zero and zero radial derivative at a minimizing radius. Each target with either coordinate sign at that contact has exactly one separatrix source."
     }
   },
   "modules": {
@@ -24347,11 +24461,16 @@
     "SE2Conjugate.CentralCuspCubic": "b7b05acc03d1f761ab04d929a7645962068b64c1b8be93a85fa4cee413b1b73d",
     "SE2Conjugate.CentralCriticalCurve": "8648178a217d5194a1c088868f50e6ffc6bff13519605ee200b6c58695657571",
     "SE2Conjugate.DoubleFlipNeighborhood": "659379dd3ff05a62036b8190ac466a4826810789183928bdaaed0e0fa08ed12f",
-    "SE2Conjugate.RadialExterior": "ad2861fe562b5d7a13299aecf6dbdcb5a0e259340d0235f173fcefd56f64930c"
+    "SE2Conjugate.RadialExterior": "ad2861fe562b5d7a13299aecf6dbdcb5a0e259340d0235f173fcefd56f64930c",
+    "SE2Conjugate.RadialMinimum": "2348b3632afad1874c3f4767a4335ee32190f2f175efe09f032704485a70e297",
+    "SE2Conjugate.Endpoint": "f1bf6251209e22178adfb9f804f5e5c73e3775dc33b1685f1269864c6e6d047a",
+    "SE2Conjugate.Crossing": "6d1333b9d8832333c103e322a1baa313c92b2142419af301df514e99c838fc46",
+    "SE2Conjugate.CriticalContact": "863ca75bc735317765558b9d85b396121362f6ebfcf726d14ef194c38bdca072",
+    "SE2Conjugate.CriticalModulus": "28bf66f7ae9c959e79425fdedd2a8f0debd9bfe3bbb7acb85ffe8137d6f06c77"
   },
   "compiled_supplement": {
     "file": "se2-cusp-certificate-objects.zip",
-    "sha256": "f028508cbe32bdfa8c28cdeb3f0f5cb83a0fbf16d34662c9ffb7b43deaac9cd2",
+    "sha256": "7d46212300b99502dcf24668b3adfe8be3bae6b59f8750abfbfe00458ec10be0",
     "modules": [
       "SE2Conjugate.RightCuspHighCertificate",
       "SE2Conjugate.RightCuspLowCertificate",
@@ -24366,7 +24485,11 @@
       "SE2Conjugate.SignedTime",
       "SE2Conjugate.RectifiedEndpoint",
       "SE2Conjugate.Modulus",
-      "SE2Conjugate.SignedBracket"
+      "SE2Conjugate.SignedBracket",
+      "SE2Conjugate.Endpoint",
+      "SE2Conjugate.Crossing",
+      "SE2Conjugate.CriticalContact",
+      "SE2Conjugate.CriticalModulus"
     ]
   }
 }
