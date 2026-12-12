@@ -16,6 +16,9 @@ PAPERS = {
     'inversion_counts_se2': ('Geodesic counts', 'se2-geodesic-counts'),
 }
 NAMES = {
+    'moving_fold_factor': 'Quadratic displacement from a moving minimum',
+    'complementary_fold_factor': 'Quadratic displacement in the full endpoint',
+
     'moving_minimum': 'Following a nondegenerate scalar minimum',
     'reduced_critical_curvature': 'Curvature in the full endpoint coordinates',
     'moving_critical_modulus': 'How the critical modulus moves',

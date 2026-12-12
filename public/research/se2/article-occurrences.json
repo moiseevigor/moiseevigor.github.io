@@ -5082,7 +5082,7 @@
           "kind": "proposition",
           "line": 5265,
           "statement_sha256": "aa115ebeb4e809c5845d9fc3f32674848153e8255784ee75bec64a55be4409d5",
-          "coverage": "At the critical target both threshold indices equal n and the winding-zero fiber has exactly 4n−2 sources. In every positive cell and all reflected sign representatives the central differential has rank one at K=2E and rank two otherwise. The ordinary cusp and fold classification remains open. Away from zero amplitude sine, heading gives a smooth local source coordinate and its zero slice recovers the restricted endpoint. On each fixed-V critical fiber the horizontal displacement is exactly a positive square in a local coordinate. A normal form varying jointly with the transverse coordinates is still open. At noncentral complementary critical points, the physical endpoint has smooth local coordinates (k,V,W) in which only the first target component remains to be determined. Its parameter-dependent square factor remains open. The critical modulus and its oriented critical level form a smooth graph over (V,W), and the modulus curvature stays positive nearby.",
+          "coverage": "At the critical target both threshold indices equal n and the winding-zero fiber has exactly 4n−2 sources. In every positive cell and all reflected sign representatives the central differential has rank one at K=2E and rank two otherwise. The ordinary cusp and fold classification remains open. Away from zero amplitude sine, heading gives a smooth local source coordinate and its zero slice recovers the restricted endpoint. On each fixed-V critical fiber the horizontal displacement is exactly a positive square in a local coordinate. A normal form varying jointly with the transverse coordinates is still open. At noncentral complementary critical points, the physical endpoint has smooth local coordinates (k,V,W) in which only the first target component remains to be determined. Its parameter-dependent square factor remains open. The critical modulus and its oriented critical level form a smooth graph over (V,W), and the modulus curvature stays positive nearby. Throughout the two-parameter neighborhood the oriented displacement equals the squared modulus displacement times an explicit positive integral.",
           "evidence": [
             "SE2Inverse.ZeroHeading.critical_overlap_physical_count",
             "SE2Inverse.ZeroHeading.critical_target_minimum",
@@ -5104,7 +5104,9 @@
             "SE2Inverse.ZeroHeading.fold_coordinate_realization",
             "SE2Inverse.ZeroHeading.Scalar.moving_minimum",
             "SE2Inverse.ZeroHeading.reduced_critical_curvature",
-            "SE2Inverse.ZeroHeading.moving_critical_modulus"
+            "SE2Inverse.ZeroHeading.moving_critical_modulus",
+            "SE2Inverse.ZeroHeading.Scalar.moving_fold_factor",
+            "SE2Inverse.ZeroHeading.complementary_fold_factor"
           ]
         },
         {
@@ -9518,6 +9520,22 @@
             "SE2Inverse.ZeroHeading.moving_critical_modulus"
           ],
           "scope": "For an off-center complementary critical source, the critical modulus and its level depend smoothly on vertical coordinate and heading. Nearby critical moduli are unique and the oriented curvature remains positive."
+        },
+        {
+          "id": "prop:zero-rank",
+          "line": 5274,
+          "terms": [
+            "SE2Inverse.ZeroHeading.Scalar.moving_fold_factor"
+          ],
+          "scope": "Integration of the second modulus derivative along the segment from the critical modulus gives an exact, strictly positive quadratic coefficient for all nearby parameters, including the critical graph."
+        },
+        {
+          "id": "prop:zero-rank",
+          "line": 5274,
+          "terms": [
+            "SE2Inverse.ZeroHeading.complementary_fold_factor"
+          ],
+          "scope": "At a noncentral complementary point, for every nearby vertical coordinate, heading and modulus, the oriented horizontal displacement from the critical level is exactly the squared modulus displacement times a positive coefficient. Smoothness of this coefficient across the moving critical graph remains open."
         }
       ]
     }
@@ -23542,6 +23560,26 @@
       "dependency": "SE2Inverse.ZeroHeading.Scalar.moving_minimum",
       "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/fn/arg/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
       "scope": "For an off-center complementary critical source, the critical modulus and its level depend smoothly on vertical coordinate and heading. Nearby critical moduli are unique and the oriented curvature remains positive."
+    },
+    "SE2Inverse.ZeroHeading.Scalar.moving_fold_factor": {
+      "module": "SE2Conjugate.MovingFoldFactor",
+      "article": "inversion_counts_se2",
+      "claim": "prop:zero-rank",
+      "line": 5274,
+      "line_end": 5277,
+      "dependency": "intervalIntegral.integral_eq_sub_of_hasDerivAt",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/arg/arg/arg/arg/body/body/body/body/body/body/body/body/value/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "Integration of the second modulus derivative along the segment from the critical modulus gives an exact, strictly positive quadratic coefficient for all nearby parameters, including the critical graph."
+    },
+    "SE2Inverse.ZeroHeading.complementary_fold_factor": {
+      "module": "SE2Conjugate.MovingFoldFactor",
+      "article": "inversion_counts_se2",
+      "claim": "prop:zero-rank",
+      "line": 5274,
+      "line_end": 5277,
+      "dependency": "SE2Inverse.ZeroHeading.Scalar.moving_fold_factor",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/fn/arg/body/body/body/value/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "At a noncentral complementary point, for every nearby vertical coordinate, heading and modulus, the oriented horizontal displacement from the critical level is exactly the squared modulus displacement times a positive coefficient. Smoothness of this coefficient across the moving critical graph remains open."
     }
   },
   "modules": {
@@ -23892,7 +23930,8 @@
     "SE2Conjugate.ZeroHeadingReducedFamily": "4cadbcd6e778660324637c869fc148302cd4847f0b795d9bd4f8c980e48ae3f3",
     "SE2Conjugate.ZeroHeadingFoldCoordinates": "5538c8a72171cd2820826a7155a1ef249293670a3a369f6f3493d8c5d62e7d7c",
     "SE2Conjugate.MovingScalarMinimum": "c0458c08a868ab909a4750f8e07864c3d61635b3db3eb8323b6ce9faf48fc771",
-    "SE2Conjugate.ZeroHeadingMovingMinimum": "7723e512bf78996e7fc9089c13c926aa423b84b8414f95992626893ca5ff19e5"
+    "SE2Conjugate.ZeroHeadingMovingMinimum": "7723e512bf78996e7fc9089c13c926aa423b84b8414f95992626893ca5ff19e5",
+    "SE2Conjugate.MovingFoldFactor": "65e61a0ebda37c07f6037bb369c9be38857ac1904fd11afa3fc99a561c33fb29"
   },
   "compiled_supplement": {
     "file": "se2-cusp-certificate-objects.zip",
