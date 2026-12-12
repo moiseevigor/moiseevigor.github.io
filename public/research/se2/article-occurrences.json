@@ -4735,14 +4735,32 @@
           "kind": "theorem",
           "line": 3715,
           "statement_sha256": "a730fc6c1f7005476e0a4ced98a89bd4c3940f1a801311135d064df49679c09f",
-          "previous_id": "source-line-3715"
+          "previous_id": "source-line-3715",
+          "coverage": "Lean orders the squared modulus and explicit momentum at any two roots on the same signed period arm using the full-amplitude elliptic drift. With the first-variation derivatives as input it proves a positive clock-gap derivative and strict ordering along a continuous regular pair issuing from a common birth clock. Proper analytic graph existence, the identification with every physical source and the horizontal-slice formula for arbitrary sublevel components remain open here.",
+          "evidence": [
+            "SE2Inverse.PairOrder.full_angle_rises",
+            "SE2Inverse.PairOrder.target_drift_falls",
+            "SE2Inverse.PairOrder.signed_source_modulus_order",
+            "SE2Inverse.PairOrder.momentum_product",
+            "SE2Inverse.PairOrder.signed_source_momentum_order",
+            "SE2Inverse.PairOrder.regular_clock_gap_rate",
+            "SE2Inverse.PairOrder.clock_order_from_birth"
+          ]
         },
         {
           "id": "thm:line-time-order",
           "kind": "corollary",
           "line": 3871,
           "statement_sha256": "040f98529717eb88d0c2d693604c12f4985fd0c6a98c059224d457b05216d3bd",
-          "previous_id": "source-line-3871"
+          "previous_id": "source-line-3871",
+          "evidence": [
+            "SE2Inverse.PairOrder.momentum_reciprocal_deficit",
+            "SE2Inverse.PairOrder.line_momentum_bounds",
+            "SE2Inverse.PairOrder.half_segment_clock_gap",
+            "SE2Inverse.PairOrder.old_clock_anchor_margins",
+            "SE2Inverse.PairOrder.new_clock_anchor_margins"
+          ],
+          "coverage": "Lean verifies the reciprocal-square deficit, the 8/3 rate bound at w=3/4, the 4/3 clock-gap bound for continuous branches with the stated derivatives, and the 32 base-family and nine upper-fold rational margins from the recorded enclosures. Coverage of the complete physical branch catalogue and validation of the interval enclosures remain external to these Lean results."
         },
         {
           "id": "lem:dilation-action",
@@ -10211,6 +10229,102 @@
             "SE2Inverse.NineSource.nine_spatial_rank_iff"
           ],
           "scope": "In signed coordinates the U,V error Jacobian is nonsingular exactly when the restricted scalar derivative is nonzero, given differentiability of the first error and positive differentiable rescaling. The V error is constructed from the signed spatial formula."
+        },
+        {
+          "id": "thm:general-pair-order",
+          "line": 3788,
+          "terms": [
+            "SE2Inverse.PairOrder.full_angle_rises"
+          ],
+          "scope": "At fixed target the full endpoint angle strictly increases with the signed parameter on either arm."
+        },
+        {
+          "id": "thm:general-pair-order",
+          "line": 3788,
+          "terms": [
+            "SE2Inverse.PairOrder.target_drift_falls"
+          ],
+          "scope": "The target-side displacement in the scalar drift equation strictly decreases as the signed parameter increases."
+        },
+        {
+          "id": "thm:general-pair-order",
+          "line": 3804,
+          "terms": [
+            "SE2Inverse.PairOrder.signed_source_modulus_order"
+          ],
+          "scope": "At ordered roots of the same reconstructed period equation on either arm, the squared modulus of the right root is strictly smaller."
+        },
+        {
+          "id": "thm:general-pair-order",
+          "line": 3823,
+          "terms": [
+            "SE2Inverse.PairOrder.momentum_product"
+          ],
+          "scope": "The explicit line momentum is positive and its product with the modulus k and target drift equals 2u/(1+w²)."
+        },
+        {
+          "id": "thm:general-pair-order",
+          "line": 3724,
+          "terms": [
+            "SE2Inverse.PairOrder.signed_source_momentum_order"
+          ],
+          "scope": "For two roots of the same signed period family with the reconstructed squared moduli, the larger signed parameter has greater positive line momentum."
+        },
+        {
+          "id": "thm:general-pair-order",
+          "line": 3733,
+          "terms": [
+            "SE2Inverse.PairOrder.regular_clock_gap_rate"
+          ],
+          "scope": "Along a pair satisfying the reconstruction equations and the first-variation clock derivatives, the clock difference has strictly positive derivative."
+        },
+        {
+          "id": "thm:general-pair-order",
+          "line": 3850,
+          "terms": [
+            "SE2Inverse.PairOrder.clock_order_from_birth"
+          ],
+          "scope": "For an ordered regular pair continuous to the same clock at the left endpoint, the time gap is strictly increasing on the closed interval and positive after birth."
+        },
+        {
+          "id": "thm:line-time-order",
+          "line": 3903,
+          "terms": [
+            "SE2Inverse.PairOrder.momentum_reciprocal_deficit"
+          ],
+          "scope": "Clearing the radicals gives the exact positive excess of the reciprocal squared momentum over w²/4."
+        },
+        {
+          "id": "thm:line-time-order",
+          "line": 3898,
+          "terms": [
+            "SE2Inverse.PairOrder.line_momentum_bounds"
+          ],
+          "scope": "At any nonzero signed parameter and positive u,w the explicit line momentum lies strictly between zero and 2/w."
+        },
+        {
+          "id": "thm:line-time-order",
+          "line": 3917,
+          "terms": [
+            "SE2Inverse.PairOrder.half_segment_clock_gap"
+          ],
+          "scope": "At w=3/4, two clocks with the displayed first-variation rates in the interior and continuous endpoint limits change their difference by less than 4/3 on any nonzero segment of width at most one half."
+        },
+        {
+          "id": "thm:line-time-order",
+          "line": 3919,
+          "terms": [
+            "SE2Inverse.PairOrder.old_clock_anchor_margins"
+          ],
+          "scope": "On the nine exact rational base-time enclosures from E124, every one of the 32 ordered comparisons between distinct families exceeds 0.0457 after subtracting 4/3. The enclosures are certificate inputs."
+        },
+        {
+          "id": "thm:line-time-order",
+          "line": 3923,
+          "terms": [
+            "SE2Inverse.PairOrder.new_clock_anchor_margins"
+          ],
+          "scope": "The recorded lower clock bound from the E125 positive period-three fold exceeds each earlier upper clock by more than 2.524 after the 4/3 allowance."
         }
       ]
     }
@@ -24975,6 +25089,126 @@
       "dependency": "SE2Inverse.Trial.Chart.component_sign_consequences",
       "path": "value/body/body/body/body/body/body/body/fn/arg/fn/fn/fn",
       "scope": "Assuming the sign predicate on the specified points of a maximal off-seam component, the count is at most two, is non-increasing above level one including equality, and there is at most one high stationary point. The unrestricted conjecture remains open."
+    },
+    "SE2Inverse.PairOrder.full_angle_rises": {
+      "module": "SE2Conjugate.PairAmplitudeOrder",
+      "article": "inversion_counts_se2",
+      "claim": "thm:general-pair-order",
+      "line": 3788,
+      "line_end": 3795,
+      "dependency": "SE2Inverse.PairOrder.signed_sigma_rises",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/fn/arg/body/body/value/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "At fixed target the full endpoint angle strictly increases with the signed parameter on either arm."
+    },
+    "SE2Inverse.PairOrder.target_drift_falls": {
+      "module": "SE2Conjugate.PairAmplitudeOrder",
+      "article": "inversion_counts_se2",
+      "claim": "thm:general-pair-order",
+      "line": 3788,
+      "line_end": 3795,
+      "dependency": "Real.sqrt_lt_sqrt",
+      "path": "value/body/body/body/body/body/body/body/body/body/fn/arg/fn/fn/fn/fn",
+      "scope": "The target-side displacement in the scalar drift equation strictly decreases as the signed parameter increases."
+    },
+    "SE2Inverse.PairOrder.signed_source_modulus_order": {
+      "module": "SE2Conjugate.PairSourceOrder",
+      "article": "inversion_counts_se2",
+      "claim": "thm:general-pair-order",
+      "line": 3804,
+      "line_end": 3810,
+      "dependency": "SE2Inverse.PairOrder.full_angle_rises",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/value/arg/body/body/body/value/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "At ordered roots of the same reconstructed period equation on either arm, the squared modulus of the right root is strictly smaller."
+    },
+    "SE2Inverse.PairOrder.momentum_product": {
+      "module": "SE2Conjugate.PairSourceOrder",
+      "article": "inversion_counts_se2",
+      "claim": "thm:general-pair-order",
+      "line": 3823,
+      "line_end": 3830,
+      "dependency": "SE2Inverse.PairOrder.lineMomentum",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/type/arg/fn/fn/fn/fn",
+      "scope": "The explicit line momentum is positive and its product with the modulus k and target drift equals 2u/(1+w²)."
+    },
+    "SE2Inverse.PairOrder.signed_source_momentum_order": {
+      "module": "SE2Conjugate.PairSourceOrder",
+      "article": "inversion_counts_se2",
+      "claim": "thm:general-pair-order",
+      "line": 3724,
+      "line_end": 3728,
+      "dependency": "SE2Inverse.PairOrder.signed_source_modulus_order",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/value/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "For two roots of the same signed period family with the reconstructed squared moduli, the larger signed parameter has greater positive line momentum."
+    },
+    "SE2Inverse.PairOrder.regular_clock_gap_rate": {
+      "module": "SE2Conjugate.PairClockOrder",
+      "article": "inversion_counts_se2",
+      "claim": "thm:general-pair-order",
+      "line": 3733,
+      "line_end": 3736,
+      "dependency": "SE2Inverse.PairOrder.signed_source_momentum_order",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/fn/arg/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "Along a pair satisfying the reconstruction equations and the first-variation clock derivatives, the clock difference has strictly positive derivative."
+    },
+    "SE2Inverse.PairOrder.clock_order_from_birth": {
+      "module": "SE2Conjugate.PairClockOrder",
+      "article": "inversion_counts_se2",
+      "claim": "thm:general-pair-order",
+      "line": 3850,
+      "line_end": 3862,
+      "dependency": "SE2Inverse.PairOrder.regular_clock_gap_rate",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/value/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "For an ordered regular pair continuous to the same clock at the left endpoint, the time gap is strictly increasing on the closed interval and positive after birth."
+    },
+    "SE2Inverse.PairOrder.momentum_reciprocal_deficit": {
+      "module": "SE2Conjugate.PairClockBound",
+      "article": "inversion_counts_se2",
+      "claim": "thm:line-time-order",
+      "line": 3903,
+      "line_end": 3908,
+      "dependency": "SE2Inverse.PairOrder.lineMomentum",
+      "path": "value/body/body/body/body/body/body/body/body/fn/arg/expr/fn/arg/fn/arg/arg/fn/arg/fn/fn/fn/fn",
+      "scope": "Clearing the radicals gives the exact positive excess of the reciprocal squared momentum over w²/4."
+    },
+    "SE2Inverse.PairOrder.line_momentum_bounds": {
+      "module": "SE2Conjugate.PairClockBound",
+      "article": "inversion_counts_se2",
+      "claim": "thm:line-time-order",
+      "line": 3898,
+      "line_end": 3907,
+      "dependency": "SE2Inverse.PairOrder.momentum_reciprocal_deficit",
+      "path": "value/body/body/body/body/body/body/body/body/body/value/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "At any nonzero signed parameter and positive u,w the explicit line momentum lies strictly between zero and 2/w."
+    },
+    "SE2Inverse.PairOrder.half_segment_clock_gap": {
+      "module": "SE2Conjugate.PairClockBound",
+      "article": "inversion_counts_se2",
+      "claim": "thm:line-time-order",
+      "line": 3917,
+      "line_end": 3922,
+      "dependency": "SE2Inverse.PairOrder.line_momentum_bounds",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/value/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "At w=3/4, two clocks with the displayed first-variation rates in the interior and continuous endpoint limits change their difference by less than 4/3 on any nonzero segment of width at most one half."
+    },
+    "SE2Inverse.PairOrder.old_clock_anchor_margins": {
+      "module": "SE2Conjugate.PairClockAnchors",
+      "article": "inversion_counts_se2",
+      "claim": "thm:line-time-order",
+      "line": 3919,
+      "line_end": 3923,
+      "dependency": "SE2Inverse.PairOrder.old_clock_anchor_margins._proof_1_1",
+      "path": "value",
+      "scope": "On the nine exact rational base-time enclosures from E124, every one of the 32 ordered comparisons between distinct families exceeds 0.0457 after subtracting 4/3. The enclosures are certificate inputs."
+    },
+    "SE2Inverse.PairOrder.new_clock_anchor_margins": {
+      "module": "SE2Conjugate.PairClockAnchors",
+      "article": "inversion_counts_se2",
+      "claim": "thm:line-time-order",
+      "line": 3923,
+      "line_end": 3927,
+      "dependency": "SE2Inverse.PairOrder.new_clock_anchor_margins._proof_1_1",
+      "path": "value",
+      "scope": "The recorded lower clock bound from the E125 positive period-three fold exceeds each earlier upper clock by more than 2.524 after the 4/3 allowance."
     }
   },
   "modules": {
@@ -25366,11 +25600,16 @@
     "SE2Conjugate.NineSourceCoordinates": "2f95570811bf389b2049accb6b71cb1175db3a8440d99adbce0da63ded8df22c",
     "SE2Conjugate.NineHeadingCoordinates": "e1334e7e33af282884b615f2165c0fe73bfc2af1a04308a8e252bc08677ee919",
     "SE2Conjugate.NineResidualChange": "277d555ddc81104a3c57ba44dffe4041344c86da53593e312175ddb3d93d2f80",
-    "SE2Conjugate.ComponentPeaks": "89dc81335a08612716af0f38d25a3783f5ee76811efe385e47c7590224e82327"
+    "SE2Conjugate.ComponentPeaks": "89dc81335a08612716af0f38d25a3783f5ee76811efe385e47c7590224e82327",
+    "SE2Conjugate.PairAmplitudeOrder": "f491423f87fec0fb0779d90f7547d7c56258cb05f48005b1de3ef4072d03d613",
+    "SE2Conjugate.PairSourceOrder": "4e80c6a605a37ae8ed41fda2d8ca683d98bee6c31f59e0bc0837085477a1b1e0",
+    "SE2Conjugate.PairClockOrder": "6f56bca589bbe2a9103a72e71984832bab72e182250468ef756fb2c45cb67c46",
+    "SE2Conjugate.PairClockBound": "e82fb7946ca903a69eb335f5f352e33553a00a2bd8beb4e0c1752f95de338690",
+    "SE2Conjugate.PairClockAnchors": "3588886f2decba230a486b84524eedfef5a1ca95e2624650943e5277c614c589"
   },
   "compiled_supplement": {
     "file": "se2-cusp-certificate-objects.zip",
-    "sha256": "aa67e714948bdfa72ee3a4ebe0ade1aabfebfad0eced36fc06cb74be31a52ffb",
+    "sha256": "401aa45d93058323d0e5eda43d4669394fde476502bc579cf496870c011b51a7",
     "modules": [
       "SE2Conjugate.RightCuspHighCertificate",
       "SE2Conjugate.RightCuspLowCertificate",
@@ -25401,7 +25640,12 @@
       "SE2Conjugate.PhaseDistribution",
       "SE2Conjugate.FirstCell",
       "SE2Conjugate.EndpointPeriods",
-      "SE2Conjugate.FoldScaleData"
+      "SE2Conjugate.FoldScaleData",
+      "SE2Conjugate.PairAmplitudeOrder",
+      "SE2Conjugate.PairSourceOrder",
+      "SE2Conjugate.PairClockOrder",
+      "SE2Conjugate.PairClockBound",
+      "SE2Conjugate.PairClockAnchors"
     ]
   }
 }

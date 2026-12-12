@@ -16,6 +16,19 @@ PAPERS = {
     'inversion_counts_se2': ('Geodesic counts', 'se2-geodesic-counts'),
 }
 NAMES = {
+    'full_angle_rises': 'The full angle rises on both signed arcs',
+    'target_drift_falls': 'The required drift falls',
+    'signed_source_modulus_order': 'The second source has smaller modulus',
+    'momentum_product': 'Exact momentum product',
+    'signed_source_momentum_order': 'Order the two momenta',
+    'regular_clock_gap_rate': 'The regular clock gap increases',
+    'clock_order_from_birth': 'Compare clocks from their common fold',
+    'momentum_reciprocal_deficit': 'The reciprocal momentum deficit',
+    'line_momentum_bounds': 'The universal clock-rate bound',
+    'half_segment_clock_gap': 'Bound the clock-gap change by four thirds',
+    'old_clock_anchor_margins': 'Compare the recorded base clocks',
+    'new_clock_anchor_margins': 'Compare the period-three birth clock',
+
     'high_peak_dominates': 'A high local peak dominates its component',
     'high_critical_unique': 'Conditional uniqueness of a high stationary point',
     'positive_count_antitone': 'Root counts decrease weakly with level',
