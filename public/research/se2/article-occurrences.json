@@ -5092,9 +5092,11 @@
           "kind": "proposition",
           "line": 5314,
           "statement_sha256": "e0c1936ac6d955e4caac1d575b3ac23dc5687fbf64920227af8f99d7828f88af",
-          "coverage": "For positive half-coordinates u,v and radius ρ, the actual least squared modulus r satisfies ρ²(ν²−r)=r(1−r), where ν=v/ρ. Hence 0 < ν²−r ≤ 1/(4ρ²). The bounded count remainder along the ray remains open.",
+          "coverage": "The two-sided manuscript estimate for the actual maximum M and the inverse-square modulus deficit are compiled. The fixed-direction bounded remainder in the physical count remains open.",
           "evidence": [
-            "SE2Inverse.ZeroHeading.threshold_direction_deficit"
+            "SE2Inverse.ZeroHeading.threshold_direction_deficit",
+            "SE2Inverse.ZeroHeading.inverse_maximum_central_le",
+            "SE2Inverse.ZeroHeading.inverse_maximum_radius_cap"
           ]
         }
       ],
@@ -9293,6 +9295,22 @@
             "SE2Inverse.ZeroHeading.threshold_direction_deficit"
           ],
           "scope": "For positive half-coordinates u,v and radius ρ, the actual least squared modulus r satisfies ρ²(ν²−r)=r(1−r), where ν=v/ρ. Hence 0 < ν²−r ≤ 1/(4ρ²). The bounded count remainder along the ray remains open."
+        },
+        {
+          "id": "prop:zero-farfield",
+          "line": 5327,
+          "terms": [
+            "SE2Inverse.ZeroHeading.inverse_maximum_central_le"
+          ],
+          "scope": "For every off-axis target the left branch takes the central value S at the direction modulus, so S ≤ M."
+        },
+        {
+          "id": "prop:zero-farfield",
+          "line": 5325,
+          "terms": [
+            "SE2Inverse.ZeroHeading.inverse_maximum_radius_cap"
+          ],
+          "scope": "For every off-axis target, M ≤ (ρ+1)/(2D(k_min))+1. The proof uses the real-label minimum and a radius estimate on the physical endpoint. The fixed-direction bounded count remainder remains open."
         }
       ]
     }
@@ -23067,6 +23085,26 @@
       "dependency": "SE2Inverse.ZeroHeading.threshold_quadratic",
       "path": "value/body/body/body/body/body/body/body/body/body/fn/arg/fn/fn/fn/fn",
       "scope": "For positive half-coordinates u,v and radius ρ, the actual least squared modulus r satisfies ρ²(ν²−r)=r(1−r), where ν=v/ρ. Hence 0 < ν²−r ≤ 1/(4ρ²). The bounded count remainder along the ray remains open."
+    },
+    "SE2Inverse.ZeroHeading.inverse_maximum_central_le": {
+      "module": "SE2Conjugate.ZeroHeadingIndexBounds",
+      "article": "inversion_counts_se2",
+      "claim": "prop:zero-farfield",
+      "line": 5327,
+      "line_end": 5330,
+      "dependency": "SE2Inverse.ZeroHeading.central_left_index",
+      "path": "value/body/body/body/body/fn/arg/fn/fn/fn/fn",
+      "scope": "For every off-axis target the left branch takes the central value S at the direction modulus, so S ≤ M."
+    },
+    "SE2Inverse.ZeroHeading.inverse_maximum_radius_cap": {
+      "module": "SE2Conjugate.ZeroHeadingIndexBounds",
+      "article": "inversion_counts_se2",
+      "claim": "prop:zero-farfield",
+      "line": 5325,
+      "line_end": 5331,
+      "dependency": "SE2Inverse.ZeroHeading.inverse_maximum_comparison",
+      "path": "value/body/body/body/body/body/body/arg/body/body/arg/body/body/body/body/body/body/body/fn/arg/body/body/arg/body/body/arg/body/body/value/fn/arg/arg/arg/fn/fn/fn/fn/fn/fn",
+      "scope": "For every off-axis target, M ≤ (ρ+1)/(2D(k_min))+1. The proof uses the real-label minimum and a radius estimate on the physical endpoint. The fixed-direction bounded count remainder remains open."
     }
   },
   "modules": {
@@ -23396,7 +23434,8 @@
     "SE2Conjugate.DoubleFlipAngleSmooth": "d32bc986add0b8d5e7c1df307ef6a6c742cd80acf3b52a851292d77a41b54c5a",
     "SE2Conjugate.DoubleFlipArcSmooth": "9c0e32ea7862c4c41e596cef2a6fa7e721347e7490f05acfc5cc763932241efe",
     "SE2Conjugate.ZeroHeadingCriticalCount": "f60151fb8101f98a14d8fa992c6719a44205b970dc5da0e264384ec474f0a459",
-    "SE2Conjugate.ZeroHeadingFarField": "532ba234671a50756113684db46daa3c78b1d39db8b0fcc94ca484bb0352377c"
+    "SE2Conjugate.ZeroHeadingFarField": "532ba234671a50756113684db46daa3c78b1d39db8b0fcc94ca484bb0352377c",
+    "SE2Conjugate.ZeroHeadingIndexBounds": "60c91142e2dfea664e4b5498f81ace18498453ca987104a7f389bf8a046fb975"
   },
   "compiled_supplement": {
     "file": "se2-cusp-certificate-objects.zip",

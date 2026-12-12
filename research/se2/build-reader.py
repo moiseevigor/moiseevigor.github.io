@@ -16,6 +16,9 @@ PAPERS = {
     'inversion_counts_se2': ('Geodesic counts', 'se2-geodesic-counts'),
 }
 NAMES = {
+    'inverse_maximum_central_le': 'The central index bounds the maximum from below',
+    'inverse_maximum_radius_cap': 'An upper bound on the maximum at every radius',
+
     'critical_overlap_physical_count': 'The count at a common integer threshold',
     'threshold_direction_deficit': 'How fast the least modulus approaches the ray direction',
 
