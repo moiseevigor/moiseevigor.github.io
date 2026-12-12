@@ -16,6 +16,10 @@ PAPERS = {
     'inversion_counts_se2': ('Geodesic counts', 'se2-geodesic-counts'),
 }
 NAMES = {
+    'moving_minimum': 'Following a nondegenerate scalar minimum',
+    'reduced_critical_curvature': 'Curvature in the full endpoint coordinates',
+    'moving_critical_modulus': 'How the critical modulus moves',
+
     'reduced_horizontal_smooth': 'The horizontal endpoint with heading free',
     'fold_vertical_coordinates': 'Solving jointly for amplitude',
     'fold_coordinate_realization': 'Realizing nearby vertical coordinates and headings',
