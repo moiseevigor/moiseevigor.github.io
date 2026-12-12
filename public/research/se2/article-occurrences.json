@@ -4729,9 +4729,15 @@
           "line": 3565,
           "statement_sha256": "b37f5e8ba293271161afdcf627b6343de94086b1017f4208520fdd3f0e9a91b0",
           "previous_id": "source-line-3565",
-          "coverage": "Lean proves strict increase of the weighted incomplete drift from its transformed integral at fixed cutoff. The signed graph limits, exhaustive critical-source cover, fold classification and resulting physical counts remain separate obligations.",
+          "coverage": "Lean proves strict increase of the weighted incomplete drift from its transformed integral at fixed cutoff. For the negative arc Lean also proves existence and uniqueness of the squared modulus for every positive right-hand side and every period. The positive-arc root theorem, exhaustive critical-source cover, fold classification and resulting physical counts remain separate obligations.",
           "evidence": [
-            "SE2Inverse.WeightedDrift.weighted_drift_strictMono"
+            "SE2Inverse.WeightedDrift.weighted_drift_strictMono",
+            "SE2Inverse.ComplementDrift.complementary_level_strictMono",
+            "SE2Inverse.ComplementDrift.level_continuous",
+            "SE2Inverse.ComplementDrift.complementary_range_of_quarter_limit",
+            "SE2Inverse.ComplementDrift.complete_quarter_limit",
+            "SE2Inverse.ComplementDrift.complementary_modulus_of_limit",
+            "SE2Inverse.ComplementDrift.complementary_modulus_unique"
           ]
         },
         {
@@ -10337,6 +10343,54 @@
             "SE2Inverse.WeightedDrift.weighted_drift_strictMono"
           ],
           "scope": "With the cutoff fixed between zero and one, the transformed incomplete drift multiplied by the square root of the modulus gap increases strictly. The proof compares integrands directly."
+        },
+        {
+          "id": "prop:nine-source-interval",
+          "line": 3636,
+          "terms": [
+            "SE2Inverse.ComplementDrift.complementary_level_strictMono"
+          ],
+          "scope": "As squared modulus increases at fixed cutoff, the full complementary angle increases too. The positive weight gives strict increase in every period, including zero."
+        },
+        {
+          "id": "prop:nine-source-interval",
+          "line": 3636,
+          "terms": [
+            "SE2Inverse.ComplementDrift.level_continuous"
+          ],
+          "scope": "At every interior squared modulus the complementary level is continuous, including at the cutoff where its weight vanishes."
+        },
+        {
+          "id": "prop:nine-source-interval",
+          "line": 3640,
+          "terms": [
+            "SE2Inverse.ComplementDrift.complementary_range_of_quarter_limit"
+          ],
+          "scope": "Continuity, monotonicity and divergence of the quarter-period drift give all positive levels on the complementary arc."
+        },
+        {
+          "id": "prop:nine-source-interval",
+          "line": 3640,
+          "terms": [
+            "SE2Inverse.ComplementDrift.complete_quarter_limit"
+          ],
+          "scope": "The complete quarter drift tends to infinity as squared modulus approaches one from below."
+        },
+        {
+          "id": "prop:nine-source-interval",
+          "line": 3636,
+          "terms": [
+            "SE2Inverse.ComplementDrift.complementary_modulus_of_limit"
+          ],
+          "scope": "The reflected angle recovers exactly two full quarter drifts minus the acute drift."
+        },
+        {
+          "id": "prop:nine-source-interval",
+          "line": 3636,
+          "terms": [
+            "SE2Inverse.ComplementDrift.complementary_modulus_unique"
+          ],
+          "scope": "Reflection converts the full-angle comparison into the printed quarter-integral equation. Every positive right-hand side selects exactly one squared modulus on the negative arc."
         }
       ]
     }
@@ -25231,6 +25285,66 @@
       "dependency": "SE2Inverse.WeightedDrift.weighted_integral_increases",
       "path": "value/body/body/body/body/body/body/body/body/arg/fn/fn/fn/fn/fn/fn/fn",
       "scope": "With the cutoff fixed between zero and one, the transformed incomplete drift multiplied by the square root of the modulus gap increases strictly. The proof compares integrands directly."
+    },
+    "SE2Inverse.ComplementDrift.complementary_level_strictMono": {
+      "module": "SE2Conjugate.ComplementDriftOrder",
+      "article": "inversion_counts_se2",
+      "claim": "prop:nine-source-interval",
+      "line": 3636,
+      "line_end": 3640,
+      "dependency": "SE2Inverse.ComplementDrift.quarter_le",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/value/arg/fn/fn/fn/fn",
+      "scope": "As squared modulus increases at fixed cutoff, the full complementary angle increases too. The positive weight gives strict increase in every period, including zero."
+    },
+    "SE2Inverse.ComplementDrift.level_continuous": {
+      "module": "SE2Conjugate.ComplementDriftContinuous",
+      "article": "inversion_counts_se2",
+      "claim": "prop:nine-source-interval",
+      "line": 3636,
+      "line_end": 3643,
+      "dependency": "JacobiConcrete.firstIntegral_joint_continuousAt",
+      "path": "value/body/body/body/body/body/body/value/body/body/body/fn/arg/fn/arg/fn/fn/fn/fn",
+      "scope": "At every interior squared modulus the complementary level is continuous, including at the cutoff where its weight vanishes."
+    },
+    "SE2Inverse.ComplementDrift.complementary_range_of_quarter_limit": {
+      "module": "SE2Conjugate.ComplementDriftRange",
+      "article": "inversion_counts_se2",
+      "claim": "prop:nine-source-interval",
+      "line": 3640,
+      "line_end": 3644,
+      "dependency": "SE2Inverse.ComplementDrift.complementary_level_strictMono",
+      "path": "value/body/body/body/body/body/body/body/body/arg/fn/arg/arg/fn/fn/fn",
+      "scope": "Continuity, monotonicity and divergence of the quarter-period drift give all positive levels on the complementary arc."
+    },
+    "SE2Inverse.ComplementDrift.complete_quarter_limit": {
+      "module": "SE2Conjugate.CompleteQuarterLimit",
+      "article": "inversion_counts_se2",
+      "claim": "prop:nine-source-interval",
+      "line": 3640,
+      "line_end": 3643,
+      "dependency": "JacobiConcrete.Seam.drift_upper_limit",
+      "path": "value/fn/body/arg/arg",
+      "scope": "The complete quarter drift tends to infinity as squared modulus approaches one from below."
+    },
+    "SE2Inverse.ComplementDrift.complementary_modulus_of_limit": {
+      "module": "SE2Conjugate.ComplementDriftRoot",
+      "article": "inversion_counts_se2",
+      "claim": "prop:nine-source-interval",
+      "line": 3636,
+      "line_end": 3644,
+      "dependency": "SE2Inverse.ComplementDrift.reflected_drift",
+      "path": "value/body/body/body/body/body/body/value/body/body/arg/arg/arg/fn/arg/arg/arg/fn/fn/fn",
+      "scope": "The reflected angle recovers exactly two full quarter drifts minus the acute drift."
+    },
+    "SE2Inverse.ComplementDrift.complementary_modulus_unique": {
+      "module": "SE2Conjugate.ComplementUnique",
+      "article": "inversion_counts_se2",
+      "claim": "prop:nine-source-interval",
+      "line": 3636,
+      "line_end": 3644,
+      "dependency": "SE2Inverse.ComplementDrift.complete_quarter_limit",
+      "path": "value/body/body/body/body/body/fn/fn/fn/fn/fn/arg",
+      "scope": "Reflection converts the full-angle comparison into the printed quarter-integral equation. Every positive right-hand side selects exactly one squared modulus on the negative arc."
     }
   },
   "modules": {
@@ -25628,11 +25742,17 @@
     "SE2Conjugate.PairClockOrder": "6f56bca589bbe2a9103a72e71984832bab72e182250468ef756fb2c45cb67c46",
     "SE2Conjugate.PairClockBound": "e82fb7946ca903a69eb335f5f352e33553a00a2bd8beb4e0c1752f95de338690",
     "SE2Conjugate.PairClockAnchors": "3588886f2decba230a486b84524eedfef5a1ca95e2624650943e5277c614c589",
-    "SE2Conjugate.WeightedDriftOrder": "6b32d7e2aee03de7ca2c5661453452c0a2393866a3158355bdc0c832cdd71919"
+    "SE2Conjugate.WeightedDriftOrder": "6b32d7e2aee03de7ca2c5661453452c0a2393866a3158355bdc0c832cdd71919",
+    "SE2Conjugate.ComplementDriftOrder": "d8697628e27dc1ffadbec73cedbcca7e51d2f83b225c3f42458f991a894579fb",
+    "SE2Conjugate.ComplementDriftContinuous": "7a589165354764bf4620af7531cb26888076ba01b90b9e380f691031529dbd83",
+    "SE2Conjugate.ComplementDriftRange": "86b59a1d7af5407c79d2137ed312caa43aef9a0562fac09f9836d47eaf7b7177",
+    "SE2Conjugate.CompleteQuarterLimit": "c01aa8a3ebc9a491fa6507397eff20d53a4335bc97984546dd3dff43bf968ade",
+    "SE2Conjugate.ComplementDriftRoot": "23e3cd0e36fb1ead2a48f6911938fba0177eedf4206b3e76fa5a00130301e711",
+    "SE2Conjugate.ComplementUnique": "fc0eb1c7b3181156406f416dd0dda246efcd878411ff2e00a076206c936a27d0"
   },
   "compiled_supplement": {
     "file": "se2-cusp-certificate-objects.zip",
-    "sha256": "904079481a98ad558592571722f32bdcac832088665db32e3d194e92a23cc58b",
+    "sha256": "9172450799fff6b3de5c2d854c63ac276a97a3cfce48ef7d51154503e2cf4cac",
     "modules": [
       "SE2Conjugate.RightCuspHighCertificate",
       "SE2Conjugate.RightCuspLowCertificate",
@@ -25669,7 +25789,13 @@
       "SE2Conjugate.PairClockOrder",
       "SE2Conjugate.PairClockBound",
       "SE2Conjugate.PairClockAnchors",
-      "SE2Conjugate.WeightedDriftOrder"
+      "SE2Conjugate.WeightedDriftOrder",
+      "SE2Conjugate.ComplementDriftOrder",
+      "SE2Conjugate.ComplementDriftContinuous",
+      "SE2Conjugate.ComplementDriftRange",
+      "SE2Conjugate.CompleteQuarterLimit",
+      "SE2Conjugate.ComplementDriftRoot",
+      "SE2Conjugate.ComplementUnique"
     ]
   }
 }

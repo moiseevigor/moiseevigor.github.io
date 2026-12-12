@@ -16,6 +16,13 @@ PAPERS = {
     'inversion_counts_se2': ('Geodesic counts', 'se2-geodesic-counts'),
 }
 NAMES = {
+    'complementary_level_strictMono': 'Order the complementary drift',
+    'level_continuous': 'Continuity at the lower cutoff',
+    'complementary_range_of_quarter_limit': 'Range of the complementary level',
+    'complete_quarter_limit': 'Divergence at unit modulus',
+    'complementary_modulus_of_limit': 'Reflect the incomplete integral',
+    'complementary_modulus_unique': 'The unique negative-arc modulus',
+
     'weighted_drift_strictMono': 'Why the weighted drift increases',
 
     'full_angle_rises': 'The full angle rises on both signed arcs',

@@ -601,7 +601,7 @@ At a central source, the [full endpoint chart](/projects/proof-atlas/se2-article
 
 <span id="fixed-segment-order"></span>On the fixed target segment, a clock gap can change by [less than 4/3 over half a unit](/projects/proof-atlas/se2-articles/#half_segment_clock_gap). After that allowance, the [32 comparisons between the recorded base clocks](/projects/proof-atlas/se2-articles/#old_clock_anchor_margins) still have positive margins.
 
-<span id="weighted-drift-order"></span>One step in the nine-source interval proof has a direct comparison. Holding the cutoff fixed, the [weighted drift increases with the modulus](/projects/proof-atlas/se2-articles/#weighted_drift_strictMono) because its integrand increases at every interior point. The count across the two folds also uses an interval certificate.
+<span id="weighted-drift-order"></span>One step in the nine-source interval proof has a direct comparison. Holding the cutoff fixed, the [weighted drift increases with the modulus](/projects/proof-atlas/se2-articles/#weighted_drift_strictMono) because its integrand increases at every interior point. On the complementary arc the full angle grows with the modulus, and [each positive drift level selects exactly one modulus](/projects/proof-atlas/se2-articles/#complementary_modulus_unique). The count across the two folds also uses an interval certificate.
 
 The full article also treats a certified threshold-fold window and selected-family scaling laws. Those scaling results compare **specified signed families**. They do not exhaust every possible family or give a complete global transition diagram.
 
