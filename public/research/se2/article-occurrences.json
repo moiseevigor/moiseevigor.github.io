@@ -5082,7 +5082,7 @@
           "kind": "proposition",
           "line": 5265,
           "statement_sha256": "aa115ebeb4e809c5845d9fc3f32674848153e8255784ee75bec64a55be4409d5",
-          "coverage": "At the critical target both threshold indices equal n and the winding-zero fiber has exactly 4n−2 sources. In every positive cell and all reflected sign representatives the central differential has rank one at K=2E and rank two otherwise. The ordinary cusp and fold classification remains open. Away from zero amplitude sine, heading gives a smooth local source coordinate and its zero slice recovers the restricted endpoint. On each fixed-V critical fiber the horizontal displacement is exactly a positive square in a local coordinate. A normal form varying jointly with the transverse coordinates is still open. At noncentral complementary critical points, the physical endpoint has smooth local coordinates (k,V,W) in which only the first target component remains to be determined. Its parameter-dependent square factor remains open. The critical modulus and its oriented critical level form a smooth graph over (V,W), and the modulus curvature stays positive nearby. Throughout the two-parameter neighborhood the oriented displacement equals the squared modulus displacement times an explicit positive integral.",
+          "coverage": "At the critical target both threshold indices equal n and the winding-zero fiber has exactly 4n−2 sources. In every positive cell and all reflected sign representatives the central differential has rank one at K=2E and rank two otherwise. On each fixed-V critical fiber the displacement is a positive square. When the critical amplitude has nonzero sine, the full endpoint has smooth local coordinates (k,V,W). The critical modulus and its level depend smoothly on (V,W). After subtracting the level, the oriented horizontal coordinate is exactly a square in a jointly smooth signed modulus coordinate with a jointly smooth local inverse. The central cusp classification remains open.",
           "evidence": [
             "SE2Inverse.ZeroHeading.critical_overlap_physical_count",
             "SE2Inverse.ZeroHeading.critical_target_minimum",
@@ -5106,7 +5106,12 @@
             "SE2Inverse.ZeroHeading.reduced_critical_curvature",
             "SE2Inverse.ZeroHeading.moving_critical_modulus",
             "SE2Inverse.ZeroHeading.Scalar.moving_fold_factor",
-            "SE2Inverse.ZeroHeading.complementary_fold_factor"
+            "SE2Inverse.ZeroHeading.complementary_fold_factor",
+            "SE2Inverse.ZeroHeading.Scalar.smooth_unit_integral",
+            "SE2Inverse.ZeroHeading.Scalar.smooth_fold_factor",
+            "SE2Inverse.ZeroHeading.Scalar.signed_fold_coordinate",
+            "SE2Inverse.ZeroHeading.Scalar.inverse_fiber_coordinate",
+            "SE2Inverse.ZeroHeading.complementary_fold_normal_form"
           ]
         },
         {
@@ -9535,7 +9540,47 @@
           "terms": [
             "SE2Inverse.ZeroHeading.complementary_fold_factor"
           ],
-          "scope": "At a noncentral complementary point, for every nearby vertical coordinate, heading and modulus, the oriented horizontal displacement from the critical level is exactly the squared modulus displacement times a positive coefficient. Smoothness of this coefficient across the moving critical graph remains open."
+          "scope": "At a noncentral complementary point, for every nearby vertical coordinate, heading and modulus, the oriented horizontal displacement from the critical level is exactly the squared modulus displacement times a positive coefficient."
+        },
+        {
+          "id": "prop:zero-rank",
+          "line": 5274,
+          "terms": [
+            "SE2Inverse.ZeroHeading.Scalar.smooth_unit_integral"
+          ],
+          "scope": "Joint smoothness near the compact unit segment gives smooth dependence of its integral on parameters. The proof differentiates under the integral at each finite order."
+        },
+        {
+          "id": "prop:zero-rank",
+          "line": 5274,
+          "terms": [
+            "SE2Inverse.ZeroHeading.Scalar.smooth_fold_factor"
+          ],
+          "scope": "The weighted curvature integral is jointly smooth at the moving critical modulus."
+        },
+        {
+          "id": "prop:zero-rank",
+          "line": 5274,
+          "terms": [
+            "SE2Inverse.ZeroHeading.Scalar.signed_fold_coordinate"
+          ],
+          "scope": "Multiplying the signed modulus displacement by the square root of the positive factor gives a jointly smooth coordinate with positive modulus derivative and exact square displacement."
+        },
+        {
+          "id": "prop:zero-rank",
+          "line": 5274,
+          "terms": [
+            "SE2Inverse.ZeroHeading.Scalar.inverse_fiber_coordinate"
+          ],
+          "scope": "A regular scalar coordinate admits a local inverse smooth in both the parameter and coordinate. Both inverse compositions hold locally."
+        },
+        {
+          "id": "prop:zero-rank",
+          "line": 5274,
+          "terms": [
+            "SE2Inverse.ZeroHeading.complementary_fold_normal_form"
+          ],
+          "scope": "Throughout the noncentral complementary chart the oriented horizontal coordinate equals the moving critical level plus a square. Both the signed square coordinate and its local inverse are jointly smooth in the two transverse coordinates."
         }
       ]
     }
@@ -23579,7 +23624,57 @@
       "line_end": 5277,
       "dependency": "SE2Inverse.ZeroHeading.Scalar.moving_fold_factor",
       "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/fn/arg/body/body/body/value/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
-      "scope": "At a noncentral complementary point, for every nearby vertical coordinate, heading and modulus, the oriented horizontal displacement from the critical level is exactly the squared modulus displacement times a positive coefficient. Smoothness of this coefficient across the moving critical graph remains open."
+      "scope": "At a noncentral complementary point, for every nearby vertical coordinate, heading and modulus, the oriented horizontal displacement from the critical level is exactly the squared modulus displacement times a positive coefficient."
+    },
+    "SE2Inverse.ZeroHeading.Scalar.smooth_unit_integral": {
+      "module": "SE2Conjugate.SmoothFoldFactor",
+      "article": "inversion_counts_se2",
+      "claim": "prop:zero-rank",
+      "line": 5274,
+      "line_end": 5277,
+      "dependency": "contDiffAt_succ_iff_hasFDerivAt",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/arg/body/fn/fn/fn/fn/fn/fn/fn/arg/body/body/body/body/body/body/body/body/fn/arg/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "Joint smoothness near the compact unit segment gives smooth dependence of its integral on parameters. The proof differentiates under the integral at each finite order."
+    },
+    "SE2Inverse.ZeroHeading.Scalar.smooth_fold_factor": {
+      "module": "SE2Conjugate.SmoothFoldFactor",
+      "article": "inversion_counts_se2",
+      "claim": "prop:zero-rank",
+      "line": 5274,
+      "line_end": 5277,
+      "dependency": "SE2Inverse.ZeroHeading.Scalar.smooth_unit_integral",
+      "path": "value/body/body/body/body/body/body/body/body/body/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "The weighted curvature integral is jointly smooth at the moving critical modulus."
+    },
+    "SE2Inverse.ZeroHeading.Scalar.signed_fold_coordinate": {
+      "module": "SE2Conjugate.SmoothFoldFactor",
+      "article": "inversion_counts_se2",
+      "claim": "prop:zero-rank",
+      "line": 5274,
+      "line_end": 5277,
+      "dependency": "SE2Inverse.ZeroHeading.Scalar.smooth_fold_factor",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/value/fn/arg/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "Multiplying the signed modulus displacement by the square root of the positive factor gives a jointly smooth coordinate with positive modulus derivative and exact square displacement."
+    },
+    "SE2Inverse.ZeroHeading.Scalar.inverse_fiber_coordinate": {
+      "module": "SE2Conjugate.SmoothFoldFactor",
+      "article": "inversion_counts_se2",
+      "claim": "prop:zero-rank",
+      "line": 5274,
+      "line_end": 5277,
+      "dependency": "ContDiffAt.contDiffAt_implicitFunction",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/arg/arg/fn/arg/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "A regular scalar coordinate admits a local inverse smooth in both the parameter and coordinate. Both inverse compositions hold locally."
+    },
+    "SE2Inverse.ZeroHeading.complementary_fold_normal_form": {
+      "module": "SE2Conjugate.SmoothFoldFactor",
+      "article": "inversion_counts_se2",
+      "claim": "prop:zero-rank",
+      "line": 5274,
+      "line_end": 5277,
+      "dependency": "SE2Inverse.ZeroHeading.Scalar.inverse_fiber_coordinate",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/fn/arg/body/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/fn/arg/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "Throughout the noncentral complementary chart the oriented horizontal coordinate equals the moving critical level plus a square. Both the signed square coordinate and its local inverse are jointly smooth in the two transverse coordinates."
     }
   },
   "modules": {
@@ -23931,11 +24026,16 @@
     "SE2Conjugate.ZeroHeadingFoldCoordinates": "5538c8a72171cd2820826a7155a1ef249293670a3a369f6f3493d8c5d62e7d7c",
     "SE2Conjugate.MovingScalarMinimum": "c0458c08a868ab909a4750f8e07864c3d61635b3db3eb8323b6ce9faf48fc771",
     "SE2Conjugate.ZeroHeadingMovingMinimum": "7723e512bf78996e7fc9089c13c926aa423b84b8414f95992626893ca5ff19e5",
-    "SE2Conjugate.MovingFoldFactor": "65e61a0ebda37c07f6037bb369c9be38857ac1904fd11afa3fc99a561c33fb29"
+    "SE2Conjugate.MovingFoldFactor": "65e61a0ebda37c07f6037bb369c9be38857ac1904fd11afa3fc99a561c33fb29",
+    "SE2Conjugate.SmoothFoldFactor": "2e804cacfb1fc4de3cc286205053694918d9a4d36bde7e2c80d568f8287e79ba",
+    "SE2Conjugate.SignedTime": "30aedff5b24ac1fb858ab121308b74329322760e03b684d4079f12e55a8e7892",
+    "SE2Conjugate.RectifiedEndpoint": "b2309dd2b094fc3d5b08c7c27df77040ef9201457a9d048fa3bf55911975f056",
+    "SE2Conjugate.Modulus": "a369623db81a3d7dff9b87ca1a143cd49b7eb89a85ad7d1ea9da121f8ca10fb6",
+    "SE2Conjugate.SignedBracket": "389d57ff9d8a1b10de45bb20cac8f140522925b96f7ff222469c11a8bc2e0f23"
   },
   "compiled_supplement": {
     "file": "se2-cusp-certificate-objects.zip",
-    "sha256": "2933f37e83fe581df4e992da0d3c55897f0058d56f179dbb37c2619184e4e267",
+    "sha256": "f028508cbe32bdfa8c28cdeb3f0f5cb83a0fbf16d34662c9ffb7b43deaac9cd2",
     "modules": [
       "SE2Conjugate.RightCuspHighCertificate",
       "SE2Conjugate.RightCuspLowCertificate",
@@ -23946,7 +24046,11 @@
       "SE2Conjugate.CovectorChart",
       "SE2Conjugate.Riccati",
       "SE2Conjugate.Tangency",
-      "SE2Conjugate.ArticleExtension"
+      "SE2Conjugate.ArticleExtension",
+      "SE2Conjugate.SignedTime",
+      "SE2Conjugate.RectifiedEndpoint",
+      "SE2Conjugate.Modulus",
+      "SE2Conjugate.SignedBracket"
     ]
   }
 }

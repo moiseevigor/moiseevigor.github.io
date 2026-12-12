@@ -16,6 +16,12 @@ PAPERS = {
     'inversion_counts_se2': ('Geodesic counts', 'se2-geodesic-counts'),
 }
 NAMES = {
+    'smooth_unit_integral': 'Smooth dependence under a fixed integral',
+    'smooth_fold_factor': 'Smoothness of the curvature factor',
+    'signed_fold_coordinate': 'The signed square coordinate',
+    'inverse_fiber_coordinate': 'Inverting the signed modulus',
+    'complementary_fold_normal_form': 'The noncentral complementary fold',
+
     'moving_fold_factor': 'Quadratic displacement from a moving minimum',
     'complementary_fold_factor': 'Quadratic displacement in the full endpoint',
 
