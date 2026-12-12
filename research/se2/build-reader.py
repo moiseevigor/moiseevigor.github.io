@@ -16,6 +16,15 @@ PAPERS = {
     'inversion_counts_se2': ('Geodesic counts', 'se2-geodesic-counts'),
 }
 NAMES = {
+    'zero_seam_level_rate': 'Positive slope in cell zero',
+    'zero_seam_drift_loss': 'Bound the drift lost at the moving endpoint',
+    'zero_seam_level_limits': 'Both endpoint limits of the cell-zero scalar',
+    'zero_seam_unique_modulus': 'One simple modulus at every positive level',
+    'zero_seam_chart_exists': 'Reconstruct the zero-cell source',
+    'zero_seam_unique_source': 'Recover the normalized zero-cell source',
+    'zero_seam_orientation': 'Positive time forces the orientation',
+    'zero_seam_complete_chart_count': 'Count the entire normalized cell-zero oscillating chart',
+
     'unique_regular_nonzero_winding': 'The unique physical source is regular',
     'exterior_regular_nonzero_windings': 'Count all nonzero windings on the exterior ray',
     'useam_regular_nonzero_windings': 'Count all nonzero windings on the U=0 seam',

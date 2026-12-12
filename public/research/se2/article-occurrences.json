@@ -5027,9 +5027,17 @@
           "kind": "proposition",
           "line": 4575,
           "statement_sha256": "f9ab28d8860256bc26f943409766bc7cc6e936abb65816f35240720387b927ba",
-          "coverage": "Lean verifies the inverse Cartesian target and exactly one regular oscillating physical source per nonzero winding. The zero-winding count, regularity and minimization remain separate obligations.",
+          "coverage": "Lean verifies the inverse Cartesian target and exactly one regular oscillating physical source per nonzero winding. At winding zero the seam scalar has one simple modulus at every positive level. The compatible orientation, midpoint and half-time give exactly one normalized cell-zero oscillating chart source across both signs. The full physical fiber at winding zero, its endpoint regularity and its minimizing property require separate verification.",
           "evidence": [
-            "JacobiConcrete.Winding.useam_regular_nonzero_windings"
+            "JacobiConcrete.Winding.useam_regular_nonzero_windings",
+            "JacobiConcrete.Winding.zero_seam_level_rate",
+            "JacobiConcrete.Winding.zero_seam_drift_loss",
+            "JacobiConcrete.Winding.zero_seam_level_limits",
+            "JacobiConcrete.Winding.zero_seam_unique_modulus",
+            "JacobiConcrete.Winding.zero_seam_chart_exists",
+            "JacobiConcrete.Winding.zero_seam_unique_source",
+            "JacobiConcrete.Winding.zero_seam_orientation",
+            "JacobiConcrete.Winding.zero_seam_complete_chart_count"
           ]
         },
         {
@@ -11168,6 +11176,70 @@
             "JacobiConcrete.Winding.useam_regular_nonzero_windings"
           ],
           "scope": "For nonzero V and W the inverse Cartesian coordinates give exactly the target (0,V,W). Each nonzero winding class has one physical source, which is oscillating and regular."
+        },
+        {
+          "id": "prop:Useam-full",
+          "line": 4585,
+          "terms": [
+            "JacobiConcrete.Winding.zero_seam_level_rate"
+          ],
+          "scope": "For nonzero heading magnitude, the cell-zero scalar has a strictly positive derivative throughout the open modulus interval."
+        },
+        {
+          "id": "prop:Useam-full",
+          "line": 4587,
+          "terms": [
+            "JacobiConcrete.Winding.zero_seam_drift_loss"
+          ],
+          "scope": "The angular gap is at most the complementary modulus divided by the heading magnitude. Its product with the inverse-speed bound is at most the reciprocal heading magnitude."
+        },
+        {
+          "id": "prop:Useam-full",
+          "line": 4585,
+          "terms": [
+            "JacobiConcrete.Winding.zero_seam_level_limits"
+          ],
+          "scope": "At zero modulus the scalar tends to zero. At unit modulus the complete drift diverges and the unnormalized drift lost at the moving endpoint stays bounded."
+        },
+        {
+          "id": "prop:Useam-full",
+          "line": 4585,
+          "terms": [
+            "JacobiConcrete.Winding.zero_seam_unique_modulus"
+          ],
+          "scope": "Continuity, the two endpoint limits and the positive derivative give exactly one interior modulus with a simple scalar root."
+        },
+        {
+          "id": "prop:Useam-full",
+          "line": 4583,
+          "terms": [
+            "JacobiConcrete.Winding.zero_seam_chart_exists"
+          ],
+          "scope": "The unique modulus gives a normalized midpoint and positive half-time below the quarter period on the compatible orientation."
+        },
+        {
+          "id": "prop:Useam-full",
+          "line": 4583,
+          "terms": [
+            "JacobiConcrete.Winding.zero_seam_unique_source"
+          ],
+          "scope": "Recovering the modulus and half-time from any source leaves only its midpoint, which the signed phase equations fix in one period."
+        },
+        {
+          "id": "prop:Useam-full",
+          "line": 4583,
+          "terms": [
+            "JacobiConcrete.Winding.zero_seam_orientation"
+          ],
+          "scope": "For a cell-zero source the signed product of orientation and target heading parameter must be negative."
+        },
+        {
+          "id": "prop:Useam-full",
+          "line": 4575,
+          "terms": [
+            "JacobiConcrete.Winding.zero_seam_complete_chart_count"
+          ],
+          "scope": "At every U=0 target with nonzero V and W there is exactly one normalized oscillating chart source across both orientations with half-time strictly below the quarter period."
         }
       ]
     }
@@ -26972,6 +27044,86 @@
       "dependency": "JacobiConcrete.Winding.unique_regular_nonzero_winding",
       "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/arg/arg/arg/fn/fn/fn/fn/fn/fn/fn/fn",
       "scope": "For nonzero V and W the inverse Cartesian coordinates give exactly the target (0,V,W). Each nonzero winding class has one physical source, which is oscillating and regular."
+    },
+    "JacobiConcrete.Winding.zero_seam_level_rate": {
+      "module": "SE2Conjugate.ZeroSeamRate",
+      "article": "inversion_counts_se2",
+      "claim": "prop:Useam-full",
+      "line": 4585,
+      "line_end": 4586,
+      "dependency": "JacobiConcrete.Winding.zero_seam_signed_rate",
+      "path": "value/body/body/body/body/value/fn/fn/fn/fn",
+      "scope": "For nonzero heading magnitude, the cell-zero scalar has a strictly positive derivative throughout the open modulus interval."
+    },
+    "JacobiConcrete.Winding.zero_seam_drift_loss": {
+      "module": "SE2Conjugate.ZeroSeamLimits",
+      "article": "inversion_counts_se2",
+      "claim": "prop:Useam-full",
+      "line": 4587,
+      "line_end": 4589,
+      "dependency": "SE2Inverse.ZeroHeading.incomplete_drift_error",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/value/fn/fn/fn/fn/fn",
+      "scope": "The angular gap is at most the complementary modulus divided by the heading magnitude. Its product with the inverse-speed bound is at most the reciprocal heading magnitude."
+    },
+    "JacobiConcrete.Winding.zero_seam_level_limits": {
+      "module": "SE2Conjugate.ZeroSeamLimits",
+      "article": "inversion_counts_se2",
+      "claim": "prop:Useam-full",
+      "line": 4585,
+      "line_end": 4590,
+      "dependency": "JacobiConcrete.Winding.zero_seam_drift_loss",
+      "path": "value/body/body/body/body/body/arg/fn/arg/arg/arg/arg/body/body/body/body/value/arg/arg/fn/fn/fn/fn",
+      "scope": "At zero modulus the scalar tends to zero. At unit modulus the complete drift diverges and the unnormalized drift lost at the moving endpoint stays bounded."
+    },
+    "JacobiConcrete.Winding.zero_seam_unique_modulus": {
+      "module": "SE2Conjugate.ZeroSeamModulus",
+      "article": "inversion_counts_se2",
+      "claim": "prop:Useam-full",
+      "line": 4585,
+      "line_end": 4590,
+      "dependency": "JacobiConcrete.Winding.zero_seam_level_limits",
+      "path": "value/body/body/body/body/value/fn/fn",
+      "scope": "Continuity, the two endpoint limits and the positive derivative give exactly one interior modulus with a simple scalar root."
+    },
+    "JacobiConcrete.Winding.zero_seam_chart_exists": {
+      "module": "SE2Conjugate.ZeroSeamSource",
+      "article": "inversion_counts_se2",
+      "claim": "prop:Useam-full",
+      "line": 4583,
+      "line_end": 4591,
+      "dependency": "JacobiConcrete.Winding.zero_seam_unique_modulus",
+      "path": "value/body/body/body/body/body/body/body/fn/arg/fn/fn/fn/fn",
+      "scope": "The unique modulus gives a normalized midpoint and positive half-time below the quarter period on the compatible orientation."
+    },
+    "JacobiConcrete.Winding.zero_seam_unique_source": {
+      "module": "SE2Conjugate.ZeroSeamSource",
+      "article": "inversion_counts_se2",
+      "claim": "prop:Useam-full",
+      "line": 4583,
+      "line_end": 4591,
+      "dependency": "JacobiConcrete.Winding.oscillating_signed_recover",
+      "path": "value/body/body/body/body/body/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/arg/body/arg/body/body/arg/body/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/value/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "Recovering the modulus and half-time from any source leaves only its midpoint, which the signed phase equations fix in one period."
+    },
+    "JacobiConcrete.Winding.zero_seam_orientation": {
+      "module": "SE2Conjugate.ZeroSeamOrientation",
+      "article": "inversion_counts_se2",
+      "claim": "prop:Useam-full",
+      "line": 4583,
+      "line_end": 4584,
+      "dependency": "JacobiConcrete.Winding.oscillating_signed_recover",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/value/arg/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "For a cell-zero source the signed product of orientation and target heading parameter must be negative."
+    },
+    "JacobiConcrete.Winding.zero_seam_complete_chart_count": {
+      "module": "SE2Conjugate.ZeroSeamOrientation",
+      "article": "inversion_counts_se2",
+      "claim": "prop:Useam-full",
+      "line": 4575,
+      "line_end": 4580,
+      "dependency": "JacobiConcrete.Winding.zero_seam_unique_source",
+      "path": "value/body/body/body/body/body/body/body/body/fn/arg/fn/fn/fn/fn/fn/fn",
+      "scope": "At every U=0 target with nonzero V and W there is exactly one normalized oscillating chart source across both orientations with half-time strictly below the quarter period."
     }
   },
   "modules": {
@@ -27434,11 +27586,16 @@
     "SE2Conjugate.ExteriorTargetGap": "7fb7850421c83911b6c59120f051ba7b111ee3c8cae42592fb4dc72bb42ade9a",
     "SE2Conjugate.ExteriorRayBarrier": "c3da11242e059003799faad06be602a59bdb62ef71a75c8793ee36c4c0478352",
     "SE2Conjugate.ExteriorEquilibrium": "5422ad91ce8d88ed5510b28e0e79d0aa62339fc77e2c7fafe57b0a148ea90bf9",
-    "SE2Conjugate.ExteriorWindingCount": "0f994fea62364c37775bc298f37736d4822cf42718d516473ef51a7c105736bd"
+    "SE2Conjugate.ExteriorWindingCount": "0f994fea62364c37775bc298f37736d4822cf42718d516473ef51a7c105736bd",
+    "SE2Conjugate.ZeroSeamRate": "7866374a43fa0f20cb33c2844e71baf7d179df9545dcb2078c31d0e3fdd4b731",
+    "SE2Conjugate.ZeroSeamLimits": "7011fec291d192ff8d80d3c93662c282feaf22879505d817fca0fade1acc53d2",
+    "SE2Conjugate.ZeroSeamModulus": "31a7f6be32635dc69cd65df1cfff5a08e5419a809f76cb341ea25d54c9851165",
+    "SE2Conjugate.ZeroSeamSource": "5f505f6c433be3d4d52ae27743730ddeb0b0771408418dc068d2895f120b7e81",
+    "SE2Conjugate.ZeroSeamOrientation": "3e33ba3cf182dcc89769003b0ebab45e5a5b4734a669128cbc2c81b4ca3129bd"
   },
   "compiled_supplement": {
     "file": "se2-cusp-certificate-objects.zip",
-    "sha256": "2d98626208183f4346c2752712361f91f0359ef3d9e8971329f5abf5486a30c7",
+    "sha256": "8d8f3f22741b57067e78d81b45cabf153f00ab9407471001c9abd9cc2963d1da",
     "modules": [
       "SE2Conjugate.RightCuspHighCertificate",
       "SE2Conjugate.RightCuspLowCertificate",
@@ -27540,7 +27697,12 @@
       "SE2Conjugate.ExteriorTargetGap",
       "SE2Conjugate.ExteriorRayBarrier",
       "SE2Conjugate.ExteriorEquilibrium",
-      "SE2Conjugate.ExteriorWindingCount"
+      "SE2Conjugate.ExteriorWindingCount",
+      "SE2Conjugate.ZeroSeamRate",
+      "SE2Conjugate.ZeroSeamLimits",
+      "SE2Conjugate.ZeroSeamModulus",
+      "SE2Conjugate.ZeroSeamSource",
+      "SE2Conjugate.ZeroSeamOrientation"
     ]
   }
 }
