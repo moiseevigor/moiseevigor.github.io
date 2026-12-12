@@ -16,6 +16,10 @@ PAPERS = {
     'inversion_counts_se2': ('Geodesic counts', 'se2-geodesic-counts'),
 }
 NAMES = {
+    'unique_regular_nonzero_winding': 'The unique physical source is regular',
+    'exterior_regular_nonzero_windings': 'Count all nonzero windings on the exterior ray',
+    'useam_regular_nonzero_windings': 'Count all nonzero windings on the U=0 seam',
+
     'exterior_ray_below_height': 'Strict height gap at the threshold radius',
     'exterior_target_below_height': 'Strict height gap on the physical ray',
     'exterior_target_source_exclusions': 'Exclude rotating and separatrix endpoints together',

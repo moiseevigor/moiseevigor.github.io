@@ -5026,14 +5026,18 @@
           "id": "prop:Useam-full",
           "kind": "proposition",
           "line": 4575,
-          "statement_sha256": "f9ab28d8860256bc26f943409766bc7cc6e936abb65816f35240720387b927ba"
+          "statement_sha256": "f9ab28d8860256bc26f943409766bc7cc6e936abb65816f35240720387b927ba",
+          "coverage": "Lean verifies the inverse Cartesian target and exactly one regular oscillating physical source per nonzero winding. The zero-winding count, regularity and minimization remain separate obligations.",
+          "evidence": [
+            "JacobiConcrete.Winding.useam_regular_nonzero_windings"
+          ]
         },
         {
           "id": "thm:exterior",
           "kind": "theorem",
           "line": 4604,
           "statement_sha256": "1fc3f124d16c308d706cd75fbbcb5206808af606d3cf2ae14444dff33995b5a3",
-          "coverage": "Lean verifies the positive exterior gap and excludes both rotating and separatrix endpoints at or above the gap radius for either sign of the heading. The equilibrium momenta are excluded in every winding class at every positive radius on the exterior ray. The exact oscillating winding counts, regularity and minimization remain separate obligations.",
+          "coverage": "Lean verifies the positive exterior gap, exclusion of rotating and separatrix endpoints at or above the gap radius, and exclusion of equilibria. At every positive radius each nonzero winding class contains exactly one regular oscillating physical source. Winding zero and the minimizer conclusion remain separate obligations.",
           "evidence": [
             "SE2Inverse.Separatrix.exterior_angle_gap",
             "SE2Inverse.Separatrix.exterior_ray_no_separatrix",
@@ -5041,7 +5045,9 @@
             "SE2Inverse.Separatrix.exterior_ray_below_height",
             "SE2Inverse.Separatrix.exterior_target_below_height",
             "SE2Inverse.Separatrix.exterior_target_source_exclusions",
-            "JacobiConcrete.Winding.exterior_target_no_equilibrium"
+            "JacobiConcrete.Winding.exterior_target_no_equilibrium",
+            "JacobiConcrete.Winding.unique_regular_nonzero_winding",
+            "JacobiConcrete.Winding.exterior_regular_nonzero_windings"
           ]
         },
         {
@@ -11138,6 +11144,30 @@
             "JacobiConcrete.Winding.exterior_target_no_equilibrium"
           ],
           "scope": "Positive radius and the strict exterior angle give nonzero displacement and nonzero principal heading, excluding the equilibrium momenta in every winding class."
+        },
+        {
+          "id": "thm:exterior",
+          "line": 4647,
+          "terms": [
+            "JacobiConcrete.Winding.unique_regular_nonzero_winding"
+          ],
+          "scope": "For a displaced target with a strict nonzero principal heading, each nonzero winding has a unique physical source. The same source has an oscillating chart with nonsingular source and endpoint Jacobians."
+        },
+        {
+          "id": "thm:exterior",
+          "line": 4647,
+          "terms": [
+            "JacobiConcrete.Winding.exterior_regular_nonzero_windings"
+          ],
+          "scope": "For every positive radius and either heading sign, each nonzero winding class at the exterior target contains exactly one physical source. It is oscillating and regular."
+        },
+        {
+          "id": "prop:Useam-full",
+          "line": 4575,
+          "terms": [
+            "JacobiConcrete.Winding.useam_regular_nonzero_windings"
+          ],
+          "scope": "For nonzero V and W the inverse Cartesian coordinates give exactly the target (0,V,W). Each nonzero winding class has one physical source, which is oscillating and regular."
         }
       ]
     }
@@ -26912,6 +26942,36 @@
       "dependency": "JacobiConcrete.Winding.equilibrium_excludes_target",
       "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
       "scope": "Positive radius and the strict exterior angle give nonzero displacement and nonzero principal heading, excluding the equilibrium momenta in every winding class."
+    },
+    "JacobiConcrete.Winding.unique_regular_nonzero_winding": {
+      "module": "SE2Conjugate.ExteriorWindingCount",
+      "article": "inversion_counts_se2",
+      "claim": "thm:exterior",
+      "line": 4647,
+      "line_end": 4648,
+      "dependency": "JacobiConcrete.Winding.physical_winding_regular",
+      "path": "value/body/body/body/body/body/body/body/body/arg/body/body/arg/body/body/arg/arg/fn/arg/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "For a displaced target with a strict nonzero principal heading, each nonzero winding has a unique physical source. The same source has an oscillating chart with nonsingular source and endpoint Jacobians."
+    },
+    "JacobiConcrete.Winding.exterior_regular_nonzero_windings": {
+      "module": "SE2Conjugate.ExteriorWindingCount",
+      "article": "inversion_counts_se2",
+      "claim": "thm:exterior",
+      "line": 4647,
+      "line_end": 4648,
+      "dependency": "JacobiConcrete.Winding.unique_regular_nonzero_winding",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "For every positive radius and either heading sign, each nonzero winding class at the exterior target contains exactly one physical source. It is oscillating and regular."
+    },
+    "JacobiConcrete.Winding.useam_regular_nonzero_windings": {
+      "module": "SE2Conjugate.ExteriorWindingCount",
+      "article": "inversion_counts_se2",
+      "claim": "prop:Useam-full",
+      "line": 4575,
+      "line_end": 4585,
+      "dependency": "JacobiConcrete.Winding.unique_regular_nonzero_winding",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/arg/arg/arg/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "For nonzero V and W the inverse Cartesian coordinates give exactly the target (0,V,W). Each nonzero winding class has one physical source, which is oscillating and regular."
     }
   },
   "modules": {
@@ -27373,11 +27433,12 @@
     "SE2Conjugate.ExteriorRayGap": "ee28b6b90af3b559d86c8f811e1370b1898e6ebd64a81bafb847f5eebb3c6a98",
     "SE2Conjugate.ExteriorTargetGap": "7fb7850421c83911b6c59120f051ba7b111ee3c8cae42592fb4dc72bb42ade9a",
     "SE2Conjugate.ExteriorRayBarrier": "c3da11242e059003799faad06be602a59bdb62ef71a75c8793ee36c4c0478352",
-    "SE2Conjugate.ExteriorEquilibrium": "5422ad91ce8d88ed5510b28e0e79d0aa62339fc77e2c7fafe57b0a148ea90bf9"
+    "SE2Conjugate.ExteriorEquilibrium": "5422ad91ce8d88ed5510b28e0e79d0aa62339fc77e2c7fafe57b0a148ea90bf9",
+    "SE2Conjugate.ExteriorWindingCount": "0f994fea62364c37775bc298f37736d4822cf42718d516473ef51a7c105736bd"
   },
   "compiled_supplement": {
     "file": "se2-cusp-certificate-objects.zip",
-    "sha256": "7b95808e973b2b70d1f953fa301c52657461fe766b6f61439902319bf3d93144",
+    "sha256": "2d98626208183f4346c2752712361f91f0359ef3d9e8971329f5abf5486a30c7",
     "modules": [
       "SE2Conjugate.RightCuspHighCertificate",
       "SE2Conjugate.RightCuspLowCertificate",
@@ -27478,7 +27539,8 @@
       "SE2Conjugate.ExteriorRayGap",
       "SE2Conjugate.ExteriorTargetGap",
       "SE2Conjugate.ExteriorRayBarrier",
-      "SE2Conjugate.ExteriorEquilibrium"
+      "SE2Conjugate.ExteriorEquilibrium",
+      "SE2Conjugate.ExteriorWindingCount"
     ]
   }
 }
