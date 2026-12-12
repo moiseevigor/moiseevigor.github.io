@@ -4337,7 +4337,13 @@
           "id": "prop:scale",
           "kind": "proposition",
           "line": 1649,
-          "statement_sha256": "292b80d28a70cabf04f5255ff1c7e0ed82706b9016ceb5f9bbc02336b28738cf"
+          "statement_sha256": "292b80d28a70cabf04f5255ff1c7e0ed82706b9016ceb5f9bbc02336b28738cf",
+          "coverage": "Lean verifies the finite drift offset under the endpoint limits and fixed-arm hypotheses, and the leading exponential equivalent given a vanishing elliptic logarithmic remainder. The quantitative relative error, the elliptic expansion itself, and the eventual source counts and uniqueness remain manuscript results.",
+          "evidence": [
+            "SE2Inverse.Trial.fixed_cell_drift_offset",
+            "SE2Inverse.Trial.fixed_cell_scale_identity",
+            "SE2Inverse.Trial.fixed_cell_scale_limit"
+          ]
         },
         {
           "id": "lem:c1cells",
@@ -11429,6 +11435,30 @@
             "JacobiConcrete.Winding.seam_all_windings_unique_regular"
           ],
           "scope": "At U = 0 with V and W nonzero, every integer winding class has exactly one physical source. It is oscillating and its endpoint is regular."
+        },
+        {
+          "id": "prop:scale",
+          "line": 1671,
+          "terms": [
+            "SE2Inverse.Trial.fixed_cell_drift_offset"
+          ],
+          "scope": "Along an admissible branch of fixed level approaching modulus one, subtract the radius from the cell drift times the shifted level. If the longitudinal error tends to zero, the endpoint sines converge strictly inside the unit interval and the arm signs stabilize, the difference tends to the stated signed short-integral constant."
+        },
+        {
+          "id": "prop:scale",
+          "line": 1675,
+          "terms": [
+            "SE2Inverse.Trial.fixed_cell_scale_identity"
+          ],
+          "scope": "For positive shifted cell level and modulus strictly between zero and one, the normalized modulus deficit is exactly 2/(1+k) times an exponential of the two signed additive remainders."
+        },
+        {
+          "id": "prop:scale",
+          "line": 1675,
+          "terms": [
+            "SE2Inverse.Trial.fixed_cell_scale_limit"
+          ],
+          "scope": "If the modulus tends to one and the drift and logarithmic remainders tend to zero, dividing the modulus deficit by the proposed leading exponential gives a ratio tending to one."
         }
       ]
     }
@@ -27523,6 +27553,36 @@
       "dependency": "JacobiConcrete.Winding.zero_seam_full_physical_count",
       "path": "value/body/body/body/body/body/body/body/body/fn/arg/body/fn/fn/arg/arg/body/body/arg/body/body/fn/fn/arg/body/body/body/body/fn/fn/arg/body/body/body/body/fn/fn/arg/body/body/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/body/body/body/body/arg/arg/arg/body/body/fn/fn/fn/fn/arg/fn/fn/fn/fn",
       "scope": "At U = 0 with V and W nonzero, every integer winding class has exactly one physical source. It is oscillating and its endpoint is regular."
+    },
+    "SE2Inverse.Trial.fixed_cell_drift_offset": {
+      "module": "SE2Conjugate.FixedCellScale",
+      "article": "inversion_counts_se2",
+      "claim": "prop:scale",
+      "line": 1671,
+      "line_end": 1674,
+      "dependency": "SE2Inverse.Trial.physical_tail_formula",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/arg/arg/arg/arg/arg/body/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/value/fn/fn/fn/fn/fn",
+      "scope": "Along an admissible branch of fixed level approaching modulus one, subtract the radius from the cell drift times the shifted level. If the longitudinal error tends to zero, the endpoint sines converge strictly inside the unit interval and the arm signs stabilize, the difference tends to the stated signed short-integral constant."
+    },
+    "SE2Inverse.Trial.fixed_cell_scale_identity": {
+      "module": "SE2Conjugate.FixedCellScale",
+      "article": "inversion_counts_se2",
+      "claim": "prop:scale",
+      "line": 1675,
+      "line_end": 1683,
+      "dependency": "Real.exp_log",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/arg/arg/arg/fn/arg/arg/arg/fn/fn",
+      "scope": "For positive shifted cell level and modulus strictly between zero and one, the normalized modulus deficit is exactly 2/(1+k) times an exponential of the two signed additive remainders."
+    },
+    "SE2Inverse.Trial.fixed_cell_scale_limit": {
+      "module": "SE2Conjugate.FixedCellScale",
+      "article": "inversion_counts_se2",
+      "claim": "prop:scale",
+      "line": 1675,
+      "line_end": 1683,
+      "dependency": "SE2Inverse.Trial.fixed_cell_scale_identity",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/arg/arg/arg/arg/body/body/arg/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "If the modulus tends to one and the drift and logarithmic remainders tend to zero, dividing the modulus deficit by the proposed leading exponential gives a ratio tending to one."
     }
   },
   "modules": {
@@ -28002,11 +28062,12 @@
     "SE2Conjugate.SeparatrixFlow": "b1d9326cd7f7831f7d2402e9c15f4a5910ec048310ef34655742ef552d00db65",
     "SE2Conjugate.SeparatrixProjection": "28cc502023fd7a6bf96364e3127a741f6d3a13cec5e5bb9ade37e7a17a35426d",
     "SE2Conjugate.ZeroSeamBoundaryFlow": "e48a58b46d502d44b726ccc030f80956f99e800c1eb9de7ba141f014f9a47a37",
-    "SE2Conjugate.SeamAllWindingCount": "3770122d848abeb9f5032ed412c236ea38a7e06d60c4da918ce8e8827e326258"
+    "SE2Conjugate.SeamAllWindingCount": "3770122d848abeb9f5032ed412c236ea38a7e06d60c4da918ce8e8827e326258",
+    "SE2Conjugate.FixedCellScale": "c962b5cae4cedcfd7eb0b67281342698f092b8ed55bb37bf983584b768eaaf80"
   },
   "compiled_supplement": {
     "file": "se2-cusp-certificate-objects.zip",
-    "sha256": "24e3d52d17a57449837c470351841931cec692928038ceab5dcc52f36459c24a",
+    "sha256": "74a2301ca49108c0a8a2f29ef9c768d9ceb040dfcb69346b0ab6c358deab10dc",
     "modules": [
       "SE2Conjugate.RightCuspHighCertificate",
       "SE2Conjugate.RightCuspLowCertificate",
@@ -28125,7 +28186,8 @@
       "SE2Conjugate.SeparatrixFlow",
       "SE2Conjugate.SeparatrixProjection",
       "SE2Conjugate.ZeroSeamBoundaryFlow",
-      "SE2Conjugate.SeamAllWindingCount"
+      "SE2Conjugate.SeamAllWindingCount",
+      "SE2Conjugate.FixedCellScale"
     ]
   }
 }

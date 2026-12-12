@@ -16,6 +16,10 @@ PAPERS = {
     'inversion_counts_se2': ('Geodesic counts', 'se2-geodesic-counts'),
 }
 NAMES = {
+    'fixed_cell_drift_offset': 'Find the finite offset along a fixed-cell branch',
+    'fixed_cell_scale_identity': 'Separate the two errors in the exponential scale',
+    'fixed_cell_scale_limit': 'Recover the leading exponential scale',
+
     'separatrix_flow_solves': 'Solve the upper-energy Hamiltonian equations',
     'separatrix_projection_square': 'Write transverse displacement as an integral of a square',
     'separatrix_flow_transverse': 'Exclude a seam endpoint at positive travel time',
@@ -1333,6 +1337,8 @@ def build():
                     records[key]['read'] = '/articles/se2-conjugate-locus/#complementary-corner-roots'
                 if paper == 'inversion_counts_se2' and item['id'] in ('prop:zero-rank', 'prop:zero-farfield'):
                     records[key]['read'] = '/articles/se2-geodesic-counts/#physical-zero-count'
+                if (paper, item['id']) == ('inversion_counts_se2', 'prop:scale'):
+                    records[key]['read'] = '/articles/se2-geodesic-counts/#fixed-cell-scale'
                 if (paper, item['id']) == ('inversion_counts_se2', 'prop:radial-existence'):
                     records[key]['read'] = '/articles/se2-geodesic-counts/#exterior-radial-crossing'
                 if (paper, item['id']) == ('inversion_counts_se2', 'prop:zero-farfield'):
