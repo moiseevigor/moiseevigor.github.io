@@ -16,6 +16,15 @@ PAPERS = {
     'inversion_counts_se2': ('Geodesic counts', 'se2-geodesic-counts'),
 }
 NAMES = {
+    'full_winding_cardinal': 'Split the full fiber by winding',
+    'full_winding_infinite': 'Infinitely many physical sources',
+    'full_winding_countable_iff': 'Exactly what full-fiber countability requires',
+    'nine_source_nonzero_windings': 'Nonzero windings at the nine-source target',
+    'nine_modulus_deficit': 'Factorization of the modulus deficit',
+    'nine_admissible_arcs': 'The two admissible signed intervals',
+    'nine_signed_midpoint': 'Recover the sign lost by squaring',
+    'nine_radicals_and_modulus': 'Positive radicals and the modulus identity',
+
     'oscillating_heading_clock': 'Recover the travel time from heading',
     'oscillating_principal_clock': 'First half-period and orientation',
     'oscillating_principal_time_unique': 'Unique time at a fixed initial phase',

@@ -30,7 +30,7 @@ A source is an initial normal covector of Hamiltonian energy $1/2$ and a positiv
 
 For a strict heading $0<\lvert\theta\rvert<\pi$, distinguish the finite **rotating fiber** from the **full normal fiber**, which can be countably infinite because it also contains nonzero heading-winding classes. Neither is the count of minimizing paths. The latter uses the known optimal synthesis.
 
-For example, nine rotating sources can reach the same target even when winding gives infinitely many other paths.
+<span id="nine-source-arcs"></span>At the nine-source target, the rotating calculation reduces to [two signed intervals](/projects/proof-atlas/se2-articles/#nine_admissible_arcs). Squaring a spatial equation loses the sign of a cosine. [Restoring that sign](/projects/proof-atlas/se2-articles/#nine_signed_midpoint) recovers the original equation.
 
 <details markdown="1">
 <summary>How the separatrix determines a source</summary>
@@ -541,7 +541,7 @@ $$\widetilde\theta(t)=\theta+2\pi\ell.$$
 
 <span id="principal-heading-clock"></span>At zero winding, an oscillating geodesic reaches a prescribed nonzero principal heading [exactly once for each compatible initial momentum](/projects/proof-atlas/se2-articles/#oscillating_principal_time_unique), before the first half-period ends. Matching the two spatial coordinates is a separate step.
 
-For the strict-heading targets in the stated theorem, every nonzero winding class has exactly one oscillating source, at every positive radius. The zero-winding fiber is finite. For the fixed-angle rays of the preceding far-field theorem, its eventual count equals the rotating count $4R/L_*+O(1)$; the other direction regimes retain their separate hypotheses. Thus a finite rotating count and a countably infinite full fiber coexist.
+For the strict-heading targets in the stated theorem, every nonzero winding class has exactly one oscillating source, at every positive radius. <span id="full-fiber-by-winding"></span>The manuscript proves finiteness at winding zero. Lean verifies the [split of the full fiber](/projects/proof-atlas/se2-articles/#full_winding_cardinal) into those sources and one source for each nonzero integer. For the fixed-angle rays of the preceding far-field theorem, its eventual count equals the rotating count $4R/L_*+O(1)$; the other direction regimes retain their separate hypotheses. Thus a finite rotating count and a countably infinite full fiber coexist.
 
 Headings zero and $\pi$ have separate catalogues. They are not obtained by plugging those boundary headings into a strict-heading theorem. The nonzero vertical axis at heading zero is among the cases with an infinite rotating fiber.
 

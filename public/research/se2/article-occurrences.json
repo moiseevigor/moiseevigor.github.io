@@ -4506,11 +4506,14 @@
           "line": 2177,
           "statement_sha256": "cb9beae4d13778bde73415b5ef4e84b870483c7a734c191bb3b882569fe0a7bc",
           "previous_id": "source-line-2177",
-          "coverage": "For an oscillating source at zero winding and strict nonzero principal heading, the orientation is forced and travel time lies strictly in cell zero. At fixed modulus and initial phase the first elliptic integral gives its unique time for that heading. This does not count solutions of the two remaining spatial equations, prove the three gap regimes or establish minimality.",
+          "coverage": "For an oscillating source at zero winding and strict nonzero principal heading, the orientation is forced and travel time lies strictly in cell zero. At fixed modulus and initial phase the first elliptic integral gives its unique time for that heading. This does not count solutions of the two remaining spatial equations, prove the three gap regimes or establish minimality. The full fiber is infinite and splits into the zero-winding sources and one source per nonzero integer. Countability at winding zero remains necessary and sufficient for full-fiber countability.",
           "evidence": [
             "JacobiConcrete.Winding.oscillating_heading_clock",
             "JacobiConcrete.Winding.oscillating_principal_clock",
-            "JacobiConcrete.Winding.oscillating_principal_time_unique"
+            "JacobiConcrete.Winding.oscillating_principal_time_unique",
+            "JacobiConcrete.Winding.full_winding_cardinal",
+            "JacobiConcrete.Winding.full_winding_infinite",
+            "JacobiConcrete.Winding.full_winding_countable_iff"
           ]
         },
         {
@@ -4653,7 +4656,15 @@
           "kind": "proposition",
           "line": 3374,
           "statement_sha256": "8db27c78b6ce5c3dd2751a0e77c8dec7df56022cbd4e3488625c31f90fa5cd78",
-          "previous_id": "source-line-3374"
+          "previous_id": "source-line-3374",
+          "coverage": "At the prescribed target Lean verifies the countably infinite nonzero-winding family. For the zero-winding calculation it verifies the two signed parameter intervals, strict positivity of the reconstructed radicals, the modulus identity and the sign needed to reverse the squaring step in the spatial midpoint equation. The nine roots, their regularity, period counts and time ordering still require the manuscript certificates.",
+          "evidence": [
+            "JacobiConcrete.Winding.nine_source_nonzero_windings",
+            "SE2Inverse.NineSource.nine_modulus_deficit",
+            "SE2Inverse.NineSource.nine_admissible_arcs",
+            "SE2Inverse.NineSource.nine_signed_midpoint",
+            "SE2Inverse.NineSource.nine_radicals_and_modulus"
+          ]
         },
         {
           "id": "prop:nine-source-interval",
@@ -10007,6 +10018,70 @@
             "JacobiConcrete.Winding.oscillating_principal_time_unique"
           ],
           "scope": "For every compatible orientation and fixed modulus and phase, exactly one positive time in the first half-period attains the prescribed heading. The spatial target equations remain to be solved."
+        },
+        {
+          "id": "cor:zero-winding-regimes",
+          "line": 2192,
+          "terms": [
+            "JacobiConcrete.Winding.full_winding_cardinal"
+          ],
+          "scope": "Each source belongs to a unique winding class. The full physical fiber is in bijection with the disjoint sum of its zero-winding part and the nonzero integers."
+        },
+        {
+          "id": "cor:zero-winding-regimes",
+          "line": 2192,
+          "terms": [
+            "JacobiConcrete.Winding.full_winding_infinite"
+          ],
+          "scope": "Every displaced target with a strict nonzero principal heading has an infinite full fiber, independently of any zero-winding bound."
+        },
+        {
+          "id": "cor:zero-winding-regimes",
+          "line": 2237,
+          "terms": [
+            "JacobiConcrete.Winding.full_winding_countable_iff"
+          ],
+          "scope": "For every displaced target with a strict nonzero principal heading, the full fiber is countable exactly when its zero-winding part is countable."
+        },
+        {
+          "id": "prop:period-action-example",
+          "line": 3396,
+          "terms": [
+            "JacobiConcrete.Winding.nine_source_nonzero_windings"
+          ],
+          "scope": "At the specified Cartesian target the nonzero-winding physical sources form a countably infinite set."
+        },
+        {
+          "id": "prop:period-action-example",
+          "line": 3430,
+          "terms": [
+            "SE2Inverse.NineSource.nine_modulus_deficit"
+          ],
+          "scope": "Clearing the positive denominator factors the deficit into 27 times (1−a²)(3a−1)(7a+3)."
+        },
+        {
+          "id": "prop:period-action-example",
+          "line": 3424,
+          "terms": [
+            "SE2Inverse.NineSource.nine_admissible_arcs"
+          ],
+          "scope": "For 0 < |a| < 1 the squared modulus lies strictly between zero and one exactly on (−1,−3/7) and (1/3,1)."
+        },
+        {
+          "id": "prop:period-action-example",
+          "line": 3416,
+          "terms": [
+            "SE2Inverse.NineSource.nine_signed_midpoint"
+          ],
+          "scope": "On the real radical domain the original spatial midpoint equation is equivalent to the rational sine-squared formula together with a positive product of the parameter and endpoint cosine."
+        },
+        {
+          "id": "prop:period-action-example",
+          "line": 3436,
+          "terms": [
+            "SE2Inverse.NineSource.nine_radicals_and_modulus"
+          ],
+          "scope": "The rational sine squared lies strictly between a² and one and satisfies the remaining modulus equation."
         }
       ]
     }
@@ -24551,6 +24626,86 @@
       "dependency": "JacobiConcrete.Winding.oscillating_principal_clock",
       "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/value/arg/arg/fn/arg/fn/fn/fn/fn/fn/fn/fn/fn",
       "scope": "For every compatible orientation and fixed modulus and phase, exactly one positive time in the first half-period attains the prescribed heading. The spatial target equations remain to be solved."
+    },
+    "JacobiConcrete.Winding.full_winding_cardinal": {
+      "module": "SE2Conjugate.FullWindingFiber",
+      "article": "inversion_counts_se2",
+      "claim": "cor:zero-winding-regimes",
+      "line": 2192,
+      "line_end": 2194,
+      "dependency": "JacobiConcrete.Winding.fullWindingEquiv",
+      "path": "value/body/body/body/body/body/body/arg/arg/arg/fn/fn/fn/fn/fn/fn",
+      "scope": "Each source belongs to a unique winding class. The full physical fiber is in bijection with the disjoint sum of its zero-winding part and the nonzero integers."
+    },
+    "JacobiConcrete.Winding.full_winding_infinite": {
+      "module": "SE2Conjugate.FullWindingFiber",
+      "article": "inversion_counts_se2",
+      "claim": "cor:zero-winding-regimes",
+      "line": 2192,
+      "line_end": 2194,
+      "dependency": "JacobiConcrete.Winding.nonzero_winding_countably_infinite",
+      "path": "value/body/body/body/body/body/body/fn/arg/fn/fn/fn/fn/fn/fn",
+      "scope": "Every displaced target with a strict nonzero principal heading has an infinite full fiber, independently of any zero-winding bound."
+    },
+    "JacobiConcrete.Winding.full_winding_countable_iff": {
+      "module": "SE2Conjugate.FullWindingFiber",
+      "article": "inversion_counts_se2",
+      "claim": "cor:zero-winding-regimes",
+      "line": 2237,
+      "line_end": 2238,
+      "dependency": "JacobiConcrete.Winding.fullWindingEquiv",
+      "path": "value/body/body/body/body/body/body/value/fn/fn/fn/fn/fn/fn",
+      "scope": "For every displaced target with a strict nonzero principal heading, the full fiber is countable exactly when its zero-winding part is countable."
+    },
+    "JacobiConcrete.Winding.nine_source_nonzero_windings": {
+      "module": "SE2Conjugate.FullWindingFiber",
+      "article": "inversion_counts_se2",
+      "claim": "prop:period-action-example",
+      "line": 3396,
+      "line_end": 3398,
+      "dependency": "JacobiConcrete.Winding.nonzero_winding_countably_infinite",
+      "path": "value/body/body/fn/fn/fn/fn/fn/fn",
+      "scope": "At the specified Cartesian target the nonzero-winding physical sources form a countably infinite set."
+    },
+    "SE2Inverse.NineSource.nine_modulus_deficit": {
+      "module": "SE2Conjugate.NineSourceArcs",
+      "article": "inversion_counts_se2",
+      "claim": "prop:period-action-example",
+      "line": 3430,
+      "line_end": 3434,
+      "dependency": "SE2Inverse.NineSource.arcModulusSq",
+      "path": "value/body/body/body/fn/arg/expr/fn/arg/fn/arg/arg/fn",
+      "scope": "Clearing the positive denominator factors the deficit into 27 times (1−a²)(3a−1)(7a+3)."
+    },
+    "SE2Inverse.NineSource.nine_admissible_arcs": {
+      "module": "SE2Conjugate.NineSourceArcs",
+      "article": "inversion_counts_se2",
+      "claim": "prop:period-action-example",
+      "line": 3424,
+      "line_end": 3434,
+      "dependency": "SE2Inverse.NineSource.nine_modulus_deficit",
+      "path": "value/body/body/body/arg/body/body/body/body/body/value/fn/fn",
+      "scope": "For 0 < |a| < 1 the squared modulus lies strictly between zero and one exactly on (−1,−3/7) and (1/3,1)."
+    },
+    "SE2Inverse.NineSource.nine_signed_midpoint": {
+      "module": "SE2Conjugate.NineSourceArcs",
+      "article": "inversion_counts_se2",
+      "claim": "prop:period-action-example",
+      "line": 3416,
+      "line_end": 3424,
+      "dependency": "Real.sq_sqrt",
+      "path": "value/body/body/body/body/body/body/body/body/value/fn/fn",
+      "scope": "On the real radical domain the original spatial midpoint equation is equivalent to the rational sine-squared formula together with a positive product of the parameter and endpoint cosine."
+    },
+    "SE2Inverse.NineSource.nine_radicals_and_modulus": {
+      "module": "SE2Conjugate.NineSourceArcs",
+      "article": "inversion_counts_se2",
+      "claim": "prop:period-action-example",
+      "line": 3436,
+      "line_end": 3439,
+      "dependency": "SE2Inverse.NineSource.arcSinSq",
+      "path": "value/body/body/body/fn/fn/arg/body/fn/arg/arg/fn",
+      "scope": "The rational sine squared lies strictly between a² and one and satisfies the remaining modulus equation."
     }
   },
   "modules": {
@@ -24932,11 +25087,16 @@
     "SE2Conjugate.Construction": "7b0c7a9435c49d317e16e221ae1be20e692530dcacc1c5e9e410ea3c1cd7d767",
     "SE2Conjugate.Monotone": "be594a95e5bd65715ebb8ca015b39af7af088af14bdc2e04682289e5fa4e2c40",
     "SE2Conjugate.Jacobi": "d395589d9067fcad432e9bf730bfa5b01d5e05a13516dc5fa04e16bc1c85435d",
-    "SE2Conjugate.SignChart": "2587794bf20820de83100856e7148b058c2d9ba52ab68571848f5a6929a3a871"
+    "SE2Conjugate.SignChart": "2587794bf20820de83100856e7148b058c2d9ba52ab68571848f5a6929a3a871",
+    "SE2Conjugate.FullWindingFiber": "72feed0a7fa59ce25da83201bcbc2cdb95305309894bf72c4f786b80ce5484d1",
+    "SE2Conjugate.NineSourceArcs": "e62cc1d725ee54292c78a3f68dc1f919058499ff8ed27a5f36b024165fcfe82a",
+    "SE2Conjugate.PhaseDistribution": "88110dd0d2335e9a80893580d638b6cd7ba55e4867ff1f0e6a891b00595c7b96",
+    "SE2Conjugate.FirstCell": "76c3a476df22c855c5e02353c64f08e3e368f38d3289206f5dd9c97c69bbe43c",
+    "SE2Conjugate.EndpointPeriods": "e8a10df37770cedccd6f7c5e400a6693ae40f8108eaee3c57fd40da76ee4c3de"
   },
   "compiled_supplement": {
     "file": "se2-cusp-certificate-objects.zip",
-    "sha256": "b7b6ef3e82f1217802ba4f70689fcc8ff7358a2e5e15d8e60d26ebb5af0a5cbe",
+    "sha256": "aa67e714948bdfa72ee3a4ebe0ade1aabfebfad0eced36fc06cb74be31a52ffb",
     "modules": [
       "SE2Conjugate.RightCuspHighCertificate",
       "SE2Conjugate.RightCuspLowCertificate",
@@ -24963,7 +25123,11 @@
       "SE2Conjugate.Construction",
       "SE2Conjugate.Monotone",
       "SE2Conjugate.Jacobi",
-      "SE2Conjugate.SignChart"
+      "SE2Conjugate.SignChart",
+      "SE2Conjugate.PhaseDistribution",
+      "SE2Conjugate.FirstCell",
+      "SE2Conjugate.EndpointPeriods",
+      "SE2Conjugate.FoldScaleData"
     ]
   }
 }
