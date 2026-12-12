@@ -4729,7 +4729,7 @@
           "line": 3565,
           "statement_sha256": "b37f5e8ba293271161afdcf627b6343de94086b1017f4208520fdd3f0e9a91b0",
           "previous_id": "source-line-3565",
-          "coverage": "At fixed cutoff Lean verifies both weighted drift comparisons and existence and uniqueness of the squared modulus at every positive level on the positive arc for periods one and above and on the negative arc for all periods. The positive period-zero arc takes exactly the open interval up to its explicit finite ceiling. Lean verifies the displayed weighted drift derivative and strict positivity of the squared-modulus derivative on both signed levels in every period. Lean proves joint real analyticity of the unique modulus in cutoff and level and a single analytic longitudinal graph on each full-range signed scalar arm. The reconstructed longitudinal coordinate has strictly negative modulus derivative. The original residual in the longitudinal coordinate has positive derivative at each root. The weighted residual has positive derivative throughout the open arc, and the graph gives the unique positive admissible longitudinal root at fixed signed parameter in every full-range family. The exhaustive critical-source cover, fold classification and resulting physical counts remain separate obligations.",
+          "coverage": "At fixed cutoff Lean verifies both weighted drift comparisons and existence and uniqueness of the squared modulus at every positive level on the positive arc for periods one and above and on the negative arc for all periods. On the positive period-zero arc the original residual has exactly one positive admissible longitudinal root below the explicit target-level ceiling and none at or above it. Lean verifies the displayed weighted drift derivative and strict positivity of the squared-modulus derivative on both signed levels in every period. Lean proves joint real analyticity of the unique modulus in cutoff and level and a single analytic longitudinal graph on each full-range signed scalar arm. The reconstructed longitudinal coordinate has strictly negative modulus derivative. The original residual in the longitudinal coordinate has positive derivative at each root. The weighted residual has positive derivative throughout the open arc, and the graph gives the unique positive admissible longitudinal root at fixed signed parameter in every full-range family. The exhaustive critical-source cover, fold classification and resulting physical counts remain separate obligations.",
           "evidence": [
             "SE2Inverse.WeightedDrift.weighted_drift_strictMono",
             "SE2Inverse.ComplementDrift.complementary_level_strictMono",
@@ -4771,7 +4771,9 @@
             "SE2Inverse.SignedBranch.target_rates_of_modulus_rate",
             "SE2Inverse.SignedBranch.signed_target_rates",
             "SE2Inverse.SignedBranch.target_axial_inverse",
-            "SE2Inverse.SignedBranch.target_root_unique"
+            "SE2Inverse.SignedBranch.target_root_unique",
+            "SE2Inverse.SignedBranch.target_zero_below_ceiling",
+            "SE2Inverse.SignedBranch.target_zero_unique_iff"
           ]
         },
         {
@@ -10697,6 +10699,22 @@
             "SE2Inverse.SignedBranch.target_root_unique"
           ],
           "scope": "For each fixed signed parameter in a full-range period exactly one positive admissible longitudinal coordinate solves the original residual."
+        },
+        {
+          "id": "prop:nine-source-interval",
+          "line": 3636,
+          "terms": [
+            "SE2Inverse.SignedBranch.target_zero_below_ceiling"
+          ],
+          "scope": "On the positive period-zero arc any admissible root of the original residual has target level strictly below the finite ceiling. Equality is excluded."
+        },
+        {
+          "id": "prop:nine-source-interval",
+          "line": 3636,
+          "terms": [
+            "SE2Inverse.SignedBranch.target_zero_unique_iff"
+          ],
+          "scope": "At fixed signed parameter exactly one positive admissible longitudinal coordinate solves the original positive period-zero residual if and only if the target level lies below the explicit ceiling."
         }
       ]
     }
@@ -25991,6 +26009,26 @@
       "dependency": "SE2Inverse.SignedBranch.target_root_iff",
       "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/arg/body/body/arg/body/body/arg/body/body/body/body/body/body/arg/fn/arg/arg/arg/fn/arg/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
       "scope": "For each fixed signed parameter in a full-range period exactly one positive admissible longitudinal coordinate solves the original residual."
+    },
+    "SE2Inverse.SignedBranch.target_zero_below_ceiling": {
+      "module": "SE2Conjugate.TargetZeroPeriod",
+      "article": "inversion_counts_se2",
+      "claim": "prop:nine-source-interval",
+      "line": 3636,
+      "line_end": 3645,
+      "dependency": "SE2Inverse.AcuteDrift.acute_zero_range",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/value/fn/fn",
+      "scope": "On the positive period-zero arc any admissible root of the original residual has target level strictly below the finite ceiling. Equality is excluded."
+    },
+    "SE2Inverse.SignedBranch.target_zero_unique_iff": {
+      "module": "SE2Conjugate.TargetZeroPeriod",
+      "article": "inversion_counts_se2",
+      "claim": "prop:nine-source-interval",
+      "line": 3636,
+      "line_end": 3645,
+      "dependency": "SE2Inverse.SignedBranch.target_zero_below_ceiling",
+      "path": "value/body/body/body/body/body/body/body/fn/arg/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "At fixed signed parameter exactly one positive admissible longitudinal coordinate solves the original positive period-zero residual if and only if the target level lies below the explicit ceiling."
     }
   },
   "modules": {
@@ -26428,11 +26466,12 @@
     "SE2Conjugate.TargetResidualChain": "9b517c86129ee0379977bb2b4b88eff1a715eeea8a0b83a41885611482d4a28f",
     "SE2Conjugate.TargetResidualRate": "0b2e43f5890bbcd186f0f9dd831fbe6354300f28c14af0f9a87da653a80a5840",
     "SE2Conjugate.TargetAxialInverse": "d9b6f1b68a11624d0cbbecc8e04e91068703f5868b0bdfd503c17e6ad087cd64",
-    "SE2Conjugate.TargetGraphRoot": "0df8107943892a739ec11fb7e4c20dfc7548a3329245a70b00f342f580119467"
+    "SE2Conjugate.TargetGraphRoot": "0df8107943892a739ec11fb7e4c20dfc7548a3329245a70b00f342f580119467",
+    "SE2Conjugate.TargetZeroPeriod": "3abd44ec6138ef34066c065bf30dcd0166c88805067aa69bbd37d19d37059e92"
   },
   "compiled_supplement": {
     "file": "se2-cusp-certificate-objects.zip",
-    "sha256": "3f6c3d3dcd418b1709342024cda19da2e8b1ab8ef9c22567f9d6fbdec6d38259",
+    "sha256": "39e55779dbccb4024c85341a20dee360d37434adb67ab2e7271fa3310beb1c0f",
     "modules": [
       "SE2Conjugate.RightCuspHighCertificate",
       "SE2Conjugate.RightCuspLowCertificate",
@@ -26509,7 +26548,8 @@
       "SE2Conjugate.TargetResidualChain",
       "SE2Conjugate.TargetResidualRate",
       "SE2Conjugate.TargetAxialInverse",
-      "SE2Conjugate.TargetGraphRoot"
+      "SE2Conjugate.TargetGraphRoot",
+      "SE2Conjugate.TargetZeroPeriod"
     ]
   }
 }

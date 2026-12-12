@@ -16,6 +16,9 @@ PAPERS = {
     'inversion_counts_se2': ('Geodesic counts', 'se2-geodesic-counts'),
 }
 NAMES = {
+    'target_zero_below_ceiling': 'Exclude roots at and above the ceiling',
+    'target_zero_unique_iff': 'Count the positive period-zero roots',
+
     'target_modulus_gap': 'Separate the modulus gap',
     'target_modulus_rate': 'The squared modulus falls as u increases',
     'target_modulus_domain': 'The unsquared domain test',
