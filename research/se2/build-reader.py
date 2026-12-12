@@ -16,6 +16,15 @@ PAPERS = {
     'inversion_counts_se2': ('Geodesic counts', 'se2-geodesic-counts'),
 }
 NAMES = {
+    'landen_modulus_data': 'Transform the complementary squared modulus',
+    'landen_speed': 'Transform the elliptic speed',
+    'landen_complete_first': 'Prove Landen duplication for the first integral',
+    'drift_endpoint_exact': 'Evaluate the constant in the logarithmic drift',
+    'fixed_cell_prefactor_value': 'Evaluate the universal modulus prefactor',
+    'second_integral_log_bound': 'Bound the second integral by the first',
+    'drift_endpoint_log_error': 'Verify the sharp elliptic remainder',
+    'fixed_cell_physical_scale': 'Prove the full modulus scale on a fixed arm',
+
     'drift_endpoint_error': 'Control the regular part of the elliptic drift',
     'drift_endpoint_limit': 'Prove convergence to a universal drift constant',
     'fixed_cell_physical_exponent': 'Prove the exponential law on every existing fixed-cell arm',

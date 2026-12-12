@@ -4338,7 +4338,7 @@
           "kind": "proposition",
           "line": 1649,
           "statement_sha256": "292b80d28a70cabf04f5255ff1c7e0ed82706b9016ceb5f9bbc02336b28738cf",
-          "coverage": "Lean verifies the finite drift offset under the endpoint limits and fixed-arm hypotheses, and the leading exponential equivalent given a vanishing elliptic logarithmic remainder. From the two manuscript drift estimates Lean also derives the relative error of order inverse radius. For any eventually admissible fixed-cell family on the bounded ray chart with fixed signs, Lean derives the longitudinal input estimate and the approach to modulus one. The physical exponential rate and a universal positive limiting prefactor follow without assuming the sharp elliptic expansion. Evaluating that prefactor, the sharper elliptic remainder, and eventual existence and uniqueness on each arm remain open in Lean.",
+          "coverage": "For each fixed cell on an existing admissible arm of the bounded chart with positive shifted level and stabilized signs, Lean proves the modulus formula with its exact prefactor and relative inverse-radius error. It derives both the physical longitudinal estimate and the logarithmic elliptic remainder. Eventual existence and uniqueness on each arm and the resulting counts of three or four sources remain open in Lean.",
           "evidence": [
             "SE2Inverse.Trial.fixed_cell_drift_offset",
             "SE2Inverse.Trial.fixed_cell_scale_identity",
@@ -4353,7 +4353,15 @@
             "SE2Inverse.RayProfile.fixed_cell_physical_drift",
             "SE2Inverse.Boundary.drift_endpoint_error",
             "SE2Inverse.Boundary.drift_endpoint_limit",
-            "SE2Inverse.RayProfile.fixed_cell_physical_exponent"
+            "SE2Inverse.RayProfile.fixed_cell_physical_exponent",
+            "JacobiConcrete.landen_modulus_data",
+            "JacobiConcrete.landen_speed",
+            "JacobiConcrete.landen_complete_first",
+            "SE2Inverse.Boundary.drift_endpoint_exact",
+            "SE2Inverse.Boundary.fixed_cell_prefactor_value",
+            "SE2Inverse.Boundary.second_integral_log_bound",
+            "SE2Inverse.Boundary.drift_endpoint_log_error",
+            "SE2Inverse.RayProfile.fixed_cell_physical_scale"
           ]
         },
         {
@@ -11557,7 +11565,71 @@
           "terms": [
             "SE2Inverse.RayProfile.fixed_cell_physical_exponent"
           ],
-          "scope": "For a fixed arm with positive shifted level j, the modulus deficit divided by exp(-(R+C)/(2j)) tends to the same positive constant on every admissible fixed-cell family in the bounded chart. Its value is exp(driftEndpoint/2)/2. Evaluating it as eight times exp(-2) remains open in Lean."
+          "scope": "For a fixed arm with positive shifted level j, the modulus deficit divided by exp(-(R+C)/(2j)) tends to the same positive constant on every admissible fixed-cell family in the bounded chart. Its value is exp(driftEndpoint/2)/2."
+        },
+        {
+          "id": "prop:scale",
+          "line": 1675,
+          "terms": [
+            "JacobiConcrete.landen_modulus_data"
+          ],
+          "scope": "Ascending Landen duplication preserves the open modulus interval and squares its deficit up to the exact factor (1+k) to the fourth power."
+        },
+        {
+          "id": "prop:scale",
+          "line": 1675,
+          "terms": [
+            "JacobiConcrete.landen_speed"
+          ],
+          "scope": "The angular substitution gives a positive square root throughout the integration interval, including its second half."
+        },
+        {
+          "id": "prop:scale",
+          "line": 1675,
+          "terms": [
+            "JacobiConcrete.landen_complete_first"
+          ],
+          "scope": "Differentiating the transformed incomplete integral and integrating over a half turn gives K(2√k/(1+k))=(1+k)K(k)."
+        },
+        {
+          "id": "prop:scale",
+          "line": 1675,
+          "terms": [
+            "SE2Inverse.Boundary.drift_endpoint_exact"
+          ],
+          "scope": "Taking the endpoint limit in the Landen identity yields driftEndpoint = 8 log 2 − 4."
+        },
+        {
+          "id": "prop:scale",
+          "line": 1657,
+          "terms": [
+            "SE2Inverse.Boundary.fixed_cell_prefactor_value"
+          ],
+          "scope": "The universal prefactor exp(driftEndpoint/2)/2 equals eight times exp(-2)."
+        },
+        {
+          "id": "prop:scale",
+          "line": 1675,
+          "terms": [
+            "SE2Inverse.Boundary.second_integral_log_bound"
+          ],
+          "scope": "For 0<m<1, E(√m)−1 is at most (1−m)K(√m), by a pointwise comparison of the defining integrands."
+        },
+        {
+          "id": "prop:scale",
+          "line": 1675,
+          "terms": [
+            "SE2Inverse.Boundary.drift_endpoint_log_error"
+          ],
+          "scope": "Comparing derivatives up to the evaluated endpoint bounds the error in L(m)=2 log(16/(1−m))−4 by a constant times (1−m)|log(1−m)| near modulus one."
+        },
+        {
+          "id": "prop:scale",
+          "line": 1657,
+          "terms": [
+            "SE2Inverse.RayProfile.fixed_cell_physical_scale"
+          ],
+          "scope": "For a fixed cell and any eventually admissible family with fixed arm signs and positive shifted level, the predicted exponential has exact prefactor eight times exp(-2) and relative error of order inverse radius."
         }
       ]
     }
@@ -27791,7 +27863,87 @@
       "line_end": 1685,
       "dependency": "SE2Inverse.RayProfile.fixed_cell_physical_drift",
       "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/fn/arg/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
-      "scope": "For a fixed arm with positive shifted level j, the modulus deficit divided by exp(-(R+C)/(2j)) tends to the same positive constant on every admissible fixed-cell family in the bounded chart. Its value is exp(driftEndpoint/2)/2. Evaluating it as eight times exp(-2) remains open in Lean."
+      "scope": "For a fixed arm with positive shifted level j, the modulus deficit divided by exp(-(R+C)/(2j)) tends to the same positive constant on every admissible fixed-cell family in the bounded chart. Its value is exp(driftEndpoint/2)/2."
+    },
+    "JacobiConcrete.landen_modulus_data": {
+      "module": "SE2Conjugate.LandenIntegral",
+      "article": "inversion_counts_se2",
+      "claim": "prop:scale",
+      "line": 1675,
+      "line_end": 1679,
+      "dependency": "Real.sq_sqrt",
+      "path": "value/body/body/body/value/fn/fn",
+      "scope": "Ascending Landen duplication preserves the open modulus interval and squares its deficit up to the exact factor (1+k) to the fourth power."
+    },
+    "JacobiConcrete.landen_speed": {
+      "module": "SE2Conjugate.LandenIntegral",
+      "article": "inversion_counts_se2",
+      "claim": "prop:scale",
+      "line": 1675,
+      "line_end": 1679,
+      "dependency": "JacobiConcrete.landen_modulus_data",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/value/arg/arg/fn/fn/arg/arg/arg/fn/fn",
+      "scope": "The angular substitution gives a positive square root throughout the integration interval, including its second half."
+    },
+    "JacobiConcrete.landen_complete_first": {
+      "module": "SE2Conjugate.LandenIntegral",
+      "article": "inversion_counts_se2",
+      "claim": "prop:scale",
+      "line": 1675,
+      "line_end": 1679,
+      "dependency": "JacobiConcrete.landen_speed",
+      "path": "value/body/body/body/value/body/body/body/body/body/body/arg/arg/arg/arg/arg/fn/arg/arg/arg/fn/fn/fn",
+      "scope": "Differentiating the transformed incomplete integral and integrating over a half turn gives K(2√k/(1+k))=(1+k)K(k)."
+    },
+    "SE2Inverse.Boundary.drift_endpoint_exact": {
+      "module": "SE2Conjugate.FixedCellPrefactor",
+      "article": "inversion_counts_se2",
+      "claim": "prop:scale",
+      "line": 1675,
+      "line_end": 1679,
+      "dependency": "JacobiConcrete.landen_complete_first",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/value/arg/arg/arg/body/body/body/arg/fn/arg/arg/arg/fn/fn",
+      "scope": "Taking the endpoint limit in the Landen identity yields driftEndpoint = 8 log 2 − 4."
+    },
+    "SE2Inverse.Boundary.fixed_cell_prefactor_value": {
+      "module": "SE2Conjugate.FixedCellPrefactor",
+      "article": "inversion_counts_se2",
+      "claim": "prop:scale",
+      "line": 1657,
+      "line_end": 1661,
+      "dependency": "SE2Inverse.Boundary.drift_endpoint_exact",
+      "path": "value/fn/arg/arg/arg",
+      "scope": "The universal prefactor exp(driftEndpoint/2)/2 equals eight times exp(-2)."
+    },
+    "SE2Inverse.Boundary.second_integral_log_bound": {
+      "module": "SE2Conjugate.FixedCellEllipticError",
+      "article": "inversion_counts_se2",
+      "claim": "prop:scale",
+      "line": 1675,
+      "line_end": 1679,
+      "dependency": "intervalIntegral.integral_mono_on",
+      "path": "value/body/body/body/body/body/value/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "For 0<m<1, E(√m)−1 is at most (1−m)K(√m), by a pointwise comparison of the defining integrands."
+    },
+    "SE2Inverse.Boundary.drift_endpoint_log_error": {
+      "module": "SE2Conjugate.FixedCellEllipticError",
+      "article": "inversion_counts_se2",
+      "claim": "prop:scale",
+      "line": 1675,
+      "line_end": 1679,
+      "dependency": "SE2Inverse.Boundary.second_integral_log_bound",
+      "path": "value/body/body/value/body/arg/body/body/body/arg/body/fn/arg/body/body/body/value/arg/arg/body/arg/arg/arg/fn/arg/arg/fn/fn",
+      "scope": "Comparing derivatives up to the evaluated endpoint bounds the error in L(m)=2 log(16/(1−m))−4 by a constant times (1−m)|log(1−m)| near modulus one."
+    },
+    "SE2Inverse.RayProfile.fixed_cell_physical_scale": {
+      "module": "SE2Conjugate.FixedCellPhysicalScale",
+      "article": "inversion_counts_se2",
+      "claim": "prop:scale",
+      "line": 1657,
+      "line_end": 1661,
+      "dependency": "SE2Inverse.Boundary.drift_endpoint_log_error",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/arg/body/body/arg/body/body/fn/arg",
+      "scope": "For a fixed cell and any eventually admissible family with fixed arm signs and positive shifted level, the predicted exponential has exact prefactor eight times exp(-2) and relative error of order inverse radius."
     }
   },
   "modules": {
@@ -28275,11 +28427,15 @@
     "SE2Conjugate.FixedCellScale": "c962b5cae4cedcfd7eb0b67281342698f092b8ed55bb37bf983584b768eaaf80",
     "SE2Conjugate.FixedCellRate": "1e62f9e4b144e7467e732927ca05231ee202af46502c2b5d7a91d3227761f36b",
     "SE2Conjugate.FixedCellPhysical": "278ba7e51f798415f22090309e8a9c9a2026d6fedb73c19290d318b40ef774ae",
-    "SE2Conjugate.FixedCellExponent": "b3342d7649f680123a2af91af656d5d553f5c6848e9e40203b22299c56632e4f"
+    "SE2Conjugate.FixedCellExponent": "b3342d7649f680123a2af91af656d5d553f5c6848e9e40203b22299c56632e4f",
+    "SE2Conjugate.LandenIntegral": "f37a725bfffce362635d7ae6d1f48ea8ef711b67a4e9bfa043d77c52f6ca3c41",
+    "SE2Conjugate.FixedCellPrefactor": "afb604ea2f83adeb64abcfb702f82d424c3e2aa4f30804a9b2ab7c412dfd0ce2",
+    "SE2Conjugate.FixedCellEllipticError": "9a0a3d6cfa3da77712cfe2486e424bd5e0ddfae56a73b97e331070cf657594c0",
+    "SE2Conjugate.FixedCellPhysicalScale": "076815fd252c1c400feab6f3c4c19360111eeccac5686776d0e60e39c54a899f"
   },
   "compiled_supplement": {
     "file": "se2-cusp-certificate-objects.zip",
-    "sha256": "389362a6c5259e1292f18e80404e9766a3c7d2900564861a92e4d3567ba44cbd",
+    "sha256": "23a7c04f3dcc03d59a3005186bf20de052dbc5fac9e84f7cec2194964c629297",
     "modules": [
       "SE2Conjugate.RightCuspHighCertificate",
       "SE2Conjugate.RightCuspLowCertificate",
@@ -28402,7 +28558,11 @@
       "SE2Conjugate.FixedCellScale",
       "SE2Conjugate.FixedCellRate",
       "SE2Conjugate.FixedCellPhysical",
-      "SE2Conjugate.FixedCellExponent"
+      "SE2Conjugate.FixedCellExponent",
+      "SE2Conjugate.LandenIntegral",
+      "SE2Conjugate.FixedCellPrefactor",
+      "SE2Conjugate.FixedCellEllipticError",
+      "SE2Conjugate.FixedCellPhysicalScale"
     ]
   }
 }
