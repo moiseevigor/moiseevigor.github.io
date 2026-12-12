@@ -16,6 +16,13 @@ PAPERS = {
     'inversion_counts_se2': ('Geodesic counts', 'se2-geodesic-counts'),
 }
 NAMES = {
+    'critical_numerator_polynomial': 'The critical numerator as a polynomial',
+    'physical_critical_identity': 'Critical polynomial in physical circle coordinates',
+    'uniform_critical_coefficients': 'Uniform limit of the physical critical quadratic',
+    'critical_level_above_one': 'The level exceeds one at positive critical roots',
+    'circle_regular_numerator': 'Agreement with the regular fixed-target numerator',
+    'cone_level_argument': 'Elliptic argument in the regular numerator',
+
     'endpoint_cosine_remainders': 'Cubic error in the endpoint cosines',
     'cosine_product_remainder': 'Fourth-order error in the cosine product',
     'compactified_root_sign': 'Root sign at finite and infinite scaled drift',

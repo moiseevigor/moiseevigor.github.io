@@ -1062,9 +1062,15 @@
             "DoubleFlip.compactified_root_sign",
             "DoubleFlip.compact_coefficient_stability",
             "DoubleFlip.physical_coefficient_tolerance",
-            "DoubleFlip.critical_leading_error"
+            "DoubleFlip.critical_leading_error",
+            "DoubleFlip.critical_numerator_polynomial",
+            "DoubleFlip.physical_critical_identity",
+            "DoubleFlip.uniform_critical_coefficients",
+            "DoubleFlip.critical_level_above_one",
+            "DoubleFlip.circle_regular_numerator",
+            "DoubleFlip.cone_level_argument"
           ],
-          "coverage": "Lean proves the signed cosine and cosine-product error bounds and a uniform curvature-sign criterion for perturbations of the limiting coefficients over compact physical parameter sets. The criterion includes repeated and escaping roots. The remaining endpoint and coefficient estimates, their connection to the exact fixed-target curvature, and the level bound remain open in Lean."
+          "coverage": "Lean identifies the physical circle numerator with the scaled critical quadratic, proves uniform convergence of all three coefficients, an explicit second-order bound for the leading coefficient, and a level above one at every positive zero of the numerator for sufficiently small angular scale. A compactified perturbation theorem proves curvature negativity once the four curvature coefficients are close. The exact cubic and its coefficient convergence still require formalization, as does the full stated rate for the two lower quadratic coefficients."
         },
         {
           "id": "prop:double-flip-neighborhood",
@@ -3341,6 +3347,54 @@
             "DoubleFlip.critical_leading_error"
           ],
           "scope": "The leading coefficient of the scaled critical quadratic differs from β(1−κ²) by at most |β|(κ⁴+1)t²/3. This estimate includes κ equal to plus or minus one."
+        },
+        {
+          "id": "prop:double-flip-cone",
+          "line": 2095,
+          "terms": [
+            "DoubleFlip.critical_numerator_polynomial"
+          ],
+          "scope": "Factoring the angular scale out of the endpoint cosines yields the exact three regularized coefficients of the scaled critical numerator."
+        },
+        {
+          "id": "prop:double-flip-cone",
+          "line": 2095,
+          "terms": [
+            "DoubleFlip.physical_critical_identity"
+          ],
+          "scope": "The normalized quadratic agrees with the circle numerator at scaled drift a/t, using the physical elliptic speed, complete-period ratio, and amplitude integrals."
+        },
+        {
+          "id": "prop:double-flip-cone",
+          "line": 2099,
+          "terms": [
+            "DoubleFlip.uniform_critical_coefficients"
+          ],
+          "scope": "All three exact coefficients converge uniformly to the displayed quadratic on compact squared-modulus and offset sets. The general convergence result establishes no quadratic rate for the lower two coefficients."
+        },
+        {
+          "id": "prop:double-flip-cone",
+          "line": 2195,
+          "terms": [
+            "DoubleFlip.critical_level_above_one"
+          ],
+          "scope": "Uniformly on compact physical parameter sets, each positive zero of the circle critical numerator has level greater than one at sufficiently small positive angular scale."
+        },
+        {
+          "id": "prop:double-flip-cone",
+          "line": 2095,
+          "terms": [
+            "DoubleFlip.circle_regular_numerator"
+          ],
+          "scope": "At the two physical amplitude lifts, the circle numerator equals the regular fixed-target numerator evaluated with the physical level. This algebraic identification also holds when an endpoint cosine vanishes."
+        },
+        {
+          "id": "prop:double-flip-cone",
+          "line": 2093,
+          "terms": [
+            "DoubleFlip.cone_level_argument"
+          ],
+          "scope": "The elliptic factor βA+U equals the incomplete second-integral difference plus four complete second integrals times the physical level."
         }
       ]
     },
@@ -22377,6 +22431,66 @@
       "dependency": "DoubleFlip.cosine_product_remainder",
       "path": "value/body/body/body/body/body/body/body/body/arg/arg/arg/arg/arg/arg/arg/fn/arg/fn/arg/fn/fn/fn",
       "scope": "The leading coefficient of the scaled critical quadratic differs from β(1−κ²) by at most |β|(κ⁴+1)t²/3. This estimate includes κ equal to plus or minus one."
+    },
+    "DoubleFlip.critical_numerator_polynomial": {
+      "module": "SE2Conjugate.DoubleFlipQuadratic",
+      "article": "first_caustic_se2",
+      "claim": "prop:double-flip-cone",
+      "line": 2095,
+      "line_end": 2105,
+      "dependency": "DoubleFlip.physical_cosine_rates",
+      "path": "value/body/body/body/body/body/body/body/body/arg/fn/arg/arg/arg/arg/fn/fn/fn",
+      "scope": "Factoring the angular scale out of the endpoint cosines yields the exact three regularized coefficients of the scaled critical numerator."
+    },
+    "DoubleFlip.physical_critical_identity": {
+      "module": "SE2Conjugate.DoubleFlipCriticalCircle",
+      "article": "first_caustic_se2",
+      "claim": "prop:double-flip-cone",
+      "line": 2095,
+      "line_end": 2104,
+      "dependency": "DoubleFlip.critical_numerator_polynomial",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/value/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "The normalized quadratic agrees with the circle numerator at scaled drift a/t, using the physical elliptic speed, complete-period ratio, and amplitude integrals."
+    },
+    "DoubleFlip.uniform_critical_coefficients": {
+      "module": "SE2Conjugate.DoubleFlipCriticalLimit",
+      "article": "first_caustic_se2",
+      "claim": "prop:double-flip-cone",
+      "line": 2099,
+      "line_end": 2105,
+      "dependency": "DoubleFlip.critical_coefficients_at_zero",
+      "path": "value/body/body/body/body/body/body/arg/arg/arg/body/body/body/body/value/fn/fn/fn/fn/fn",
+      "scope": "All three exact coefficients converge uniformly to the displayed quadratic on compact squared-modulus and offset sets. The general convergence result establishes no quadratic rate for the lower two coefficients."
+    },
+    "DoubleFlip.critical_level_above_one": {
+      "module": "SE2Conjugate.DoubleFlipCriticalLevel",
+      "article": "first_caustic_se2",
+      "claim": "prop:double-flip-cone",
+      "line": 2195,
+      "line_end": 2198,
+      "dependency": "DoubleFlip.physical_critical_identity",
+      "path": "value/body/body/body/body/body/body/body/body/body/arg/arg/arg/body/body/body/body/body/body/body/body/body/body/body/arg/body/body/body/body/body/body/body/fn/arg/body/value/fn/fn/fn/fn/fn/fn",
+      "scope": "Uniformly on compact physical parameter sets, each positive zero of the circle critical numerator has level greater than one at sufficiently small positive angular scale."
+    },
+    "DoubleFlip.circle_regular_numerator": {
+      "module": "SE2Conjugate.DoubleFlipRegularNumerator",
+      "article": "first_caustic_se2",
+      "claim": "prop:double-flip-cone",
+      "line": 2095,
+      "line_end": 2098,
+      "dependency": "DoubleFlip.cone_level_argument",
+      "path": "value/body/body/arg/fn/arg/arg/arg/arg/fn/fn",
+      "scope": "At the two physical amplitude lifts, the circle numerator equals the regular fixed-target numerator evaluated with the physical level. This algebraic identification also holds when an endpoint cosine vanishes."
+    },
+    "DoubleFlip.cone_level_argument": {
+      "module": "SE2Conjugate.DoubleFlipCircleData",
+      "article": "first_caustic_se2",
+      "claim": "prop:double-flip-cone",
+      "line": 2093,
+      "line_end": 2097,
+      "dependency": "mul_sub",
+      "path": "value/body/body/value/body/body/body/body/fn/arg/fn/arg/arg/arg/fn/fn/fn/fn/fn",
+      "scope": "The elliptic factor βA+U equals the incomplete second-integral difference plus four complete second integrals times the physical level."
     }
   },
   "modules": {
@@ -22677,7 +22791,13 @@
     "SE2Conjugate.DoubleFlipCurvature": "c56d0a26655d30479a23c1a21d6e7c242116dbb5db7cda120425b89623a70cc7",
     "SE2Conjugate.DoubleFlipCosines": "1f1cb023bddc6490d72d0e6e813dd9bb742ec2b7ea2b7722b84fec7677bbc4f0",
     "SE2Conjugate.DoubleFlipCompact": "7b34c9c3c9d1a1be62f768506687a36d2da399bbaae606ef07333a534f46aa6b",
-    "SE2Conjugate.DoubleFlipTolerance": "9e280d92bfaa1aceaf0da0a8a68533f1b55274949e1d2df42aadb42f43109ad2"
+    "SE2Conjugate.DoubleFlipTolerance": "9e280d92bfaa1aceaf0da0a8a68533f1b55274949e1d2df42aadb42f43109ad2",
+    "SE2Conjugate.DoubleFlipQuadratic": "7ad2827468de538d282fc7a4eb093364169d8c1381279f6e200a632c9884dd0c",
+    "SE2Conjugate.DoubleFlipCriticalCircle": "d8b5273a7cdc85589e26eb38be2a021e5ab4462c0f28f60c00d9556839f92f30",
+    "SE2Conjugate.DoubleFlipCriticalLimit": "5dc018d68f52dff606baeeb03286d55ad31b40efac393fcd556ae58a64e1504b",
+    "SE2Conjugate.DoubleFlipCriticalLevel": "b655ac6644231a6c7a95cc0dd73db21d361fd10b13a4e9b4e62f817d0b395869",
+    "SE2Conjugate.DoubleFlipRegularNumerator": "e2605b6910fac5b812f4344cf4b25ac62d4c6cb541b482025c349ad698706b4c",
+    "SE2Conjugate.DoubleFlipCircleData": "297b81ad6cb76486413dc73f791253d1dd58f8b39e3cab81b0a5596043da89e0"
   },
   "compiled_supplement": {
     "file": "se2-cusp-certificate-objects.zip",
