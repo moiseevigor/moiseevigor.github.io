@@ -16,6 +16,11 @@ PAPERS = {
     'inversion_counts_se2': ('Geodesic counts', 'se2-geodesic-counts'),
 }
 NAMES = {
+    'exterior_ray_below_height': 'Strict height gap at the threshold radius',
+    'exterior_target_below_height': 'Strict height gap on the physical ray',
+    'exterior_target_source_exclusions': 'Exclude rotating and separatrix endpoints together',
+    'exterior_target_no_equilibrium': 'Exclude both equilibrium families',
+
     'exterior_angle_gap': 'The exterior direction has a positive gap',
     'exterior_ray_no_separatrix': 'Exclude the separatrix above the gap threshold',
     'exterior_target_no_separatrix': 'Apply the exclusion to the physical exterior ray',

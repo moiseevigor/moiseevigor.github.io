@@ -5033,11 +5033,15 @@
           "kind": "theorem",
           "line": 4604,
           "statement_sha256": "1fc3f124d16c308d706cd75fbbcb5206808af606d3cf2ae14444dff33995b5a3",
-          "coverage": "Lean verifies positivity of the exterior gap and exclusion of every separatrix source above the gap term of the stated radius, for both heading signs. The remaining family exclusions, exact winding counts, regularity and minimization are not certified by these links.",
+          "coverage": "Lean verifies the positive exterior gap and excludes both rotating and separatrix endpoints at or above the gap radius for either sign of the heading. The equilibrium momenta are excluded in every winding class at every positive radius on the exterior ray. The exact oscillating winding counts, regularity and minimization remain separate obligations.",
           "evidence": [
             "SE2Inverse.Separatrix.exterior_angle_gap",
             "SE2Inverse.Separatrix.exterior_ray_no_separatrix",
-            "SE2Inverse.Separatrix.exterior_target_no_separatrix"
+            "SE2Inverse.Separatrix.exterior_target_no_separatrix",
+            "SE2Inverse.Separatrix.exterior_ray_below_height",
+            "SE2Inverse.Separatrix.exterior_target_below_height",
+            "SE2Inverse.Separatrix.exterior_target_source_exclusions",
+            "JacobiConcrete.Winding.exterior_target_no_equilibrium"
           ]
         },
         {
@@ -11102,6 +11106,38 @@
             "SE2Inverse.Separatrix.exterior_target_no_separatrix"
           ],
           "scope": "For either sign of the principal heading, the physical ray has normalized coordinates (Ru,Rv). Above the gap threshold it has no separatrix source."
+        },
+        {
+          "id": "thm:exterior",
+          "line": 4638,
+          "terms": [
+            "SE2Inverse.Separatrix.exterior_ray_below_height"
+          ],
+          "scope": "The global lower line puts the separatrix height strictly above the ray even at equality in the gap radius."
+        },
+        {
+          "id": "thm:exterior",
+          "line": 4608,
+          "terms": [
+            "SE2Inverse.Separatrix.exterior_target_below_height"
+          ],
+          "scope": "In physical ray coordinates the signed height comparison holds for both signs of the heading and either sign of the vertical coordinate."
+        },
+        {
+          "id": "thm:exterior",
+          "line": 4626,
+          "terms": [
+            "SE2Inverse.Separatrix.exterior_target_source_exclusions"
+          ],
+          "scope": "Above and at the gap radius the physical ray lies below the separatrix height. Separatrix endpoints attain that height and all positive-time rotating endpoints exceed it, so neither family reaches the target."
+        },
+        {
+          "id": "thm:exterior",
+          "line": 4644,
+          "terms": [
+            "JacobiConcrete.Winding.exterior_target_no_equilibrium"
+          ],
+          "scope": "Positive radius and the strict exterior angle give nonzero displacement and nonzero principal heading, excluding the equilibrium momenta in every winding class."
         }
       ]
     }
@@ -26836,6 +26872,46 @@
       "dependency": "SE2Inverse.Separatrix.exterior_ray_no_separatrix",
       "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/fn/arg/body/body/body/body/body/arg/fn/fn/fn/fn/fn/fn/fn",
       "scope": "For either sign of the principal heading, the physical ray has normalized coordinates (Ru,Rv). Above the gap threshold it has no separatrix source."
+    },
+    "SE2Inverse.Separatrix.exterior_ray_below_height": {
+      "module": "SE2Conjugate.ExteriorRayGap",
+      "article": "inversion_counts_se2",
+      "claim": "thm:exterior",
+      "line": 4638,
+      "line_end": 4644,
+      "dependency": "SE2Inverse.Separatrix.ray_height_lower_line",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/value/fn/fn/fn",
+      "scope": "The global lower line puts the separatrix height strictly above the ray even at equality in the gap radius."
+    },
+    "SE2Inverse.Separatrix.exterior_target_below_height": {
+      "module": "SE2Conjugate.ExteriorTargetGap",
+      "article": "inversion_counts_se2",
+      "claim": "thm:exterior",
+      "line": 4608,
+      "line_end": 4623,
+      "dependency": "SE2Inverse.Separatrix.exterior_ray_below_height",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/fn/arg/body/body/body/body/body/arg/arg/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "In physical ray coordinates the signed height comparison holds for both signs of the heading and either sign of the vertical coordinate."
+    },
+    "SE2Inverse.Separatrix.exterior_target_source_exclusions": {
+      "module": "SE2Conjugate.ExteriorRayBarrier",
+      "article": "inversion_counts_se2",
+      "claim": "thm:exterior",
+      "line": 4626,
+      "line_end": 4644,
+      "dependency": "JacobiCore.physical_rotating_barrier",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/arg/body/body/arg/body/body/body/body/body/body/body/value/fn/fn/fn/fn/fn/fn",
+      "scope": "Above and at the gap radius the physical ray lies below the separatrix height. Separatrix endpoints attain that height and all positive-time rotating endpoints exceed it, so neither family reaches the target."
+    },
+    "JacobiConcrete.Winding.exterior_target_no_equilibrium": {
+      "module": "SE2Conjugate.ExteriorEquilibrium",
+      "article": "inversion_counts_se2",
+      "claim": "thm:exterior",
+      "line": 4644,
+      "line_end": 4645,
+      "dependency": "JacobiConcrete.Winding.equilibrium_excludes_target",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "Positive radius and the strict exterior angle give nonzero displacement and nonzero principal heading, excluding the equilibrium momenta in every winding class."
     }
   },
   "modules": {
@@ -27293,11 +27369,15 @@
     "SE2Conjugate.CriticalSourceTransfer": "8a4ba930c7259840f272977e5dda61dc193b581896f8cf66451841b86893ca8e",
     "SE2Conjugate.CriticalAdmissibleWindow": "9240ea3d16945ba9a32bc0f49d403f7d35a369992f86ced2883d78ef3fcbec9b",
     "SE2Conjugate.CriticalPhysicalCounts": "cb7c690ad1bf0460131a60ad6bd676d11d6acddca4f05b2a092a68095cecc6fe",
-    "SE2Conjugate.ExteriorRayThreshold": "06519141039f1441857d1dfb23dbe9a94f34af90c7aed06d1e8936fe655d7dd0"
+    "SE2Conjugate.ExteriorRayThreshold": "06519141039f1441857d1dfb23dbe9a94f34af90c7aed06d1e8936fe655d7dd0",
+    "SE2Conjugate.ExteriorRayGap": "ee28b6b90af3b559d86c8f811e1370b1898e6ebd64a81bafb847f5eebb3c6a98",
+    "SE2Conjugate.ExteriorTargetGap": "7fb7850421c83911b6c59120f051ba7b111ee3c8cae42592fb4dc72bb42ade9a",
+    "SE2Conjugate.ExteriorRayBarrier": "c3da11242e059003799faad06be602a59bdb62ef71a75c8793ee36c4c0478352",
+    "SE2Conjugate.ExteriorEquilibrium": "5422ad91ce8d88ed5510b28e0e79d0aa62339fc77e2c7fafe57b0a148ea90bf9"
   },
   "compiled_supplement": {
     "file": "se2-cusp-certificate-objects.zip",
-    "sha256": "1c07d7c12309b2b6c1149f6d1192ff7d6e85fdd8d16c705e16622c4f280b4eee",
+    "sha256": "7b95808e973b2b70d1f953fa301c52657461fe766b6f61439902319bf3d93144",
     "modules": [
       "SE2Conjugate.RightCuspHighCertificate",
       "SE2Conjugate.RightCuspLowCertificate",
@@ -27394,7 +27474,11 @@
       "SE2Conjugate.CriticalSourceTransfer",
       "SE2Conjugate.CriticalAdmissibleWindow",
       "SE2Conjugate.CriticalPhysicalCounts",
-      "SE2Conjugate.ExteriorRayThreshold"
+      "SE2Conjugate.ExteriorRayThreshold",
+      "SE2Conjugate.ExteriorRayGap",
+      "SE2Conjugate.ExteriorTargetGap",
+      "SE2Conjugate.ExteriorRayBarrier",
+      "SE2Conjugate.ExteriorEquilibrium"
     ]
   }
 }
