@@ -16,6 +16,11 @@ PAPERS = {
     'inversion_counts_se2': ('Geodesic counts', 'se2-geodesic-counts'),
 }
 NAMES = {
+    'fixed_cell_relative_error': 'Bound the relative modulus error',
+    'fixed_cell_log_envelope': 'Bound the logarithm on the deficit interval',
+    'fixed_cell_inverse_radius': 'Derive the inverse-radius error from the two drift estimates',
+    'fixed_cell_short_error': 'Control the endpoint correction near modulus one',
+
     'fixed_cell_drift_offset': 'Find the finite offset along a fixed-cell branch',
     'fixed_cell_scale_identity': 'Separate the two errors in the exponential scale',
     'fixed_cell_scale_limit': 'Recover the leading exponential scale',

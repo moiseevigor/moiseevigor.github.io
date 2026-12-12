@@ -4338,11 +4338,15 @@
           "kind": "proposition",
           "line": 1649,
           "statement_sha256": "292b80d28a70cabf04f5255ff1c7e0ed82706b9016ceb5f9bbc02336b28738cf",
-          "coverage": "Lean verifies the finite drift offset under the endpoint limits and fixed-arm hypotheses, and the leading exponential equivalent given a vanishing elliptic logarithmic remainder. The quantitative relative error, the elliptic expansion itself, and the eventual source counts and uniqueness remain manuscript results.",
+          "coverage": "Lean verifies the finite drift offset under the endpoint limits and fixed-arm hypotheses, and the leading exponential equivalent given a vanishing elliptic logarithmic remainder. From the two manuscript drift estimates Lean also derives the relative error of order inverse radius. Proving those quantitative input estimates for each arm and the eventual source counts and uniqueness remain open in Lean.",
           "evidence": [
             "SE2Inverse.Trial.fixed_cell_drift_offset",
             "SE2Inverse.Trial.fixed_cell_scale_identity",
-            "SE2Inverse.Trial.fixed_cell_scale_limit"
+            "SE2Inverse.Trial.fixed_cell_scale_limit",
+            "SE2Inverse.Trial.fixed_cell_relative_error",
+            "SE2Inverse.Trial.fixed_cell_log_envelope",
+            "SE2Inverse.Trial.fixed_cell_inverse_radius",
+            "SE2Inverse.Trial.fixed_cell_short_error"
           ]
         },
         {
@@ -11459,6 +11463,38 @@
             "SE2Inverse.Trial.fixed_cell_scale_limit"
           ],
           "scope": "If the modulus tends to one and the drift and logarithmic remainders tend to zero, dividing the modulus deficit by the proposed leading exponential gives a ratio tending to one."
+        },
+        {
+          "id": "prop:scale",
+          "line": 1680,
+          "terms": [
+            "SE2Inverse.Trial.fixed_cell_relative_error"
+          ],
+          "scope": "When the combined exponent error has magnitude at most one, the relative error is at most the modulus deficit plus four times that exponent error."
+        },
+        {
+          "id": "prop:scale",
+          "line": 1675,
+          "terms": [
+            "SE2Inverse.Trial.fixed_cell_log_envelope"
+          ],
+          "scope": "For a squared-modulus deficit d between zero and one, the product of its square root and the magnitude of its logarithm is at most two."
+        },
+        {
+          "id": "prop:scale",
+          "line": 1671,
+          "terms": [
+            "SE2Inverse.Trial.fixed_cell_inverse_radius"
+          ],
+          "scope": "For fixed positive shifted level, the stated longitudinal and elliptic remainder bounds imply a relative error of order one over the radius. The proof bounds radius times the square root of the squared-modulus deficit directly."
+        },
+        {
+          "id": "prop:scale",
+          "line": 1671,
+          "terms": [
+            "SE2Inverse.Trial.fixed_cell_short_error"
+          ],
+          "scope": "For either signed endpoint strictly inside the sine interval, the short-integral error is of order the maximum of the squared-modulus and sine errors."
         }
       ]
     }
@@ -27583,6 +27619,46 @@
       "dependency": "SE2Inverse.Trial.fixed_cell_scale_identity",
       "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/arg/arg/arg/arg/body/body/arg/fn/fn/fn/fn/fn/fn/fn",
       "scope": "If the modulus tends to one and the drift and logarithmic remainders tend to zero, dividing the modulus deficit by the proposed leading exponential gives a ratio tending to one."
+    },
+    "SE2Inverse.Trial.fixed_cell_relative_error": {
+      "module": "SE2Conjugate.FixedCellRate",
+      "article": "inversion_counts_se2",
+      "claim": "prop:scale",
+      "line": 1680,
+      "line_end": 1683,
+      "dependency": "SE2Inverse.Trial.fixed_cell_scale_identity",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/fn/arg/arg/arg/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "When the combined exponent error has magnitude at most one, the relative error is at most the modulus deficit plus four times that exponent error."
+    },
+    "SE2Inverse.Trial.fixed_cell_log_envelope": {
+      "module": "SE2Conjugate.FixedCellRate",
+      "article": "inversion_counts_se2",
+      "claim": "prop:scale",
+      "line": 1675,
+      "line_end": 1682,
+      "dependency": "Real.log_le_sub_one_of_pos",
+      "path": "value/body/body/body/value/fn/fn",
+      "scope": "For a squared-modulus deficit d between zero and one, the product of its square root and the magnitude of its logarithm is at most two."
+    },
+    "SE2Inverse.Trial.fixed_cell_inverse_radius": {
+      "module": "SE2Conjugate.FixedCellRate",
+      "article": "inversion_counts_se2",
+      "claim": "prop:scale",
+      "line": 1671,
+      "line_end": 1683,
+      "dependency": "SE2Inverse.Trial.fixed_cell_relative_error",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/arg/arg/arg/arg/arg/body/body/body/arg/body/body/arg/body/body/body/body/body/body/body/body/body/fn/arg/body/fn/arg/body/body/body/body/body/body/fn/arg/body/body/body/body/body/body/body/body/body/body/body/body/body/body/value/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "For fixed positive shifted level, the stated longitudinal and elliptic remainder bounds imply a relative error of order one over the radius. The proof bounds radius times the square root of the squared-modulus deficit directly."
+    },
+    "SE2Inverse.Trial.fixed_cell_short_error": {
+      "module": "SE2Conjugate.FixedCellRate",
+      "article": "inversion_counts_se2",
+      "claim": "prop:scale",
+      "line": 1671,
+      "line_end": 1674,
+      "dependency": "JacobiConcrete.Seam.short_joint_derivative",
+      "path": "value/body/body/body/arg/arg/arg/fn/fn/fn/fn",
+      "scope": "For either signed endpoint strictly inside the sine interval, the short-integral error is of order the maximum of the squared-modulus and sine errors."
     }
   },
   "modules": {
@@ -28063,11 +28139,12 @@
     "SE2Conjugate.SeparatrixProjection": "28cc502023fd7a6bf96364e3127a741f6d3a13cec5e5bb9ade37e7a17a35426d",
     "SE2Conjugate.ZeroSeamBoundaryFlow": "e48a58b46d502d44b726ccc030f80956f99e800c1eb9de7ba141f014f9a47a37",
     "SE2Conjugate.SeamAllWindingCount": "3770122d848abeb9f5032ed412c236ea38a7e06d60c4da918ce8e8827e326258",
-    "SE2Conjugate.FixedCellScale": "c962b5cae4cedcfd7eb0b67281342698f092b8ed55bb37bf983584b768eaaf80"
+    "SE2Conjugate.FixedCellScale": "c962b5cae4cedcfd7eb0b67281342698f092b8ed55bb37bf983584b768eaaf80",
+    "SE2Conjugate.FixedCellRate": "1e62f9e4b144e7467e732927ca05231ee202af46502c2b5d7a91d3227761f36b"
   },
   "compiled_supplement": {
     "file": "se2-cusp-certificate-objects.zip",
-    "sha256": "74a2301ca49108c0a8a2f29ef9c768d9ceb040dfcb69346b0ab6c358deab10dc",
+    "sha256": "590668038b1875b9b7d8a9b3b149180701c33b37eb79d753f94020dc9571755a",
     "modules": [
       "SE2Conjugate.RightCuspHighCertificate",
       "SE2Conjugate.RightCuspLowCertificate",
@@ -28187,7 +28264,8 @@
       "SE2Conjugate.SeparatrixProjection",
       "SE2Conjugate.ZeroSeamBoundaryFlow",
       "SE2Conjugate.SeamAllWindingCount",
-      "SE2Conjugate.FixedCellScale"
+      "SE2Conjugate.FixedCellScale",
+      "SE2Conjugate.FixedCellRate"
     ]
   }
 }
