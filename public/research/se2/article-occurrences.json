@@ -5082,7 +5082,7 @@
           "kind": "proposition",
           "line": 5265,
           "statement_sha256": "aa115ebeb4e809c5845d9fc3f32674848153e8255784ee75bec64a55be4409d5",
-          "coverage": "At the critical target both threshold indices equal n and the winding-zero fiber has exactly 4n−2 sources. In every positive cell and all reflected sign representatives the central differential has rank one at K=2E and rank two otherwise. On each fixed-V critical fiber the displacement is a positive square. When the critical amplitude has nonzero sine, the full endpoint has smooth local coordinates (k,V,W). The critical modulus and its level depend smoothly on (V,W). After subtracting the level, the oriented horizontal coordinate is exactly a square in a jointly smooth signed modulus coordinate with a jointly smooth local inverse. At the regular central representative the horizontal target and midpoint offset determine a unique analytic modulus and amplitude. Both are even in the offset. The reduced heading coordinate is odd and its differential vanishes at the base point. At fixed U the vertical derivative of the midpoint heading slope is exactly −1. The same analytic heading has the exact nonzero cubic coefficient and a fifth-order analytic remainder at fixed horizontal target. Both derivative tests of the ordinary cusp criterion are verified for the positive central representative. A Lean equivalence to the standard cusp normal form remains open.",
+          "coverage": "At the critical target both threshold indices equal n and the winding-zero fiber has exactly 4n−2 sources. In every positive cell and all reflected sign representatives the central differential has rank one at K=2E and rank two otherwise. On each fixed-V critical fiber the displacement is a positive square. When the critical amplitude has nonzero sine, the full endpoint has smooth local coordinates (k,V,W). The critical modulus and its level depend smoothly on (V,W). After subtracting the level, the oriented horizontal coordinate is exactly a square in a jointly smooth signed modulus coordinate with a jointly smooth local inverse. At the regular central representative the horizontal target and midpoint offset determine a unique analytic modulus and amplitude. Both are even in the offset. The reduced heading coordinate is odd and its differential vanishes at the base point. At fixed U the vertical derivative of the midpoint heading slope is exactly −1. The same analytic heading has the exact nonzero cubic coefficient and a fifth-order analytic remainder at fixed horizontal target. Both derivative tests of the ordinary cusp criterion are verified for the positive central representative. The critical set of the reduced endpoint is an analytic graph in (U,b), with first b derivative zero and second b derivative 6C at fixed central U. A Lean equivalence to the standard cusp normal form remains open.",
           "evidence": [
             "SE2Inverse.ZeroHeading.critical_overlap_physical_count",
             "SE2Inverse.ZeroHeading.critical_target_minimum",
@@ -5120,7 +5120,8 @@
             "SE2Inverse.ZeroHeading.squared_horizontal_realization",
             "SE2Inverse.ZeroHeading.central_squared_rates",
             "SE2Inverse.ZeroHeading.central_cubic_expansion",
-            "SE2Inverse.ZeroHeading.central_cusp_derivative_tests"
+            "SE2Inverse.ZeroHeading.central_cusp_derivative_tests",
+            "SE2Inverse.ZeroHeading.central_critical_graph"
           ]
         },
         {
@@ -9662,6 +9663,14 @@
             "SE2Inverse.ZeroHeading.central_cusp_derivative_tests"
           ],
           "scope": "Local uniqueness identifies the fixed-target cubic curve with the central slice of the analytic unfolding. The nonzero cubic term and mixed derivative −1 therefore hold for the same physical reduced heading. Equivalence with the standard cusp normal form is a further singularity-theory step."
+        },
+        {
+          "id": "prop:zero-rank",
+          "line": 5300,
+          "terms": [
+            "SE2Inverse.ZeroHeading.central_critical_graph"
+          ],
+          "scope": "Geometric consequence of the two derivative tests. In the regular positive representative, the reduced endpoint differential has a nonzero kernel precisely on an analytic graph V=h(U,b). At fixed central U its first derivative in b is zero and its second derivative is 6C, where C is the heading cubic coefficient."
         }
       ]
     }
@@ -23846,6 +23855,16 @@
       "dependency": "SE2Inverse.ZeroHeading.central_cubic_expansion",
       "path": "value/body/body/body/body/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/fn/arg/fn/fn/fn/fn/fn",
       "scope": "Local uniqueness identifies the fixed-target cubic curve with the central slice of the analytic unfolding. The nonzero cubic term and mixed derivative −1 therefore hold for the same physical reduced heading. Equivalence with the standard cusp normal form is a further singularity-theory step."
+    },
+    "SE2Inverse.ZeroHeading.central_critical_graph": {
+      "module": "SE2Conjugate.CentralCriticalCurve",
+      "article": "inversion_counts_se2",
+      "claim": "prop:zero-rank",
+      "line": 5300,
+      "line_end": 5308,
+      "dependency": "SE2Inverse.ZeroHeading.central_cusp_derivative_tests",
+      "path": "value/body/body/body/body/body/body/fn/arg/fn/fn/fn/fn/fn",
+      "scope": "Geometric consequence of the two derivative tests. In the regular positive representative, the reduced endpoint differential has a nonzero kernel precisely on an analytic graph V=h(U,b). At fixed central U its first derivative in b is zero and its second derivative is 6C, where C is the heading cubic coefficient."
     }
   },
   "modules": {
@@ -24205,7 +24224,8 @@
     "SE2Conjugate.SignedBracket": "389d57ff9d8a1b10de45bb20cac8f140522925b96f7ff222469c11a8bc2e0f23",
     "SE2Conjugate.CentralCuspGraph": "1f189b9f797f1c0ee2a05cfbdf046ec1bd880dad063f17dfc9ef0233134b1452",
     "SE2Conjugate.CentralCuspUnfolding": "3b14fe2ddd3a5179b143dc0f8a7e242f104257b0ba89429f836ee8ba3d6b3dea",
-    "SE2Conjugate.CentralCuspCubic": "b7b05acc03d1f761ab04d929a7645962068b64c1b8be93a85fa4cee413b1b73d"
+    "SE2Conjugate.CentralCuspCubic": "b7b05acc03d1f761ab04d929a7645962068b64c1b8be93a85fa4cee413b1b73d",
+    "SE2Conjugate.CentralCriticalCurve": "8648178a217d5194a1c088868f50e6ffc6bff13519605ee200b6c58695657571"
   },
   "compiled_supplement": {
     "file": "se2-cusp-certificate-objects.zip",

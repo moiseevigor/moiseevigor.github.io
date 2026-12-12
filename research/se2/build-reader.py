@@ -16,6 +16,8 @@ PAPERS = {
     'inversion_counts_se2': ('Geodesic counts', 'se2-geodesic-counts'),
 }
 NAMES = {
+    'central_critical_graph': 'The critical curve at a regular central source',
+
     'squared_horizontal_realization': 'The squared midpoint sine',
     'central_squared_rates': 'Motion of modulus and amplitude',
     'central_cubic_expansion': 'The nonzero central cubic',
