@@ -64,9 +64,26 @@ def check(site):
             end = record.get('end', start)
             assert 1 <= start <= end <= len(lines) and record['raw'] == '\n'.join(lines[start-1:end]), key
         if record['kind'] == 'proof':
-            proof_names.add(record['term'])
+            term = record['term']
+            assert term not in proof_names, (key, term, 'duplicate proof')
+            proof_names.add(term)
+            occurrence = ledger['reverse'][term]
+            assert record['source'] == occurrence['article'] + '.tex', key
+            assert record['line'] == occurrence['line'], key
+            assert record.get('end', record['line']) == occurrence.get('line_end', occurrence['line']), key
+            assert record['dep'] == occurrence['dependency'] and record['path'] == occurrence['path'], key
+            assert record['items'], (key, 'missing manuscript link')
+            for passage, _ in record['items']:
+                target = records[passage]
+                assert target['kind'] in ('statement', 'passage'), (key, passage)
+                assert any(other == key for other, _ in target['items']), (key, passage)
             dest = urlsplit(record['read'])
             assert pages[dest.path].ids[unquote(dest.fragment)] == 1, (key, dest)
+        if record['kind'] in ('statement', 'passage'):
+            for proof, _ in record['items']:
+                target = records[proof]
+                assert target['kind'] == 'proof', (key, proof)
+                assert any(other == key for other, _ in target['items']), (key, proof)
     assert proof_names == set(ledger['reverse'])
     routes = set()
     for path, page in pages.items():
