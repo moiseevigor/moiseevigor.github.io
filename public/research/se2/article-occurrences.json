@@ -4512,13 +4512,16 @@
           "kind": "lemma",
           "line": 2254,
           "statement_sha256": "0433644fccb34de9fc3d0ad680d7b02918ceee0239f91e095f17730a1637a823",
-          "coverage": "Lean verifies the strict interior radial bracket sign and proves that the height-to-radius ratio has a positive, attained global minimum below w. Strict convexity on the full domain, uniqueness of the minimizing radius, the two monotone branches and analytic dependence on heading remain open.",
+          "coverage": "The signed boundary height is strictly convex on the entire real line. Its height-to-radius ratio has one positive minimizer, decreases strictly before it and increases strictly after it. The analytic dependence of the minimizer and minimum on heading is outside these results.",
           "evidence": [
             "SE2Inverse.Separatrix.hyperbolic_deficit_pos",
             "SE2Inverse.Separatrix.radial_bracket_neg",
             "SE2Inverse.Separatrix.ray_height_lower_line",
             "SE2Inverse.Separatrix.ray_slope_trap",
-            "SE2Inverse.Separatrix.ray_slope_minimum"
+            "SE2Inverse.Separatrix.ray_slope_minimum",
+            "SE2Inverse.Separatrix.radial_height_slope_rises",
+            "SE2Inverse.Separatrix.signed_height_strict_convex",
+            "SE2Inverse.Separatrix.ray_slope_branches"
           ]
         },
         {
@@ -4533,9 +4536,11 @@
             "SE2Inverse.Separatrix.exterior_radial_crossing",
             "SE2Inverse.Separatrix.ray_threshold",
             "SE2Inverse.Separatrix.ray_two_intersections",
-            "SE2Inverse.Separatrix.ray_threshold_contact"
+            "SE2Inverse.Separatrix.ray_threshold_contact",
+            "SE2Inverse.Separatrix.radial_intermediate_exact",
+            "SE2Inverse.Separatrix.radial_contact_exact"
           ],
-          "coverage": "Lean proves the unique transverse exterior crossing for b≥w, the exact threshold for any positive scalar gap, strict exclusion below it, a stationary contact with a unique separatrix source at the minimum, and at least two intersections for intermediate slopes. Uniqueness of the contact radius, the exact intermediate count, and the full physical source classification remain open."
+          "coverage": "In V=Rv for v>0 Lean proves the exact scalar boundary counts and positive-gap intervals for every slope, with signed transversality at the two intermediate crossings and a unique contact at threshold. The full physical rotating-source classification and its regularity assertions are separate obligations."
         },
         {
           "id": "lem:exterior-periods",
@@ -9776,7 +9781,7 @@
           "terms": [
             "SE2Inverse.Separatrix.ray_two_intersections"
           ],
-          "scope": "For any slope strictly between the minimum and w there are distinct boundary intersections on opposite sides of a minimizer. An upper count and transversality are still open here."
+          "scope": "For any slope strictly between the minimum and w there are distinct boundary intersections on opposite sides of a minimizer."
         },
         {
           "id": "prop:radial-existence",
@@ -9785,6 +9790,46 @@
             "SE2Inverse.Separatrix.ray_threshold_contact"
           ],
           "scope": "The signed gap has a global maximum of zero and zero radial derivative at a minimizing radius. Each target with either coordinate sign at that contact has exactly one separatrix source."
+        },
+        {
+          "id": "lem:image-convexity",
+          "line": 2254,
+          "terms": [
+            "SE2Inverse.Separatrix.radial_height_slope_rises"
+          ],
+          "scope": "The derivative of the physical separatrix height strictly increases with V on the positive axis."
+        },
+        {
+          "id": "lem:image-convexity",
+          "line": 2254,
+          "terms": [
+            "SE2Inverse.Separatrix.signed_height_strict_convex"
+          ],
+          "scope": "The even separatrix height is strictly convex in V on the entire real line for each positive w."
+        },
+        {
+          "id": "lem:image-convexity",
+          "line": 2257,
+          "terms": [
+            "SE2Inverse.Separatrix.ray_slope_branches"
+          ],
+          "scope": "The height divided by V strictly decreases up to its positive minimizer and strictly increases thereafter."
+        },
+        {
+          "id": "prop:radial-existence",
+          "line": 2327,
+          "terms": [
+            "SE2Inverse.Separatrix.radial_intermediate_exact"
+          ],
+          "scope": "For every intermediate slope the only positive zeros of the gap are its increasing and decreasing crossings. Exactly the open interval between them has positive gap."
+        },
+        {
+          "id": "prop:radial-existence",
+          "line": 2329,
+          "terms": [
+            "SE2Inverse.Separatrix.radial_contact_exact"
+          ],
+          "scope": "A minimizing ray touches the separatrix graph at exactly one positive radius. This radius is the unique minimizer of the height-to-radius ratio."
         }
       ]
     }
@@ -24088,7 +24133,7 @@
       "line_end": 2331,
       "dependency": "SE2Inverse.Separatrix.ray_slope_trap",
       "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/value/arg/body/body/arg/arg/fn/fn/fn/fn/fn/fn/fn/fn",
-      "scope": "For any slope strictly between the minimum and w there are distinct boundary intersections on opposite sides of a minimizer. An upper count and transversality are still open here."
+      "scope": "For any slope strictly between the minimum and w there are distinct boundary intersections on opposite sides of a minimizer."
     },
     "SE2Inverse.Separatrix.ray_threshold_contact": {
       "module": "SE2Conjugate.RadialMinimum",
@@ -24099,6 +24144,56 @@
       "dependency": "SE2Inverse.Separatrix.graph_source_unique",
       "path": "value/body/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/body/body/body/body/arg/arg/arg/arg/arg/arg/arg/arg/body/body/body/body/fn/fn/fn/fn/fn",
       "scope": "The signed gap has a global maximum of zero and zero radial derivative at a minimizing radius. Each target with either coordinate sign at that contact has exactly one separatrix source."
+    },
+    "SE2Inverse.Separatrix.radial_height_slope_rises": {
+      "module": "SE2Conjugate.RadialConvexity",
+      "article": "inversion_counts_se2",
+      "claim": "lem:image-convexity",
+      "line": 2254,
+      "line_end": 2264,
+      "dependency": "SE2Inverse.Separatrix.level_decreases",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/fn/arg/body/fn/arg/body/value/arg/body/value/fn/fn/fn/fn/fn/arg/fn/fn/fn",
+      "scope": "The derivative of the physical separatrix height strictly increases with V on the positive axis."
+    },
+    "SE2Inverse.Separatrix.signed_height_strict_convex": {
+      "module": "SE2Conjugate.RadialConvexity",
+      "article": "inversion_counts_se2",
+      "claim": "lem:image-convexity",
+      "line": 2254,
+      "line_end": 2264,
+      "dependency": "SE2Inverse.Separatrix.radial_height_slope_rises",
+      "path": "value/body/body/body/body/value/body/body/arg/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "The even separatrix height is strictly convex in V on the entire real line for each positive w."
+    },
+    "SE2Inverse.Separatrix.ray_slope_branches": {
+      "module": "SE2Conjugate.RadialConvexity",
+      "article": "inversion_counts_se2",
+      "claim": "lem:image-convexity",
+      "line": 2257,
+      "line_end": 2264,
+      "dependency": "SE2Inverse.Separatrix.signed_height_strict_convex",
+      "path": "value/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/body/value/body/body/body/body/body/body/body/body/body/arg/arg/arg/body/value/fn/fn/fn/fn/fn/fn/fn/arg/fn/fn",
+      "scope": "The height divided by V strictly decreases up to its positive minimizer and strictly increases thereafter."
+    },
+    "SE2Inverse.Separatrix.radial_intermediate_exact": {
+      "module": "SE2Conjugate.RadialConvexity",
+      "article": "inversion_counts_se2",
+      "claim": "prop:radial-existence",
+      "line": 2327,
+      "line_end": 2331,
+      "dependency": "SE2Inverse.Separatrix.ray_two_intersections",
+      "path": "value/body/body/body/body/body/body/body/body/body/fn/arg/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "For every intermediate slope the only positive zeros of the gap are its increasing and decreasing crossings. Exactly the open interval between them has positive gap."
+    },
+    "SE2Inverse.Separatrix.radial_contact_exact": {
+      "module": "SE2Conjugate.RadialConvexity",
+      "article": "inversion_counts_se2",
+      "claim": "prop:radial-existence",
+      "line": 2329,
+      "line_end": 2331,
+      "dependency": "SE2Inverse.Separatrix.ray_slope_minimum",
+      "path": "value/body/body/fn/arg/fn/fn",
+      "scope": "A minimizing ray touches the separatrix graph at exactly one positive radius. This radius is the unique minimizer of the height-to-radius ratio."
     }
   },
   "modules": {
@@ -24466,7 +24561,8 @@
     "SE2Conjugate.Endpoint": "f1bf6251209e22178adfb9f804f5e5c73e3775dc33b1685f1269864c6e6d047a",
     "SE2Conjugate.Crossing": "6d1333b9d8832333c103e322a1baa313c92b2142419af301df514e99c838fc46",
     "SE2Conjugate.CriticalContact": "863ca75bc735317765558b9d85b396121362f6ebfcf726d14ef194c38bdca072",
-    "SE2Conjugate.CriticalModulus": "28bf66f7ae9c959e79425fdedd2a8f0debd9bfe3bbb7acb85ffe8137d6f06c77"
+    "SE2Conjugate.CriticalModulus": "28bf66f7ae9c959e79425fdedd2a8f0debd9bfe3bbb7acb85ffe8137d6f06c77",
+    "SE2Conjugate.RadialConvexity": "aaa65af0f72580c6661d27b53e27808faacc73d3931c14015457141446a59747"
   },
   "compiled_supplement": {
     "file": "se2-cusp-certificate-objects.zip",

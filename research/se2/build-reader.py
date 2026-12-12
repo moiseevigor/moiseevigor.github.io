@@ -16,6 +16,12 @@ PAPERS = {
     'inversion_counts_se2': ('Geodesic counts', 'se2-geodesic-counts'),
 }
 NAMES = {
+    'radial_height_slope_rises': 'The positive-radius slope increases',
+    'signed_height_strict_convex': 'Strict convexity of the signed boundary',
+    'ray_slope_branches': 'The two monotone slope branches',
+    'radial_intermediate_exact': 'Exactly two transverse crossings',
+    'radial_contact_exact': 'A unique radius at tangency',
+
     'ray_height_lower_line': 'A lower line for the boundary',
     'ray_slope_trap': 'A finite interval for low slopes',
     'ray_slope_minimum': 'A positive minimum below w',
