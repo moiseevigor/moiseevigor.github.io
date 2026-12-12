@@ -5082,7 +5082,7 @@
           "kind": "proposition",
           "line": 5265,
           "statement_sha256": "aa115ebeb4e809c5845d9fc3f32674848153e8255784ee75bec64a55be4409d5",
-          "coverage": "At the critical target the threshold indices agree and the full physical winding-zero fiber has exactly 4n−2 sources. In the displayed central representative the full chart differential has rank one at K=2E and rank two otherwise. Reflection to the other representatives and the ordinary cusp and fold classification are separate obligations.",
+          "coverage": "At the critical target both threshold indices equal n and the winding-zero fiber has exactly 4n−2 sources. In every positive cell and all reflected sign representatives the central differential has rank one at K=2E and rank two otherwise. The ordinary cusp and fold classification remains open.",
           "evidence": [
             "SE2Inverse.ZeroHeading.critical_overlap_physical_count",
             "SE2Inverse.ZeroHeading.critical_target_minimum",
@@ -5090,7 +5090,9 @@
             "SE2Inverse.ZeroHeading.full_cell_chart_endpoint",
             "SE2Inverse.ZeroHeading.central_endpoint_columns",
             "SE2Inverse.ZeroHeading.central_endpoint_differential",
-            "SE2Inverse.ZeroHeading.central_endpoint_rank"
+            "SE2Inverse.ZeroHeading.central_endpoint_rank",
+            "SE2Inverse.ZeroHeading.cell_chart_reflection",
+            "SE2Inverse.ZeroHeading.reflected_central_endpoint_rank"
           ]
         },
         {
@@ -9392,6 +9394,22 @@
             "SE2Inverse.ZeroHeading.central_endpoint_rank"
           ],
           "scope": "In every positive cell, the full endpoint chart at A=0, η=π/2 and positive sign has rank one exactly at K=2E and rank two otherwise. The proof identifies the image line or plane explicitly."
+        },
+        {
+          "id": "prop:zero-rank",
+          "line": 5288,
+          "terms": [
+            "SE2Inverse.ZeroHeading.cell_chart_reflection"
+          ],
+          "scope": "A translation of the midpoint angle carries the full chart to the positive quarter-turn chart followed by a fixed diagonal sign change. The identity also holds as the other source coordinates vary."
+        },
+        {
+          "id": "prop:zero-rank",
+          "line": 5288,
+          "terms": [
+            "SE2Inverse.ZeroHeading.reflected_central_endpoint_rank"
+          ],
+          "scope": "For every positive cell, either source sign and every zero of the midpoint cosine, the central endpoint differential has rank one exactly at K=2E and rank two otherwise."
         }
       ]
     }
@@ -23276,6 +23294,26 @@
       "dependency": "SE2Inverse.ZeroHeading.central_endpoint_differential",
       "path": "value/body/body/body/body/body/body/body/body/body/value/arg/fn/fn/fn",
       "scope": "In every positive cell, the full endpoint chart at A=0, η=π/2 and positive sign has rank one exactly at K=2E and rank two otherwise. The proof identifies the image line or plane explicitly."
+    },
+    "SE2Inverse.ZeroHeading.cell_chart_reflection": {
+      "module": "SE2Conjugate.ZeroHeadingCentralReflection",
+      "article": "inversion_counts_se2",
+      "claim": "prop:zero-rank",
+      "line": 5288,
+      "line_end": 5290,
+      "dependency": "Real.sin_sq_add_cos_sq",
+      "path": "value/body/body/body/body/body/value/arg/arg/fn",
+      "scope": "A translation of the midpoint angle carries the full chart to the positive quarter-turn chart followed by a fixed diagonal sign change. The identity also holds as the other source coordinates vary."
+    },
+    "SE2Inverse.ZeroHeading.reflected_central_endpoint_rank": {
+      "module": "SE2Conjugate.ZeroHeadingCentralReflection",
+      "article": "inversion_counts_se2",
+      "claim": "prop:zero-rank",
+      "line": 5288,
+      "line_end": 5290,
+      "dependency": "SE2Inverse.ZeroHeading.central_endpoint_rank",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/arg/arg/arg/arg/arg/fn/fn/fn/fn",
+      "scope": "For every positive cell, either source sign and every zero of the midpoint cosine, the central endpoint differential has rank one exactly at K=2E and rank two otherwise."
     }
   },
   "modules": {
@@ -23617,7 +23655,8 @@
     "SE2Conjugate.ZeroHeadingFullChart": "53bb4c32b8b56ebd94b90b535755c4dac94859186d009b35f81aaf1d8edd8415",
     "SE2Conjugate.ZeroHeadingCentralColumns": "9a02bc9747578b41009ac9fe4830d71cb0d6ee6dcbde10908dacd9cdc4e21b56",
     "SE2Conjugate.ZeroHeadingCentralDifferential": "efda8845949e71a333e1f58bcf9f7ef6dcf68b07636f6d366f46e630e77642d2",
-    "SE2Conjugate.ZeroHeadingCentralRank": "6d4bd63d18d470057d9737b28bcd92fc3e1a12e4000af744f556749aa4179b4e"
+    "SE2Conjugate.ZeroHeadingCentralRank": "6d4bd63d18d470057d9737b28bcd92fc3e1a12e4000af744f556749aa4179b4e",
+    "SE2Conjugate.ZeroHeadingCentralReflection": "c3de70d49d088da19c25fd66ff3a825dc641e00c63af03e23f438478cc95fc77"
   },
   "compiled_supplement": {
     "file": "se2-cusp-certificate-objects.zip",

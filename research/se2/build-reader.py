@@ -16,6 +16,9 @@ PAPERS = {
     'inversion_counts_se2': ('Geodesic counts', 'se2-geodesic-counts'),
 }
 NAMES = {
+    'cell_chart_reflection': 'Reflection of the full endpoint chart',
+    'reflected_central_endpoint_rank': 'Rank at every reflected central source',
+
     'central_endpoint_differential': 'The differential for a joint variation',
     'central_endpoint_rank': 'When the central endpoint loses another rank',
 
