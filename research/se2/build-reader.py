@@ -16,6 +16,9 @@ PAPERS = {
     'inversion_counts_se2': ('Geodesic counts', 'se2-geodesic-counts'),
 }
 NAMES = {
+    'central_endpoint_differential': 'The differential for a joint variation',
+    'central_endpoint_rank': 'When the central endpoint loses another rank',
+
     'full_cell_chart_endpoint': 'The physical endpoint in a full cell chart',
     'central_endpoint_columns': 'The three derivative columns at a central source',
 
