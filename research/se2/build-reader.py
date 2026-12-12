@@ -16,6 +16,9 @@ PAPERS = {
     'inversion_counts_se2': ('Geodesic counts', 'se2-geodesic-counts'),
 }
 NAMES = {
+    'critical_target_minimum': 'Why the critical target is a complementary fold threshold',
+    'critical_target_physical_count': 'Exactly 4n−2 sources at the critical target',
+
     'ray_reciprocal_drift_bound': 'Controlling the period error along a fixed ray',
     'physical_zero_ray_count': 'Rounding the maximum and central indices',
     'physical_zero_farfield': 'The zero-heading far-field count',

@@ -5082,9 +5082,11 @@
           "kind": "proposition",
           "line": 5265,
           "statement_sha256": "aa115ebeb4e809c5845d9fc3f32674848153e8255784ee75bec64a55be4409d5",
-          "coverage": "For an off-axis zero-heading target with central index n and complementary fold value equal to its transverse coordinate, the physical winding-zero fiber has exactly 4n−2 sources for n ≥ 1. Identifying the critical-modulus target with this overlap and proving its rank remain open here.",
+          "coverage": "For each positive cell n at K=2E, the critical target has S=M=n and exactly 4n−2 physical winding-zero sources for every coordinate sign choice. The full-map rank and cusp classification remain open here.",
           "evidence": [
-            "SE2Inverse.ZeroHeading.critical_overlap_physical_count"
+            "SE2Inverse.ZeroHeading.critical_overlap_physical_count",
+            "SE2Inverse.ZeroHeading.critical_target_minimum",
+            "SE2Inverse.ZeroHeading.critical_target_physical_count"
           ]
         },
         {
@@ -9289,7 +9291,7 @@
           "terms": [
             "SE2Inverse.ZeroHeading.critical_overlap_physical_count"
           ],
-          "scope": "For an off-axis zero-heading target with central index n and complementary fold value equal to its transverse coordinate, the physical winding-zero fiber has exactly 4n−2 sources for n ≥ 1. Identifying the critical-modulus target with this overlap and proving its rank remain open here."
+          "scope": "For an off-axis zero-heading target with central index n and complementary fold value equal to its transverse coordinate, the physical winding-zero fiber has exactly 4n−2 sources for n ≥ 1."
         },
         {
           "id": "prop:zero-farfield",
@@ -9338,6 +9340,22 @@
             "SE2Inverse.ZeroHeading.physical_zero_farfield"
           ],
           "scope": "For each off-axis unit direction e there are positive constants C and R₀ such that for R ≥ R₀ the physical winding-zero count differs from R/(K−E), equivalently 4R/L, by at most C. The Lean modulus is |eₓ|."
+        },
+        {
+          "id": "prop:zero-rank",
+          "line": 5309,
+          "terms": [
+            "SE2Inverse.ZeroHeading.critical_target_minimum"
+          ],
+          "scope": "When K=2E, zero amplitude solves the real-cell critical equation. Uniqueness of the critical amplitude and of the modulus selects the complementary minimum at the same target."
+        },
+        {
+          "id": "prop:zero-rank",
+          "line": 5270,
+          "terms": [
+            "SE2Inverse.ZeroHeading.critical_target_physical_count"
+          ],
+          "scope": "For each positive cell n at K=2E, the critical target has S=M=n and exactly 4n−2 physical winding-zero sources for every coordinate sign choice. The full-map rank and cusp classification remain open here."
         }
       ]
     }
@@ -23101,7 +23119,7 @@
       "line_end": 5311,
       "dependency": "SE2Inverse.ZeroHeading.physical_zero_count",
       "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/value/fn/fn/fn/fn",
-      "scope": "For an off-axis zero-heading target with central index n and complementary fold value equal to its transverse coordinate, the physical winding-zero fiber has exactly 4n−2 sources for n ≥ 1. Identifying the critical-modulus target with this overlap and proving its rank remain open here."
+      "scope": "For an off-axis zero-heading target with central index n and complementary fold value equal to its transverse coordinate, the physical winding-zero fiber has exactly 4n−2 sources for n ≥ 1."
     },
     "SE2Inverse.ZeroHeading.threshold_direction_deficit": {
       "module": "SE2Conjugate.ZeroHeadingFarField",
@@ -23162,6 +23180,26 @@
       "dependency": "SE2Inverse.ZeroHeading.physical_zero_ray_count",
       "path": "value/body/body/body/body/body/body/fn/arg/fn/fn",
       "scope": "For each off-axis unit direction e there are positive constants C and R₀ such that for R ≥ R₀ the physical winding-zero count differs from R/(K−E), equivalently 4R/L, by at most C. The Lean modulus is |eₓ|."
+    },
+    "SE2Inverse.ZeroHeading.critical_target_minimum": {
+      "module": "SE2Conjugate.ZeroHeadingCriticalTarget",
+      "article": "inversion_counts_se2",
+      "claim": "prop:zero-rank",
+      "line": 5309,
+      "line_end": 5311,
+      "dependency": "SE2Inverse.ZeroHeading.real_cell_unique_root",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/value/fn/fn/fn/fn/arg/fn/fn/fn/fn",
+      "scope": "When K=2E, zero amplitude solves the real-cell critical equation. Uniqueness of the critical amplitude and of the modulus selects the complementary minimum at the same target."
+    },
+    "SE2Inverse.ZeroHeading.critical_target_physical_count": {
+      "module": "SE2Conjugate.ZeroHeadingCriticalTarget",
+      "article": "inversion_counts_se2",
+      "claim": "prop:zero-rank",
+      "line": 5270,
+      "line_end": 5271,
+      "dependency": "SE2Inverse.ZeroHeading.critical_overlap_physical_count",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/fn/arg/body/body/body/arg/arg/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "For each positive cell n at K=2E, the critical target has S=M=n and exactly 4n−2 physical winding-zero sources for every coordinate sign choice. The full-map rank and cusp classification remain open here."
     }
   },
   "modules": {
@@ -23498,7 +23536,8 @@
     "SE2Conjugate.CovectorChart": "cb5ae04ac6cafa13766d5bc5ee83f0928794b98f0f27cf2848d2ca7de399f4b1",
     "SE2Conjugate.Riccati": "afaac7d44867620caaeb0e0876d603fc0c56616c4b5bb6ffad10f8aa10c525bc",
     "SE2Conjugate.Tangency": "52ae94f2fd374051bae91ec5cf5c03c67b5a2510c7df2775243b3c620323f230",
-    "SE2Conjugate.ArticleExtension": "d6f74a19f2afc9dfcdc879b20a27a1d01ce36c49c00aa09c21b9597f30767025"
+    "SE2Conjugate.ArticleExtension": "d6f74a19f2afc9dfcdc879b20a27a1d01ce36c49c00aa09c21b9597f30767025",
+    "SE2Conjugate.ZeroHeadingCriticalTarget": "287832a1769549e625c2a409dfb770f05b4846fc5e52acf801f0fe88527b3122"
   },
   "compiled_supplement": {
     "file": "se2-cusp-certificate-objects.zip",
