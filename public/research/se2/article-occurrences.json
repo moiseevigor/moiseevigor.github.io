@@ -1129,7 +1129,7 @@
           "kind": "corollary",
           "line": 2543,
           "statement_sha256": "8f34b4a001e118818b47ac2eedc3bc0faab61b48adbcff4de2a7e239239a9e59",
-          "coverage": "Compact superlevels and the proved chart modulus bound give the exact two, one or zero distinct root count at every real level at least one, given the local-minimum predicate. The predicate on the excluded sets and classification of high stationary points of the level function remain separate obligations.",
+          "coverage": "Compact superlevels and the proved chart modulus bound give the exact two, one or zero distinct root count at every real level at least one under the local-minimum drift predicate. The manuscript sign predicate implies that drift predicate and negative curvature of high critical points. Its validity across the entire component remains an assumption.",
           "evidence": [
             "SE2Inverse.Trial.Sheet.attained_maximum",
             "SE2Inverse.Trial.Sheet.two_boundary_roots",
@@ -1142,14 +1142,22 @@
             "SE2Inverse.Trial.Count.between_component_roots",
             "SE2Inverse.Trial.Count.exact_pair",
             "SE2Inverse.Trial.Count.threshold_count",
-            "SE2Inverse.Trial.Chart.chart_threshold_count"
+            "SE2Inverse.Trial.Chart.chart_threshold_count",
+            "SE2Inverse.Trial.Chart.component_sign_consequences"
           ]
         },
         {
           "id": "conj:two-maxima",
           "kind": "conjecture",
           "line": 2768,
-          "statement_sha256": "45a90bb1efa828ba6949f15c4f2b46e12a0ae2426e2130b978fa6ab6fc5d01f0"
+          "statement_sha256": "45a90bb1efa828ba6949f15c4f2b46e12a0ae2426e2130b978fa6ab6fc5d01f0",
+          "coverage": "Conditional evidence only. Under the manuscript sign predicate on each specified local minimum and critical point, Lean verifies the positive-level root bound, monotonicity and uniqueness of a high critical point on a maximal off-seam component. Global validity of that predicate, the zero-level clauses, the two residual types and the ordering of the two heights are open.",
+          "evidence": [
+            "SE2Inverse.Trial.Chart.high_peak_dominates",
+            "SE2Inverse.Trial.Chart.high_critical_unique",
+            "SE2Inverse.Trial.Chart.positive_count_antitone",
+            "SE2Inverse.Trial.Chart.conditional_two_maxima_counts"
+          ]
         },
         {
           "id": "cor:incidence",
@@ -3677,6 +3685,46 @@
             "DoubleFlip.neighborhood_level_clause"
           ],
           "scope": "The physical level exceeds one at every positive critical root in a single neighborhood uniform in the squared modulus. The two angular offsets are independent and their ratio may diverge."
+        },
+        {
+          "id": "conj:two-maxima",
+          "line": 2771,
+          "terms": [
+            "SE2Inverse.Trial.Chart.high_peak_dominates"
+          ],
+          "scope": "Under the local-minimum test, a local maximum at height at least one is strictly higher than every other point in the same component."
+        },
+        {
+          "id": "conj:two-maxima",
+          "line": 2771,
+          "terms": [
+            "SE2Inverse.Trial.Chart.high_critical_unique"
+          ],
+          "scope": "Assuming the local-minimum test and negative curvature at high stationary points, a component has at most one stationary point of height at least one."
+        },
+        {
+          "id": "conj:two-maxima",
+          "line": 2770,
+          "terms": [
+            "SE2Inverse.Trial.Chart.positive_count_antitone"
+          ],
+          "scope": "Under the local-minimum test, each real level at least one has at most two roots and the number is non-increasing with the level."
+        },
+        {
+          "id": "cor:verified-counts",
+          "line": 2562,
+          "terms": [
+            "SE2Inverse.Trial.Chart.component_sign_consequences"
+          ],
+          "scope": "A local minimum cannot have negative second derivative. The manuscript predicate therefore supplies the local-minimum drift test and negative curvature at high stationary points."
+        },
+        {
+          "id": "conj:two-maxima",
+          "line": 2778,
+          "terms": [
+            "SE2Inverse.Trial.Chart.conditional_two_maxima_counts"
+          ],
+          "scope": "Assuming the sign predicate on the specified points of a maximal off-seam component, the count is at most two, is non-increasing above level one including equality, and there is at most one high stationary point. The unrestricted conjecture remains open."
         }
       ]
     },
@@ -24877,6 +24925,56 @@
       "dependency": "SE2Inverse.NineSource.nine_scalar_regular",
       "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/arg/body/body/arg/body/body/body/body/body/body/body/body/body/body/arg/arg/fn/fn/fn/fn/fn",
       "scope": "In signed coordinates the U,V error Jacobian is nonsingular exactly when the restricted scalar derivative is nonzero, given differentiability of the first error and positive differentiable rescaling. The V error is constructed from the signed spatial formula."
+    },
+    "SE2Inverse.Trial.Chart.high_peak_dominates": {
+      "module": "SE2Conjugate.ComponentPeaks",
+      "article": "first_caustic_se2",
+      "claim": "conj:two-maxima",
+      "line": 2771,
+      "line_end": 2773,
+      "dependency": "SE2Inverse.Trial.Count.strict_between",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/arg/body/body/body/body/fn/arg/body/arg/body/body/arg/body/body/value/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "Under the local-minimum test, a local maximum at height at least one is strictly higher than every other point in the same component."
+    },
+    "SE2Inverse.Trial.Chart.high_critical_unique": {
+      "module": "SE2Conjugate.ComponentPeaks",
+      "article": "first_caustic_se2",
+      "claim": "conj:two-maxima",
+      "line": 2771,
+      "line_end": 2773,
+      "dependency": "SE2Inverse.Trial.Chart.high_peak_dominates",
+      "path": "value/body/body/body/body/body/body/body/arg/body/body/arg/body/body/body/body/arg/body/body/arg/body/body/arg/body/fn/arg/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "Assuming the local-minimum test and negative curvature at high stationary points, a component has at most one stationary point of height at least one."
+    },
+    "SE2Inverse.Trial.Chart.positive_count_antitone": {
+      "module": "SE2Conjugate.ComponentPeaks",
+      "article": "first_caustic_se2",
+      "claim": "conj:two-maxima",
+      "line": 2770,
+      "line_end": 2772,
+      "dependency": "SE2Inverse.Trial.Chart.chart_threshold_count",
+      "path": "value/body/body/body/body/body/body/body/value/body/body/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "Under the local-minimum test, each real level at least one has at most two roots and the number is non-increasing with the level."
+    },
+    "SE2Inverse.Trial.Chart.component_sign_consequences": {
+      "module": "SE2Conjugate.ComponentPeaks",
+      "article": "first_caustic_se2",
+      "claim": "cor:verified-counts",
+      "line": 2562,
+      "line_end": 2565,
+      "dependency": "isLocalMax_of_deriv_deriv_neg",
+      "path": "value/body/body/body/fn/arg/body/body/body/fn/arg/body/body/body/value/fn/fn/fn/fn/fn",
+      "scope": "A local minimum cannot have negative second derivative. The manuscript predicate therefore supplies the local-minimum drift test and negative curvature at high stationary points."
+    },
+    "SE2Inverse.Trial.Chart.conditional_two_maxima_counts": {
+      "module": "SE2Conjugate.ComponentPeaks",
+      "article": "first_caustic_se2",
+      "claim": "conj:two-maxima",
+      "line": 2778,
+      "line_end": 2785,
+      "dependency": "SE2Inverse.Trial.Chart.component_sign_consequences",
+      "path": "value/body/body/body/body/body/body/body/fn/arg/fn/fn/fn",
+      "scope": "Assuming the sign predicate on the specified points of a maximal off-seam component, the count is at most two, is non-increasing above level one including equality, and there is at most one high stationary point. The unrestricted conjecture remains open."
     }
   },
   "modules": {
@@ -25267,7 +25365,8 @@
     "SE2Conjugate.NineResidualRank": "bcf883c3ca6065072b9225e384a89c617de8aedf28915946a8485bfe7909eb00",
     "SE2Conjugate.NineSourceCoordinates": "2f95570811bf389b2049accb6b71cb1175db3a8440d99adbce0da63ded8df22c",
     "SE2Conjugate.NineHeadingCoordinates": "e1334e7e33af282884b615f2165c0fe73bfc2af1a04308a8e252bc08677ee919",
-    "SE2Conjugate.NineResidualChange": "277d555ddc81104a3c57ba44dffe4041344c86da53593e312175ddb3d93d2f80"
+    "SE2Conjugate.NineResidualChange": "277d555ddc81104a3c57ba44dffe4041344c86da53593e312175ddb3d93d2f80",
+    "SE2Conjugate.ComponentPeaks": "89dc81335a08612716af0f38d25a3783f5ee76811efe385e47c7590224e82327"
   },
   "compiled_supplement": {
     "file": "se2-cusp-certificate-objects.zip",

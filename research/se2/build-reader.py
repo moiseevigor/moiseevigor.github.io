@@ -16,6 +16,12 @@ PAPERS = {
     'inversion_counts_se2': ('Geodesic counts', 'se2-geodesic-counts'),
 }
 NAMES = {
+    'high_peak_dominates': 'A high local peak dominates its component',
+    'high_critical_unique': 'Conditional uniqueness of a high stationary point',
+    'positive_count_antitone': 'Root counts decrease weakly with level',
+    'component_sign_consequences': 'What the sign predicate supplies',
+    'conditional_two_maxima_counts': 'Conditional positive-level part of the conjecture',
+
     'nine_angle_derivative': 'Angle derivative on the two signed arcs',
     'nine_source_coordinate_det': 'Positive source-coordinate determinant',
     'nine_heading_rate': 'Heading derivative in the midpoint angle',
@@ -1192,9 +1198,11 @@ def build():
                 if paper == 'first_caustic_se2' and item['id'] in CAUSTIC_READER_NOTES:
                     edition, note, related = CAUSTIC_READER_NOTES[item['id']]
                     assert edition == item['statement_sha256'], key
-                    assert not evidence or item['id'] == 'cor:incidence' and item.get('coverage'), key
+                    assert not evidence or item.get('coverage'), key
                     records[key]['scope'] = item.get('coverage') or note
                     records[key]['related'] = [[anchor(paper, label), caption] for label, caption in related]
+                    if item['id'] == 'conj:two-maxima':
+                        records[key]['read'] = '/articles/se2-conjugate-locus/#conditional-root-count'
                     if item['id'] == 'cor:incidence':
                         records[key]['read'] = '/articles/se2-conjugate-locus/#maximum-incidence'
                         heading = 'Corollary · Sheet intersections under the two-maxima conjecture'
