@@ -4338,7 +4338,7 @@
           "kind": "proposition",
           "line": 1649,
           "statement_sha256": "292b80d28a70cabf04f5255ff1c7e0ed82706b9016ceb5f9bbc02336b28738cf",
-          "coverage": "For each fixed cell on an existing admissible arm of the bounded chart with positive shifted level and stabilized signs, Lean proves the modulus formula with its exact prefactor and relative inverse-radius error. It derives both the physical longitudinal estimate and the logarithmic elliptic remainder. For principal angles and each nonzero signed cut with positive shifted level, Lean proves eventual existence and uniqueness of the physical transverse root in a fixed neighborhood. Every bounded nonzero chart root eventually lies in the prescribed neighborhoods of the four limiting cuts. Zero wrap is excluded in cell zero at large radius. The correspondence between these neighborhoods, the arm signs and the full physical source count still needs assembly.",
+          "coverage": "For each fixed cell on an existing admissible arm of the bounded chart with positive shifted level and stabilized signs, Lean proves the modulus formula with its exact prefactor and relative inverse-radius error. It derives both the physical longitudinal estimate and the logarithmic elliptic remainder. For principal angles and each nonzero signed cut with positive shifted level, Lean proves eventual existence and uniqueness of the physical transverse root in a fixed neighborhood. Every bounded nonzero chart root eventually lies in the prescribed neighborhoods of the four limiting cuts. Zero wrap is excluded in cell zero at large radius. For generic principal angles, the positive rotating sources in each actual cell are in bijection with these bounded roots at sufficiently large radius, and the negative spatial sign is excluded for R cos(a)>2. It remains to count the occupied disjoint cut neighborhoods.",
           "evidence": [
             "SE2Inverse.Trial.fixed_cell_drift_offset",
             "SE2Inverse.Trial.fixed_cell_scale_identity",
@@ -4373,7 +4373,11 @@
             "SE2Inverse.RayProfile.fixed_cell_drift_strict",
             "SE2Inverse.RayProfile.zero_wrap_longitudinal_bound",
             "SE2Inverse.RayProfile.ray_zero_wrap_exclusion",
-            "SE2Inverse.RayProfile.ray_fixed_cell_confinement"
+            "SE2Inverse.RayProfile.ray_fixed_cell_confinement",
+            "SE2Inverse.RayProfile.ray_source_offset_chart",
+            "SE2Inverse.RayProfile.ray_source_root_bijection",
+            "SE2Inverse.RayProfile.ray_source_root_ncard",
+            "SE2Inverse.RayProfile.ray_negative_source_excluded"
           ]
         },
         {
@@ -11738,6 +11742,38 @@
             "SE2Inverse.RayProfile.ray_fixed_cell_confinement"
           ],
           "scope": "For any fixed cell and positive tolerance, every admissible root on the bounded nonzero transverse chart eventually lies within that tolerance of a limiting signed cut. The quartic factorization makes the estimate uniform over the roots."
+        },
+        {
+          "id": "prop:scale",
+          "line": 1650,
+          "terms": [
+            "SE2Inverse.RayProfile.ray_source_offset_chart"
+          ],
+          "scope": "At positive radius and generic principal angles, each canonical positive rotating source determines a nonzero transverse offset of magnitude less than two and hits the trial reconstructed at that offset."
+        },
+        {
+          "id": "prop:scale",
+          "line": 1662,
+          "terms": [
+            "SE2Inverse.RayProfile.ray_source_root_bijection"
+          ],
+          "scope": "For generic principal angles, above one radius threshold valid in all cells, transverse displacement is a bijection from the canonical positive rotating endpoint fiber in each actual cell to its bounded nonzero transverse roots."
+        },
+        {
+          "id": "prop:scale",
+          "line": 1662,
+          "terms": [
+            "SE2Inverse.RayProfile.ray_source_root_ncard"
+          ],
+          "scope": "The bijection preserves the set cardinality in every cell simultaneously above the same radius threshold. The numerical count requires a separate count of the roots."
+        },
+        {
+          "id": "prop:scale",
+          "line": 1662,
+          "terms": [
+            "SE2Inverse.RayProfile.ray_negative_source_excluded"
+          ],
+          "scope": "If the target has y-coordinate below minus two, no canonical rotating source of negative spatial sign hits it: its longitudinal contribution is nonnegative and its transverse contribution has magnitude at most two."
         }
       ]
     }
@@ -28172,6 +28208,46 @@
       "dependency": "SE2Inverse.RayProfile.ray_unit_factor",
       "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/arg/body/body/arg/body/body/body/arg/arg/arg/arg/body/body/body/body/body/body/body/body/body/body/body/arg/body/body/body/body/body/fn/arg/body/body/body/body/body/value/arg/arg/fn/arg/arg/arg/fn/fn/fn/fn",
       "scope": "For any fixed cell and positive tolerance, every admissible root on the bounded nonzero transverse chart eventually lies within that tolerance of a limiting signed cut. The quartic factorization makes the estimate uniform over the roots."
+    },
+    "SE2Inverse.RayProfile.ray_source_offset_chart": {
+      "module": "SE2Conjugate.FixedCellSourceFiber",
+      "article": "inversion_counts_se2",
+      "claim": "prop:scale",
+      "line": 1650,
+      "line_end": 1652,
+      "dependency": "JacobiCore.transverse_bound",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/fn/arg/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/fn/arg/body/fn/arg/body/body/body/body/fn/arg/body/body/body/body/body/body/body/fn/arg/fn/arg/fn/fn/fn",
+      "scope": "At positive radius and generic principal angles, each canonical positive rotating source determines a nonzero transverse offset of magnitude less than two and hits the trial reconstructed at that offset."
+    },
+    "SE2Inverse.RayProfile.ray_source_root_bijection": {
+      "module": "SE2Conjugate.FixedCellSourceFiber",
+      "article": "inversion_counts_se2",
+      "claim": "prop:scale",
+      "line": 1662,
+      "line_end": 1665,
+      "dependency": "SE2Inverse.Trial.intersection_iff_unique",
+      "path": "value/body/body/body/body/body/body/body/body/arg/body/body/arg/body/body/body/arg/arg/arg/arg/body/body/body/body/body/body/body/fn/arg/body/body/arg/body/body/arg/body/body/body/body/value/fn/arg/fn/fn/fn/fn",
+      "scope": "For generic principal angles, above one radius threshold valid in all cells, transverse displacement is a bijection from the canonical positive rotating endpoint fiber in each actual cell to its bounded nonzero transverse roots."
+    },
+    "SE2Inverse.RayProfile.ray_source_root_ncard": {
+      "module": "SE2Conjugate.FixedCellSourceFiber",
+      "article": "inversion_counts_se2",
+      "claim": "prop:scale",
+      "line": 1662,
+      "line_end": 1665,
+      "dependency": "Set.BijOn.ncard_eq",
+      "path": "value/body/body/body/body/body/arg/body/body/body/fn/fn/fn/fn/fn/fn",
+      "scope": "The bijection preserves the set cardinality in every cell simultaneously above the same radius threshold. The numerical count requires a separate count of the roots."
+    },
+    "SE2Inverse.RayProfile.ray_negative_source_excluded": {
+      "module": "SE2Conjugate.FixedCellSourceFiber",
+      "article": "inversion_counts_se2",
+      "claim": "prop:scale",
+      "line": 1662,
+      "line_end": 1665,
+      "dependency": "JacobiCore.endpoint_components",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/fn/arg/body/body/body/body/body/value/arg/fn/fn/fn/fn",
+      "scope": "If the target has y-coordinate below minus two, no canonical rotating source of negative spatial sign hits it: its longitudinal contribution is nonnegative and its transverse contribution has magnitude at most two."
     }
   },
   "modules": {
@@ -28665,11 +28741,12 @@
     "SE2Conjugate.FixedCellArm": "5f608e33dff93588b9730520f09bb108adf73095c42f2dfdc7a30421e458b119",
     "SE2Conjugate.FixedCellCutSource": "5e61cc4f96e3e05a4cdd7766eacc9473a31f7b385fae62d955395b19bb45ebe2",
     "SE2Conjugate.FixedCellZeroWrap": "69dfda085ac1e2529412be101838e294fc7b0cb8a7428a826f7d1aeff07bc3ce",
-    "SE2Conjugate.FixedCellConfinement": "c482048af6acf8efa48da76a196b731635197d8719d661605e43b74395b3510d"
+    "SE2Conjugate.FixedCellConfinement": "c482048af6acf8efa48da76a196b731635197d8719d661605e43b74395b3510d",
+    "SE2Conjugate.FixedCellSourceFiber": "c3f48d5382a99c1b0c1f05d4e2e4c49e08e4e17120b6dface412eb0e1647e607"
   },
   "compiled_supplement": {
     "file": "se2-cusp-certificate-objects.zip",
-    "sha256": "b7a1e6cfd911d035bc174c4436edfac1d0059df88f09e3bacd211d5352b05823",
+    "sha256": "77f29a58f9869ed77239360e486afea4d420d80c4711ce1a0a14bb67e4db76f2",
     "modules": [
       "SE2Conjugate.RightCuspHighCertificate",
       "SE2Conjugate.RightCuspLowCertificate",
@@ -28802,7 +28879,8 @@
       "SE2Conjugate.FixedCellArm",
       "SE2Conjugate.FixedCellCutSource",
       "SE2Conjugate.FixedCellZeroWrap",
-      "SE2Conjugate.FixedCellConfinement"
+      "SE2Conjugate.FixedCellConfinement",
+      "SE2Conjugate.FixedCellSourceFiber"
     ]
   }
 }

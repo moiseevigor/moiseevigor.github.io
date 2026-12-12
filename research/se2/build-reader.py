@@ -16,6 +16,11 @@ PAPERS = {
     'inversion_counts_se2': ('Geodesic counts', 'se2-geodesic-counts'),
 }
 NAMES = {
+    'ray_source_offset_chart': 'Recover the transverse offset from the source',
+    'ray_source_root_bijection': 'Match transverse roots with physical sources',
+    'ray_source_root_ncard': 'Transfer the scalar count to physical sources',
+    'ray_negative_source_excluded': 'Exclude the opposite spatial sign',
+
     'fixed_cell_drift_strict': 'Order full-cell drift by modulus',
     'zero_wrap_longitudinal_bound': 'Bound zero-wrap cell-zero displacement',
     'ray_zero_wrap_exclusion': 'Exclude zero wrap at large radius',
