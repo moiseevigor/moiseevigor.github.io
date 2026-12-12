@@ -1092,9 +1092,11 @@
             "DoubleFlip.signed_angle_lifts",
             "DoubleFlip.moving_angle_rates",
             "DoubleFlip.elliptic_arc_rate",
-            "DoubleFlip.moving_arc_first"
+            "DoubleFlip.moving_arc_first",
+            "DoubleFlip.reciprocal_drift_rate",
+            "DoubleFlip.moving_level_profile_limit"
           ],
-          "coverage": "Lean verifies uniform convergence of the critical quadratic, the critical level bound, and the limiting level profile and its first two derivatives. The modulus correction converges after two angular derivatives at each fixed angle of nonzero limiting width. Both endpoint lifts select the forward arc. Their two linear coefficients are proved, and their cubic remainder estimates are open. The constant and linear terms of the reconstructed elliptic residual are verified. Its cubic remainder remains open. On each admissible principal slice the exact scaled curvature is cubic in displacement. The physical polynomial covers every positive displacement. The sign criterion for a cubic uses only the four admissible samples at 1, 2, 3 and 4. These limits and the claimed second-order rates for the two lower critical coefficients remain open."
+          "coverage": "Lean verifies uniform convergence of the critical quadratic, the critical level bound, and the limiting level profile and its first two derivatives. The modulus correction converges after two angular derivatives at each fixed angle of nonzero limiting width. Both endpoint lifts select the forward arc. Their two linear coefficients are proved, and their cubic remainder estimates are open. The constant and linear terms of the reconstructed elliptic residual are verified. Its cubic remainder remains open. The reconstructed level has the stated first-order profile at fixed rescaled angle and nonzero limiting width. Its uniform twice-differentiated expansion remains open. On each admissible principal slice the exact scaled curvature is cubic in displacement. The physical polynomial covers every positive displacement. The sign criterion for a cubic uses only the four admissible samples at 1, 2, 3 and 4. These limits and the claimed second-order rates for the two lower critical coefficients remain open."
         },
         {
           "id": "prop:double-flip-neighborhood",
@@ -3611,6 +3613,22 @@
             "DoubleFlip.moving_arc_first"
           ],
           "scope": "For fixed rescaled angle and nonzero limiting width the reconstructed elliptic arc starts at half the cell drift. Its first scale derivative is −ku(w)/√(1−k²). The cubic remainder estimate remains open."
+        },
+        {
+          "id": "prop:double-flip-cone",
+          "line": 2134,
+          "terms": [
+            "DoubleFlip.reciprocal_drift_rate"
+          ],
+          "scope": "Differentiating the reciprocal cell drift with respect to the squared modulus gives −2E/((1−k²)L²) at m=k²."
+        },
+        {
+          "id": "prop:double-flip-cone",
+          "line": 2131,
+          "terms": [
+            "DoubleFlip.moving_level_profile_limit"
+          ],
+          "scope": "After removing the singular drift and the central half-cell, the reconstructed level divided by the angular scale converges to J(w) at every fixed w of nonzero limiting width. Uniform convergence after two angular derivatives remains open."
         }
       ]
     },
@@ -22947,6 +22965,26 @@
       "dependency": "DoubleFlip.elliptic_arc_rate",
       "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/arg/fn/arg/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
       "scope": "For fixed rescaled angle and nonzero limiting width the reconstructed elliptic arc starts at half the cell drift. Its first scale derivative is −ku(w)/√(1−k²). The cubic remainder estimate remains open."
+    },
+    "DoubleFlip.reciprocal_drift_rate": {
+      "module": "SE2Conjugate.DoubleFlipPeriodRate",
+      "article": "first_caustic_se2",
+      "claim": "prop:double-flip-cone",
+      "line": 2134,
+      "line_end": 2136,
+      "dependency": "JacobiConcrete.Floquet.length_derivative",
+      "path": "value/body/body/body/body/body/value/arg/fn/fn",
+      "scope": "Differentiating the reciprocal cell drift with respect to the squared modulus gives −2E/((1−k²)L²) at m=k²."
+    },
+    "DoubleFlip.moving_level_profile_limit": {
+      "module": "SE2Conjugate.DoubleFlipLevelLimit",
+      "article": "first_caustic_se2",
+      "claim": "prop:double-flip-cone",
+      "line": 2131,
+      "line_end": 2138,
+      "dependency": "DoubleFlip.period_level_limit",
+      "path": "value/body/body/body/body/body/body/body/arg/body/body/body/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "After removing the singular drift and the central half-cell, the reconstructed level divided by the angular scale converges to J(w) at every fixed w of nonzero limiting width. Uniform convergence after two angular derivatives remains open."
     }
   },
   "modules": {
@@ -23270,7 +23308,9 @@
     "SE2Conjugate.DoubleFlipModulusJet": "55b8275bf8dd4039522354af3fb8c7efd60802fd65e4fc3959c6dcaf8a1a691e",
     "SE2Conjugate.DoubleFlipAngleLift": "3fa9d69330e9ace3b4d7427ddf3357decb5ddb4fee3307797955f4ab1c7ff6ca",
     "SE2Conjugate.DoubleFlipArcRate": "a2e3611621ba10620c4ca833bbc863a30873686248a398e38e8574d5fc33e61b",
-    "SE2Conjugate.DoubleFlipMovingArc": "48544c9bc29fb5b9ebfe9af22de25463b75e758a24443214f7e46a928db2aade"
+    "SE2Conjugate.DoubleFlipMovingArc": "48544c9bc29fb5b9ebfe9af22de25463b75e758a24443214f7e46a928db2aade",
+    "SE2Conjugate.DoubleFlipPeriodRate": "12bbacd0ed3a02f175a07e90d8ab053462ca71051b041186570d3ba7eba74766",
+    "SE2Conjugate.DoubleFlipLevelLimit": "8337eaac1deec75a2e101207bae4b0c73d2aad6833e54bb25227fefdc53c7edf"
   },
   "compiled_supplement": {
     "file": "se2-cusp-certificate-objects.zip",

@@ -16,6 +16,9 @@ PAPERS = {
     'inversion_counts_se2': ('Geodesic counts', 'se2-geodesic-counts'),
 }
 NAMES = {
+    'reciprocal_drift_rate': 'How the reciprocal period changes with squared modulus',
+    'moving_level_profile_limit': 'The first-order limit of the reconstructed level',
+
     'elliptic_arc_rate': 'How endpoint motion changes the elliptic arc',
     'moving_arc_first': 'The constant and linear terms of the elliptic residual',
 
