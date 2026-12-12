@@ -16,6 +16,460 @@ PAPERS = {
     'inversion_counts_se2': ('Geodesic counts', 'se2-geodesic-counts'),
 }
 NAMES = {
+    'sector_five_term_gap': 'Bound the elliptic gap by five terms',
+    'sector_large_gap': 'Exclude large moduli by their drift',
+    'sector_small_drift': 'Separate the two lower modulus ranges',
+    'sector_drift_inequality': 'Bound the drift using the heading',
+    'exterior_sector_first_quarter': 'Exclude all completed periods in the sector',
+    'exterior_sector_regular': 'Rule out a rotating conjugate value',
+
+    'signed_arm_geometry': 'Separate the four signed endpoints',
+    'signed_arm_occupancy': 'Locate one root in each occupied neighborhood',
+    'signed_arm_wrap_stable': 'Identify the wrap near a limiting cut',
+    'signed_arm_zero_empty': 'Empty the zero-wrap neighborhood',
+    'occupied_arms_card': 'Count the occupied signed endpoints',
+    'fixed_cell_root_count': 'Count all transverse roots in a fixed cell',
+    'fixed_cell_source_count': 'Count rotating sources in every fixed cell',
+
+    'ray_source_offset_chart': 'Recover the transverse offset from the source',
+    'ray_source_root_bijection': 'Match transverse roots with physical sources',
+    'ray_source_root_ncard': 'Transfer the scalar count to physical sources',
+    'ray_negative_source_excluded': 'Exclude the opposite spatial sign',
+
+    'fixed_cell_drift_strict': 'Order full-cell drift by modulus',
+    'zero_wrap_longitudinal_bound': 'Bound zero-wrap cell-zero displacement',
+    'ray_zero_wrap_exclusion': 'Exclude zero wrap at large radius',
+    'ray_fixed_cell_confinement': 'Confine fixed-cell roots to the four endpoints',
+
+    'cell_coordinate_ratio': 'Rescale the logarithmic drift',
+    'cell_coordinate_strict': 'Differentiate through the modulus endpoint',
+    'fixed_cell_implicit_branch': 'Continue a simple endpoint root',
+    'signed_cut_modulus_slope': 'Evaluate the endpoint slope',
+    'arm_equation_iff': 'Undo the exponential change of variable',
+    'physical_arm_equation': 'Recover the physical cell level',
+    'signed_cut_physical_iff': 'Check admissibility near the endpoint',
+    'fixed_cell_cut_unique': 'Count the root near each signed cut',
+
+    'landen_modulus_data': 'Transform the complementary squared modulus',
+    'landen_speed': 'Transform the elliptic speed',
+    'landen_complete_first': 'Prove Landen duplication for the first integral',
+    'drift_endpoint_exact': 'Evaluate the constant in the logarithmic drift',
+    'fixed_cell_prefactor_value': 'Evaluate the universal modulus prefactor',
+    'second_integral_log_bound': 'Bound the second integral by the first',
+    'drift_endpoint_log_error': 'Verify the sharp elliptic remainder',
+    'fixed_cell_physical_scale': 'Prove the full modulus scale on a fixed arm',
+
+    'drift_endpoint_error': 'Control the regular part of the elliptic drift',
+    'drift_endpoint_limit': 'Prove convergence to a universal drift constant',
+    'fixed_cell_physical_exponent': 'Prove the exponential law on every existing fixed-cell arm',
+
+    'fixed_cell_longitudinal': 'Control the longitudinal displacement',
+    'fixed_cell_modulus_limit': 'Force a fixed-cell source toward modulus one',
+    'fixed_cell_endpoint_error': 'Control the moving endpoint angle',
+    'fixed_cell_physical_drift': 'Derive the numerator estimate on a physical arm',
+
+    'fixed_cell_relative_error': 'Bound the relative modulus error',
+    'fixed_cell_log_envelope': 'Bound the logarithm on the deficit interval',
+    'fixed_cell_inverse_radius': 'Derive the inverse-radius error from the two drift estimates',
+    'fixed_cell_short_error': 'Control the endpoint correction near modulus one',
+
+    'fixed_cell_drift_offset': 'Find the finite offset along a fixed-cell branch',
+    'fixed_cell_scale_identity': 'Separate the two errors in the exponential scale',
+    'fixed_cell_scale_limit': 'Recover the leading exponential scale',
+
+    'separatrix_flow_solves': 'Solve the upper-energy Hamiltonian equations',
+    'separatrix_projection_square': 'Write transverse displacement as an integral of a square',
+    'separatrix_flow_transverse': 'Exclude a seam endpoint at positive travel time',
+    'upper_energy_transverse': 'Apply the exclusion to every moving boundary trajectory',
+    'zero_seam_no_upper_energy': 'Exclude the upper energy boundary at winding zero',
+    'zero_seam_full_physical_count': 'Count all physical seam sources at winding zero',
+    'seam_all_windings_unique_regular': 'Count one regular physical source in every winding class',
+
+    'zero_seam_lift_iff': 'Recover the Cartesian position and real heading',
+    'zero_seam_data_reaches': 'Reconstruct physical momentum and travel time',
+    'zero_seam_data_surjective': 'Recover the chart from every oscillating physical source',
+    'zero_seam_unique_oscillating_physical': 'Count the oscillating physical sources at winding zero',
+    'rotating_flow_nonzero_u': 'Exclude every rotating Hamiltonian trajectory',
+    'zero_seam_energy_range': 'Restrict the energy of every physical seam source',
+    'zero_seam_full_count_iff': 'Reduce the full physical count to the upper energy boundary',
+    'separatrix_chart_nonzero_u': 'Exclude all signed separatrix chart sources',
+
+    'zero_cell_jacobian_neg': 'Strict determinant sign before the first quarter period',
+    'oscillating_all_cells_jacobian_neg': 'Negative determinant in every finite-heading oscillating cell',
+    'oscillating_flow_chart_regular': 'Regularity at the Hamiltonian endpoint',
+    'zero_seam_endpoint_regular': 'Regularity of the zero-cell seam source',
+    'oscillating_cartesian_det_pos': 'Jacobian sign in principal Cartesian coordinates',
+    'oscillating_cartesian_flow_endpoint': 'Cartesian flow coordinates and their determinant',
+
+    'zero_seam_level_rate': 'Positive slope in cell zero',
+    'zero_seam_drift_loss': 'Bound the drift lost at the moving endpoint',
+    'zero_seam_level_limits': 'Both endpoint limits of the cell-zero scalar',
+    'zero_seam_unique_modulus': 'One simple modulus at every positive level',
+    'zero_seam_chart_exists': 'Reconstruct the zero-cell source',
+    'zero_seam_unique_source': 'Recover the normalized zero-cell source',
+    'zero_seam_orientation': 'Positive time forces the orientation',
+    'zero_seam_complete_chart_count': 'Count the entire normalized cell-zero oscillating chart',
+
+    'unique_regular_nonzero_winding': 'The unique physical source is regular',
+    'exterior_regular_nonzero_windings': 'Count all nonzero windings on the exterior ray',
+    'useam_regular_nonzero_windings': 'Count all nonzero windings on the U=0 seam',
+
+    'exterior_ray_below_height': 'Strict height gap at the threshold radius',
+    'exterior_target_below_height': 'Strict height gap on the physical ray',
+    'exterior_target_source_exclusions': 'Exclude rotating and separatrix endpoints together',
+    'exterior_target_no_equilibrium': 'Exclude both equilibrium families',
+
+    'exterior_angle_gap': 'The exterior direction has a positive gap',
+    'exterior_ray_no_separatrix': 'Exclude the separatrix above the gap threshold',
+    'exterior_target_no_separatrix': 'Apply the exclusion to the physical exterior ray',
+
+    'critical_offset_fiber': 'One physical source at each admissible root',
+    'critical_window_transfer': 'Transfer a complete root count to sources',
+    'critical_admissible_neighborhood': 'Admissibility around the critical offset',
+    'critical_physical_counts': 'Count the complete selected physical families',
+
+    'critical_count_window': 'Choose one interval for all nearby scales',
+    'critical_signed_window_counts': 'Count both signed residuals at finite scale',
+
+    'quadratic_height_limit': 'Read the quadratic term from the peak height',
+    'height_sign_cases': 'Strict height signs from the leading coefficient',
+    'reflected_stationary_offset': 'Reflect the stationary offset',
+    'critical_signed_height_chart': 'The four critical peak-height regimes',
+
+    'peak_offset_hessian': 'Identify the offset curvature',
+    'peak_time_hessian': 'Identify the mixed and inverse-scale entries',
+    'stationary_height_hessian': 'Differentiate along the stationary graph',
+    'critical_peak_coefficient': 'The peak velocity and quadratic height coefficient',
+
+    'square_factor_curvature': 'Recover curvature from the quadratic factor',
+    'critical_target_analytic': 'Joint analyticity at the critical target',
+    'critical_residual_curvature': 'The exact critical curvature',
+    'analytic_peak_graph': 'A nondegenerate maximum continues analytically',
+    'critical_moving_peak': 'The moving critical offset',
+    'critical_height_rate': 'The first derivative of the maximum height',
+
+    'critical_modulus_square': 'Factor the critical modulus difference',
+    'critical_gap_rate': 'Positive drift derivative at threshold',
+    'critical_gap_factor': 'Factor the elliptic drift difference',
+    'critical_residual_slice': 'The actual zero-scale residual is a negative square',
+    'critical_residual_maximum': 'The critical root is a strict local maximum',
+    'critical_slice_root_iff': 'The only admissible limiting root',
+    'critical_source_confinement': 'Capture all large-scale selected sources',
+
+    'linear_split': 'Roots of the first limiting quadratic',
+    'quadratic_split': 'Roots after completing the square',
+    'square_root_rates': 'Simplicity of the two limiting roots',
+    'square_negative': 'A negative quadratic maximum excludes roots',
+    'two_roots_at_peak': 'Locate both roots on the interval',
+    'concave_peak_counts': 'Count the roots of a strictly concave residual',
+
+    'bracket_zero': 'Why a bracket contains one zero',
+    'low_critical_zero': 'The first critical interval',
+    'middle_critical_zero': 'The middle critical interval',
+    'high_critical_zero': 'The last critical interval',
+    'critical_roots_ordered': 'Order the three critical roots',
+    'critical_modulus_interior': 'The critical modulus stays in the real domain',
+
+    'target_zero_below_ceiling': 'Exclude roots at and above the ceiling',
+    'target_zero_unique_iff': 'Count the positive period-zero roots',
+
+    'target_modulus_gap': 'Separate the modulus gap',
+    'target_modulus_rate': 'The squared modulus falls as u increases',
+    'target_modulus_domain': 'The unsquared domain test',
+    'signed_target_intervals': 'Recover both signed arc intervals',
+    'weighted_required_drift': 'The weighted target drift is constant',
+    'weighted_residual_identity': 'Recover the original signed residuals',
+    'target_rates_of_modulus_rate': 'Transfer the derivative to the target coordinate',
+    'signed_target_rates': 'Positive target derivative at every root',
+    'target_axial_inverse': 'Invert the target and modulus coordinates',
+    'target_root_unique': 'Count the original residual on a fixed signed parameter',
+
+    'signed_level_analytic': 'Joint analyticity of the signed level',
+    'analytic_inverse_of_simple': 'Glue the local inverse branches',
+    'signed_parameter_root': 'Unique modulus for both period regimes',
+    'signed_scalar_rate': 'Nonzero derivative in the solved variable',
+    'signed_analytic_inverse': 'Analytic inverse in cutoff and level',
+    'branch_inputs': 'Analytic inputs along the target line',
+    'signed_graph_of_inverse': 'Reconstruct the longitudinal graph',
+    'axial_rate_negative': 'The longitudinal coordinate decreases with modulus',
+    'signed_line_graph': 'Analytic graph on each signed arc',
+
+    'density_identity': 'Combine the two derivative terms',
+    'weighted_drift_rate': 'Differentiate the weighted drift',
+    'weighted_drift_rate_positive': 'Strict positivity of the modulus derivative',
+    'quarter_rate_positive': 'Positive complete quarter derivative',
+    'acute_level_rate_positive_of_quarter': 'Differentiate the positive period contribution',
+    'acute_level_rate_positive': 'Simplicity on the positive arc',
+    'complementary_level_rate_positive_of_quarter': 'Differentiate the reflected drift',
+    'complementary_level_rate_positive': 'Simplicity on the complementary arc',
+
+    'acute_integral_eq': 'Recover the acute elliptic drift',
+    'acute_level_strictMono': 'Order the positive-arc level',
+    'acute_level_continuous': 'Continuity of the acute level',
+    'acute_range_of_quarter_limit': 'Range in positive periods',
+    'acute_modulus_unique': 'The unique positive-arc modulus',
+    'acute_zero_limit': 'The period-zero ceiling',
+    'acute_zero_range': 'Exact period-zero range',
+
+    'complementary_level_strictMono': 'Order the complementary drift',
+    'level_continuous': 'Continuity at the lower cutoff',
+    'complementary_range_of_quarter_limit': 'Range of the complementary level',
+    'complete_quarter_limit': 'Divergence at unit modulus',
+    'complementary_modulus_of_limit': 'Reflect the incomplete integral',
+    'complementary_modulus_unique': 'The unique negative-arc modulus',
+
+    'weighted_drift_strictMono': 'Why the weighted drift increases',
+
+    'full_angle_rises': 'The full angle rises on both signed arcs',
+    'target_drift_falls': 'The required drift falls',
+    'signed_source_modulus_order': 'The second source has smaller modulus',
+    'momentum_product': 'Exact momentum product',
+    'signed_source_momentum_order': 'Order the two momenta',
+    'regular_clock_gap_rate': 'The regular clock gap increases',
+    'clock_order_from_birth': 'Compare clocks from their common fold',
+    'momentum_reciprocal_deficit': 'The reciprocal momentum deficit',
+    'line_momentum_bounds': 'The universal clock-rate bound',
+    'half_segment_clock_gap': 'Bound the clock-gap change by four thirds',
+    'old_clock_anchor_margins': 'Compare the recorded base clocks',
+    'new_clock_anchor_margins': 'Compare the period-three birth clock',
+
+    'high_peak_dominates': 'A high local peak dominates its component',
+    'high_critical_unique': 'Conditional uniqueness of a high stationary point',
+    'positive_count_antitone': 'Root counts decrease weakly with level',
+    'component_sign_consequences': 'What the sign predicate supplies',
+    'conditional_two_maxima_counts': 'Conditional positive-level part of the conjecture',
+
+    'nine_angle_derivative': 'Angle derivative on the two signed arcs',
+    'nine_source_coordinate_det': 'Positive source-coordinate determinant',
+    'nine_heading_rate': 'Heading derivative in the midpoint angle',
+    'nine_heading_local_inverse': 'Recover the midpoint angle from heading',
+    'nine_residual_change_det': 'Residual changes preserve nonsingularity',
+    'nine_spatial_rank_iff': 'Transfer the scalar test to the two spatial errors',
+
+    'nine_residual_on_arc': 'The spatial residual vanishes on the arc',
+    'nine_residual_transverse': 'Transversality of the spatial equation',
+    'nine_scalar_regular': 'Simple roots and the residual Jacobian',
+
+    'full_winding_cardinal': 'Split the full fiber by winding',
+    'full_winding_infinite': 'Infinitely many physical sources',
+    'full_winding_countable_iff': 'Exactly what full-fiber countability requires',
+    'nine_source_nonzero_windings': 'Nonzero windings at the nine-source target',
+    'nine_modulus_deficit': 'Factorization of the modulus deficit',
+    'nine_admissible_arcs': 'The two admissible signed intervals',
+    'nine_signed_midpoint': 'Recover the sign lost by squaring',
+    'nine_radicals_and_modulus': 'Positive radicals and the modulus identity',
+
+    'oscillating_heading_clock': 'Recover the travel time from heading',
+    'oscillating_principal_clock': 'First half-period and orientation',
+    'oscillating_principal_time_unique': 'Unique time at a fixed initial phase',
+
+    'radial_height_curvature': 'Strictly positive radial curvature',
+    'radial_intercept_simple': 'The tangency equation is nondegenerate',
+    'radial_tangency_analytic': 'Analytic motion of the tangency',
+    'analytic_slope_is_minimum': 'Identification of the analytic minimum',
+
+    'height_asymptote_bound': 'A finite error bound for the slant asymptote',
+    'height_slope_asymptote': 'How fast the boundary and its tangent approach the asymptote',
+    'ray_slope_endpoint_limits': 'The two endpoint limits of the polar slope',
+    'tangent_intercept_falls': 'Why the tangent intercept decreases',
+    'unique_radial_tangent': 'Exactly one tangent line through the origin',
+
+    'plane_chart_unit': 'Length of a rectified unit ray',
+    'plane_sheet_open_convex': 'Convexity in the physical plane',
+    'plane_sheet_components': 'Two fixed-heading target components',
+    'physical_axial_ray': 'The radius threshold on the zero-transverse ray',
+    'boundary_heading_no_separatrix': 'An explicit boundary exclusion radius',
+    'boundary_heading_no_equilibria': 'Excluding both equilibrium classes',
+
+    'radial_height_slope_rises': 'The positive-radius slope increases',
+    'signed_height_strict_convex': 'Strict convexity of the signed boundary',
+    'ray_slope_branches': 'The two monotone slope branches',
+    'radial_intermediate_exact': 'Exactly two transverse crossings',
+    'radial_contact_exact': 'A unique radius at tangency',
+
+    'ray_height_lower_line': 'A lower line for the boundary',
+    'ray_slope_trap': 'A finite interval for low slopes',
+    'ray_slope_minimum': 'A positive minimum below w',
+    'ray_threshold': 'Exact threshold for a positive radial gap',
+    'ray_two_intersections': 'Two intersections around a point of lower slope',
+    'ray_threshold_contact': 'What happens at the minimum slope',
+
+    'height_lt_asymptotic_line': 'A finite point below the asymptote',
+    'exterior_gap_rate': 'Why the ray crosses transversely',
+    'exterior_radial_crossing': 'One crossing on an exterior ray',
+
+    'flip_numerator_chart': 'Two independent offsets',
+    'neighborhood_critical_level': 'Why bounded levels disappear',
+    'neighborhood_level_clause': 'The level bound throughout the double-flip neighborhood',
+
+    'central_critical_graph': 'The critical curve at a regular central source',
+
+    'squared_horizontal_realization': 'The squared midpoint sine',
+    'central_squared_rates': 'Motion of modulus and amplitude',
+    'central_cubic_expansion': 'The nonzero central cubic',
+    'central_cusp_derivative_tests': 'Both derivative tests in one chart',
+
+    'central_unfolding_rate': 'The central cusp unfolding derivative',
+
+    'cell_map_analytic': 'Analyticity of the full cell chart',
+    'central_midpoint_parity': 'Reflection about the central midpoint',
+    'central_horizontal_graph': 'Recovering modulus and amplitude',
+    'central_reduced_parity': 'Symmetry after fixing the horizontal target',
+
+    'smooth_unit_integral': 'Smooth dependence under a fixed integral',
+    'smooth_fold_factor': 'Smoothness of the curvature factor',
+    'signed_fold_coordinate': 'The signed square coordinate',
+    'inverse_fiber_coordinate': 'Inverting the signed modulus',
+    'complementary_fold_normal_form': 'The noncentral complementary fold',
+
+    'moving_fold_factor': 'Quadratic displacement from a moving minimum',
+    'complementary_fold_factor': 'Quadratic displacement in the full endpoint',
+
+    'moving_minimum': 'Following a nondegenerate scalar minimum',
+    'reduced_critical_curvature': 'Curvature in the full endpoint coordinates',
+    'moving_critical_modulus': 'How the critical modulus moves',
+
+    'reduced_horizontal_smooth': 'The horizontal endpoint with heading free',
+    'fold_vertical_coordinates': 'Solving jointly for amplitude',
+    'fold_coordinate_realization': 'Realizing nearby vertical coordinates and headings',
+
+    'critical_level_analytic_graph': 'An analytic graph for the fixed-V fiber',
+    'positive_square': 'A positive square at an analytic minimum',
+    'critical_fiber_square': 'The exact square on the complementary fold fiber',
+
+    'midpoint_heading_inverse': 'Recovering the midpoint angle from heading',
+    'midpoint_heading_smooth': 'Smoothness of the midpoint inverse',
+    'reduced_heading_slice': 'The restricted map inside the full endpoint',
+
+    'cell_chart_reflection': 'Reflection of the full endpoint chart',
+    'reflected_central_endpoint_rank': 'Rank at every reflected central source',
+
+    'central_endpoint_differential': 'The differential for a joint variation',
+    'central_endpoint_rank': 'When the central endpoint loses another rank',
+
+    'full_cell_chart_endpoint': 'The physical endpoint in a full cell chart',
+    'central_endpoint_columns': 'The three derivative columns at a central source',
+
+    'critical_target_minimum': 'Why the critical target is a complementary fold threshold',
+    'critical_target_physical_count': 'Exactly 4n−2 sources at the critical target',
+
+    'ray_reciprocal_drift_bound': 'Controlling the period error along a fixed ray',
+    'physical_zero_ray_count': 'Rounding the maximum and central indices',
+    'physical_zero_farfield': 'The zero-heading far-field count',
+
+    'inverse_maximum_central_le': 'The central index bounds the maximum from below',
+    'inverse_maximum_radius_cap': 'An upper bound on the maximum at every radius',
+
+    'critical_overlap_physical_count': 'The count at a common integer threshold',
+    'threshold_direction_deficit': 'How fast the least modulus approaches the ray direction',
+
+    'moving_angles_smooth': 'Smooth endpoint angles through a cosine flip',
+    'elliptic_arc_smooth': 'Smooth dependence on modulus and arc endpoints',
+
+    'reciprocal_drift_rate': 'How the reciprocal period changes with squared modulus',
+    'moving_level_profile_limit': 'The first-order limit of the reconstructed level',
+
+    'elliptic_arc_rate': 'How endpoint motion changes the elliptic arc',
+    'moving_arc_first': 'The constant and linear terms of the elliptic residual',
+
+    'signed_angle_lifts': 'Choosing the forward endpoint angles',
+    'moving_angle_rates': 'First scale derivatives of the endpoint angles',
+
+    'moving_circle_smooth': 'Smoothness of the rescaled circle coordinates',
+    'moving_modulus_second_limit': 'Differentiating the squared-modulus limit twice',
+
+    'positive_sample_extrapolation': 'Four positive samples control the missing endpoint',
+    'positive_sample_sign': 'Testing the curvature at four positive displacements',
+    'positive_curvature_representation': 'The physical polynomial at positive displacements',
+
+    'scaled_curvature_cubic': 'Why angle differentiation gives a cubic',
+    'affine_representation': 'Smooth coefficients of the physical level',
+    'physical_curvature_cubic': 'The exact physical curvature is cubic',
+
+    'residual_eq_of_transverse': 'The forward displacement is constant along a longitudinal slice',
+    'physical_level_longitudinal_difference': 'The physical level is affine in longitudinal displacement',
+
+    'level_profile_first': 'First derivative of the rescaled level profile',
+    'level_profile_second': 'Second derivative of the rescaled level profile',
+    'fixed_target_scaled_rotation': 'Exact rotation of the fixed target',
+    'scaled_rotation_bounds': 'Cubic drift error and limiting width',
+    'moving_left_cosine': 'Reconstructing the moving endpoint cosine',
+    'moving_left_cosine_limit': 'Limit of the moving endpoint cosine',
+    'four_sample_transfer': 'Four samples control every cubic coefficient',
+    'four_sample_critical_sign': 'A four-sample sign criterion at physical critical roots',
+    'moving_modulus_identity': 'Exact moving squared modulus',
+    'moving_modulus_limit': 'Limiting correction to the squared modulus',
+
+    'critical_numerator_polynomial': 'The critical numerator as a polynomial',
+    'physical_critical_identity': 'Critical polynomial in physical circle coordinates',
+    'uniform_critical_coefficients': 'Uniform limit of the physical critical quadratic',
+    'critical_level_above_one': 'The level exceeds one at positive critical roots',
+    'circle_regular_numerator': 'Agreement with the regular fixed-target numerator',
+    'cone_level_argument': 'Elliptic argument in the regular numerator',
+
+    'endpoint_cosine_remainders': 'Cubic error in the endpoint cosines',
+    'cosine_product_remainder': 'Fourth-order error in the cosine product',
+    'compactified_root_sign': 'Root sign at finite and infinite scaled drift',
+    'compact_coefficient_stability': 'Uniform curvature sign under coefficient errors',
+    'physical_coefficient_tolerance': 'One tolerance on a compact physical parameter set',
+    'critical_leading_error': 'Error in the leading critical coefficient',
+
+    'curvature_negative_at_positive_root': 'Curvature at a positive limiting root',
+    'uniform_negative_tail': 'A uniform bound for the cubic tail',
+
+    'long_seam_inverse_derivative': 'Recovering squared modulus from the seam radius',
+    'long_seam_radius_unfolding': 'Variation of the angular slope along the seam',
+
+    'long_chart_physical_components': 'Phase and time in the long chart',
+    'long_chart_physical_endpoint': 'The physical endpoint in the moving basis',
+    'long_chart_coordinate_recovery': 'Recovering the signed angular coordinate',
+    'cusp_threshold_source': 'The source at the long-branch threshold',
+
+    'long_transverse_slope': 'A symmetric formula for the transverse slope',
+    'long_chart_transverse_cubic': 'The third transverse derivative',
+    'long_transition_chart_criterion': 'The two cusp signs at the actual transition',
+
+    'long_chart_seam_tangent': 'The tangent at the long seam',
+    'long_chart_mixed_derivative': 'How the transverse slope changes with modulus',
+    'long_chart_angular_curvature': 'The longitudinal curvature at a singular radius',
+
+    'cusp_slope_identity': 'An elliptic integral for the boundary term',
+    'long_cusp_slope_gap': 'The strict slope inequality',
+    'long_cusp_reduced_cubic': 'Why the cusp coefficient is negative',
+
+    'short_period_window_nhds': 'An interior time in the actual period',
+    'short_physical_partition': 'Only seam sources near the minimum',
+    'short_physical_local_count': 'Physical sources on either side of the minimum',
+    'short_decode_continuous': 'Continuity of short-branch source coordinates',
+    'short_fold_concentration': 'Both short-branch sources approach the minimum',
+    'short_fold_neighborhood_count': 'The local fold count in physical coordinates',
+
+    'cusp_source_window_nhds': 'A neighborhood isolating the long cusp',
+    'cusp_seam_window_singleton': 'The unique seam source near the long cusp',
+    'cusp_off_cell_count': 'Counting canonical off-seam sources',
+    'cusp_physical_local_count': 'One, one and three physical sources',
+
+    'cusp_initial_lift_at_threshold': 'Initial phase at the transition',
+    'cusp_initial_lift_continuous': 'Continuity of the initial phase lift',
+    'cusp_midpoint_parity': 'Which midpoint the two sources approach',
+    'cusp_initial_lift_decode': 'Recovering the canonical initial phase',
+    'cusp_physical_source_limit': 'Convergence to the long seam source',
+
+    'cusp_phase_cosine_eq': 'The signed midpoint cosine',
+    'cusp_phase_cosine_threshold': 'The cusp midpoint lies on the cosine axis',
+    'cusp_midpoint_circle_limit': 'The two midpoint phases meet',
+
+    'cusp_clock_continuous': 'Continuity of travel time',
+    'cusp_clock_eq': 'Travel time in the Maxwell period',
+    'cusp_observable_limit': 'Continuous functions of the modulus',
+    'cusp_modulus_time_limit': 'Modulus and travel time at the cusp',
+    'cusp_clock_at_long_source': 'Travel time on the long branch',
+
+    'cusp_off_modulus_window': 'Where the two extra sources lie',
+    'cusp_branch_window_count': 'One, one and three on the selected branches',
+    'ray_below_cusp_transverse_zero': 'Sources at and below the transition lie on the seam',
+    'short_minimum_off_exclusion': 'No off-seam sources near a short minimum',
+
     'seam_join_endpoint_det': 'Endpoint Jacobian at the join',
     'seam_join_initial_det': 'Covector Jacobian at the join',
     'seam_join_det_ratio': 'The determinant ratio is m squared',
@@ -837,6 +1291,7 @@ NAMES = {
 }
 # Reader titles and inclusive excerpt ranges in the edition checked against the ledger.
 PASSAGES = {
+    'eq:image-asymptote': ('The fixed-heading slant asymptote', 2298, 2304, 'cba6b03ce01e9954a68893ec88e2edabde0b35064161bd9463cd5a12b3b88470'),
     'eq:orientation': ('Orientation in atlas coordinates', 695, 701, 'a9f43d08932df0cb43d503396aa1b16ab173381f84b559c7b7a5daa6e2aaf718'),
     'eq:app-projection-reduction': ('The projection certificate polynomial', 3053, 3061, 'ce16a3269e98cf5253adeb30273911baa941ab6b49059e0dcd70bad3173a303d'),
     'eq:j2': ('The reduced Jacobian in amplitude coordinates', 216, 220, '19f8626efc441726c86b38153c22d5b7b26e6c6e6f047fc2a032fc85f25781d2'),
@@ -929,10 +1384,22 @@ def build():
                     records[key]['read'] = '/articles/se2-conjugate-locus/#outer-critical-peak'
                 if (paper, item['id']) == ('first_caustic_se2', 'prop:bisector-branches'):
                     records[key]['read'] = '/articles/se2-conjugate-locus/#bisector-boundary'
+                if (paper, item['id']) == ('first_caustic_se2', 'prop:double-flip-neighborhood'):
+                    records[key]['read'] = '/articles/se2-conjugate-locus/#double-flip-neighborhood'
+                if (paper, item['id']) == ('first_caustic_se2', 'prop:double-flip-cone'):
+                    records[key]['read'] = '/articles/se2-conjugate-locus/#double-flip-cone'
                 if (paper, item['id']) == ('first_caustic_se2', 'prop:corner-bounds'):
                     records[key]['read'] = '/articles/se2-conjugate-locus/#residual-corner-bounds'
                 if (paper, item['id']) == ('first_caustic_se2', 'prop:complementary-corner'):
                     records[key]['read'] = '/articles/se2-conjugate-locus/#complementary-corner-roots'
+                if paper == 'inversion_counts_se2' and item['id'] in ('prop:zero-rank', 'prop:zero-farfield'):
+                    records[key]['read'] = '/articles/se2-geodesic-counts/#physical-zero-count'
+                if (paper, item['id']) == ('inversion_counts_se2', 'prop:scale'):
+                    records[key]['read'] = '/articles/se2-geodesic-counts/#fixed-cell-scale'
+                if (paper, item['id']) == ('inversion_counts_se2', 'prop:radial-existence'):
+                    records[key]['read'] = '/articles/se2-geodesic-counts/#exterior-radial-crossing'
+                if (paper, item['id']) == ('inversion_counts_se2', 'prop:zero-farfield'):
+                    records[key]['read'] = '/articles/se2-geodesic-counts/#zero-heading-ray-law'
                 if (paper, item['id']) == ('inversion_counts_se2', 'prop:period-action'):
                     records[key]['read'] = '/articles/se2-geodesic-counts/#period-action'
                 if (paper, item['id']) == ('inversion_counts_se2', 'lem:dilation-action'):
@@ -943,6 +1410,8 @@ def build():
                     records[key]['read'] = '/articles/se2-geodesic-counts/#dilation-limiting-roots'
                 if (paper, item['id']) == ('inversion_counts_se2', 'prop:dilation-obstruction'):
                     records[key]['read'] = '/articles/se2-geodesic-counts/#dilation-obstruction'
+                if (paper, item['id']) == ('inversion_counts_se2', 'cor:exterior-sector-count'):
+                    records[key]['read'] = '/articles/se2-geodesic-counts/#exterior-sector'
                 if (paper, item['id']) == ('inversion_counts_se2', 'lem:exterior-periods'):
                     records[key]['read'] = '/articles/se2-geodesic-counts/#exterior-period-bound'
                 if (paper, item['id']) == ('first_caustic_se2', 'thm:closed'):
@@ -950,9 +1419,11 @@ def build():
                 if paper == 'first_caustic_se2' and item['id'] in CAUSTIC_READER_NOTES:
                     edition, note, related = CAUSTIC_READER_NOTES[item['id']]
                     assert edition == item['statement_sha256'], key
-                    assert not evidence or item['id'] == 'cor:incidence' and item.get('coverage'), key
+                    assert not evidence or item.get('coverage'), key
                     records[key]['scope'] = item.get('coverage') or note
                     records[key]['related'] = [[anchor(paper, label), caption] for label, caption in related]
+                    if item['id'] == 'conj:two-maxima':
+                        records[key]['read'] = '/articles/se2-conjugate-locus/#conditional-root-count'
                     if item['id'] == 'cor:incidence':
                         records[key]['read'] = '/articles/se2-conjugate-locus/#maximum-incidence'
                         heading = 'Corollary · Sheet intersections under the two-maxima conjecture'
