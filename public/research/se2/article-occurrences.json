@@ -4880,14 +4880,21 @@
           "line": 4157,
           "statement_sha256": "a1a04a35b3cc8712cf96247e35512c8cb856da8696789cb97f57d25b79986d03",
           "previous_id": "source-line-4157",
-          "coverage": "Lean verifies the local two-or-zero count for a strictly concave residual under the stationary-point, regularity and endpoint hypotheses, including simplicity of both roots. It proves the exact displacements and simplicity for the two limiting quadratics and excludes roots at negative limiting height. The analytic reduction of the concrete elliptic residual, persistence, the asymptotic errors and exclusion of other physical sources remain separate obligations.",
+          "coverage": "Lean verifies the local two-or-zero count for a strictly concave residual under the stationary-point, regularity and endpoint hypotheses, including simplicity of both roots. It proves the exact displacements and simplicity for the two limiting quadratics and excludes roots at negative limiting height. For the concrete elliptic residual at zero inverse scale Lean proves the unique admissible root, its zero slope, strict local maximum and exact quadratic factor with the stated center coefficient. All sufficiently large physical sources of both selected families lie in any prescribed neighborhood of that offset. Finite-scale continuation of the maximum, the height expansion and the asymptotic root errors remain separate obligations.",
           "evidence": [
             "SE2Inverse.CriticalSplit.linear_split",
             "SE2Inverse.CriticalSplit.quadratic_split",
             "SE2Inverse.CriticalSplit.square_root_rates",
             "SE2Inverse.CriticalSplit.square_negative",
             "SE2Inverse.CriticalSplit.two_roots_at_peak",
-            "SE2Inverse.CriticalSplit.concave_peak_counts"
+            "SE2Inverse.CriticalSplit.concave_peak_counts",
+            "JacobiConcrete.HalfTurn.critical_modulus_square",
+            "JacobiConcrete.HalfTurn.critical_gap_rate",
+            "JacobiConcrete.HalfTurn.critical_gap_factor",
+            "JacobiConcrete.HalfTurn.critical_residual_slice",
+            "JacobiConcrete.HalfTurn.critical_residual_maximum",
+            "JacobiConcrete.HalfTurn.critical_slice_root_iff",
+            "JacobiConcrete.HalfTurn.critical_source_confinement"
           ]
         },
         {
@@ -10829,6 +10836,62 @@
             "SE2Inverse.CriticalSplit.concave_peak_counts"
           ],
           "scope": "For a continuous residual with continuous first derivative, negative second derivative, interior stationary point and negative endpoints, a positive stationary height gives exactly two simple roots. A negative height makes the whole interval strictly negative."
+        },
+        {
+          "id": "thm:dilation-critical",
+          "line": 4184,
+          "terms": [
+            "JacobiConcrete.HalfTurn.critical_modulus_square"
+          ],
+          "scope": "The exact modulus gap has a squared displacement factor. Its remaining rational factor is regular at the critical coordinate."
+        },
+        {
+          "id": "thm:dilation-critical",
+          "line": 4184,
+          "terms": [
+            "JacobiConcrete.HalfTurn.critical_gap_rate"
+          ],
+          "scope": "The complete elliptic drift has a strictly positive derivative at each interior squared modulus."
+        },
+        {
+          "id": "thm:dilation-critical",
+          "line": 4184,
+          "terms": [
+            "JacobiConcrete.HalfTurn.critical_gap_factor"
+          ],
+          "scope": "A continuous divided difference gives an exact square factor for the zero-scale drift, with the printed coefficient at the critical coordinate."
+        },
+        {
+          "id": "thm:dilation-critical",
+          "line": 4184,
+          "terms": [
+            "JacobiConcrete.HalfTurn.critical_residual_slice"
+          ],
+          "scope": "At a critical target the original signed residual is minus the squared displacement times a factor continuous and strictly positive at the critical coordinate. Its center value is the printed leading coefficient."
+        },
+        {
+          "id": "thm:dilation-critical",
+          "line": 4184,
+          "terms": [
+            "JacobiConcrete.HalfTurn.critical_residual_maximum"
+          ],
+          "scope": "The actual zero-scale residual vanishes at the positive critical coordinate, has derivative zero there and is strictly negative in a punctured neighborhood."
+        },
+        {
+          "id": "thm:dilation-critical",
+          "line": 4196,
+          "terms": [
+            "JacobiConcrete.HalfTurn.critical_slice_root_iff"
+          ],
+          "scope": "For positive offset and interior squared modulus, the zero-scale residual vanishes exactly at the square root of the transverse-to-longitudinal target ratio multiplied by the width inside the radical."
+        },
+        {
+          "id": "thm:dilation-critical",
+          "line": 4196,
+          "terms": [
+            "JacobiConcrete.HalfTurn.critical_source_confinement"
+          ],
+          "scope": "Every open neighborhood of the critical offset contains all sufficiently large physical sources of both selected signs. The threshold scale can depend on the neighborhood."
         }
       ]
     }
@@ -26263,6 +26326,76 @@
       "dependency": "SE2Inverse.CriticalSplit.two_roots_at_peak",
       "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/fn/arg/body/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
       "scope": "For a continuous residual with continuous first derivative, negative second derivative, interior stationary point and negative endpoints, a positive stationary height gives exactly two simple roots. A negative height makes the whole interval strictly negative."
+    },
+    "JacobiConcrete.HalfTurn.critical_modulus_square": {
+      "module": "SE2Conjugate.DilationCriticalFactor",
+      "article": "inversion_counts_se2",
+      "claim": "thm:dilation-critical",
+      "line": 4184,
+      "line_end": 4186,
+      "dependency": "JacobiConcrete.HalfTurn.dilation_square",
+      "path": "value/body/body/body/body/body/body/body/body/fn/arg/arg/arg/fn/fn/fn/fn/fn/fn",
+      "scope": "The exact modulus gap has a squared displacement factor. Its remaining rational factor is regular at the critical coordinate."
+    },
+    "JacobiConcrete.HalfTurn.critical_gap_rate": {
+      "module": "SE2Conjugate.DilationCriticalFactor",
+      "article": "inversion_counts_se2",
+      "claim": "thm:dilation-critical",
+      "line": 4184,
+      "line_end": 4186,
+      "dependency": "HasDerivAt.congr_of_eventuallyEq",
+      "path": "value/body/body/value/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "The complete elliptic drift has a strictly positive derivative at each interior squared modulus."
+    },
+    "JacobiConcrete.HalfTurn.critical_gap_factor": {
+      "module": "SE2Conjugate.DilationCriticalFactor",
+      "article": "inversion_counts_se2",
+      "claim": "thm:dilation-critical",
+      "line": 4184,
+      "line_end": 4186,
+      "dependency": "JacobiConcrete.HalfTurn.critical_modulus_square",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/value/body/body/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "A continuous divided difference gives an exact square factor for the zero-scale drift, with the printed coefficient at the critical coordinate."
+    },
+    "JacobiConcrete.HalfTurn.critical_residual_slice": {
+      "module": "SE2Conjugate.DilationCriticalSlice",
+      "article": "inversion_counts_se2",
+      "claim": "thm:dilation-critical",
+      "line": 4184,
+      "line_end": 4186,
+      "dependency": "JacobiConcrete.HalfTurn.dilation_residual_zero_slice",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/arg/body/body/arg/body/body/arg/body/body/arg/arg/arg/arg/body/body/fn/arg/arg/arg/value/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "At a critical target the original signed residual is minus the squared displacement times a factor continuous and strictly positive at the critical coordinate. Its center value is the printed leading coefficient."
+    },
+    "JacobiConcrete.HalfTurn.critical_residual_maximum": {
+      "module": "SE2Conjugate.DilationCriticalSlice",
+      "article": "inversion_counts_se2",
+      "claim": "thm:dilation-critical",
+      "line": 4184,
+      "line_end": 4188,
+      "dependency": "JacobiConcrete.HalfTurn.critical_residual_slice",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/fn/arg/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "The actual zero-scale residual vanishes at the positive critical coordinate, has derivative zero there and is strictly negative in a punctured neighborhood."
+    },
+    "JacobiConcrete.HalfTurn.critical_slice_root_iff": {
+      "module": "SE2Conjugate.DilationCriticalSlice",
+      "article": "inversion_counts_se2",
+      "claim": "thm:dilation-critical",
+      "line": 4196,
+      "line_end": 4198,
+      "dependency": "JacobiConcrete.HalfTurn.dilation_threshold_roots",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/value/arg/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "For positive offset and interior squared modulus, the zero-scale residual vanishes exactly at the square root of the transverse-to-longitudinal target ratio multiplied by the width inside the radical."
+    },
+    "JacobiConcrete.HalfTurn.critical_source_confinement": {
+      "module": "SE2Conjugate.CriticalSourceConfinement",
+      "article": "inversion_counts_se2",
+      "claim": "thm:dilation-critical",
+      "line": 4196,
+      "line_end": 4198,
+      "dependency": "JacobiConcrete.HalfTurn.dilation_polynomial_localization",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/fn/arg/arg/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "Every open neighborhood of the critical offset contains all sufficiently large physical sources of both selected signs. The threshold scale can depend on the neighborhood."
     }
   },
   "modules": {
@@ -26703,11 +26836,14 @@
     "SE2Conjugate.TargetGraphRoot": "0df8107943892a739ec11fb7e4c20dfc7548a3329245a70b00f342f580119467",
     "SE2Conjugate.TargetZeroPeriod": "3abd44ec6138ef34066c065bf30dcd0166c88805067aa69bbd37d19d37059e92",
     "SE2Conjugate.CriticalDilationExamples": "d513dafddecc21c1b53187c138e8cb4d74ef5479f425d1e9ef97fa41bf9c05ab",
-    "SE2Conjugate.CriticalDilationSplit": "460bd5467f38f39fb88f47c5478f13001ccb216b767fa7704e63e7c0901cec72"
+    "SE2Conjugate.CriticalDilationSplit": "460bd5467f38f39fb88f47c5478f13001ccb216b767fa7704e63e7c0901cec72",
+    "SE2Conjugate.DilationCriticalFactor": "500852795fdcac4e55968ea85c7b50a05f0dbeddda63e12f5f2e3ff7b88226f9",
+    "SE2Conjugate.DilationCriticalSlice": "e8d839de20bf72a27a982a5e2fea63da952fb48b99ee9ee2958b017f38c5e8d4",
+    "SE2Conjugate.CriticalSourceConfinement": "f3abb82be9ec0c25d5a62ebf3da03d6a599d3f677f81907ba54fc10d3ce8dcc5"
   },
   "compiled_supplement": {
     "file": "se2-cusp-certificate-objects.zip",
-    "sha256": "bd910b98c50aac5d40208de276c0b00233b9230176cc7cca24a1bfbfa4213718",
+    "sha256": "f26515a50313545c02a36aef3195c8941920b58a4b7793efb67367b5af3e201d",
     "modules": [
       "SE2Conjugate.RightCuspHighCertificate",
       "SE2Conjugate.RightCuspLowCertificate",
@@ -26787,7 +26923,10 @@
       "SE2Conjugate.TargetGraphRoot",
       "SE2Conjugate.TargetZeroPeriod",
       "SE2Conjugate.CriticalDilationExamples",
-      "SE2Conjugate.CriticalDilationSplit"
+      "SE2Conjugate.CriticalDilationSplit",
+      "SE2Conjugate.DilationCriticalFactor",
+      "SE2Conjugate.DilationCriticalSlice",
+      "SE2Conjugate.CriticalSourceConfinement"
     ]
   }
 }

@@ -16,6 +16,14 @@ PAPERS = {
     'inversion_counts_se2': ('Geodesic counts', 'se2-geodesic-counts'),
 }
 NAMES = {
+    'critical_modulus_square': 'Factor the critical modulus difference',
+    'critical_gap_rate': 'Positive drift derivative at threshold',
+    'critical_gap_factor': 'Factor the elliptic drift difference',
+    'critical_residual_slice': 'The actual zero-scale residual is a negative square',
+    'critical_residual_maximum': 'The critical root is a strict local maximum',
+    'critical_slice_root_iff': 'The only admissible limiting root',
+    'critical_source_confinement': 'Capture all large-scale selected sources',
+
     'linear_split': 'Roots of the first limiting quadratic',
     'quadratic_split': 'Roots after completing the square',
     'square_root_rates': 'Simplicity of the two limiting roots',
