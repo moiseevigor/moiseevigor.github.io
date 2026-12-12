@@ -16,6 +16,11 @@ PAPERS = {
     'inversion_counts_se2': ('Geodesic counts', 'se2-geodesic-counts'),
 }
 NAMES = {
+    'fixed_cell_drift_strict': 'Order full-cell drift by modulus',
+    'zero_wrap_longitudinal_bound': 'Bound zero-wrap cell-zero displacement',
+    'ray_zero_wrap_exclusion': 'Exclude zero wrap at large radius',
+    'ray_fixed_cell_confinement': 'Confine fixed-cell roots to the four endpoints',
+
     'cell_coordinate_ratio': 'Rescale the logarithmic drift',
     'cell_coordinate_strict': 'Differentiate through the modulus endpoint',
     'fixed_cell_implicit_branch': 'Continue a simple endpoint root',

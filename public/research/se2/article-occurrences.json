@@ -4338,7 +4338,7 @@
           "kind": "proposition",
           "line": 1649,
           "statement_sha256": "292b80d28a70cabf04f5255ff1c7e0ed82706b9016ceb5f9bbc02336b28738cf",
-          "coverage": "For each fixed cell on an existing admissible arm of the bounded chart with positive shifted level and stabilized signs, Lean proves the modulus formula with its exact prefactor and relative inverse-radius error. It derives both the physical longitudinal estimate and the logarithmic elliptic remainder. For principal angles and each nonzero signed cut with positive shifted level, Lean proves eventual existence and uniqueness of the physical transverse root in a fixed neighborhood. Exhaustion and the global three-or-four count remain open.",
+          "coverage": "For each fixed cell on an existing admissible arm of the bounded chart with positive shifted level and stabilized signs, Lean proves the modulus formula with its exact prefactor and relative inverse-radius error. It derives both the physical longitudinal estimate and the logarithmic elliptic remainder. For principal angles and each nonzero signed cut with positive shifted level, Lean proves eventual existence and uniqueness of the physical transverse root in a fixed neighborhood. Every bounded nonzero chart root eventually lies in the prescribed neighborhoods of the four limiting cuts. Zero wrap is excluded in cell zero at large radius. The correspondence between these neighborhoods, the arm signs and the full physical source count still needs assembly.",
           "evidence": [
             "SE2Inverse.Trial.fixed_cell_drift_offset",
             "SE2Inverse.Trial.fixed_cell_scale_identity",
@@ -4369,7 +4369,11 @@
             "SE2Inverse.RayProfile.arm_equation_iff",
             "SE2Inverse.RayProfile.physical_arm_equation",
             "SE2Inverse.RayProfile.signed_cut_physical_iff",
-            "SE2Inverse.RayProfile.fixed_cell_cut_unique"
+            "SE2Inverse.RayProfile.fixed_cell_cut_unique",
+            "SE2Inverse.RayProfile.fixed_cell_drift_strict",
+            "SE2Inverse.RayProfile.zero_wrap_longitudinal_bound",
+            "SE2Inverse.RayProfile.ray_zero_wrap_exclusion",
+            "SE2Inverse.RayProfile.ray_fixed_cell_confinement"
           ]
         },
         {
@@ -11702,6 +11706,38 @@
             "SE2Inverse.RayProfile.fixed_cell_cut_unique"
           ],
           "scope": "For principal angles, each nonzero signed cut with positive shifted level has a fixed neighborhood containing exactly one admissible transverse root at every sufficiently large radius."
+        },
+        {
+          "id": "prop:scale",
+          "line": 1668,
+          "terms": [
+            "SE2Inverse.RayProfile.fixed_cell_drift_strict"
+          ],
+          "scope": "The derivative of the full-cell drift is positive throughout the open squared-modulus interval."
+        },
+        {
+          "id": "prop:scale",
+          "line": 1662,
+          "terms": [
+            "SE2Inverse.RayProfile.zero_wrap_longitudinal_bound"
+          ],
+          "scope": "On each closed interior angle strip, every admissible trial with zero wrap in cell zero has uniformly bounded longitudinal displacement."
+        },
+        {
+          "id": "prop:scale",
+          "line": 1662,
+          "terms": [
+            "SE2Inverse.RayProfile.ray_zero_wrap_exclusion"
+          ],
+          "scope": "For principal endpoint angles, no admissible trial at a nonzero transverse offset of absolute value at most two with zero wrap hits cell zero at sufficiently large radius."
+        },
+        {
+          "id": "prop:scale",
+          "line": 1668,
+          "terms": [
+            "SE2Inverse.RayProfile.ray_fixed_cell_confinement"
+          ],
+          "scope": "For any fixed cell and positive tolerance, every admissible root on the bounded nonzero transverse chart eventually lies within that tolerance of a limiting signed cut. The quartic factorization makes the estimate uniform over the roots."
         }
       ]
     }
@@ -28096,6 +28132,46 @@
       "dependency": "SE2Inverse.RayProfile.fixed_cell_implicit_branch",
       "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/fn/arg/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
       "scope": "For principal angles, each nonzero signed cut with positive shifted level has a fixed neighborhood containing exactly one admissible transverse root at every sufficiently large radius."
+    },
+    "SE2Inverse.RayProfile.fixed_cell_drift_strict": {
+      "module": "SE2Conjugate.FixedCellZeroWrap",
+      "article": "inversion_counts_se2",
+      "claim": "prop:scale",
+      "line": 1668,
+      "line_end": 1671,
+      "dependency": "JacobiConcrete.Seam.drift_derivative",
+      "path": "value/fn/arg/body/body/arg/arg/fn/fn",
+      "scope": "The derivative of the full-cell drift is positive throughout the open squared-modulus interval."
+    },
+    "SE2Inverse.RayProfile.zero_wrap_longitudinal_bound": {
+      "module": "SE2Conjugate.FixedCellZeroWrap",
+      "article": "inversion_counts_se2",
+      "claim": "prop:scale",
+      "line": 1662,
+      "line_end": 1665,
+      "dependency": "JacobiConcrete.Seam.short_uniform_strip",
+      "path": "value/body/body/body/body/body/body/fn/arg/fn/fn/fn/fn/fn",
+      "scope": "On each closed interior angle strip, every admissible trial with zero wrap in cell zero has uniformly bounded longitudinal displacement."
+    },
+    "SE2Inverse.RayProfile.ray_zero_wrap_exclusion": {
+      "module": "SE2Conjugate.FixedCellZeroWrap",
+      "article": "inversion_counts_se2",
+      "claim": "prop:scale",
+      "line": 1662,
+      "line_end": 1665,
+      "dependency": "SE2Inverse.RayProfile.zero_wrap_longitudinal_bound",
+      "path": "value/body/body/body/body/body/body/body/body/body/fn/arg/fn/fn/fn",
+      "scope": "For principal endpoint angles, no admissible trial at a nonzero transverse offset of absolute value at most two with zero wrap hits cell zero at sufficiently large radius."
+    },
+    "SE2Inverse.RayProfile.ray_fixed_cell_confinement": {
+      "module": "SE2Conjugate.FixedCellConfinement",
+      "article": "inversion_counts_se2",
+      "claim": "prop:scale",
+      "line": 1668,
+      "line_end": 1671,
+      "dependency": "SE2Inverse.RayProfile.ray_unit_factor",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/arg/body/body/arg/body/body/body/arg/arg/arg/arg/body/body/body/body/body/body/body/body/body/body/body/arg/body/body/body/body/body/fn/arg/body/body/body/body/body/value/arg/arg/fn/arg/arg/arg/fn/fn/fn/fn",
+      "scope": "For any fixed cell and positive tolerance, every admissible root on the bounded nonzero transverse chart eventually lies within that tolerance of a limiting signed cut. The quartic factorization makes the estimate uniform over the roots."
     }
   },
   "modules": {
@@ -28587,11 +28663,13 @@
     "SE2Conjugate.FixedCellCoordinate": "49db7231a2be8873f48d69743cdbc401b3531c0fc6c769684f79d5aae5668a38",
     "SE2Conjugate.FixedCellImplicit": "aa8795738a0c718537cb3a488dd2bd3831852850492d04723d18a81bc49ac65c",
     "SE2Conjugate.FixedCellArm": "5f608e33dff93588b9730520f09bb108adf73095c42f2dfdc7a30421e458b119",
-    "SE2Conjugate.FixedCellCutSource": "5e61cc4f96e3e05a4cdd7766eacc9473a31f7b385fae62d955395b19bb45ebe2"
+    "SE2Conjugate.FixedCellCutSource": "5e61cc4f96e3e05a4cdd7766eacc9473a31f7b385fae62d955395b19bb45ebe2",
+    "SE2Conjugate.FixedCellZeroWrap": "69dfda085ac1e2529412be101838e294fc7b0cb8a7428a826f7d1aeff07bc3ce",
+    "SE2Conjugate.FixedCellConfinement": "c482048af6acf8efa48da76a196b731635197d8719d661605e43b74395b3510d"
   },
   "compiled_supplement": {
     "file": "se2-cusp-certificate-objects.zip",
-    "sha256": "57c67ad2f882ed34a826a90d0b5c7fe541cd9ecc78c280df9dfd2f99c3adf81d",
+    "sha256": "b7a1e6cfd911d035bc174c4436edfac1d0059df88f09e3bacd211d5352b05823",
     "modules": [
       "SE2Conjugate.RightCuspHighCertificate",
       "SE2Conjugate.RightCuspLowCertificate",
@@ -28722,7 +28800,9 @@
       "SE2Conjugate.FixedCellCoordinate",
       "SE2Conjugate.FixedCellImplicit",
       "SE2Conjugate.FixedCellArm",
-      "SE2Conjugate.FixedCellCutSource"
+      "SE2Conjugate.FixedCellCutSource",
+      "SE2Conjugate.FixedCellZeroWrap",
+      "SE2Conjugate.FixedCellConfinement"
     ]
   }
 }
