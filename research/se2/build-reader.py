@@ -16,6 +16,10 @@ PAPERS = {
     'inversion_counts_se2': ('Geodesic counts', 'se2-geodesic-counts'),
 }
 NAMES = {
+    'height_lt_asymptotic_line': 'A finite point below the asymptote',
+    'exterior_gap_rate': 'Why the ray crosses transversely',
+    'exterior_radial_crossing': 'One crossing on an exterior ray',
+
     'flip_numerator_chart': 'Two independent offsets',
     'neighborhood_critical_level': 'Why bounded levels disappear',
     'neighborhood_level_clause': 'The level bound throughout the double-flip neighborhood',
@@ -1111,6 +1115,8 @@ def build():
                     records[key]['read'] = '/articles/se2-conjugate-locus/#complementary-corner-roots'
                 if paper == 'inversion_counts_se2' and item['id'] in ('prop:zero-rank', 'prop:zero-farfield'):
                     records[key]['read'] = '/articles/se2-geodesic-counts/#physical-zero-count'
+                if (paper, item['id']) == ('inversion_counts_se2', 'prop:radial-existence'):
+                    records[key]['read'] = '/articles/se2-geodesic-counts/#exterior-radial-crossing'
                 if (paper, item['id']) == ('inversion_counts_se2', 'prop:zero-farfield'):
                     records[key]['read'] = '/articles/se2-geodesic-counts/#zero-heading-ray-law'
                 if (paper, item['id']) == ('inversion_counts_se2', 'prop:period-action'):

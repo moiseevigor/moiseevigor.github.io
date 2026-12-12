@@ -4523,7 +4523,13 @@
           "kind": "proposition",
           "line": 2314,
           "statement_sha256": "cbbeb2051c534f6611a4882df40ef3af6de05c212aec571d25d7368b8f526014",
-          "previous_id": "source-line-2314"
+          "previous_id": "source-line-2314",
+          "evidence": [
+            "SE2Inverse.Separatrix.height_lt_asymptotic_line",
+            "SE2Inverse.Separatrix.exterior_gap_rate",
+            "SE2Inverse.Separatrix.exterior_radial_crossing"
+          ],
+          "coverage": "Lean proves the scalar crossing, transversality and sign interval for v>0 and b≥w, including equality, in the coordinate V=Rv. The other ray regimes and the full source classification are outside this certificate."
         },
         {
           "id": "lem:exterior-periods",
@@ -9701,6 +9707,30 @@
             "SE2Inverse.ZeroHeading.central_critical_graph"
           ],
           "scope": "Geometric consequence of the two derivative tests. In the regular positive representative, the reduced endpoint differential has a nonzero kernel precisely on an analytic graph V=h(U,b). At fixed central U its first derivative in b is zero and its second derivative is 6C, where C is the heading cubic coefficient."
+        },
+        {
+          "id": "prop:radial-existence",
+          "line": 2322,
+          "terms": [
+            "SE2Inverse.Separatrix.height_lt_asymptotic_line"
+          ],
+          "scope": "For positive heading magnitude w and V at least 2+w², the separatrix height is strictly below wV."
+        },
+        {
+          "id": "prop:radial-existence",
+          "line": 2322,
+          "terms": [
+            "SE2Inverse.Separatrix.exterior_gap_rate"
+          ],
+          "scope": "For b at least w the normalized ray gap has strictly positive derivative on the nonnegative axis."
+        },
+        {
+          "id": "prop:radial-existence",
+          "line": 2322,
+          "terms": [
+            "SE2Inverse.Separatrix.exterior_radial_crossing"
+          ],
+          "scope": "For b at least w there is exactly one positive crossing of the separatrix height in V. The gap is positive precisely beyond that crossing, and the derivative is positive there."
         }
       ]
     }
@@ -23925,6 +23955,36 @@
       "dependency": "DoubleFlip.neighborhood_critical_level",
       "path": "value/body/body/body/fn/arg/arg/fn/fn/fn/fn",
       "scope": "The physical level exceeds one at every positive critical root in a single neighborhood uniform in the squared modulus. The two angular offsets are independent and their ratio may diverge."
+    },
+    "SE2Inverse.Separatrix.height_lt_asymptotic_line": {
+      "module": "SE2Conjugate.RadialExterior",
+      "article": "inversion_counts_se2",
+      "claim": "prop:radial-existence",
+      "line": 2322,
+      "line_end": 2331,
+      "dependency": "SE2Inverse.Separatrix.parameter_bounds",
+      "path": "value/body/body/body/body/body/body/fn/arg/body/body/body/body/value/arg/arg/fn/fn/fn",
+      "scope": "For positive heading magnitude w and V at least 2+w², the separatrix height is strictly below wV."
+    },
+    "SE2Inverse.Separatrix.exterior_gap_rate": {
+      "module": "SE2Conjugate.RadialExterior",
+      "article": "inversion_counts_se2",
+      "claim": "prop:radial-existence",
+      "line": 2322,
+      "line_end": 2331,
+      "dependency": "SE2Inverse.Separatrix.height_slope_bound",
+      "path": "value/body/body/body/body/body/body/body/body/body/arg/fn/arg/body/arg/arg/body/arg/arg/arg/arg/arg/fn/fn/fn/fn",
+      "scope": "For b at least w the normalized ray gap has strictly positive derivative on the nonnegative axis."
+    },
+    "SE2Inverse.Separatrix.exterior_radial_crossing": {
+      "module": "SE2Conjugate.RadialExterior",
+      "article": "inversion_counts_se2",
+      "claim": "prop:radial-existence",
+      "line": 2322,
+      "line_end": 2331,
+      "dependency": "SE2Inverse.Separatrix.height_lt_asymptotic_line",
+      "path": "value/body/body/body/body/body/body/body/body/body/arg/body/body/arg/body/body/body/body/body/body/body/value/arg/fn/arg/fn/fn/fn/fn",
+      "scope": "For b at least w there is exactly one positive crossing of the separatrix height in V. The gap is positive precisely beyond that crossing, and the derivative is positive there."
     }
   },
   "modules": {
@@ -24286,7 +24346,8 @@
     "SE2Conjugate.CentralCuspUnfolding": "3b14fe2ddd3a5179b143dc0f8a7e242f104257b0ba89429f836ee8ba3d6b3dea",
     "SE2Conjugate.CentralCuspCubic": "b7b05acc03d1f761ab04d929a7645962068b64c1b8be93a85fa4cee413b1b73d",
     "SE2Conjugate.CentralCriticalCurve": "8648178a217d5194a1c088868f50e6ffc6bff13519605ee200b6c58695657571",
-    "SE2Conjugate.DoubleFlipNeighborhood": "659379dd3ff05a62036b8190ac466a4826810789183928bdaaed0e0fa08ed12f"
+    "SE2Conjugate.DoubleFlipNeighborhood": "659379dd3ff05a62036b8190ac466a4826810789183928bdaaed0e0fa08ed12f",
+    "SE2Conjugate.RadialExterior": "ad2861fe562b5d7a13299aecf6dbdcb5a0e259340d0235f173fcefd56f64930c"
   },
   "compiled_supplement": {
     "file": "se2-cusp-certificate-objects.zip",
