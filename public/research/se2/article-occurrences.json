@@ -4512,7 +4512,7 @@
           "kind": "lemma",
           "line": 2254,
           "statement_sha256": "0433644fccb34de9fc3d0ad680d7b02918ceee0239f91e095f17730a1637a823",
-          "coverage": "The signed boundary height is strictly convex on the entire real line. Its height-to-radius ratio has one positive minimizer, decreases strictly before it and increases strictly after it. The analytic dependence of the minimizer and minimum on heading is outside these results.",
+          "coverage": "At fixed nonzero heading the strict target inequality has exactly two nonempty open convex components in the physical plane. The signed height is strictly convex, and its polar slope strictly decreases to one minimizing radius and increases thereafter. Analytic dependence on heading and surjectivity of the rotating endpoint map onto the region are separate obligations.",
           "evidence": [
             "SE2Inverse.Separatrix.hyperbolic_deficit_pos",
             "SE2Inverse.Separatrix.radial_bracket_neg",
@@ -4521,7 +4521,9 @@
             "SE2Inverse.Separatrix.ray_slope_minimum",
             "SE2Inverse.Separatrix.radial_height_slope_rises",
             "SE2Inverse.Separatrix.signed_height_strict_convex",
-            "SE2Inverse.Separatrix.ray_slope_branches"
+            "SE2Inverse.Separatrix.ray_slope_branches",
+            "SE2Inverse.Separatrix.plane_sheet_open_convex",
+            "SE2Inverse.Separatrix.plane_sheet_components"
           ]
         },
         {
@@ -4538,9 +4540,11 @@
             "SE2Inverse.Separatrix.ray_two_intersections",
             "SE2Inverse.Separatrix.ray_threshold_contact",
             "SE2Inverse.Separatrix.radial_intermediate_exact",
-            "SE2Inverse.Separatrix.radial_contact_exact"
+            "SE2Inverse.Separatrix.radial_contact_exact",
+            "SE2Inverse.Separatrix.plane_chart_unit",
+            "SE2Inverse.Separatrix.physical_axial_ray"
           ],
-          "coverage": "In V=Rv for v>0 Lean proves the exact scalar boundary counts and positive-gap intervals for every slope, with signed transversality at the two intermediate crossings and a unique contact at threshold. The full physical rotating-source classification and its regularity assertions are separate obligations."
+          "coverage": "The V=0 case has an exact threshold for strict region membership and a unique separatrix source at equality. For v>0 Lean proves the exact scalar boundary counts and positive-gap intervals across all slopes. Rotating-source existence at every point of the region and the full physical regularity assertions are separate obligations."
         },
         {
           "id": "lem:exterior-periods",
@@ -4819,7 +4823,12 @@
           "id": "prop:boundary-full",
           "kind": "proposition",
           "line": 4530,
-          "statement_sha256": "127b3e994421ef8ad14af7b9eefd823b8791f6c645b353ff50f45922fe85d24b"
+          "statement_sha256": "127b3e994421ef8ad14af7b9eefd823b8791f6c645b353ff50f45922fe85d24b",
+          "coverage": "Lean excludes C₃ on the two signed boundary rays for |R|≥4+2W² and both equilibrium classes C₄,C₅ for every nonzero boundary displacement. The asserted full fiber, pre-cut property and unique minimizer remain open in this certificate.",
+          "evidence": [
+            "SE2Inverse.Separatrix.boundary_heading_no_separatrix",
+            "JacobiConcrete.Winding.boundary_heading_no_equilibria"
+          ]
         },
         {
           "id": "prop:Useam-full",
@@ -9830,6 +9839,54 @@
             "SE2Inverse.Separatrix.radial_contact_exact"
           ],
           "scope": "A minimizing ray touches the separatrix graph at exactly one positive radius. This radius is the unique minimizer of the height-to-radius ratio."
+        },
+        {
+          "id": "prop:radial-existence",
+          "line": 2316,
+          "terms": [
+            "SE2Inverse.Separatrix.plane_chart_unit"
+          ],
+          "scope": "The squared chart lengths of a physical unit direction sum to (1+W²)/4."
+        },
+        {
+          "id": "lem:image-convexity",
+          "line": 2254,
+          "terms": [
+            "SE2Inverse.Separatrix.plane_sheet_open_convex"
+          ],
+          "scope": "At fixed nonzero W each signed height inequality defines an open convex set in the original spatial coordinates."
+        },
+        {
+          "id": "lem:image-convexity",
+          "line": 2254,
+          "terms": [
+            "SE2Inverse.Separatrix.plane_sheet_components"
+          ],
+          "scope": "The region above the separatrix height in absolute U has exactly two nonempty connected components in the physical plane, distinguished by sign."
+        },
+        {
+          "id": "prop:radial-existence",
+          "line": 2316,
+          "terms": [
+            "SE2Inverse.Separatrix.physical_axial_ray"
+          ],
+          "scope": "For a physical unit direction with V=0 the strict target region is precisely the open tail R>F(0,w)/u. Only at equality does a separatrix source exist, and it is unique there."
+        },
+        {
+          "id": "prop:boundary-full",
+          "line": 4530,
+          "terms": [
+            "SE2Inverse.Separatrix.boundary_heading_no_separatrix"
+          ],
+          "scope": "For a boundary pose of signed radial displacement R and strict nonzero half-angle coordinate W, |R|≥4+2W² excludes all separatrix sources."
+        },
+        {
+          "id": "prop:boundary-full",
+          "line": 4530,
+          "terms": [
+            "JacobiConcrete.Winding.boundary_heading_no_equilibria"
+          ],
+          "scope": "At every nonzero boundary displacement and strict nonzero principal heading neither equilibrium flow can reach the target, at any nonnegative time or in any winding class."
         }
       ]
     }
@@ -24194,6 +24251,66 @@
       "dependency": "SE2Inverse.Separatrix.ray_slope_minimum",
       "path": "value/body/body/fn/arg/fn/fn",
       "scope": "A minimizing ray touches the separatrix graph at exactly one positive radius. This radius is the unique minimizer of the height-to-radius ratio."
+    },
+    "SE2Inverse.Separatrix.plane_chart_unit": {
+      "module": "SE2Conjugate.FixedHeadingChart",
+      "article": "inversion_counts_se2",
+      "claim": "prop:radial-existence",
+      "line": 2316,
+      "line_end": 2323,
+      "dependency": "SE2Inverse.Separatrix.plane_chart_norm_sq",
+      "path": "value/body/body/body/fn/arg/arg/arg/fn/fn",
+      "scope": "The squared chart lengths of a physical unit direction sum to (1+W²)/4."
+    },
+    "SE2Inverse.Separatrix.plane_sheet_open_convex": {
+      "module": "SE2Conjugate.FixedHeadingPlane",
+      "article": "inversion_counts_se2",
+      "claim": "lem:image-convexity",
+      "line": 2254,
+      "line_end": 2258,
+      "dependency": "SE2Inverse.Separatrix.signed_height_strict_convex",
+      "path": "value/body/body/body/body/body/body/body/arg/body/value/fn/arg/arg/arg/fn/fn",
+      "scope": "At fixed nonzero W each signed height inequality defines an open convex set in the original spatial coordinates."
+    },
+    "SE2Inverse.Separatrix.plane_sheet_components": {
+      "module": "SE2Conjugate.FixedHeadingPlane",
+      "article": "inversion_counts_se2",
+      "claim": "lem:image-convexity",
+      "line": 2254,
+      "line_end": 2258,
+      "dependency": "SE2Inverse.Separatrix.plane_sheet_open_convex",
+      "path": "value/body/body/body/body/body/arg/arg/body/body/body/body/arg/body/body/body/fn/arg/fn/fn/body/body/fn/fn/fn/fn/fn/arg/arg/fn/fn/fn",
+      "scope": "The region above the separatrix height in absolute U has exactly two nonempty connected components in the physical plane, distinguished by sign."
+    },
+    "SE2Inverse.Separatrix.physical_axial_ray": {
+      "module": "SE2Conjugate.FixedHeadingPlane",
+      "article": "inversion_counts_se2",
+      "claim": "prop:radial-existence",
+      "line": 2316,
+      "line_end": 2324,
+      "dependency": "SE2Inverse.Separatrix.graph_iff_unique_source",
+      "path": "value/body/body/body/body/body/body/body/body/arg/arg/body/body/body/body/arg/fn/arg/arg/arg/arg/arg/fn/fn/fn/fn",
+      "scope": "For a physical unit direction with V=0 the strict target region is precisely the open tail R>F(0,w)/u. Only at equality does a separatrix source exist, and it is unique there."
+    },
+    "SE2Inverse.Separatrix.boundary_heading_no_separatrix": {
+      "module": "SE2Conjugate.FixedHeadingPlane",
+      "article": "inversion_counts_se2",
+      "claim": "prop:boundary-full",
+      "line": 4530,
+      "line_end": 4535,
+      "dependency": "SE2Inverse.Separatrix.height_lt_asymptotic_line",
+      "path": "value/body/body/body/body/body/body/body/body/arg/body/body/body/fn/arg/body/fn/arg/body/body/value/fn/fn/fn/fn",
+      "scope": "For a boundary pose of signed radial displacement R and strict nonzero half-angle coordinate W, |R|≥4+2W² excludes all separatrix sources."
+    },
+    "JacobiConcrete.Winding.boundary_heading_no_equilibria": {
+      "module": "SE2Conjugate.BoundaryEquilibria",
+      "article": "inversion_counts_se2",
+      "claim": "prop:boundary-full",
+      "line": 4530,
+      "line_end": 4535,
+      "dependency": "JacobiConcrete.Winding.equilibrium_excludes_target",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "At every nonzero boundary displacement and strict nonzero principal heading neither equilibrium flow can reach the target, at any nonnegative time or in any winding class."
     }
   },
   "modules": {
@@ -24562,11 +24679,17 @@
     "SE2Conjugate.Crossing": "6d1333b9d8832333c103e322a1baa313c92b2142419af301df514e99c838fc46",
     "SE2Conjugate.CriticalContact": "863ca75bc735317765558b9d85b396121362f6ebfcf726d14ef194c38bdca072",
     "SE2Conjugate.CriticalModulus": "28bf66f7ae9c959e79425fdedd2a8f0debd9bfe3bbb7acb85ffe8137d6f06c77",
-    "SE2Conjugate.RadialConvexity": "aaa65af0f72580c6661d27b53e27808faacc73d3931c14015457141446a59747"
+    "SE2Conjugate.RadialConvexity": "aaa65af0f72580c6661d27b53e27808faacc73d3931c14015457141446a59747",
+    "SE2Conjugate.FixedHeadingChart": "0b9ac021af3c024bff528522ec3f518ed3d6b11c0f003c1641fda85d5b6d7054",
+    "SE2Conjugate.FixedHeadingPlane": "208d52d37098ee94001434d5299d52c757aa27ba0998cca625afabe9bc9acaaa",
+    "SE2Conjugate.BoundaryEquilibria": "4a8c9867849587f95afb06c6e0b3baef6919d5a587000261e8cbfa321fe86183",
+    "SE2Conjugate.Zeros": "f6f233eeae18a5b77d068d607d7a3cd497beed86a4d90d915ec607219f96bbd8",
+    "SE2Conjugate.BeforeFirst": "5dd8f6e34193f0be4a2b97fa01c14a365e6eec10ec910d22a0930aca16063ec8",
+    "SE2Conjugate.FirstRootDependence": "1fef77c28bc5f543b262a1d64a63e64931a2214a2675d3e305913422b99aeaee"
   },
   "compiled_supplement": {
     "file": "se2-cusp-certificate-objects.zip",
-    "sha256": "7d46212300b99502dcf24668b3adfe8be3bae6b59f8750abfbfe00458ec10be0",
+    "sha256": "d9cf41babc9ed492c4cc95be76989b6f6190c1dfcd0c67c8f46d8bb6111bcfd9",
     "modules": [
       "SE2Conjugate.RightCuspHighCertificate",
       "SE2Conjugate.RightCuspLowCertificate",
@@ -24585,7 +24708,11 @@
       "SE2Conjugate.Endpoint",
       "SE2Conjugate.Crossing",
       "SE2Conjugate.CriticalContact",
-      "SE2Conjugate.CriticalModulus"
+      "SE2Conjugate.CriticalModulus",
+      "SE2Conjugate.Zeros",
+      "SE2Conjugate.BeforeFirst",
+      "SE2Conjugate.RightCuspCharts",
+      "SE2Conjugate.FirstRootDependence"
     ]
   }
 }

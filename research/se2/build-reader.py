@@ -16,6 +16,13 @@ PAPERS = {
     'inversion_counts_se2': ('Geodesic counts', 'se2-geodesic-counts'),
 }
 NAMES = {
+    'plane_chart_unit': 'Length of a rectified unit ray',
+    'plane_sheet_open_convex': 'Convexity in the physical plane',
+    'plane_sheet_components': 'Two fixed-heading target components',
+    'physical_axial_ray': 'The radius threshold on the zero-transverse ray',
+    'boundary_heading_no_separatrix': 'An explicit boundary exclusion radius',
+    'boundary_heading_no_equilibria': 'Excluding both equilibrium classes',
+
     'radial_height_slope_rises': 'The positive-radius slope increases',
     'signed_height_strict_convex': 'Strict convexity of the signed boundary',
     'ray_slope_branches': 'The two monotone slope branches',
