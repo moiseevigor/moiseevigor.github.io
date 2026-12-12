@@ -4729,7 +4729,7 @@
           "line": 3565,
           "statement_sha256": "b37f5e8ba293271161afdcf627b6343de94086b1017f4208520fdd3f0e9a91b0",
           "previous_id": "source-line-3565",
-          "coverage": "At fixed cutoff Lean verifies both weighted drift comparisons and existence and uniqueness of the squared modulus at every positive level on the positive arc for periods one and above and on the negative arc for all periods. The positive period-zero arc takes exactly the open interval up to its explicit finite ceiling. Lean verifies the displayed weighted drift derivative and strict positivity of the squared-modulus derivative on both signed levels in every period. Analytic dependence, conversion to the target-coordinate derivative, the exhaustive critical-source cover, fold classification and resulting physical counts remain separate obligations.",
+          "coverage": "At fixed cutoff Lean verifies both weighted drift comparisons and existence and uniqueness of the squared modulus at every positive level on the positive arc for periods one and above and on the negative arc for all periods. The positive period-zero arc takes exactly the open interval up to its explicit finite ceiling. Lean verifies the displayed weighted drift derivative and strict positivity of the squared-modulus derivative on both signed levels in every period. Lean proves joint real analyticity of the unique modulus in cutoff and level and a single analytic longitudinal graph on each full-range signed scalar arm. The reconstructed longitudinal coordinate has strictly negative modulus derivative. The residual derivative in target coordinates, the exhaustive critical-source cover, fold classification and resulting physical counts remain separate obligations.",
           "evidence": [
             "SE2Inverse.WeightedDrift.weighted_drift_strictMono",
             "SE2Inverse.ComplementDrift.complementary_level_strictMono",
@@ -4752,7 +4752,16 @@
             "SE2Inverse.AcuteDrift.acute_level_rate_positive_of_quarter",
             "SE2Inverse.AcuteDrift.acute_level_rate_positive",
             "SE2Inverse.ComplementDrift.complementary_level_rate_positive_of_quarter",
-            "SE2Inverse.ComplementDrift.complementary_level_rate_positive"
+            "SE2Inverse.ComplementDrift.complementary_level_rate_positive",
+            "SE2Inverse.SignedBranch.signed_level_analytic",
+            "SE2Inverse.SignedBranch.analytic_inverse_of_simple",
+            "SE2Inverse.SignedBranch.signed_parameter_root",
+            "SE2Inverse.SignedBranch.signed_scalar_rate",
+            "SE2Inverse.SignedBranch.signed_analytic_inverse",
+            "SE2Inverse.SignedBranch.branch_inputs",
+            "SE2Inverse.SignedBranch.signed_graph_of_inverse",
+            "SE2Inverse.SignedBranch.axial_rate_negative",
+            "SE2Inverse.SignedBranch.signed_line_graph"
           ]
         },
         {
@@ -10526,6 +10535,78 @@
             "SE2Inverse.ComplementDrift.complementary_level_rate_positive"
           ],
           "scope": "At fixed cutoff the complementary level has positive modulus derivative throughout every period."
+        },
+        {
+          "id": "prop:nine-source-interval",
+          "line": 3640,
+          "terms": [
+            "SE2Inverse.SignedBranch.signed_level_analytic"
+          ],
+          "scope": "For zero less than cutoff less than squared modulus less than one, both signed levels are real analytic in the two variables."
+        },
+        {
+          "id": "prop:nine-source-interval",
+          "line": 3640,
+          "terms": [
+            "SE2Inverse.SignedBranch.analytic_inverse_of_simple"
+          ],
+          "scope": "Uniqueness identifies each local analytic implicit function with the globally selected modulus."
+        },
+        {
+          "id": "prop:nine-source-interval",
+          "line": 3640,
+          "terms": [
+            "SE2Inverse.SignedBranch.signed_parameter_root"
+          ],
+          "scope": "The positive-level modulus is unique in positive periods on either arc and also in period zero on the complementary arc."
+        },
+        {
+          "id": "prop:nine-source-interval",
+          "line": 3643,
+          "terms": [
+            "SE2Inverse.SignedBranch.signed_scalar_rate"
+          ],
+          "scope": "Both signed levels have positive squared-modulus derivative at each interior graph point."
+        },
+        {
+          "id": "prop:nine-source-interval",
+          "line": 3640,
+          "terms": [
+            "SE2Inverse.SignedBranch.signed_analytic_inverse"
+          ],
+          "scope": "The squared modulus is a single jointly real analytic function of the cutoff and positive drift level on the entire admissible domain for every full-range signed period."
+        },
+        {
+          "id": "prop:nine-source-interval",
+          "line": 3618,
+          "terms": [
+            "SE2Inverse.SignedBranch.branch_inputs"
+          ],
+          "scope": "The manuscript cutoff and required drift vary analytically and stay admissible at every nonzero signed parameter of magnitude below one, for V greater than one and positive w."
+        },
+        {
+          "id": "prop:nine-source-interval",
+          "line": 3618,
+          "terms": [
+            "SE2Inverse.SignedBranch.signed_graph_of_inverse"
+          ],
+          "scope": "Composition with the manuscript inputs gives an analytic modulus and an analytic axial coordinate."
+        },
+        {
+          "id": "prop:nine-source-interval",
+          "line": 3619,
+          "terms": [
+            "SE2Inverse.SignedBranch.axial_rate_negative"
+          ],
+          "scope": "At fixed signed parameter the reconstructed longitudinal coordinate has strictly negative modulus derivative throughout its open admissible interval."
+        },
+        {
+          "id": "prop:nine-source-interval",
+          "line": 3640,
+          "terms": [
+            "SE2Inverse.SignedBranch.signed_line_graph"
+          ],
+          "scope": "In each full-range period the unique squared modulus and the reconstructed longitudinal coordinate are single real analytic functions of the signed parameter on its open arm."
         }
       ]
     }
@@ -25630,6 +25711,96 @@
       "dependency": "SE2Inverse.WeightedDrift.quarter_rate_positive",
       "path": "value/body/body/body/body/body/fn/arg/fn/fn",
       "scope": "At fixed cutoff the complementary level has positive modulus derivative throughout every period."
+    },
+    "SE2Inverse.SignedBranch.signed_level_analytic": {
+      "module": "SE2Conjugate.SignedLevelAnalytic",
+      "article": "inversion_counts_se2",
+      "claim": "prop:nine-source-interval",
+      "line": 3640,
+      "line_end": 3646,
+      "dependency": "JacobiConcrete.AnalyticElliptic.incomplete_analytic",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/value/body/body/fn/arg/fn/fn",
+      "scope": "For zero less than cutoff less than squared modulus less than one, both signed levels are real analytic in the two variables."
+    },
+    "SE2Inverse.SignedBranch.analytic_inverse_of_simple": {
+      "module": "SE2Conjugate.SignedModulusInverse",
+      "article": "inversion_counts_se2",
+      "claim": "prop:nine-source-interval",
+      "line": 3640,
+      "line_end": 3646,
+      "dependency": "SE2Inverse.SignedBranch.signed_level_analytic",
+      "path": "value/body/body/body/body/body/body/arg/body/body/arg/body/body/body/body/value/body/fn/arg/fn/arg/fn/fn/fn/fn/fn/fn",
+      "scope": "Uniqueness identifies each local analytic implicit function with the globally selected modulus."
+    },
+    "SE2Inverse.SignedBranch.signed_parameter_root": {
+      "module": "SE2Conjugate.SignedModulusRoots",
+      "article": "inversion_counts_se2",
+      "claim": "prop:nine-source-interval",
+      "line": 3640,
+      "line_end": 3644,
+      "dependency": "SE2Inverse.AcuteDrift.acute_modulus_unique",
+      "path": "value/body/body/body/body/body/fn/fn/arg/body/fn/fn/fn/arg/body/fn/fn/fn/fn/fn/fn",
+      "scope": "The positive-level modulus is unique in positive periods on either arc and also in period zero on the complementary arc."
+    },
+    "SE2Inverse.SignedBranch.signed_scalar_rate": {
+      "module": "SE2Conjugate.SignedScalarRate",
+      "article": "inversion_counts_se2",
+      "claim": "prop:nine-source-interval",
+      "line": 3643,
+      "line_end": 3646,
+      "dependency": "SE2Inverse.AcuteDrift.acute_level_rate_positive",
+      "path": "value/body/body/body/body/body/body/fn/arg/body/fn/fn/fn/fn/fn",
+      "scope": "Both signed levels have positive squared-modulus derivative at each interior graph point."
+    },
+    "SE2Inverse.SignedBranch.signed_analytic_inverse": {
+      "module": "SE2Conjugate.SignedAnalyticInverse",
+      "article": "inversion_counts_se2",
+      "claim": "prop:nine-source-interval",
+      "line": 3640,
+      "line_end": 3646,
+      "dependency": "SE2Inverse.SignedBranch.analytic_inverse_of_simple",
+      "path": "value/body/body/body/fn/fn/fn/fn",
+      "scope": "The squared modulus is a single jointly real analytic function of the cutoff and positive drift level on the entire admissible domain for every full-range signed period."
+    },
+    "SE2Inverse.SignedBranch.branch_inputs": {
+      "module": "SE2Conjugate.SignedBranchChart",
+      "article": "inversion_counts_se2",
+      "claim": "prop:nine-source-interval",
+      "line": 3618,
+      "line_end": 3624,
+      "dependency": "SE2Inverse.SignedBranch.cutoff_bounds",
+      "path": "value/body/body/body/body/body/body/body/fn/arg/fn/fn/fn/fn",
+      "scope": "The manuscript cutoff and required drift vary analytically and stay admissible at every nonzero signed parameter of magnitude below one, for V greater than one and positive w."
+    },
+    "SE2Inverse.SignedBranch.signed_graph_of_inverse": {
+      "module": "SE2Conjugate.SignedGraphComposition",
+      "article": "inversion_counts_se2",
+      "claim": "prop:nine-source-interval",
+      "line": 3618,
+      "line_end": 3624,
+      "dependency": "SE2Inverse.SignedBranch.axial_analytic",
+      "path": "value/body/body/body/body/body/body/body/body/arg/body/body/body/body/arg/arg/body/body/body/body/body/body/arg/body/body/body/body/value/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "Composition with the manuscript inputs gives an analytic modulus and an analytic axial coordinate."
+    },
+    "SE2Inverse.SignedBranch.axial_rate_negative": {
+      "module": "SE2Conjugate.SignedAxialRate",
+      "article": "inversion_counts_se2",
+      "claim": "prop:nine-source-interval",
+      "line": 3619,
+      "line_end": 3624,
+      "dependency": "SE2Inverse.SignedBranch.cutoff_bounds",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/fn/arg/fn/fn/fn/fn",
+      "scope": "At fixed signed parameter the reconstructed longitudinal coordinate has strictly negative modulus derivative throughout its open admissible interval."
+    },
+    "SE2Inverse.SignedBranch.signed_line_graph": {
+      "module": "SE2Conjugate.SignedBranchGraph",
+      "article": "inversion_counts_se2",
+      "claim": "prop:nine-source-interval",
+      "line": 3640,
+      "line_end": 3647,
+      "dependency": "SE2Inverse.SignedBranch.signed_analytic_inverse",
+      "path": "value/body/body/body/body/body/body/body/fn/arg/fn/fn/fn",
+      "scope": "In each full-range period the unique squared modulus and the reconstructed longitudinal coordinate are single real analytic functions of the signed parameter on its open arm."
     }
   },
   "modules": {
@@ -26048,11 +26219,21 @@
     "SE2Conjugate.AcuteDriftRateProof": "ee65480600a0b9fbafe67658d473c665d2003d0916b715318975e7be596b1292",
     "SE2Conjugate.AcuteDriftSimple": "e7d50ac0521783b192141437db23dd821553b9dad3e74345bff605f038de8c64",
     "SE2Conjugate.ComplementDriftRateProof": "b3a23f859180855c1bd83b17a4f367a75c7d13c64454c38056fba40ccb8e8288",
-    "SE2Conjugate.ComplementDriftSimple": "30bd8281936a5fee939fff146dac2453c29bb029681a89c4580804652ddb0bf5"
+    "SE2Conjugate.ComplementDriftSimple": "30bd8281936a5fee939fff146dac2453c29bb029681a89c4580804652ddb0bf5",
+    "SE2Conjugate.SignedLevelModel": "d2f880acabca40934f577ded159e28a8d532e6112e73a2d081d39f90c24d2158",
+    "SE2Conjugate.SignedLevelAnalytic": "893f300f552cce894415fd91367da9f4e585066ed582418300aeeb0c52a3a4e0",
+    "SE2Conjugate.SignedModulusInverse": "c06746edb5b3e85c36cd46ac6b1ccb191658a21643cd942ca9d1909818238c30",
+    "SE2Conjugate.SignedModulusRoots": "23d5b08b8bf0413f5e6c7f821b95da9da6643142c7b25242cb40a0b34dea04d2",
+    "SE2Conjugate.SignedScalarRate": "804002e48090d7b2d357571aacc726f122ea2c54bfc5a6da555f448913532b5e",
+    "SE2Conjugate.SignedAnalyticInverse": "0e5c194859bcad60a7f9ac710cf5cc641dff482c0e8644d62f417f0a9b552245",
+    "SE2Conjugate.SignedBranchChart": "e88ca14cdc41b9c5246afaf1ea671e38d499cf91ff2e0ef5cf400dc4a26b3c01",
+    "SE2Conjugate.SignedGraphComposition": "4355792b77cce43c7e15131a38886446e18905aa370a43cbef143076317133d1",
+    "SE2Conjugate.SignedAxialRate": "1168e2a3c31dc84b09d2262338914b5404d02ac1ba31b46cc5dc810736bab90c",
+    "SE2Conjugate.SignedBranchGraph": "ab2b96a59130b4f9151b0a2a25f6ab39912a07382377d30a8511f167aa4d785d"
   },
   "compiled_supplement": {
     "file": "se2-cusp-certificate-objects.zip",
-    "sha256": "70338a284bad9949c3ce05432ad685253c1a28f4bee4dba231b9a97e1c0bca88",
+    "sha256": "55ac3a27c185d163d7b6e1d33d49e2a8eef5de1f966827ed1b56224e3fce5e3d",
     "modules": [
       "SE2Conjugate.RightCuspHighCertificate",
       "SE2Conjugate.RightCuspLowCertificate",
@@ -26110,7 +26291,17 @@
       "SE2Conjugate.AcuteDriftRateProof",
       "SE2Conjugate.AcuteDriftSimple",
       "SE2Conjugate.ComplementDriftRateProof",
-      "SE2Conjugate.ComplementDriftSimple"
+      "SE2Conjugate.ComplementDriftSimple",
+      "SE2Conjugate.SignedLevelModel",
+      "SE2Conjugate.SignedLevelAnalytic",
+      "SE2Conjugate.SignedModulusInverse",
+      "SE2Conjugate.SignedModulusRoots",
+      "SE2Conjugate.SignedScalarRate",
+      "SE2Conjugate.SignedAnalyticInverse",
+      "SE2Conjugate.SignedBranchChart",
+      "SE2Conjugate.SignedGraphComposition",
+      "SE2Conjugate.SignedAxialRate",
+      "SE2Conjugate.SignedBranchGraph"
     ]
   }
 }

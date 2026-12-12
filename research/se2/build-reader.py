@@ -16,6 +16,16 @@ PAPERS = {
     'inversion_counts_se2': ('Geodesic counts', 'se2-geodesic-counts'),
 }
 NAMES = {
+    'signed_level_analytic': 'Joint analyticity of the signed level',
+    'analytic_inverse_of_simple': 'Glue the local inverse branches',
+    'signed_parameter_root': 'Unique modulus for both period regimes',
+    'signed_scalar_rate': 'Nonzero derivative in the solved variable',
+    'signed_analytic_inverse': 'Analytic inverse in cutoff and level',
+    'branch_inputs': 'Analytic inputs along the target line',
+    'signed_graph_of_inverse': 'Reconstruct the longitudinal graph',
+    'axial_rate_negative': 'The longitudinal coordinate decreases with modulus',
+    'signed_line_graph': 'Analytic graph on each signed arc',
+
     'density_identity': 'Combine the two derivative terms',
     'weighted_drift_rate': 'Differentiate the weighted drift',
     'weighted_drift_rate_positive': 'Strict positivity of the modulus derivative',
