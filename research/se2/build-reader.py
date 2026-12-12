@@ -16,6 +16,9 @@ PAPERS = {
     'inversion_counts_se2': ('Geodesic counts', 'se2-geodesic-counts'),
 }
 NAMES = {
+    'critical_count_window': 'Choose one interval for all nearby scales',
+    'critical_signed_window_counts': 'Count both signed residuals at finite scale',
+
     'quadratic_height_limit': 'Read the quadratic term from the peak height',
     'height_sign_cases': 'Strict height signs from the leading coefficient',
     'reflected_stationary_offset': 'Reflect the stationary offset',
