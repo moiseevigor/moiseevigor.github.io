@@ -1068,9 +1068,19 @@
             "DoubleFlip.uniform_critical_coefficients",
             "DoubleFlip.critical_level_above_one",
             "DoubleFlip.circle_regular_numerator",
-            "DoubleFlip.cone_level_argument"
+            "DoubleFlip.cone_level_argument",
+            "DoubleFlip.level_profile_first",
+            "DoubleFlip.level_profile_second",
+            "DoubleFlip.fixed_target_scaled_rotation",
+            "DoubleFlip.scaled_rotation_bounds",
+            "DoubleFlip.moving_left_cosine",
+            "DoubleFlip.moving_left_cosine_limit",
+            "DoubleFlip.four_sample_transfer",
+            "DoubleFlip.four_sample_critical_sign",
+            "DoubleFlip.moving_modulus_identity",
+            "DoubleFlip.moving_modulus_limit"
           ],
-          "coverage": "Lean identifies the physical circle numerator with the scaled critical quadratic, proves uniform convergence of all three coefficients, an explicit second-order bound for the leading coefficient, and a level above one at every positive zero of the numerator for sufficiently small angular scale. A compactified perturbation theorem proves curvature negativity once the four curvature coefficients are close. The exact cubic and its coefficient convergence still require formalization, as does the full stated rate for the two lower quadratic coefficients."
+          "coverage": "Lean proves uniform convergence of the physical critical quadratic and the critical level bound. It verifies the rescaled target rotation, the limits of the moving left cosine and squared-modulus correction, and both derivatives of the limiting level profile. Four curvature samples suffice for sign transfer provided the exact curvature is cubic. Identifying that exact cubic and proving its physical sample limits remain open, as do the claimed second-order rates for the two lower critical coefficients."
         },
         {
           "id": "prop:double-flip-neighborhood",
@@ -3395,6 +3405,86 @@
             "DoubleFlip.cone_level_argument"
           ],
           "scope": "The elliptic factor βA+U equals the incomplete second-integral difference plus four complete second integrals times the physical level."
+        },
+        {
+          "id": "prop:double-flip-cone",
+          "line": 2148,
+          "terms": [
+            "DoubleFlip.level_profile_first"
+          ],
+          "scope": "Differentiating the explicit limiting level profile produces the critical quadratic at every scaled drift, with factor k divided by 4d²L."
+        },
+        {
+          "id": "prop:double-flip-cone",
+          "line": 2148,
+          "terms": [
+            "DoubleFlip.level_profile_second"
+          ],
+          "scope": "Differentiating the explicit level profile twice at zero gives the full curvature cubic for every scaled drift. This checks the limiting formula independently of any critical equation."
+        },
+        {
+          "id": "prop:double-flip-cone",
+          "line": 2110,
+          "terms": [
+            "DoubleFlip.fixed_target_scaled_rotation"
+          ],
+          "scope": "The fixed spatial target in the shifted half-angle frame has transverse component t times the regularized width and longitudinal component a/t plus t cubed times the displayed remainder."
+        },
+        {
+          "id": "prop:double-flip-cone",
+          "line": 2114,
+          "terms": [
+            "DoubleFlip.scaled_rotation_bounds"
+          ],
+          "scope": "The scaled width at zero equals 2k−aw/2. The absolute drift correction is bounded by the cube of the angular scale times an explicit polynomial bound in the drift, modulus and rescaled angle."
+        },
+        {
+          "id": "prop:double-flip-cone",
+          "line": 2114,
+          "terms": [
+            "DoubleFlip.moving_left_cosine"
+          ],
+          "scope": "The two circle equations and their signed cosine difference give the exact scaled left endpoint cosine whenever the scaled width is nonzero. An individual endpoint cosine may vanish."
+        },
+        {
+          "id": "prop:double-flip-cone",
+          "line": 2114,
+          "terms": [
+            "DoubleFlip.moving_left_cosine_limit"
+          ],
+          "scope": "For each rescaled angle with nonzero limiting width the regularized left endpoint cosine tends to the profile C₀ in the circle reconstruction."
+        },
+        {
+          "id": "prop:double-flip-cone",
+          "line": 2162,
+          "terms": [
+            "DoubleFlip.four_sample_transfer"
+          ],
+          "scope": "Four pointwise errors control all four cubic coefficients. The resulting sign transfer is conditional on the true signed curvature having a cubic representation."
+        },
+        {
+          "id": "prop:double-flip-cone",
+          "line": 2162,
+          "terms": [
+            "DoubleFlip.four_sample_critical_sign"
+          ],
+          "scope": "Uniformly on compact sets of physical parameters, closeness of a cubic to the scaled limiting curvature at drifts 0,1,2,3 suffices for negativity at every nonnegative root of the exact critical numerator. Identifying the physical curvature and proving its four sample limits remain separate obligations."
+        },
+        {
+          "id": "prop:double-flip-cone",
+          "line": 2114,
+          "terms": [
+            "DoubleFlip.moving_modulus_identity"
+          ],
+          "scope": "The two physical circle equations identify the moving squared modulus as k² plus t² times an explicit regularized correction wherever the scaled width is nonzero."
+        },
+        {
+          "id": "prop:double-flip-cone",
+          "line": 2117,
+          "terms": [
+            "DoubleFlip.moving_modulus_limit"
+          ],
+          "scope": "For each rescaled angle with nonzero limiting width the exact squared-modulus correction divided by t² tends to the manuscript profile M(w)."
         }
       ]
     },
@@ -22491,6 +22581,106 @@
       "dependency": "mul_sub",
       "path": "value/body/body/value/body/body/body/body/fn/arg/fn/arg/arg/arg/fn/fn/fn/fn/fn",
       "scope": "The elliptic factor βA+U equals the incomplete second-integral difference plus four complete second integrals times the physical level."
+    },
+    "DoubleFlip.level_profile_first": {
+      "module": "SE2Conjugate.DoubleFlipCurvatureJet",
+      "article": "first_caustic_se2",
+      "claim": "prop:double-flip-cone",
+      "line": 2148,
+      "line_end": 2151,
+      "dependency": "HasDerivAt.congr_deriv",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "Differentiating the explicit limiting level profile produces the critical quadratic at every scaled drift, with factor k divided by 4d²L."
+    },
+    "DoubleFlip.level_profile_second": {
+      "module": "SE2Conjugate.DoubleFlipCurvatureJet",
+      "article": "first_caustic_se2",
+      "claim": "prop:double-flip-cone",
+      "line": 2148,
+      "line_end": 2160,
+      "dependency": "HasDerivAt.congr_of_eventuallyEq",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "Differentiating the explicit level profile twice at zero gives the full curvature cubic for every scaled drift. This checks the limiting formula independently of any critical equation."
+    },
+    "DoubleFlip.fixed_target_scaled_rotation": {
+      "module": "SE2Conjugate.DoubleFlipMovingWidth",
+      "article": "first_caustic_se2",
+      "claim": "prop:double-flip-cone",
+      "line": 2110,
+      "line_end": 2124,
+      "dependency": "Real.cos_two_mul_eq_one_sub",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/arg/value/arg/arg/fn/arg/arg/arg/fn",
+      "scope": "The fixed spatial target in the shifted half-angle frame has transverse component t times the regularized width and longitudinal component a/t plus t cubed times the displayed remainder."
+    },
+    "DoubleFlip.scaled_rotation_bounds": {
+      "module": "SE2Conjugate.DoubleFlipMovingWidth",
+      "article": "first_caustic_se2",
+      "claim": "prop:double-flip-cone",
+      "line": 2114,
+      "line_end": 2123,
+      "dependency": "Real.abs_sinc_le_one",
+      "path": "value/body/body/body/body/body/arg/value/body/fn",
+      "scope": "The scaled width at zero equals 2k−aw/2. The absolute drift correction is bounded by the cube of the angular scale times an explicit polynomial bound in the drift, modulus and rescaled angle."
+    },
+    "DoubleFlip.moving_left_cosine": {
+      "module": "SE2Conjugate.DoubleFlipMovingCircle",
+      "article": "first_caustic_se2",
+      "claim": "prop:double-flip-cone",
+      "line": 2114,
+      "line_end": 2125,
+      "dependency": "DoubleFlip.moving_sine_squares",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/value/fn/fn/fn/fn/fn",
+      "scope": "The two circle equations and their signed cosine difference give the exact scaled left endpoint cosine whenever the scaled width is nonzero. An individual endpoint cosine may vanish."
+    },
+    "DoubleFlip.moving_left_cosine_limit": {
+      "module": "SE2Conjugate.DoubleFlipMovingCircle",
+      "article": "first_caustic_se2",
+      "claim": "prop:double-flip-cone",
+      "line": 2114,
+      "line_end": 2125,
+      "dependency": "DoubleFlip.scaled_rotation_bounds",
+      "path": "value/body/body/body/body/body/value/arg/fn/fn/fn/fn/fn",
+      "scope": "For each rescaled angle with nonzero limiting width the regularized left endpoint cosine tends to the profile C₀ in the circle reconstruction."
+    },
+    "DoubleFlip.four_sample_transfer": {
+      "module": "SE2Conjugate.DoubleFlipInterpolation",
+      "article": "first_caustic_se2",
+      "claim": "prop:double-flip-cone",
+      "line": 2162,
+      "line_end": 2175,
+      "dependency": "DoubleFlip.four_sample_bound",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/value/body/value/fn/fn/fn/fn/fn",
+      "scope": "Four pointwise errors control all four cubic coefficients. The resulting sign transfer is conditional on the true signed curvature having a cubic representation."
+    },
+    "DoubleFlip.four_sample_critical_sign": {
+      "module": "SE2Conjugate.DoubleFlipFourSamples",
+      "article": "first_caustic_se2",
+      "claim": "prop:double-flip-cone",
+      "line": 2162,
+      "line_end": 2177,
+      "dependency": "DoubleFlip.four_sample_transfer",
+      "path": "value/body/body/body/arg/body/body/arg/body/body/arg/arg/arg/arg/arg/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/fn/arg/body/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "Uniformly on compact sets of physical parameters, closeness of a cubic to the scaled limiting curvature at drifts 0,1,2,3 suffices for negativity at every nonnegative root of the exact critical numerator. Identifying the physical curvature and proving its four sample limits remain separate obligations."
+    },
+    "DoubleFlip.moving_modulus_identity": {
+      "module": "SE2Conjugate.DoubleFlipMovingCircle",
+      "article": "first_caustic_se2",
+      "claim": "prop:double-flip-cone",
+      "line": 2114,
+      "line_end": 2123,
+      "dependency": "DoubleFlip.moving_left_cosine",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/value/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "The two physical circle equations identify the moving squared modulus as k² plus t² times an explicit regularized correction wherever the scaled width is nonzero."
+    },
+    "DoubleFlip.moving_modulus_limit": {
+      "module": "SE2Conjugate.DoubleFlipMovingCircle",
+      "article": "first_caustic_se2",
+      "claim": "prop:double-flip-cone",
+      "line": 2117,
+      "line_end": 2123,
+      "dependency": "DoubleFlip.moving_left_cosine_limit",
+      "path": "value/body/body/body/body/body/value/fn/fn/fn/fn/fn",
+      "scope": "For each rescaled angle with nonzero limiting width the exact squared-modulus correction divided by t² tends to the manuscript profile M(w)."
     }
   },
   "modules": {
@@ -22797,7 +22987,12 @@
     "SE2Conjugate.DoubleFlipCriticalLimit": "5dc018d68f52dff606baeeb03286d55ad31b40efac393fcd556ae58a64e1504b",
     "SE2Conjugate.DoubleFlipCriticalLevel": "b655ac6644231a6c7a95cc0dd73db21d361fd10b13a4e9b4e62f817d0b395869",
     "SE2Conjugate.DoubleFlipRegularNumerator": "e2605b6910fac5b812f4344cf4b25ac62d4c6cb541b482025c349ad698706b4c",
-    "SE2Conjugate.DoubleFlipCircleData": "297b81ad6cb76486413dc73f791253d1dd58f8b39e3cab81b0a5596043da89e0"
+    "SE2Conjugate.DoubleFlipCircleData": "297b81ad6cb76486413dc73f791253d1dd58f8b39e3cab81b0a5596043da89e0",
+    "SE2Conjugate.DoubleFlipCurvatureJet": "82cdca65e0ca8917b03c4b668543a8730ccfe6ad3b6f0087c90b11aa739799f9",
+    "SE2Conjugate.DoubleFlipMovingWidth": "226a3ab30f1db163717b9f8d89370e5789a731585fa8a17103a155ce077f4e86",
+    "SE2Conjugate.DoubleFlipMovingCircle": "59c19c99288a0ffb04761d2bf61e0ace6260a3e59b1fd010e09dd9afa2420b34",
+    "SE2Conjugate.DoubleFlipInterpolation": "5dabc83cb3e3e9d3bef7394e084f36b7e8259751837a1f842353b898e02825bd",
+    "SE2Conjugate.DoubleFlipFourSamples": "d5460c76ae05d05c6e37ba7a60f8c5bf16fc6ed2839ad7f394ae803d8bebdcd0"
   },
   "compiled_supplement": {
     "file": "se2-cusp-certificate-objects.zip",

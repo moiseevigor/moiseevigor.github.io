@@ -16,6 +16,17 @@ PAPERS = {
     'inversion_counts_se2': ('Geodesic counts', 'se2-geodesic-counts'),
 }
 NAMES = {
+    'level_profile_first': 'First derivative of the rescaled level profile',
+    'level_profile_second': 'Second derivative of the rescaled level profile',
+    'fixed_target_scaled_rotation': 'Exact rotation of the fixed target',
+    'scaled_rotation_bounds': 'Cubic drift error and limiting width',
+    'moving_left_cosine': 'Reconstructing the moving endpoint cosine',
+    'moving_left_cosine_limit': 'Limit of the moving endpoint cosine',
+    'four_sample_transfer': 'Four samples control every cubic coefficient',
+    'four_sample_critical_sign': 'A four-sample sign criterion at physical critical roots',
+    'moving_modulus_identity': 'Exact moving squared modulus',
+    'moving_modulus_limit': 'Limiting correction to the squared modulus',
+
     'critical_numerator_polynomial': 'The critical numerator as a polynomial',
     'physical_critical_identity': 'Critical polynomial in physical circle coordinates',
     'uniform_critical_coefficients': 'Uniform limit of the physical critical quadratic',
