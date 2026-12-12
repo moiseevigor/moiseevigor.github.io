@@ -4880,7 +4880,7 @@
           "line": 4157,
           "statement_sha256": "a1a04a35b3cc8712cf96247e35512c8cb856da8696789cb97f57d25b79986d03",
           "previous_id": "source-line-4157",
-          "coverage": "Lean verifies the local two-or-zero count for a strictly concave residual under the stationary-point, regularity and endpoint hypotheses, including simplicity of both roots. It proves the exact displacements and simplicity for the two limiting quadratics and excludes roots at negative limiting height. For the concrete elliptic residual at zero inverse scale Lean proves the unique admissible root, its zero slope, strict local maximum and exact quadratic factor with the stated center coefficient. All sufficiently large physical sources of both selected families lie in any prescribed neighborhood of that offset. Finite-scale continuation of the maximum, the height expansion and the asymptotic root errors remain separate obligations.",
+          "coverage": "Lean verifies the local two-or-zero count for a strictly concave residual under the stationary-point, regularity and endpoint hypotheses, including simplicity of both roots. It proves the exact displacements and simplicity for the two limiting quadratics and excludes roots at negative limiting height. For the concrete elliptic residual at zero inverse scale Lean proves the unique admissible root, its zero slope, strict local maximum and exact quadratic factor with the stated center coefficient. All sufficiently large physical sources of both selected families lie in any prescribed neighborhood of that offset. Lean verifies the exact second derivative, continuation of the stationary offset as a locally unique analytic graph, strict negative curvature nearby and the first derivative of the peak height. The quadratic height coefficient, finite-scale family counts and asymptotic root errors remain separate obligations.",
           "evidence": [
             "SE2Inverse.CriticalSplit.linear_split",
             "SE2Inverse.CriticalSplit.quadratic_split",
@@ -4894,7 +4894,13 @@
             "JacobiConcrete.HalfTurn.critical_residual_slice",
             "JacobiConcrete.HalfTurn.critical_residual_maximum",
             "JacobiConcrete.HalfTurn.critical_slice_root_iff",
-            "JacobiConcrete.HalfTurn.critical_source_confinement"
+            "JacobiConcrete.HalfTurn.critical_source_confinement",
+            "JacobiConcrete.HalfTurn.square_factor_curvature",
+            "JacobiConcrete.HalfTurn.critical_target_analytic",
+            "JacobiConcrete.HalfTurn.critical_residual_curvature",
+            "JacobiConcrete.HalfTurn.analytic_peak_graph",
+            "JacobiConcrete.HalfTurn.critical_moving_peak",
+            "JacobiConcrete.HalfTurn.critical_height_rate"
           ]
         },
         {
@@ -10892,6 +10898,54 @@
             "JacobiConcrete.HalfTurn.critical_source_confinement"
           ],
           "scope": "Every open neighborhood of the critical offset contains all sufficiently large physical sources of both selected signs. The threshold scale can depend on the neighborhood."
+        },
+        {
+          "id": "thm:dilation-critical",
+          "line": 4184,
+          "terms": [
+            "JacobiConcrete.HalfTurn.square_factor_curvature"
+          ],
+          "scope": "For a twice continuously differentiable stationary zero, the continuous negative-square factor gives minus twice its center value as the second derivative."
+        },
+        {
+          "id": "thm:dilation-critical",
+          "line": 4184,
+          "terms": [
+            "JacobiConcrete.HalfTurn.critical_target_analytic"
+          ],
+          "scope": "The concrete critical target lies in the interior analytic chart for the signed residual in inverse scale and offset."
+        },
+        {
+          "id": "thm:dilation-critical",
+          "line": 4184,
+          "terms": [
+            "JacobiConcrete.HalfTurn.critical_residual_curvature"
+          ],
+          "scope": "The second offset derivative of the original residual is minus twice the printed positive coefficient at zero inverse scale."
+        },
+        {
+          "id": "thm:dilation-critical",
+          "line": 4187,
+          "terms": [
+            "JacobiConcrete.HalfTurn.analytic_peak_graph"
+          ],
+          "scope": "For an analytic scalar family a stationary point of strictly negative fiber curvature continues as a locally unique analytic stationary graph, with negative curvature in a joint neighborhood."
+        },
+        {
+          "id": "thm:dilation-critical",
+          "line": 4187,
+          "terms": [
+            "JacobiConcrete.HalfTurn.critical_moving_peak"
+          ],
+          "scope": "At a critical SE(2) target each selected signed residual has an analytic graph of stationary offsets for nearby inverse scales. The stationary offset is locally unique and the offset curvature is strictly negative nearby."
+        },
+        {
+          "id": "thm:dilation-critical",
+          "line": 4189,
+          "terms": [
+            "JacobiConcrete.HalfTurn.critical_height_rate"
+          ],
+          "scope": "Along any differentiable path through the critical offset, the derivative of the residual height equals its inverse-scale partial derivative at the center. This applies to the analytic peak graph."
         }
       ]
     }
@@ -26396,6 +26450,66 @@
       "dependency": "JacobiConcrete.HalfTurn.dilation_polynomial_localization",
       "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/fn/arg/arg/fn/fn/fn/fn/fn/fn/fn",
       "scope": "Every open neighborhood of the critical offset contains all sufficiently large physical sources of both selected signs. The threshold scale can depend on the neighborhood."
+    },
+    "JacobiConcrete.HalfTurn.square_factor_curvature": {
+      "module": "SE2Conjugate.CriticalSquareCurvature",
+      "article": "inversion_counts_se2",
+      "claim": "thm:dilation-critical",
+      "line": 4184,
+      "line_end": 4186,
+      "dependency": "HasDerivAt.lhopital_zero_nhdsNE",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/value/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "For a twice continuously differentiable stationary zero, the continuous negative-square factor gives minus twice its center value as the second derivative."
+    },
+    "JacobiConcrete.HalfTurn.critical_target_analytic": {
+      "module": "SE2Conjugate.CriticalResidualCurvature",
+      "article": "inversion_counts_se2",
+      "claim": "thm:dilation-critical",
+      "line": 4184,
+      "line_end": 4188,
+      "dependency": "JacobiConcrete.HalfTurn.dilation_residual_analytic",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "The concrete critical target lies in the interior analytic chart for the signed residual in inverse scale and offset."
+    },
+    "JacobiConcrete.HalfTurn.critical_residual_curvature": {
+      "module": "SE2Conjugate.CriticalResidualCurvature",
+      "article": "inversion_counts_se2",
+      "claim": "thm:dilation-critical",
+      "line": 4184,
+      "line_end": 4186,
+      "dependency": "JacobiConcrete.HalfTurn.square_factor_curvature",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/body/body/value/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "The second offset derivative of the original residual is minus twice the printed positive coefficient at zero inverse scale."
+    },
+    "JacobiConcrete.HalfTurn.analytic_peak_graph": {
+      "module": "SE2Conjugate.AnalyticPeakGraph",
+      "article": "inversion_counts_se2",
+      "claim": "thm:dilation-critical",
+      "line": 4187,
+      "line_end": 4188,
+      "dependency": "ContDiffAt.contDiffAt_implicitFunction",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/arg/arg/fn/arg/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "For an analytic scalar family a stationary point of strictly negative fiber curvature continues as a locally unique analytic stationary graph, with negative curvature in a joint neighborhood."
+    },
+    "JacobiConcrete.HalfTurn.critical_moving_peak": {
+      "module": "SE2Conjugate.CriticalMovingPeak",
+      "article": "inversion_counts_se2",
+      "claim": "thm:dilation-critical",
+      "line": 4187,
+      "line_end": 4192,
+      "dependency": "JacobiConcrete.HalfTurn.analytic_peak_graph",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/arg/body/body/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "At a critical SE(2) target each selected signed residual has an analytic graph of stationary offsets for nearby inverse scales. The stationary offset is locally unique and the offset curvature is strictly negative nearby."
+    },
+    "JacobiConcrete.HalfTurn.critical_height_rate": {
+      "module": "SE2Conjugate.CriticalMovingPeak",
+      "article": "inversion_counts_se2",
+      "claim": "thm:dilation-critical",
+      "line": 4189,
+      "line_end": 4192,
+      "dependency": "JacobiConcrete.HalfTurn.critical_residual_maximum",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/value/arg/arg/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "Along any differentiable path through the critical offset, the derivative of the residual height equals its inverse-scale partial derivative at the center. This applies to the analytic peak graph."
     }
   },
   "modules": {
@@ -26839,11 +26953,15 @@
     "SE2Conjugate.CriticalDilationSplit": "460bd5467f38f39fb88f47c5478f13001ccb216b767fa7704e63e7c0901cec72",
     "SE2Conjugate.DilationCriticalFactor": "500852795fdcac4e55968ea85c7b50a05f0dbeddda63e12f5f2e3ff7b88226f9",
     "SE2Conjugate.DilationCriticalSlice": "e8d839de20bf72a27a982a5e2fea63da952fb48b99ee9ee2958b017f38c5e8d4",
-    "SE2Conjugate.CriticalSourceConfinement": "f3abb82be9ec0c25d5a62ebf3da03d6a599d3f677f81907ba54fc10d3ce8dcc5"
+    "SE2Conjugate.CriticalSourceConfinement": "f3abb82be9ec0c25d5a62ebf3da03d6a599d3f677f81907ba54fc10d3ce8dcc5",
+    "SE2Conjugate.CriticalSquareCurvature": "0ff137184d442bb7d69943c2dc7072ad92b3b01e65e0d9ed265a4b8eba46b85b",
+    "SE2Conjugate.CriticalResidualCurvature": "aee19aeb6fbcc2f182829b00084af7ab4eaaea8ea8bb8fb2a0384380b506ccc7",
+    "SE2Conjugate.AnalyticPeakGraph": "25be1ebc9738b24ea617d281644684f916f9642057df82407ca607c4e2a89ec8",
+    "SE2Conjugate.CriticalMovingPeak": "044c63656bd16d12745084ffb81dcbb06be93ad377fa3d6071214106cdbf5b0b"
   },
   "compiled_supplement": {
     "file": "se2-cusp-certificate-objects.zip",
-    "sha256": "f26515a50313545c02a36aef3195c8941920b58a4b7793efb67367b5af3e201d",
+    "sha256": "40fbcf6e616ea0dbd54027a184374ea374c428285b621fa999ec5e0ef5a4edd2",
     "modules": [
       "SE2Conjugate.RightCuspHighCertificate",
       "SE2Conjugate.RightCuspLowCertificate",
@@ -26926,7 +27044,11 @@
       "SE2Conjugate.CriticalDilationSplit",
       "SE2Conjugate.DilationCriticalFactor",
       "SE2Conjugate.DilationCriticalSlice",
-      "SE2Conjugate.CriticalSourceConfinement"
+      "SE2Conjugate.CriticalSourceConfinement",
+      "SE2Conjugate.CriticalSquareCurvature",
+      "SE2Conjugate.CriticalResidualCurvature",
+      "SE2Conjugate.AnalyticPeakGraph",
+      "SE2Conjugate.CriticalMovingPeak"
     ]
   }
 }

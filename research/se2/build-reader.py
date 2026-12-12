@@ -16,6 +16,13 @@ PAPERS = {
     'inversion_counts_se2': ('Geodesic counts', 'se2-geodesic-counts'),
 }
 NAMES = {
+    'square_factor_curvature': 'Recover curvature from the quadratic factor',
+    'critical_target_analytic': 'Joint analyticity at the critical target',
+    'critical_residual_curvature': 'The exact critical curvature',
+    'analytic_peak_graph': 'A nondegenerate maximum continues analytically',
+    'critical_moving_peak': 'The moving critical offset',
+    'critical_height_rate': 'The first derivative of the maximum height',
+
     'critical_modulus_square': 'Factor the critical modulus difference',
     'critical_gap_rate': 'Positive drift derivative at threshold',
     'critical_gap_factor': 'Factor the elliptic drift difference',
