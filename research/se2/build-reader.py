@@ -16,6 +16,13 @@ PAPERS = {
     'inversion_counts_se2': ('Geodesic counts', 'se2-geodesic-counts'),
 }
 NAMES = {
+    'sector_five_term_gap': 'Bound the elliptic gap by five terms',
+    'sector_large_gap': 'Exclude large moduli by their drift',
+    'sector_small_drift': 'Separate the two lower modulus ranges',
+    'sector_drift_inequality': 'Bound the drift using the heading',
+    'exterior_sector_first_quarter': 'Exclude all completed periods in the sector',
+    'exterior_sector_regular': 'Rule out a rotating conjugate value',
+
     'signed_arm_geometry': 'Separate the four signed endpoints',
     'signed_arm_occupancy': 'Locate one root in each occupied neighborhood',
     'signed_arm_wrap_stable': 'Identify the wrap near a limiting cut',
@@ -1403,6 +1410,8 @@ def build():
                     records[key]['read'] = '/articles/se2-geodesic-counts/#dilation-limiting-roots'
                 if (paper, item['id']) == ('inversion_counts_se2', 'prop:dilation-obstruction'):
                     records[key]['read'] = '/articles/se2-geodesic-counts/#dilation-obstruction'
+                if (paper, item['id']) == ('inversion_counts_se2', 'cor:exterior-sector-count'):
+                    records[key]['read'] = '/articles/se2-geodesic-counts/#exterior-sector'
                 if (paper, item['id']) == ('inversion_counts_se2', 'lem:exterior-periods'):
                     records[key]['read'] = '/articles/se2-geodesic-counts/#exterior-period-bound'
                 if (paper, item['id']) == ('first_caustic_se2', 'thm:closed'):

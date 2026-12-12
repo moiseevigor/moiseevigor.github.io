@@ -4685,7 +4685,16 @@
           "id": "cor:exterior-sector-count",
           "kind": "corollary",
           "line": 2484,
-          "statement_sha256": "3b07684b44f97ab4be91839e13ecff20d92597b501b48c88f60e8187cdbf3dc4"
+          "statement_sha256": "3b07684b44f97ab4be91839e13ecff20d92597b501b48c88f60e8187cdbf3dc4",
+          "coverage": "At absolute heading parameter 3/4 and |U|≤|V|/2, every rotating source at positive time has period zero and is regular. The proof checks the lower and upper elliptic drift bounds throughout the modulus interval and the physical endpoint differential for both spatial signs. The exact zero-winding count across all regimes and unique global minimality still require separate evidence.",
+          "evidence": [
+            "JacobiConcrete.HalfTurn.sector_five_term_gap",
+            "JacobiConcrete.HalfTurn.sector_large_gap",
+            "JacobiConcrete.HalfTurn.sector_small_drift",
+            "JacobiConcrete.HalfTurn.sector_drift_inequality",
+            "JacobiConcrete.HalfTurn.exterior_sector_first_quarter",
+            "JacobiConcrete.HalfTurn.exterior_sector_regular"
+          ]
         },
         {
           "id": "prop:exterior-three",
@@ -11837,6 +11846,54 @@
             "SE2Inverse.RayProfile.fixed_cell_source_count"
           ],
           "scope": "For generic principal angles the canonical positive rotating source count is eventually three for cell zero and four for each fixed positive cell. The radius threshold may depend on the cell."
+        },
+        {
+          "id": "cor:exterior-sector-count",
+          "line": 2520,
+          "terms": [
+            "JacobiConcrete.HalfTurn.sector_five_term_gap"
+          ],
+          "scope": "The first five weighted sine moments give the printed polynomial lower bound for K−E. The next term is strictly positive for every squared modulus between zero and one."
+        },
+        {
+          "id": "cor:exterior-sector-count",
+          "line": 2527,
+          "terms": [
+            "JacobiConcrete.HalfTurn.sector_large_gap"
+          ],
+          "scope": "At m=4/5 the five-term lower bound exceeds one. Monotonicity carries the strict bound to every larger admissible modulus."
+        },
+        {
+          "id": "cor:exterior-sector-count",
+          "line": 2507,
+          "terms": [
+            "JacobiConcrete.HalfTurn.sector_small_drift"
+          ],
+          "scope": "The square-root denominator estimate bounds the endpoint drift strictly below 3m/2 on the two lower squared-modulus intervals."
+        },
+        {
+          "id": "cor:exterior-sector-count",
+          "line": 2497,
+          "terms": [
+            "JacobiConcrete.HalfTurn.sector_drift_inequality"
+          ],
+          "scope": "At absolute heading parameter 3/4 the actual midpoint components imply m≥9/25 and the denominator-cleared drift inequality. Completing the square controls its numerator by 1/5."
+        },
+        {
+          "id": "cor:exterior-sector-count",
+          "line": 2527,
+          "terms": [
+            "JacobiConcrete.HalfTurn.exterior_sector_first_quarter"
+          ],
+          "scope": "Every positive-time rotating midpoint with absolute heading parameter 3/4 and absolute U at most half absolute V has actual period zero and p<K(k)."
+        },
+        {
+          "id": "cor:exterior-sector-count",
+          "line": 2485,
+          "terms": [
+            "JacobiConcrete.HalfTurn.exterior_sector_regular"
+          ],
+          "scope": "For both spatial signs, every positive-time rotating source reaching the stated sector has trivial kernel for the full manuscript endpoint differential."
         }
       ]
     }
@@ -28381,6 +28438,66 @@
       "dependency": "SE2Inverse.RayProfile.ray_source_root_ncard",
       "path": "value/body/body/body/body/body/body/arg/fn/arg/fn/fn/fn/fn/fn",
       "scope": "For generic principal angles the canonical positive rotating source count is eventually three for cell zero and four for each fixed positive cell. The radius threshold may depend on the cell."
+    },
+    "JacobiConcrete.HalfTurn.sector_five_term_gap": {
+      "module": "SE2Conjugate.ExteriorSectorGap",
+      "article": "inversion_counts_se2",
+      "claim": "cor:exterior-sector-count",
+      "line": 2520,
+      "line_end": 2526,
+      "dependency": "SE2Inverse.Trial.Chart.finite_drift_lower",
+      "path": "value/body/body/value/fn/fn/fn",
+      "scope": "The first five weighted sine moments give the printed polynomial lower bound for K−E. The next term is strictly positive for every squared modulus between zero and one."
+    },
+    "JacobiConcrete.HalfTurn.sector_large_gap": {
+      "module": "SE2Conjugate.ExteriorSectorGap",
+      "article": "inversion_counts_se2",
+      "claim": "cor:exterior-sector-count",
+      "line": 2527,
+      "line_end": 2529,
+      "dependency": "JacobiConcrete.HalfTurn.sector_five_term_gap",
+      "path": "value/body/body/body/body/fn/arg/body/value/fn/fn",
+      "scope": "At m=4/5 the five-term lower bound exceeds one. Monotonicity carries the strict bound to every larger admissible modulus."
+    },
+    "JacobiConcrete.HalfTurn.sector_small_drift": {
+      "module": "SE2Conjugate.ExteriorSectorGap",
+      "article": "inversion_counts_se2",
+      "claim": "cor:exterior-sector-count",
+      "line": 2507,
+      "line_end": 2518,
+      "dependency": "Real.sq_sqrt",
+      "path": "value/body/body/body/body/body/body/value/fn/fn",
+      "scope": "The square-root denominator estimate bounds the endpoint drift strictly below 3m/2 on the two lower squared-modulus intervals."
+    },
+    "JacobiConcrete.HalfTurn.sector_drift_inequality": {
+      "module": "SE2Conjugate.ExteriorSectorCount",
+      "article": "inversion_counts_se2",
+      "claim": "cor:exterior-sector-count",
+      "line": 2497,
+      "line_end": 2509,
+      "dependency": "JacobiConcrete.HalfTurn.exterior_heading_modulus",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/value/fn/fn/fn/fn",
+      "scope": "At absolute heading parameter 3/4 the actual midpoint components imply m≥9/25 and the denominator-cleared drift inequality. Completing the square controls its numerator by 1/5."
+    },
+    "JacobiConcrete.HalfTurn.exterior_sector_first_quarter": {
+      "module": "SE2Conjugate.ExteriorSectorCount",
+      "article": "inversion_counts_se2",
+      "claim": "cor:exterior-sector-count",
+      "line": 2527,
+      "line_end": 2533,
+      "dependency": "JacobiConcrete.HalfTurn.midpoint_completed_period_drift",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/fn/arg/body/fn/arg/body/arg/body/body/fn/arg/body/fn/arg/body/arg/body/body/value/fn/fn/fn/fn",
+      "scope": "Every positive-time rotating midpoint with absolute heading parameter 3/4 and absolute U at most half absolute V has actual period zero and p<K(k)."
+    },
+    "JacobiConcrete.HalfTurn.exterior_sector_regular": {
+      "module": "SE2Conjugate.ExteriorSectorRegular",
+      "article": "inversion_counts_se2",
+      "claim": "cor:exterior-sector-count",
+      "line": 2485,
+      "line_end": 2492,
+      "dependency": "JacobiConcrete.AmplitudeChart.paper_kernel_iff_J2",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/arg/fn/arg/fn/fn/fn/fn/fn",
+      "scope": "For both spatial signs, every positive-time rotating source reaching the stated sector has trivial kernel for the full manuscript endpoint differential."
     }
   },
   "modules": {
@@ -28878,11 +28995,14 @@
     "SE2Conjugate.FixedCellSourceFiber": "c3f48d5382a99c1b0c1f05d4e2e4c49e08e4e17120b6dface412eb0e1647e607",
     "SE2Conjugate.FixedCellOccupancy": "9610487cd2d185b7de3802799bdfe8d911a344434de4e6ad29e312170faa3522",
     "SE2Conjugate.FixedCellInactive": "742b9dfed0a2d61abb684a0b252b4bb3b22781f00d702b8c44ee42e677f1bcbc",
-    "SE2Conjugate.FixedCellCount": "1c9e9d4ff20ce9fb9eb3207bd29a602cc041ae732306d7b2b6d9c3beb60d45e6"
+    "SE2Conjugate.FixedCellCount": "1c9e9d4ff20ce9fb9eb3207bd29a602cc041ae732306d7b2b6d9c3beb60d45e6",
+    "SE2Conjugate.ExteriorSectorGap": "ceaccd658afae330e2a4c2329c5bd6c551775e6d37f73b9dca59551688691be9",
+    "SE2Conjugate.ExteriorSectorCount": "571ce4e8d1e203c446198dd7f15957d9bf3e66b1fc86997d040de52e0a5e315b",
+    "SE2Conjugate.ExteriorSectorRegular": "1c6e46d5703391d8329bf034346a42e5d92c690d693bfeb6e8e676be830c0cb2"
   },
   "compiled_supplement": {
     "file": "se2-cusp-certificate-objects.zip",
-    "sha256": "d006ebc93569736b12e1709a2cb763e4010dbc41d3e2b7d5940ba4333e0a631c",
+    "sha256": "b013d106e661a88cb6baaa363757aaf0a1d9055b82cd04f1f9747e993ad52d1c",
     "modules": [
       "SE2Conjugate.RightCuspHighCertificate",
       "SE2Conjugate.RightCuspLowCertificate",
@@ -29019,7 +29139,10 @@
       "SE2Conjugate.FixedCellSourceFiber",
       "SE2Conjugate.FixedCellOccupancy",
       "SE2Conjugate.FixedCellInactive",
-      "SE2Conjugate.FixedCellCount"
+      "SE2Conjugate.FixedCellCount",
+      "SE2Conjugate.ExteriorSectorGap",
+      "SE2Conjugate.ExteriorSectorCount",
+      "SE2Conjugate.ExteriorSectorRegular"
     ]
   }
 }
