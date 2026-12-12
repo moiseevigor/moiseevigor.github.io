@@ -16,6 +16,9 @@ PAPERS = {
     'inversion_counts_se2': ('Geodesic counts', 'se2-geodesic-counts'),
 }
 NAMES = {
+    'moving_angles_smooth': 'Smooth endpoint angles through a cosine flip',
+    'elliptic_arc_smooth': 'Smooth dependence on modulus and arc endpoints',
+
     'reciprocal_drift_rate': 'How the reciprocal period changes with squared modulus',
     'moving_level_profile_limit': 'The first-order limit of the reconstructed level',
 

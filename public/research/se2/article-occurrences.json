@@ -1094,9 +1094,11 @@
             "DoubleFlip.elliptic_arc_rate",
             "DoubleFlip.moving_arc_first",
             "DoubleFlip.reciprocal_drift_rate",
-            "DoubleFlip.moving_level_profile_limit"
+            "DoubleFlip.moving_level_profile_limit",
+            "DoubleFlip.moving_angles_smooth",
+            "DoubleFlip.elliptic_arc_smooth"
           ],
-          "coverage": "Lean verifies uniform convergence of the critical quadratic, the critical level bound, and the limiting level profile and its first two derivatives. The modulus correction converges after two angular derivatives at each fixed angle of nonzero limiting width. Both endpoint lifts select the forward arc. Their two linear coefficients are proved, and their cubic remainder estimates are open. The constant and linear terms of the reconstructed elliptic residual are verified. Its cubic remainder remains open. The reconstructed level has the stated first-order profile at fixed rescaled angle and nonzero limiting width. Its uniform twice-differentiated expansion remains open. On each admissible principal slice the exact scaled curvature is cubic in displacement. The physical polynomial covers every positive displacement. The sign criterion for a cubic uses only the four admissible samples at 1, 2, 3 and 4. These limits and the claimed second-order rates for the two lower critical coefficients remain open."
+          "coverage": "Lean verifies uniform convergence of the critical quadratic, the critical level bound, and the limiting level profile and its first two derivatives. The modulus correction converges after two angular derivatives at each fixed angle of nonzero limiting width. Both endpoint lifts select the forward arc. Their two linear coefficients are proved, and their cubic remainder estimates are open. The constant and linear terms of the reconstructed elliptic residual are verified. Its cubic remainder remains open. The reconstructed level has the stated first-order profile at fixed rescaled angle and nonzero limiting width. Its uniform twice-differentiated expansion remains open. On each admissible principal slice the exact scaled curvature is cubic in displacement. The physical polynomial covers every positive displacement. The sign criterion for a cubic uses only the four admissible samples at 1, 2, 3 and 4. These limits and the claimed second-order rates for the two lower critical coefficients remain open. The signed angle lifts and the elliptic arc separately have joint C³ regularity at the stated interior chart points."
         },
         {
           "id": "prop:double-flip-neighborhood",
@@ -3629,6 +3631,22 @@
             "DoubleFlip.moving_level_profile_limit"
           ],
           "scope": "After removing the singular drift and the central half-cell, the reconstructed level divided by the angular scale converges to J(w) at every fixed w of nonzero limiting width. Uniform convergence after two angular derivatives remains open."
+        },
+        {
+          "id": "prop:double-flip-cone",
+          "line": 2143,
+          "terms": [
+            "DoubleFlip.moving_angles_smooth"
+          ],
+          "scope": "Both lifted angles are jointly C³ at zero scale for 0 < k < 1 and nonzero limiting width, including at a cosine zero. The manuscript claims analyticity."
+        },
+        {
+          "id": "prop:double-flip-cone",
+          "line": 2145,
+          "terms": [
+            "DoubleFlip.elliptic_arc_smooth"
+          ],
+          "scope": "The elliptic arc is jointly C³ for C³ squared modulus and endpoint angles when the squared modulus lies in (0,1). The uniform differentiated remainder is open."
         }
       ]
     },
@@ -22985,6 +23003,26 @@
       "dependency": "DoubleFlip.period_level_limit",
       "path": "value/body/body/body/body/body/body/body/arg/body/body/body/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
       "scope": "After removing the singular drift and the central half-cell, the reconstructed level divided by the angular scale converges to J(w) at every fixed w of nonzero limiting width. Uniform convergence after two angular derivatives remains open."
+    },
+    "DoubleFlip.moving_angles_smooth": {
+      "module": "SE2Conjugate.DoubleFlipAngleSmooth",
+      "article": "first_caustic_se2",
+      "claim": "prop:double-flip-cone",
+      "line": 2143,
+      "line_end": 2146,
+      "dependency": "DoubleFlip.moving_circle_smooth",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/value/arg/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "Both lifted angles are jointly C³ at zero scale for 0 < k < 1 and nonzero limiting width, including at a cosine zero. The manuscript claims analyticity."
+    },
+    "DoubleFlip.elliptic_arc_smooth": {
+      "module": "SE2Conjugate.DoubleFlipArcSmooth",
+      "article": "first_caustic_se2",
+      "claim": "prop:double-flip-cone",
+      "line": 2145,
+      "line_end": 2146,
+      "dependency": "JacobiConcrete.incomplete_integrals_smooth",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/value/body/body/fn/arg/fn/fn",
+      "scope": "The elliptic arc is jointly C³ for C³ squared modulus and endpoint angles when the squared modulus lies in (0,1). The uniform differentiated remainder is open."
     }
   },
   "modules": {
@@ -23310,7 +23348,9 @@
     "SE2Conjugate.DoubleFlipArcRate": "a2e3611621ba10620c4ca833bbc863a30873686248a398e38e8574d5fc33e61b",
     "SE2Conjugate.DoubleFlipMovingArc": "48544c9bc29fb5b9ebfe9af22de25463b75e758a24443214f7e46a928db2aade",
     "SE2Conjugate.DoubleFlipPeriodRate": "12bbacd0ed3a02f175a07e90d8ab053462ca71051b041186570d3ba7eba74766",
-    "SE2Conjugate.DoubleFlipLevelLimit": "8337eaac1deec75a2e101207bae4b0c73d2aad6833e54bb25227fefdc53c7edf"
+    "SE2Conjugate.DoubleFlipLevelLimit": "8337eaac1deec75a2e101207bae4b0c73d2aad6833e54bb25227fefdc53c7edf",
+    "SE2Conjugate.DoubleFlipAngleSmooth": "d32bc986add0b8d5e7c1df307ef6a6c742cd80acf3b52a851292d77a41b54c5a",
+    "SE2Conjugate.DoubleFlipArcSmooth": "9c0e32ea7862c4c41e596cef2a6fa7e721347e7490f05acfc5cc763932241efe"
   },
   "compiled_supplement": {
     "file": "se2-cusp-certificate-objects.zip",
