@@ -16,6 +16,9 @@ PAPERS = {
     'inversion_counts_se2': ('Geodesic counts', 'se2-geodesic-counts'),
 }
 NAMES = {
+    'critical_overlap_physical_count': 'The count at a common integer threshold',
+    'threshold_direction_deficit': 'How fast the least modulus approaches the ray direction',
+
     'moving_angles_smooth': 'Smooth endpoint angles through a cosine flip',
     'elliptic_arc_smooth': 'Smooth dependence on modulus and arc endpoints',
 
@@ -1042,6 +1045,8 @@ def build():
                     records[key]['read'] = '/articles/se2-conjugate-locus/#residual-corner-bounds'
                 if (paper, item['id']) == ('first_caustic_se2', 'prop:complementary-corner'):
                     records[key]['read'] = '/articles/se2-conjugate-locus/#complementary-corner-roots'
+                if paper == 'inversion_counts_se2' and item['id'] in ('prop:zero-rank', 'prop:zero-farfield'):
+                    records[key]['read'] = '/articles/se2-geodesic-counts/#physical-zero-count'
                 if (paper, item['id']) == ('inversion_counts_se2', 'prop:period-action'):
                     records[key]['read'] = '/articles/se2-geodesic-counts/#period-action'
                 if (paper, item['id']) == ('inversion_counts_se2', 'lem:dilation-action'):

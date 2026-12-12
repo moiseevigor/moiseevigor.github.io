@@ -5081,13 +5081,21 @@
           "id": "prop:zero-rank",
           "kind": "proposition",
           "line": 5265,
-          "statement_sha256": "aa115ebeb4e809c5845d9fc3f32674848153e8255784ee75bec64a55be4409d5"
+          "statement_sha256": "aa115ebeb4e809c5845d9fc3f32674848153e8255784ee75bec64a55be4409d5",
+          "coverage": "For an off-axis zero-heading target with central index n and complementary fold value equal to its transverse coordinate, the physical winding-zero fiber has exactly 4n−2 sources for n ≥ 1. Identifying the critical-modulus target with this overlap and proving its rank remain open here.",
+          "evidence": [
+            "SE2Inverse.ZeroHeading.critical_overlap_physical_count"
+          ]
         },
         {
           "id": "prop:zero-farfield",
           "kind": "proposition",
           "line": 5314,
-          "statement_sha256": "e0c1936ac6d955e4caac1d575b3ac23dc5687fbf64920227af8f99d7828f88af"
+          "statement_sha256": "e0c1936ac6d955e4caac1d575b3ac23dc5687fbf64920227af8f99d7828f88af",
+          "coverage": "For positive half-coordinates u,v and radius ρ, the actual least squared modulus r satisfies ρ²(ν²−r)=r(1−r), where ν=v/ρ. Hence 0 < ν²−r ≤ 1/(4ρ²). The bounded count remainder along the ray remains open.",
+          "evidence": [
+            "SE2Inverse.ZeroHeading.threshold_direction_deficit"
+          ]
         }
       ],
       "mapped_step": {
@@ -9269,6 +9277,22 @@
             "JacobiConcrete.Seam.long_seam_radius_unfolding"
           ],
           "scope": "In every period the transverse angular slope along the seam has strictly positive derivative with respect to the physical longitudinal coordinate at the transition. The two-variable coordinate change and its reduced cubic require additional arguments."
+        },
+        {
+          "id": "prop:zero-rank",
+          "line": 5309,
+          "terms": [
+            "SE2Inverse.ZeroHeading.critical_overlap_physical_count"
+          ],
+          "scope": "For an off-axis zero-heading target with central index n and complementary fold value equal to its transverse coordinate, the physical winding-zero fiber has exactly 4n−2 sources for n ≥ 1. Identifying the critical-modulus target with this overlap and proving its rank remain open here."
+        },
+        {
+          "id": "prop:zero-farfield",
+          "line": 5332,
+          "terms": [
+            "SE2Inverse.ZeroHeading.threshold_direction_deficit"
+          ],
+          "scope": "For positive half-coordinates u,v and radius ρ, the actual least squared modulus r satisfies ρ²(ν²−r)=r(1−r), where ν=v/ρ. Hence 0 < ν²−r ≤ 1/(4ρ²). The bounded count remainder along the ray remains open."
         }
       ]
     }
@@ -23023,6 +23047,26 @@
       "dependency": "JacobiConcrete.incomplete_integrals_smooth",
       "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/value/body/body/fn/arg/fn/fn",
       "scope": "The elliptic arc is jointly C³ for C³ squared modulus and endpoint angles when the squared modulus lies in (0,1). The uniform differentiated remainder is open."
+    },
+    "SE2Inverse.ZeroHeading.critical_overlap_physical_count": {
+      "module": "SE2Conjugate.ZeroHeadingCriticalCount",
+      "article": "inversion_counts_se2",
+      "claim": "prop:zero-rank",
+      "line": 5309,
+      "line_end": 5311,
+      "dependency": "SE2Inverse.ZeroHeading.physical_zero_count",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/value/fn/fn/fn/fn",
+      "scope": "For an off-axis zero-heading target with central index n and complementary fold value equal to its transverse coordinate, the physical winding-zero fiber has exactly 4n−2 sources for n ≥ 1. Identifying the critical-modulus target with this overlap and proving its rank remain open here."
+    },
+    "SE2Inverse.ZeroHeading.threshold_direction_deficit": {
+      "module": "SE2Conjugate.ZeroHeadingFarField",
+      "article": "inversion_counts_se2",
+      "claim": "prop:zero-farfield",
+      "line": 5332,
+      "line_end": 5334,
+      "dependency": "SE2Inverse.ZeroHeading.threshold_quadratic",
+      "path": "value/body/body/body/body/body/body/body/body/body/fn/arg/fn/fn/fn/fn",
+      "scope": "For positive half-coordinates u,v and radius ρ, the actual least squared modulus r satisfies ρ²(ν²−r)=r(1−r), where ν=v/ρ. Hence 0 < ν²−r ≤ 1/(4ρ²). The bounded count remainder along the ray remains open."
     }
   },
   "modules": {
@@ -23350,7 +23394,9 @@
     "SE2Conjugate.DoubleFlipPeriodRate": "12bbacd0ed3a02f175a07e90d8ab053462ca71051b041186570d3ba7eba74766",
     "SE2Conjugate.DoubleFlipLevelLimit": "8337eaac1deec75a2e101207bae4b0c73d2aad6833e54bb25227fefdc53c7edf",
     "SE2Conjugate.DoubleFlipAngleSmooth": "d32bc986add0b8d5e7c1df307ef6a6c742cd80acf3b52a851292d77a41b54c5a",
-    "SE2Conjugate.DoubleFlipArcSmooth": "9c0e32ea7862c4c41e596cef2a6fa7e721347e7490f05acfc5cc763932241efe"
+    "SE2Conjugate.DoubleFlipArcSmooth": "9c0e32ea7862c4c41e596cef2a6fa7e721347e7490f05acfc5cc763932241efe",
+    "SE2Conjugate.ZeroHeadingCriticalCount": "f60151fb8101f98a14d8fa992c6719a44205b970dc5da0e264384ec474f0a459",
+    "SE2Conjugate.ZeroHeadingFarField": "532ba234671a50756113684db46daa3c78b1d39db8b0fcc94ca484bb0352377c"
   },
   "compiled_supplement": {
     "file": "se2-cusp-certificate-objects.zip",
