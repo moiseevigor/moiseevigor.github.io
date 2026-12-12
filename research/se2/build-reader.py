@@ -16,6 +16,13 @@ PAPERS = {
     'inversion_counts_se2': ('Geodesic counts', 'se2-geodesic-counts'),
 }
 NAMES = {
+    'endpoint_cosine_remainders': 'Cubic error in the endpoint cosines',
+    'cosine_product_remainder': 'Fourth-order error in the cosine product',
+    'compactified_root_sign': 'Root sign at finite and infinite scaled drift',
+    'compact_coefficient_stability': 'Uniform curvature sign under coefficient errors',
+    'physical_coefficient_tolerance': 'One tolerance on a compact physical parameter set',
+    'critical_leading_error': 'Error in the leading critical coefficient',
+
     'curvature_negative_at_positive_root': 'Curvature at a positive limiting root',
     'uniform_negative_tail': 'A uniform bound for the cubic tail',
 

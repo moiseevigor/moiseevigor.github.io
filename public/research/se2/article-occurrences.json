@@ -1056,9 +1056,15 @@
           "previous_id": "source-line-2068",
           "evidence": [
             "DoubleFlip.curvature_negative_at_positive_root",
-            "DoubleFlip.uniform_negative_tail"
+            "DoubleFlip.uniform_negative_tail",
+            "DoubleFlip.endpoint_cosine_remainders",
+            "DoubleFlip.cosine_product_remainder",
+            "DoubleFlip.compactified_root_sign",
+            "DoubleFlip.compact_coefficient_stability",
+            "DoubleFlip.physical_coefficient_tolerance",
+            "DoubleFlip.critical_leading_error"
           ],
-          "coverage": "Lean proves the strict curvature sign at every positive root of the limiting critical polynomial. It also gives an explicit uniform tail bound for cubics satisfying the required coefficient bounds. The endpoint expansions, convergence of the physical coefficients, passage from the limit to bounded positive physical roots, and the level bound remain to be formalized."
+          "coverage": "Lean proves the signed cosine and cosine-product error bounds and a uniform curvature-sign criterion for perturbations of the limiting coefficients over compact physical parameter sets. The criterion includes repeated and escaping roots. The remaining endpoint and coefficient estimates, their connection to the exact fixed-target curvature, and the level bound remain open in Lean."
         },
         {
           "id": "prop:double-flip-neighborhood",
@@ -3287,6 +3293,54 @@
             "DoubleFlip.uniform_negative_tail"
           ],
           "scope": "For a cubic with leading coefficient at most minus epsilon and lower coefficients bounded above by a common nonnegative M, the polynomial is strictly negative for every scaled drift at least max(1, 3M/epsilon + 1)."
+        },
+        {
+          "id": "prop:double-flip-cone",
+          "line": 2084,
+          "terms": [
+            "DoubleFlip.endpoint_cosine_remainders"
+          ],
+          "scope": "The two signed endpoint cosines differ from their linear approximations by at most the ordinary cubic sine remainder times the modulus."
+        },
+        {
+          "id": "prop:double-flip-cone",
+          "line": 2087,
+          "terms": [
+            "DoubleFlip.cosine_product_remainder"
+          ],
+          "scope": "The error in the quadratic approximation to the physical cosine product is bounded by k squared times (κ to the fourth plus one) times the fourth power of the angular scale, divided by three."
+        },
+        {
+          "id": "prop:double-flip-cone",
+          "line": 2169,
+          "terms": [
+            "DoubleFlip.compactified_root_sign"
+          ],
+          "scope": "On the interval obtained by setting x=a/(1+a), the critical polynomial excludes x=0 and the homogenized curvature is strictly negative at every critical zero, including x=1."
+        },
+        {
+          "id": "prop:double-flip-cone",
+          "line": 2173,
+          "terms": [
+            "DoubleFlip.compact_coefficient_stability"
+          ],
+          "scope": "Compactness gives one neighborhood of the seven limiting coefficients that preserves negative curvature at every nonnegative critical root, regardless of multiplicity or magnitude. The errors are measured for the quadratic and for the cubic multiplied by its positive denominator."
+        },
+        {
+          "id": "prop:double-flip-cone",
+          "line": 2188,
+          "terms": [
+            "DoubleFlip.physical_coefficient_tolerance"
+          ],
+          "scope": "For the SE(2) elliptic parameter functions on a compact subset of (0,1) times the offset line, one positive bound on all seven coefficient errors suffices. Showing that the exact finite-angle coefficients enter this neighborhood is a separate step."
+        },
+        {
+          "id": "prop:double-flip-cone",
+          "line": 2095,
+          "terms": [
+            "DoubleFlip.critical_leading_error"
+          ],
+          "scope": "The leading coefficient of the scaled critical quadratic differs from β(1−κ²) by at most |β|(κ⁴+1)t²/3. This estimate includes κ equal to plus or minus one."
         }
       ]
     },
@@ -22263,6 +22317,66 @@
       "dependency": "mul_lt_mul_of_pos_right",
       "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/arg/body/arg/arg/fn/arg/arg/arg/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
       "scope": "For a cubic with leading coefficient at most minus epsilon and lower coefficients bounded above by a common nonnegative M, the polynomial is strictly negative for every scaled drift at least max(1, 3M/epsilon + 1)."
+    },
+    "DoubleFlip.endpoint_cosine_remainders": {
+      "module": "SE2Conjugate.DoubleFlipCosines",
+      "article": "first_caustic_se2",
+      "claim": "prop:double-flip-cone",
+      "line": 2084,
+      "line_end": 2088,
+      "dependency": "Real.abs_sub_sin_le",
+      "path": "value/body/body/body/body/body/arg/arg/fn/arg/arg/arg/arg/arg/body/arg/arg/arg/arg/fn/arg/arg/fn/arg/fn",
+      "scope": "The two signed endpoint cosines differ from their linear approximations by at most the ordinary cubic sine remainder times the modulus."
+    },
+    "DoubleFlip.cosine_product_remainder": {
+      "module": "SE2Conjugate.DoubleFlipCosines",
+      "article": "first_caustic_se2",
+      "claim": "prop:double-flip-cone",
+      "line": 2087,
+      "line_end": 2089,
+      "dependency": "Real.sin_sq_add_cos_sq",
+      "path": "value/body/body/body/value/arg/arg/arg/arg/arg/arg/arg/arg/fn/arg/fn/arg/fn/arg/fn",
+      "scope": "The error in the quadratic approximation to the physical cosine product is bounded by k squared times (κ to the fourth plus one) times the fourth power of the angular scale, divided by three."
+    },
+    "DoubleFlip.compactified_root_sign": {
+      "module": "SE2Conjugate.DoubleFlipCompact",
+      "article": "first_caustic_se2",
+      "claim": "prop:double-flip-cone",
+      "line": 2169,
+      "line_end": 2187,
+      "dependency": "DoubleFlip.curvature_negative_at_positive_root",
+      "path": "value/body/body/body/body/body/body/body/body/arg/body/arg/body/body/body/body/value/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "On the interval obtained by setting x=a/(1+a), the critical polynomial excludes x=0 and the homogenized curvature is strictly negative at every critical zero, including x=1."
+    },
+    "DoubleFlip.compact_coefficient_stability": {
+      "module": "SE2Conjugate.DoubleFlipCompact",
+      "article": "first_caustic_se2",
+      "claim": "prop:double-flip-cone",
+      "line": 2173,
+      "line_end": 2193,
+      "dependency": "DoubleFlip.compactified_root_sign",
+      "path": "value/body/body/body/body/body/body/body/body/value/arg/body/body/fn/arg/body/value/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "Compactness gives one neighborhood of the seven limiting coefficients that preserves negative curvature at every nonnegative critical root, regardless of multiplicity or magnitude. The errors are measured for the quadratic and for the cubic multiplied by its positive denominator."
+    },
+    "DoubleFlip.physical_coefficient_tolerance": {
+      "module": "SE2Conjugate.DoubleFlipTolerance",
+      "article": "first_caustic_se2",
+      "claim": "prop:double-flip-cone",
+      "line": 2188,
+      "line_end": 2193,
+      "dependency": "DoubleFlip.compact_coefficient_stability",
+      "path": "value/body/body/body/body/body/body/fn/arg/arg/fn/fn/fn",
+      "scope": "For the SE(2) elliptic parameter functions on a compact subset of (0,1) times the offset line, one positive bound on all seven coefficient errors suffices. Showing that the exact finite-angle coefficients enter this neighborhood is a separate step."
+    },
+    "DoubleFlip.critical_leading_error": {
+      "module": "SE2Conjugate.DoubleFlipCosines",
+      "article": "first_caustic_se2",
+      "claim": "prop:double-flip-cone",
+      "line": 2095,
+      "line_end": 2105,
+      "dependency": "DoubleFlip.cosine_product_remainder",
+      "path": "value/body/body/body/body/body/body/body/body/arg/arg/arg/arg/arg/arg/arg/fn/arg/fn/arg/fn/fn/fn",
+      "scope": "The leading coefficient of the scaled critical quadratic differs from β(1−κ²) by at most |β|(κ⁴+1)t²/3. This estimate includes κ equal to plus or minus one."
     }
   },
   "modules": {
@@ -22560,7 +22674,10 @@
     "SE2Conjugate.Reduction": "4b18e302343c39b03d89d599e075a2b7eac4f8181f6d8491a776ddf13d4fc475",
     "SE2Conjugate.SeamCuspPhysical": "e7f2a227559c2ccdb657b5e3cf143df4a9722a3520e79748247287b5983d6b4a",
     "SE2Conjugate.SeamCuspInverse": "a8627e86245b53aa2149637e604a5d7c7367ff533e51df8c60ae37e72d11e672",
-    "SE2Conjugate.DoubleFlipCurvature": "c56d0a26655d30479a23c1a21d6e7c242116dbb5db7cda120425b89623a70cc7"
+    "SE2Conjugate.DoubleFlipCurvature": "c56d0a26655d30479a23c1a21d6e7c242116dbb5db7cda120425b89623a70cc7",
+    "SE2Conjugate.DoubleFlipCosines": "1f1cb023bddc6490d72d0e6e813dd9bb742ec2b7ea2b7722b84fec7677bbc4f0",
+    "SE2Conjugate.DoubleFlipCompact": "7b34c9c3c9d1a1be62f768506687a36d2da399bbaae606ef07333a534f46aa6b",
+    "SE2Conjugate.DoubleFlipTolerance": "9e280d92bfaa1aceaf0da0a8a68533f1b55274949e1d2df42aadb42f43109ad2"
   },
   "compiled_supplement": {
     "file": "se2-cusp-certificate-objects.zip",
