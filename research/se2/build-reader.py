@@ -16,6 +16,10 @@ PAPERS = {
     'inversion_counts_se2': ('Geodesic counts', 'se2-geodesic-counts'),
 }
 NAMES = {
+    'exterior_angle_gap': 'The exterior direction has a positive gap',
+    'exterior_ray_no_separatrix': 'Exclude the separatrix above the gap threshold',
+    'exterior_target_no_separatrix': 'Apply the exclusion to the physical exterior ray',
+
     'critical_offset_fiber': 'One physical source at each admissible root',
     'critical_window_transfer': 'Transfer a complete root count to sources',
     'critical_admissible_neighborhood': 'Admissibility around the critical offset',

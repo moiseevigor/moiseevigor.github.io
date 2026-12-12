@@ -5032,7 +5032,13 @@
           "id": "thm:exterior",
           "kind": "theorem",
           "line": 4604,
-          "statement_sha256": "1fc3f124d16c308d706cd75fbbcb5206808af606d3cf2ae14444dff33995b5a3"
+          "statement_sha256": "1fc3f124d16c308d706cd75fbbcb5206808af606d3cf2ae14444dff33995b5a3",
+          "coverage": "Lean verifies positivity of the exterior gap and exclusion of every separatrix source above the gap term of the stated radius, for both heading signs. The remaining family exclusions, exact winding counts, regularity and minimization are not certified by these links.",
+          "evidence": [
+            "SE2Inverse.Separatrix.exterior_angle_gap",
+            "SE2Inverse.Separatrix.exterior_ray_no_separatrix",
+            "SE2Inverse.Separatrix.exterior_target_no_separatrix"
+          ]
         },
         {
           "id": "prop:reversal",
@@ -11072,6 +11078,30 @@
             "JacobiConcrete.HalfTurn.critical_physical_counts"
           ],
           "scope": "At sufficiently large scale the two selected signed physical source sets have cardinalities (2,0), (0,2), (2,2) or (0,0) according to the first nonzero peak-height term. Each pair has strictly ordered offsets."
+        },
+        {
+          "id": "thm:exterior",
+          "line": 4632,
+          "terms": [
+            "SE2Inverse.Separatrix.exterior_angle_gap"
+          ],
+          "scope": "The product of the initial and final direction cosines is negative. The squared-slope identity therefore gives a strictly positive gap."
+        },
+        {
+          "id": "thm:exterior",
+          "line": 4638,
+          "terms": [
+            "SE2Inverse.Separatrix.exterior_ray_no_separatrix"
+          ],
+          "scope": "On the separatrix the positive parameter exceeds the absolute vertical coordinate. The strict lower bound on its height excludes the ray once its radius exceeds the heading slope divided by the gap."
+        },
+        {
+          "id": "thm:exterior",
+          "line": 4608,
+          "terms": [
+            "SE2Inverse.Separatrix.exterior_target_no_separatrix"
+          ],
+          "scope": "For either sign of the principal heading, the physical ray has normalized coordinates (Ru,Rv). Above the gap threshold it has no separatrix source."
         }
       ]
     }
@@ -26776,6 +26806,36 @@
       "dependency": "JacobiConcrete.HalfTurn.critical_window_transfer",
       "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/body/value/body/body/body/arg/arg/arg/arg/arg/arg/body/body/body/body/body/body/body/fn/arg/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
       "scope": "At sufficiently large scale the two selected signed physical source sets have cardinalities (2,0), (0,2), (2,2) or (0,0) according to the first nonzero peak-height term. Each pair has strictly ordered offsets."
+    },
+    "SE2Inverse.Separatrix.exterior_angle_gap": {
+      "module": "SE2Conjugate.ExteriorRayThreshold",
+      "article": "inversion_counts_se2",
+      "claim": "thm:exterior",
+      "line": 4632,
+      "line_end": 4637,
+      "dependency": "Real.cos_neg_of_pi_div_two_lt_of_lt",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/value/arg/fn/fn/fn",
+      "scope": "The product of the initial and final direction cosines is negative. The squared-slope identity therefore gives a strictly positive gap."
+    },
+    "SE2Inverse.Separatrix.exterior_ray_no_separatrix": {
+      "module": "SE2Conjugate.ExteriorRayThreshold",
+      "article": "inversion_counts_se2",
+      "claim": "thm:exterior",
+      "line": 4638,
+      "line_end": 4644,
+      "dependency": "SE2Inverse.Separatrix.parameter_bounds",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/value/arg/fn/fn/fn",
+      "scope": "On the separatrix the positive parameter exceeds the absolute vertical coordinate. The strict lower bound on its height excludes the ray once its radius exceeds the heading slope divided by the gap."
+    },
+    "SE2Inverse.Separatrix.exterior_target_no_separatrix": {
+      "module": "SE2Conjugate.ExteriorRayThreshold",
+      "article": "inversion_counts_se2",
+      "claim": "thm:exterior",
+      "line": 4608,
+      "line_end": 4623,
+      "dependency": "SE2Inverse.Separatrix.exterior_ray_no_separatrix",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/fn/arg/body/body/body/body/body/arg/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "For either sign of the principal heading, the physical ray has normalized coordinates (Ru,Rv). Above the gap threshold it has no separatrix source."
     }
   },
   "modules": {
@@ -27232,11 +27292,12 @@
     "SE2Conjugate.CriticalSignedCounts": "cb7133b8709108b0b3f2d9ebca852e8e019882a3847c2930fbc08e2236aeac0b",
     "SE2Conjugate.CriticalSourceTransfer": "8a4ba930c7259840f272977e5dda61dc193b581896f8cf66451841b86893ca8e",
     "SE2Conjugate.CriticalAdmissibleWindow": "9240ea3d16945ba9a32bc0f49d403f7d35a369992f86ced2883d78ef3fcbec9b",
-    "SE2Conjugate.CriticalPhysicalCounts": "cb7c690ad1bf0460131a60ad6bd676d11d6acddca4f05b2a092a68095cecc6fe"
+    "SE2Conjugate.CriticalPhysicalCounts": "cb7c690ad1bf0460131a60ad6bd676d11d6acddca4f05b2a092a68095cecc6fe",
+    "SE2Conjugate.ExteriorRayThreshold": "06519141039f1441857d1dfb23dbe9a94f34af90c7aed06d1e8936fe655d7dd0"
   },
   "compiled_supplement": {
     "file": "se2-cusp-certificate-objects.zip",
-    "sha256": "81f0a8bd2313f5062ad02bcc0af5619c091f8988374041e3bf7867c49840c97e",
+    "sha256": "1c07d7c12309b2b6c1149f6d1192ff7d6e85fdd8d16c705e16622c4f280b4eee",
     "modules": [
       "SE2Conjugate.RightCuspHighCertificate",
       "SE2Conjugate.RightCuspLowCertificate",
@@ -27332,7 +27393,8 @@
       "SE2Conjugate.CriticalSignedCounts",
       "SE2Conjugate.CriticalSourceTransfer",
       "SE2Conjugate.CriticalAdmissibleWindow",
-      "SE2Conjugate.CriticalPhysicalCounts"
+      "SE2Conjugate.CriticalPhysicalCounts",
+      "SE2Conjugate.ExteriorRayThreshold"
     ]
   }
 }
