@@ -16,6 +16,10 @@ PAPERS = {
     'inversion_counts_se2': ('Geodesic counts', 'se2-geodesic-counts'),
 }
 NAMES = {
+    'oscillating_heading_clock': 'Recover the travel time from heading',
+    'oscillating_principal_clock': 'First half-period and orientation',
+    'oscillating_principal_time_unique': 'Unique time at a fixed initial phase',
+
     'radial_height_curvature': 'Strictly positive radial curvature',
     'radial_intercept_simple': 'The tangency equation is nondegenerate',
     'radial_tangency_analytic': 'Analytic motion of the tangency',

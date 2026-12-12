@@ -539,6 +539,8 @@ $$\widetilde\theta(t)=\theta+2\pi\ell.$$
 
 <span id="reversing-a-trip"></span>Reversing a trip preserves its length and negates its lifted heading. At a strict principal heading this [pairs each winding number with its negative](/projects/proof-atlas/se2-articles/#reverse_winding). For a horizontal target, the reversed trip ends on the terminal-body boundary. This [pairs the zero-winding sources at every radius](/projects/proof-atlas/se2-articles/#horizontal_time_pairing) and preserves each travel time.
 
+<span id="principal-heading-clock"></span>At zero winding, an oscillating geodesic reaches a prescribed nonzero principal heading [exactly once for each compatible initial momentum](/projects/proof-atlas/se2-articles/#oscillating_principal_time_unique), before the first half-period ends. Matching the two spatial coordinates is a separate step.
+
 For the strict-heading targets in the stated theorem, every nonzero winding class has exactly one oscillating source, at every positive radius. The zero-winding fiber is finite. For the fixed-angle rays of the preceding far-field theorem, its eventual count equals the rotating count $4R/L_*+O(1)$; the other direction regimes retain their separate hypotheses. Thus a finite rotating count and a countably infinite full fiber coexist.
 
 Headings zero and $\pi$ have separate catalogues. They are not obtained by plugging those boundary headings into a strict-heading theorem. The nonzero vertical axis at heading zero is among the cases with an infinite rotating fiber.

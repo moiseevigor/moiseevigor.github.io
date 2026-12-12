@@ -4505,7 +4505,13 @@
           "kind": "corollary",
           "line": 2177,
           "statement_sha256": "cb9beae4d13778bde73415b5ef4e84b870483c7a734c191bb3b882569fe0a7bc",
-          "previous_id": "source-line-2177"
+          "previous_id": "source-line-2177",
+          "coverage": "For an oscillating source at zero winding and strict nonzero principal heading, the orientation is forced and travel time lies strictly in cell zero. At fixed modulus and initial phase the first elliptic integral gives its unique time for that heading. This does not count solutions of the two remaining spatial equations, prove the three gap regimes or establish minimality.",
+          "evidence": [
+            "JacobiConcrete.Winding.oscillating_heading_clock",
+            "JacobiConcrete.Winding.oscillating_principal_clock",
+            "JacobiConcrete.Winding.oscillating_principal_time_unique"
+          ]
         },
         {
           "id": "lem:image-convexity",
@@ -9977,6 +9983,30 @@
             "SE2Inverse.Separatrix.analytic_slope_is_minimum"
           ],
           "scope": "The selected analytic slope is precisely the global minimum of the physical height-to-radius ratio, and lies strictly between zero and w."
+        },
+        {
+          "id": "cor:zero-winding-regimes",
+          "line": 2207,
+          "terms": [
+            "JacobiConcrete.Winding.oscillating_heading_clock"
+          ],
+          "scope": "At a fixed oscillating modulus, orientation and initial phase, the first elliptic integral recovers travel time exactly from the real lifted heading."
+        },
+        {
+          "id": "cor:zero-winding-regimes",
+          "line": 2185,
+          "terms": [
+            "JacobiConcrete.Winding.oscillating_principal_clock"
+          ],
+          "scope": "A positive-time oscillating source at a strict principal lift has orientation opposite to the heading and travel time strictly below the half-period."
+        },
+        {
+          "id": "cor:zero-winding-regimes",
+          "line": 2206,
+          "terms": [
+            "JacobiConcrete.Winding.oscillating_principal_time_unique"
+          ],
+          "scope": "For every compatible orientation and fixed modulus and phase, exactly one positive time in the first half-period attains the prescribed heading. The spatial target equations remain to be solved."
         }
       ]
     }
@@ -24491,6 +24521,36 @@
       "dependency": "SE2Inverse.Separatrix.ray_slope_minimum",
       "path": "value/body/body/fn/arg/fn/fn",
       "scope": "The selected analytic slope is precisely the global minimum of the physical height-to-radius ratio, and lies strictly between zero and w."
+    },
+    "JacobiConcrete.Winding.oscillating_heading_clock": {
+      "module": "SE2Conjugate.ZeroWindingClock",
+      "article": "inversion_counts_se2",
+      "claim": "cor:zero-winding-regimes",
+      "line": 2207,
+      "line_end": 2210,
+      "dependency": "JacobiConcrete.integral_amplitude",
+      "path": "value/body/body/body/body/body/body/body/body/arg/value/fn/fn/fn/fn",
+      "scope": "At a fixed oscillating modulus, orientation and initial phase, the first elliptic integral recovers travel time exactly from the real lifted heading."
+    },
+    "JacobiConcrete.Winding.oscillating_principal_clock": {
+      "module": "SE2Conjugate.ZeroWindingClock",
+      "article": "inversion_counts_se2",
+      "claim": "cor:zero-winding-regimes",
+      "line": 2185,
+      "line_end": 2187,
+      "dependency": "JacobiConcrete.Winding.oscillating_heading_clock",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/fn/arg/body/arg/body/body/value/fn/arg/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "A positive-time oscillating source at a strict principal lift has orientation opposite to the heading and travel time strictly below the half-period."
+    },
+    "JacobiConcrete.Winding.oscillating_principal_time_unique": {
+      "module": "SE2Conjugate.ZeroWindingClock",
+      "article": "inversion_counts_se2",
+      "claim": "cor:zero-winding-regimes",
+      "line": 2206,
+      "line_end": 2210,
+      "dependency": "JacobiConcrete.Winding.oscillating_principal_clock",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/value/arg/arg/fn/arg/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "For every compatible orientation and fixed modulus and phase, exactly one positive time in the first half-period attains the prescribed heading. The spatial target equations remain to be solved."
     }
   },
   "modules": {
@@ -24867,11 +24927,16 @@
     "SE2Conjugate.BeforeFirst": "5dd8f6e34193f0be4a2b97fa01c14a365e6eec10ec910d22a0930aca16063ec8",
     "SE2Conjugate.FirstRootDependence": "1fef77c28bc5f543b262a1d64a63e64931a2214a2675d3e305913422b99aeaee",
     "SE2Conjugate.BoundaryAsymptote": "28d0bf95e67f53e44164a8024ffc808d17ed1db585db2785a1319147a78acf32",
-    "SE2Conjugate.RadialTangentMotion": "2e084c5dde74d36426197b73248339de2d03ae2e5311e07973b0aea751368daf"
+    "SE2Conjugate.RadialTangentMotion": "2e084c5dde74d36426197b73248339de2d03ae2e5311e07973b0aea751368daf",
+    "SE2Conjugate.ZeroWindingClock": "e0e19b167cb2a28a9ccc9f07daade4dd33521f0eee9bfb99c0a03ca14f33a896",
+    "SE2Conjugate.Construction": "7b0c7a9435c49d317e16e221ae1be20e692530dcacc1c5e9e410ea3c1cd7d767",
+    "SE2Conjugate.Monotone": "be594a95e5bd65715ebb8ca015b39af7af088af14bdc2e04682289e5fa4e2c40",
+    "SE2Conjugate.Jacobi": "d395589d9067fcad432e9bf730bfa5b01d5e05a13516dc5fa04e16bc1c85435d",
+    "SE2Conjugate.SignChart": "2587794bf20820de83100856e7148b058c2d9ba52ab68571848f5a6929a3a871"
   },
   "compiled_supplement": {
     "file": "se2-cusp-certificate-objects.zip",
-    "sha256": "d9cf41babc9ed492c4cc95be76989b6f6190c1dfcd0c67c8f46d8bb6111bcfd9",
+    "sha256": "b7b6ef3e82f1217802ba4f70689fcc8ff7358a2e5e15d8e60d26ebb5af0a5cbe",
     "modules": [
       "SE2Conjugate.RightCuspHighCertificate",
       "SE2Conjugate.RightCuspLowCertificate",
@@ -24894,7 +24959,11 @@
       "SE2Conjugate.Zeros",
       "SE2Conjugate.BeforeFirst",
       "SE2Conjugate.RightCuspCharts",
-      "SE2Conjugate.FirstRootDependence"
+      "SE2Conjugate.FirstRootDependence",
+      "SE2Conjugate.Construction",
+      "SE2Conjugate.Monotone",
+      "SE2Conjugate.Jacobi",
+      "SE2Conjugate.SignChart"
     ]
   }
 }
