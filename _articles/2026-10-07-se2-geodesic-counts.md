@@ -607,7 +607,7 @@ At fixed signed parameter the [original residual crosses zero with positive deri
 
 The full article also treats a certified threshold-fold window and selected-family scaling laws. Those scaling results compare **specified signed families**. They do not exhaust every possible family or give a complete global transition diagram.
 
-The critical scaling expansion has separate nondegeneracy clauses. Simultaneous degeneracies and effective general onset scales remain separate questions. These distinctions matter when connecting a local fold or a selected-family asymptotic to a claim about the entire fiber.
+<span id="critical-dilation-examples"></span>At $w=0.3$, the critical scaling coefficient $L$ vanishes near $t=0.00976$, $0.74223$ and $0.87334$. A 384-bit interval calculation bounds the endpoint values and derivative. From those bounds and continuity, Lean proves one zero in each interval and, using the curvature enclosures, verifies the signs at the [first](/projects/proof-atlas/se2-articles/#low_critical_zero), [second](/projects/proof-atlas/se2-articles/#middle_critical_zero) and [third](/projects/proof-atlas/se2-articles/#high_critical_zero) zeros. The signs are negative, positive and negative, respectively. Additional zeros outside the brackets remain possible. Simultaneous degeneracies and general onset scales remain open.
 
 ## Status, verification and provenance
 

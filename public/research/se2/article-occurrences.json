@@ -4886,7 +4886,16 @@
           "kind": "proposition",
           "line": 4226,
           "statement_sha256": "9bbe18f6a6616a28622e92753cdca0bf6eb7fc3d8ba4693c009311a09032cd19",
-          "previous_id": "source-line-4226"
+          "previous_id": "source-line-4226",
+          "coverage": "Lean proves the rational brackets are ordered and the critical modulus is interior. Given continuity and the recorded exact rational function and derivative enclosures, Lean proves one zero in each bracket, height above one and the three curvature signs. The 384-bit Arb evaluation, identification with the elliptic coefficients and selected-family asymptotic counts remain external to these proofs.",
+          "evidence": [
+            "SE2Inverse.CriticalExamples.bracket_zero",
+            "SE2Inverse.CriticalExamples.low_critical_zero",
+            "SE2Inverse.CriticalExamples.middle_critical_zero",
+            "SE2Inverse.CriticalExamples.high_critical_zero",
+            "SE2Inverse.CriticalExamples.critical_roots_ordered",
+            "SE2Inverse.CriticalExamples.critical_modulus_interior"
+          ]
         },
         {
           "id": "prop:dilation-obstruction",
@@ -10715,6 +10724,54 @@
             "SE2Inverse.SignedBranch.target_zero_unique_iff"
           ],
           "scope": "At fixed signed parameter exactly one positive admissible longitudinal coordinate solves the original positive period-zero residual if and only if the target level lies below the explicit ceiling."
+        },
+        {
+          "id": "prop:dilation-critical-examples",
+          "line": 4251,
+          "terms": [
+            "SE2Inverse.CriticalExamples.bracket_zero"
+          ],
+          "scope": "Continuity, opposite endpoint signs and a strictly signed derivative imply exactly one interior zero."
+        },
+        {
+          "id": "prop:dilation-critical-examples",
+          "line": 4235,
+          "terms": [
+            "SE2Inverse.CriticalExamples.low_critical_zero"
+          ],
+          "scope": "Given the recorded bounds and continuity, exactly one zero lies in the low bracket. Its target height exceeds one and its curvature coefficient is negative."
+        },
+        {
+          "id": "prop:dilation-critical-examples",
+          "line": 4235,
+          "terms": [
+            "SE2Inverse.CriticalExamples.middle_critical_zero"
+          ],
+          "scope": "Given the recorded bounds and continuity, exactly one zero lies in the middle bracket. Its target height exceeds one and its curvature coefficient is positive."
+        },
+        {
+          "id": "prop:dilation-critical-examples",
+          "line": 4235,
+          "terms": [
+            "SE2Inverse.CriticalExamples.high_critical_zero"
+          ],
+          "scope": "Given the recorded bounds and continuity, exactly one zero lies in the high bracket. Its target height exceeds one and its curvature coefficient is negative."
+        },
+        {
+          "id": "prop:dilation-critical-examples",
+          "line": 4229,
+          "terms": [
+            "SE2Inverse.CriticalExamples.critical_roots_ordered"
+          ],
+          "scope": "Any points chosen in the three printed rational brackets are strictly ordered."
+        },
+        {
+          "id": "prop:dilation-critical-examples",
+          "line": 4250,
+          "terms": [
+            "SE2Inverse.CriticalExamples.critical_modulus_interior"
+          ],
+          "scope": "For every positive width and parameter strictly between zero and one the explicit critical squared modulus lies strictly between zero and one."
         }
       ]
     }
@@ -26029,6 +26086,66 @@
       "dependency": "SE2Inverse.SignedBranch.target_zero_below_ceiling",
       "path": "value/body/body/body/body/body/body/body/fn/arg/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
       "scope": "At fixed signed parameter exactly one positive admissible longitudinal coordinate solves the original positive period-zero residual if and only if the target level lies below the explicit ceiling."
+    },
+    "SE2Inverse.CriticalExamples.bracket_zero": {
+      "module": "SE2Conjugate.CriticalDilationExamples",
+      "article": "inversion_counts_se2",
+      "claim": "prop:dilation-critical-examples",
+      "line": 4251,
+      "line_end": 4253,
+      "dependency": "intermediate_value_Icc",
+      "path": "value/body/body/body/body/body/body/body/fn/arg/body/arg/body/body/arg/body/body/fn/fn/fn/arg/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "Continuity, opposite endpoint signs and a strictly signed derivative imply exactly one interior zero."
+    },
+    "SE2Inverse.CriticalExamples.low_critical_zero": {
+      "module": "SE2Conjugate.CriticalDilationExamples",
+      "article": "inversion_counts_se2",
+      "claim": "prop:dilation-critical-examples",
+      "line": 4235,
+      "line_end": 4236,
+      "dependency": "SE2Inverse.CriticalExamples.bracket_zero",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/fn/arg/fn/fn/fn/fn/fn/fn",
+      "scope": "Given the recorded bounds and continuity, exactly one zero lies in the low bracket. Its target height exceeds one and its curvature coefficient is negative."
+    },
+    "SE2Inverse.CriticalExamples.middle_critical_zero": {
+      "module": "SE2Conjugate.CriticalDilationExamples",
+      "article": "inversion_counts_se2",
+      "claim": "prop:dilation-critical-examples",
+      "line": 4235,
+      "line_end": 4237,
+      "dependency": "SE2Inverse.CriticalExamples.bracket_zero",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/fn/arg/fn/fn/fn/fn/fn/fn",
+      "scope": "Given the recorded bounds and continuity, exactly one zero lies in the middle bracket. Its target height exceeds one and its curvature coefficient is positive."
+    },
+    "SE2Inverse.CriticalExamples.high_critical_zero": {
+      "module": "SE2Conjugate.CriticalDilationExamples",
+      "article": "inversion_counts_se2",
+      "claim": "prop:dilation-critical-examples",
+      "line": 4235,
+      "line_end": 4238,
+      "dependency": "SE2Inverse.CriticalExamples.bracket_zero",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/fn/arg/fn/fn/fn/fn/fn/fn",
+      "scope": "Given the recorded bounds and continuity, exactly one zero lies in the high bracket. Its target height exceeds one and its curvature coefficient is negative."
+    },
+    "SE2Inverse.CriticalExamples.critical_roots_ordered": {
+      "module": "SE2Conjugate.CriticalDilationExamples",
+      "article": "inversion_counts_se2",
+      "claim": "prop:dilation-critical-examples",
+      "line": 4229,
+      "line_end": 4238,
+      "dependency": "SE2Inverse.CriticalExamples.critical_brackets_separated",
+      "path": "value/body/body/body/body/body/body/fn/arg/arg/fn/arg/arg",
+      "scope": "Any points chosen in the three printed rational brackets are strictly ordered."
+    },
+    "SE2Inverse.CriticalExamples.critical_modulus_interior": {
+      "module": "SE2Conjugate.CriticalDilationExamples",
+      "article": "inversion_counts_se2",
+      "claim": "prop:dilation-critical-examples",
+      "line": 4250,
+      "line_end": 4250,
+      "dependency": "div_lt_one",
+      "path": "value/body/body/body/body/body/body/body/arg/fn/arg/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "For every positive width and parameter strictly between zero and one the explicit critical squared modulus lies strictly between zero and one."
     }
   },
   "modules": {
@@ -26467,11 +26584,12 @@
     "SE2Conjugate.TargetResidualRate": "0b2e43f5890bbcd186f0f9dd831fbe6354300f28c14af0f9a87da653a80a5840",
     "SE2Conjugate.TargetAxialInverse": "d9b6f1b68a11624d0cbbecc8e04e91068703f5868b0bdfd503c17e6ad087cd64",
     "SE2Conjugate.TargetGraphRoot": "0df8107943892a739ec11fb7e4c20dfc7548a3329245a70b00f342f580119467",
-    "SE2Conjugate.TargetZeroPeriod": "3abd44ec6138ef34066c065bf30dcd0166c88805067aa69bbd37d19d37059e92"
+    "SE2Conjugate.TargetZeroPeriod": "3abd44ec6138ef34066c065bf30dcd0166c88805067aa69bbd37d19d37059e92",
+    "SE2Conjugate.CriticalDilationExamples": "d513dafddecc21c1b53187c138e8cb4d74ef5479f425d1e9ef97fa41bf9c05ab"
   },
   "compiled_supplement": {
     "file": "se2-cusp-certificate-objects.zip",
-    "sha256": "39e55779dbccb4024c85341a20dee360d37434adb67ab2e7271fa3310beb1c0f",
+    "sha256": "84205bfb53ee9c5046355c9eb4e9a4eba61abaf44bf7021dba49873d979a2e23",
     "modules": [
       "SE2Conjugate.RightCuspHighCertificate",
       "SE2Conjugate.RightCuspLowCertificate",
@@ -26549,7 +26667,8 @@
       "SE2Conjugate.TargetResidualRate",
       "SE2Conjugate.TargetAxialInverse",
       "SE2Conjugate.TargetGraphRoot",
-      "SE2Conjugate.TargetZeroPeriod"
+      "SE2Conjugate.TargetZeroPeriod",
+      "SE2Conjugate.CriticalDilationExamples"
     ]
   }
 }

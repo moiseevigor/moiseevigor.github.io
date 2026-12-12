@@ -16,6 +16,13 @@ PAPERS = {
     'inversion_counts_se2': ('Geodesic counts', 'se2-geodesic-counts'),
 }
 NAMES = {
+    'bracket_zero': 'Why a bracket contains one zero',
+    'low_critical_zero': 'The first critical interval',
+    'middle_critical_zero': 'The middle critical interval',
+    'high_critical_zero': 'The last critical interval',
+    'critical_roots_ordered': 'Order the three critical roots',
+    'critical_modulus_interior': 'The critical modulus stays in the real domain',
+
     'target_zero_below_ceiling': 'Exclude roots at and above the ceiling',
     'target_zero_unique_iff': 'Count the positive period-zero roots',
 
