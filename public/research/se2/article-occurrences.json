@@ -5082,7 +5082,7 @@
           "kind": "proposition",
           "line": 5265,
           "statement_sha256": "aa115ebeb4e809c5845d9fc3f32674848153e8255784ee75bec64a55be4409d5",
-          "coverage": "At the critical target both threshold indices equal n and the winding-zero fiber has exactly 4n−2 sources. In every positive cell and all reflected sign representatives the central differential has rank one at K=2E and rank two otherwise. The ordinary cusp and fold classification remains open. Away from zero amplitude sine, heading gives a smooth local source coordinate and its zero slice recovers the restricted endpoint.",
+          "coverage": "At the critical target both threshold indices equal n and the winding-zero fiber has exactly 4n−2 sources. In every positive cell and all reflected sign representatives the central differential has rank one at K=2E and rank two otherwise. The ordinary cusp and fold classification remains open. Away from zero amplitude sine, heading gives a smooth local source coordinate and its zero slice recovers the restricted endpoint. On each fixed-V critical fiber the horizontal displacement is exactly a positive square in a local coordinate. A normal form varying jointly with the transverse coordinates is still open.",
           "evidence": [
             "SE2Inverse.ZeroHeading.critical_overlap_physical_count",
             "SE2Inverse.ZeroHeading.critical_target_minimum",
@@ -5095,7 +5095,10 @@
             "SE2Inverse.ZeroHeading.reflected_central_endpoint_rank",
             "SE2Inverse.ZeroHeading.midpoint_heading_inverse",
             "SE2Inverse.ZeroHeading.midpoint_heading_smooth",
-            "SE2Inverse.ZeroHeading.reduced_heading_slice"
+            "SE2Inverse.ZeroHeading.reduced_heading_slice",
+            "SE2Inverse.ZeroHeading.critical_level_analytic_graph",
+            "SE2Inverse.ZeroHeading.Scalar.positive_square",
+            "SE2Inverse.ZeroHeading.critical_fiber_square"
           ]
         },
         {
@@ -9437,6 +9440,30 @@
             "SE2Inverse.ZeroHeading.reduced_heading_slice"
           ],
           "scope": "After solving for midpoint angle, the horizontal endpoint is even in heading. At zero heading it agrees exactly with the signed restricted map."
+        },
+        {
+          "id": "prop:zero-rank",
+          "line": 5274,
+          "terms": [
+            "SE2Inverse.ZeroHeading.critical_level_analytic_graph"
+          ],
+          "scope": "At the complementary critical amplitude, the nearby fixed-V fiber is exactly one analytic graph of amplitude over modulus. The horizontal displacement is analytic on this graph."
+        },
+        {
+          "id": "prop:zero-rank",
+          "line": 5274,
+          "terms": [
+            "SE2Inverse.ZeroHeading.Scalar.positive_square"
+          ],
+          "scope": "For an analytic stationary minimum with positive second derivative, the quadratic factor is positive. Its square root gives a local scalar coordinate with a differentiable two-sided inverse."
+        },
+        {
+          "id": "prop:zero-rank",
+          "line": 5274,
+          "terms": [
+            "SE2Inverse.ZeroHeading.critical_fiber_square"
+          ],
+          "scope": "In every positive cell, including the critical modulus, horizontal displacement above the critical value on the fixed-V fiber equals the square of a local coordinate with positive derivative and a two-sided inverse. The coordinate is constructed on that fiber."
         }
       ]
     }
@@ -23371,6 +23398,36 @@
       "dependency": "Real.arcsin_neg",
       "path": "value/body/body/body/body/body/body/body/body/arg/body/body/arg/fn/arg/fn/arg/arg/fn/arg/arg/arg/fn/arg/arg/arg/arg/arg/arg/fn/arg/arg/fn/arg/arg/arg/arg/fn",
       "scope": "After solving for midpoint angle, the horizontal endpoint is even in heading. At zero heading it agrees exactly with the signed restricted map."
+    },
+    "SE2Inverse.ZeroHeading.critical_level_analytic_graph": {
+      "module": "SE2Conjugate.ZeroHeadingFoldGraph",
+      "article": "inversion_counts_se2",
+      "claim": "prop:zero-rank",
+      "line": 5274,
+      "line_end": 5275,
+      "dependency": "SE2Inverse.ZeroHeading.real_cell_root_v_rate",
+      "path": "value/body/body/body/body/body/arg/body/body/arg/body/body/body/body/body/value/arg/arg/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "At the complementary critical amplitude, the nearby fixed-V fiber is exactly one analytic graph of amplitude over modulus. The horizontal displacement is analytic on this graph."
+    },
+    "SE2Inverse.ZeroHeading.Scalar.positive_square": {
+      "module": "SE2Conjugate.PositiveScalarSquare",
+      "article": "inversion_counts_se2",
+      "claim": "prop:zero-rank",
+      "line": 5274,
+      "line_end": 5275,
+      "dependency": "AnalyticAt.analyticOrderAt_eq_natCast",
+      "path": "value/body/body/body/body/body/body/body/body/fn/arg/fn/arg/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "For an analytic stationary minimum with positive second derivative, the quadratic factor is positive. Its square root gives a local scalar coordinate with a differentiable two-sided inverse."
+    },
+    "SE2Inverse.ZeroHeading.critical_fiber_square": {
+      "module": "SE2Conjugate.ZeroHeadingFoldSquare",
+      "article": "inversion_counts_se2",
+      "claim": "prop:zero-rank",
+      "line": 5274,
+      "line_end": 5275,
+      "dependency": "SE2Inverse.ZeroHeading.critical_level_curvature",
+      "path": "value/body/body/body/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/body/fn/arg/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "In every positive cell, including the critical modulus, horizontal displacement above the critical value on the fixed-V fiber equals the square of a local coordinate with positive derivative and a two-sided inverse. The coordinate is constructed on that fiber."
     }
   },
   "modules": {
@@ -23714,7 +23771,10 @@
     "SE2Conjugate.ZeroHeadingCentralDifferential": "efda8845949e71a333e1f58bcf9f7ef6dcf68b07636f6d366f46e630e77642d2",
     "SE2Conjugate.ZeroHeadingCentralRank": "6d4bd63d18d470057d9737b28bcd92fc3e1a12e4000af744f556749aa4179b4e",
     "SE2Conjugate.ZeroHeadingCentralReflection": "c3de70d49d088da19c25fd66ff3a825dc641e00c63af03e23f438478cc95fc77",
-    "SE2Conjugate.ZeroHeadingLocalInverse": "0856a5f9147568a82d4e351b2c9c8655a01941c50144bf914a8cea5dd26ff098"
+    "SE2Conjugate.ZeroHeadingLocalInverse": "0856a5f9147568a82d4e351b2c9c8655a01941c50144bf914a8cea5dd26ff098",
+    "SE2Conjugate.ZeroHeadingFoldGraph": "96bb8a3c4c33897119c8949aca094b2132bf7f7d1f7b7d2585d731e2e6aa829e",
+    "SE2Conjugate.PositiveScalarSquare": "07b13b23b9ec14b5a6f3cc963e3510be5164171c9977fedeafce715b03d903e6",
+    "SE2Conjugate.ZeroHeadingFoldSquare": "15e7cc78b06544140ae14347ca4b49e08a154dda89813b5d3ac14e0e3b7d777b"
   },
   "compiled_supplement": {
     "file": "se2-cusp-certificate-objects.zip",

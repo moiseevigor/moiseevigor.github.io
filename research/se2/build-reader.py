@@ -16,6 +16,10 @@ PAPERS = {
     'inversion_counts_se2': ('Geodesic counts', 'se2-geodesic-counts'),
 }
 NAMES = {
+    'critical_level_analytic_graph': 'An analytic graph for the fixed-V fiber',
+    'positive_square': 'A positive square at an analytic minimum',
+    'critical_fiber_square': 'The exact square on the complementary fold fiber',
+
     'midpoint_heading_inverse': 'Recovering the midpoint angle from heading',
     'midpoint_heading_smooth': 'Smoothness of the midpoint inverse',
     'reduced_heading_slice': 'The restricted map inside the full endpoint',
