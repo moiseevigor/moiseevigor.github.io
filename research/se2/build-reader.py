@@ -16,6 +16,14 @@ PAPERS = {
     'inversion_counts_se2': ('Geodesic counts', 'se2-geodesic-counts'),
 }
 NAMES = {
+    'acute_integral_eq': 'Recover the acute elliptic drift',
+    'acute_level_strictMono': 'Order the positive-arc level',
+    'acute_level_continuous': 'Continuity of the acute level',
+    'acute_range_of_quarter_limit': 'Range in positive periods',
+    'acute_modulus_unique': 'The unique positive-arc modulus',
+    'acute_zero_limit': 'The period-zero ceiling',
+    'acute_zero_range': 'Exact period-zero range',
+
     'complementary_level_strictMono': 'Order the complementary drift',
     'level_continuous': 'Continuity at the lower cutoff',
     'complementary_range_of_quarter_limit': 'Range of the complementary level',

@@ -4729,7 +4729,7 @@
           "line": 3565,
           "statement_sha256": "b37f5e8ba293271161afdcf627b6343de94086b1017f4208520fdd3f0e9a91b0",
           "previous_id": "source-line-3565",
-          "coverage": "Lean proves strict increase of the weighted incomplete drift from its transformed integral at fixed cutoff. For the negative arc Lean also proves existence and uniqueness of the squared modulus for every positive right-hand side and every period. The positive-arc root theorem, exhaustive critical-source cover, fold classification and resulting physical counts remain separate obligations.",
+          "coverage": "At fixed cutoff Lean verifies both weighted drift comparisons and existence and uniqueness of the squared modulus at every positive level on the positive arc for periods one and above and on the negative arc for all periods. The positive period-zero arc takes exactly the open interval up to its explicit finite ceiling. The derivatives and analytic graph, exhaustive critical-source cover, fold classification and resulting physical counts remain separate obligations.",
           "evidence": [
             "SE2Inverse.WeightedDrift.weighted_drift_strictMono",
             "SE2Inverse.ComplementDrift.complementary_level_strictMono",
@@ -4737,7 +4737,14 @@
             "SE2Inverse.ComplementDrift.complementary_range_of_quarter_limit",
             "SE2Inverse.ComplementDrift.complete_quarter_limit",
             "SE2Inverse.ComplementDrift.complementary_modulus_of_limit",
-            "SE2Inverse.ComplementDrift.complementary_modulus_unique"
+            "SE2Inverse.ComplementDrift.complementary_modulus_unique",
+            "SE2Inverse.AcuteDrift.acute_integral_eq",
+            "SE2Inverse.AcuteDrift.acute_level_strictMono",
+            "SE2Inverse.AcuteDrift.acute_level_continuous",
+            "SE2Inverse.AcuteDrift.acute_range_of_quarter_limit",
+            "SE2Inverse.AcuteDrift.acute_modulus_unique",
+            "SE2Inverse.AcuteDrift.acute_zero_limit",
+            "SE2Inverse.AcuteDrift.acute_zero_range"
           ]
         },
         {
@@ -10391,6 +10398,62 @@
             "SE2Inverse.ComplementDrift.complementary_modulus_unique"
           ],
           "scope": "Reflection converts the full-angle comparison into the printed quarter-integral equation. Every positive right-hand side selects exactly one squared modulus on the negative arc."
+        },
+        {
+          "id": "prop:nine-source-interval",
+          "line": 3625,
+          "terms": [
+            "SE2Inverse.AcuteDrift.acute_integral_eq"
+          ],
+          "scope": "The cutoff integral equals the incomplete elliptic difference at the reconstructed acute angle."
+        },
+        {
+          "id": "prop:nine-source-interval",
+          "line": 3631,
+          "terms": [
+            "SE2Inverse.AcuteDrift.acute_level_strictMono"
+          ],
+          "scope": "The weighted acute level strictly increases with squared modulus for every nonnegative period index."
+        },
+        {
+          "id": "prop:nine-source-interval",
+          "line": 3636,
+          "terms": [
+            "SE2Inverse.AcuteDrift.acute_level_continuous"
+          ],
+          "scope": "The angle representation supplies continuity even at the lower cutoff where the transformed integrand is singular at its endpoint."
+        },
+        {
+          "id": "prop:nine-source-interval",
+          "line": 3640,
+          "terms": [
+            "SE2Inverse.AcuteDrift.acute_range_of_quarter_limit"
+          ],
+          "scope": "In every positive period the complete quarter drift supplies a divergent lower bound, giving the entire positive range."
+        },
+        {
+          "id": "prop:nine-source-interval",
+          "line": 3640,
+          "terms": [
+            "SE2Inverse.AcuteDrift.acute_modulus_unique"
+          ],
+          "scope": "Every positive right-hand side selects one squared modulus on the positive arc in every period from one onward."
+        },
+        {
+          "id": "prop:nine-source-interval",
+          "line": 3640,
+          "terms": [
+            "SE2Inverse.AcuteDrift.acute_zero_limit"
+          ],
+          "scope": "At fixed cutoff r the positive period-zero level tends to sqrt(1-r) times (artanh(sqrt(r)) minus sqrt(r)) as squared modulus approaches one."
+        },
+        {
+          "id": "prop:nine-source-interval",
+          "line": 3640,
+          "terms": [
+            "SE2Inverse.AcuteDrift.acute_zero_range"
+          ],
+          "scope": "Additional scalar consequence: in period zero the positive arc takes exactly the levels strictly between zero and the finite ceiling, each once. Neither endpoint occurs."
         }
       ]
     }
@@ -25345,6 +25408,76 @@
       "dependency": "SE2Inverse.ComplementDrift.complete_quarter_limit",
       "path": "value/body/body/body/body/body/fn/fn/fn/fn/fn/arg",
       "scope": "Reflection converts the full-angle comparison into the printed quarter-integral equation. Every positive right-hand side selects exactly one squared modulus on the negative arc."
+    },
+    "SE2Inverse.AcuteDrift.acute_integral_eq": {
+      "module": "SE2Conjugate.AcuteDriftIntegral",
+      "article": "inversion_counts_se2",
+      "claim": "prop:nine-source-interval",
+      "line": 3625,
+      "line_end": 3629,
+      "dependency": "JacobiConcrete.Seam.short_eq_difference",
+      "path": "value/body/body/body/body/body/body/body/value/fn/fn/fn/fn",
+      "scope": "The cutoff integral equals the incomplete elliptic difference at the reconstructed acute angle."
+    },
+    "SE2Inverse.AcuteDrift.acute_level_strictMono": {
+      "module": "SE2Conjugate.AcuteDriftOrder",
+      "article": "inversion_counts_se2",
+      "claim": "prop:nine-source-interval",
+      "line": 3631,
+      "line_end": 3638,
+      "dependency": "SE2Inverse.WeightedDrift.weighted_drift_strictMono",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/value/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "The weighted acute level strictly increases with squared modulus for every nonnegative period index."
+    },
+    "SE2Inverse.AcuteDrift.acute_level_continuous": {
+      "module": "SE2Conjugate.AcuteDriftContinuous",
+      "article": "inversion_counts_se2",
+      "claim": "prop:nine-source-interval",
+      "line": 3636,
+      "line_end": 3643,
+      "dependency": "JacobiConcrete.firstIntegral_joint_continuousAt",
+      "path": "value/body/body/body/body/body/body/value/body/body/body/fn/arg/fn/arg/fn/fn/fn/fn",
+      "scope": "The angle representation supplies continuity even at the lower cutoff where the transformed integrand is singular at its endpoint."
+    },
+    "SE2Inverse.AcuteDrift.acute_range_of_quarter_limit": {
+      "module": "SE2Conjugate.AcuteDriftRange",
+      "article": "inversion_counts_se2",
+      "claim": "prop:nine-source-interval",
+      "line": 3640,
+      "line_end": 3644,
+      "dependency": "SE2Inverse.AcuteDrift.acute_level_strictMono",
+      "path": "value/body/body/body/body/body/body/body/body/body/arg/fn/arg/arg/fn/fn/fn",
+      "scope": "In every positive period the complete quarter drift supplies a divergent lower bound, giving the entire positive range."
+    },
+    "SE2Inverse.AcuteDrift.acute_modulus_unique": {
+      "module": "SE2Conjugate.AcuteUnique",
+      "article": "inversion_counts_se2",
+      "claim": "prop:nine-source-interval",
+      "line": 3640,
+      "line_end": 3644,
+      "dependency": "SE2Inverse.ComplementDrift.complete_quarter_limit",
+      "path": "value/body/body/body/body/body/body/value/fn/fn/fn/fn/arg",
+      "scope": "Every positive right-hand side selects one squared modulus on the positive arc in every period from one onward."
+    },
+    "SE2Inverse.AcuteDrift.acute_zero_limit": {
+      "module": "SE2Conjugate.AcuteZeroLimit",
+      "article": "inversion_counts_se2",
+      "claim": "prop:nine-source-interval",
+      "line": 3640,
+      "line_end": 3643,
+      "dependency": "JacobiConcrete.Seam.short_upper_value",
+      "path": "value/body/body/body/body/fn/body/arg/arg/fn/fn/fn",
+      "scope": "At fixed cutoff r the positive period-zero level tends to sqrt(1-r) times (artanh(sqrt(r)) minus sqrt(r)) as squared modulus approaches one."
+    },
+    "SE2Inverse.AcuteDrift.acute_zero_range": {
+      "module": "SE2Conjugate.AcuteZeroRange",
+      "article": "inversion_counts_se2",
+      "claim": "prop:nine-source-interval",
+      "line": 3640,
+      "line_end": 3643,
+      "dependency": "SE2Inverse.AcuteDrift.acute_zero_limit",
+      "path": "value/body/body/body/value/fn/fn",
+      "scope": "Additional scalar consequence: in period zero the positive arc takes exactly the levels strictly between zero and the finite ceiling, each once. Neither endpoint occurs."
     }
   },
   "modules": {
@@ -25748,11 +25881,18 @@
     "SE2Conjugate.ComplementDriftRange": "86b59a1d7af5407c79d2137ed312caa43aef9a0562fac09f9836d47eaf7b7177",
     "SE2Conjugate.CompleteQuarterLimit": "c01aa8a3ebc9a491fa6507397eff20d53a4335bc97984546dd3dff43bf968ade",
     "SE2Conjugate.ComplementDriftRoot": "23e3cd0e36fb1ead2a48f6911938fba0177eedf4206b3e76fa5a00130301e711",
-    "SE2Conjugate.ComplementUnique": "fc0eb1c7b3181156406f416dd0dda246efcd878411ff2e00a076206c936a27d0"
+    "SE2Conjugate.ComplementUnique": "fc0eb1c7b3181156406f416dd0dda246efcd878411ff2e00a076206c936a27d0",
+    "SE2Conjugate.AcuteDriftIntegral": "cbc827c8e6dd422df7b2404b52558e23ed569d724de9532b3d32b961e1a27c87",
+    "SE2Conjugate.AcuteDriftOrder": "a27dd61e69e40c8471d237d5e004533763cb2cf9d039db6f52793b1d99adf883",
+    "SE2Conjugate.AcuteDriftContinuous": "f51f5e2b21395710a4e8384d15c5669b30959b33dfe15aa4dcd20bfebc6e1076",
+    "SE2Conjugate.AcuteDriftRange": "db10e1ed83a4240fecd12f087d38491ca85ae18f734cdc3d97ca4331a71300cd",
+    "SE2Conjugate.AcuteUnique": "4e0116c9f7c951816c90647960e4d6b969ed6e67c2e99db4959c6a49076b30be",
+    "SE2Conjugate.AcuteZeroLimit": "8e35a4ada93b91016c7ee63b73a06215419b38eba26f5e9950ce499f49673c16",
+    "SE2Conjugate.AcuteZeroRange": "a2db61c6d6b1a7daf1759112454b315edc81b5e3addea7ffad3e199f75413d34"
   },
   "compiled_supplement": {
     "file": "se2-cusp-certificate-objects.zip",
-    "sha256": "9172450799fff6b3de5c2d854c63ac276a97a3cfce48ef7d51154503e2cf4cac",
+    "sha256": "c179dbe93924178038a098c248f5baa8ce54eb01b001f924dae2bcb6e679996f",
     "modules": [
       "SE2Conjugate.RightCuspHighCertificate",
       "SE2Conjugate.RightCuspLowCertificate",
@@ -25795,7 +25935,14 @@
       "SE2Conjugate.ComplementDriftRange",
       "SE2Conjugate.CompleteQuarterLimit",
       "SE2Conjugate.ComplementDriftRoot",
-      "SE2Conjugate.ComplementUnique"
+      "SE2Conjugate.ComplementUnique",
+      "SE2Conjugate.AcuteDriftIntegral",
+      "SE2Conjugate.AcuteDriftOrder",
+      "SE2Conjugate.AcuteDriftContinuous",
+      "SE2Conjugate.AcuteDriftRange",
+      "SE2Conjugate.AcuteUnique",
+      "SE2Conjugate.AcuteZeroLimit",
+      "SE2Conjugate.AcuteZeroRange"
     ]
   }
 }
