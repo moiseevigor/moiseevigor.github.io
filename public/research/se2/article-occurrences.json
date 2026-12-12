@@ -1088,9 +1088,11 @@
             "DoubleFlip.positive_sample_sign",
             "SE2Inverse.Trial.Frame.positive_curvature_representation",
             "DoubleFlip.moving_circle_smooth",
-            "DoubleFlip.moving_modulus_second_limit"
+            "DoubleFlip.moving_modulus_second_limit",
+            "DoubleFlip.signed_angle_lifts",
+            "DoubleFlip.moving_angle_rates"
           ],
-          "coverage": "Lean verifies uniform convergence of the critical quadratic, the critical level bound, and the limiting level profile and its first two derivatives. The modulus correction converges after two angular derivatives at each fixed angle of nonzero limiting width. On each admissible principal slice the exact scaled curvature is cubic in displacement. The physical polynomial covers every positive displacement. The sign criterion for a cubic uses only the four admissible samples at 1, 2, 3 and 4. These limits and the claimed second-order rates for the two lower critical coefficients remain open."
+          "coverage": "Lean verifies uniform convergence of the critical quadratic, the critical level bound, and the limiting level profile and its first two derivatives. The modulus correction converges after two angular derivatives at each fixed angle of nonzero limiting width. Both endpoint lifts select the forward arc. Their two linear coefficients are proved, and their cubic remainder estimates are open. On each admissible principal slice the exact scaled curvature is cubic in displacement. The physical polynomial covers every positive displacement. The sign criterion for a cubic uses only the four admissible samples at 1, 2, 3 and 4. These limits and the claimed second-order rates for the two lower critical coefficients remain open."
         },
         {
           "id": "prop:double-flip-neighborhood",
@@ -3575,6 +3577,22 @@
             "DoubleFlip.moving_modulus_second_limit"
           ],
           "scope": "At each fixed rescaled angle with nonzero limiting width, the second angular derivative of the squared-modulus correction converges to the second derivative of the profile M. This result concerns the modulus contribution only."
+        },
+        {
+          "id": "prop:double-flip-cone",
+          "line": 2123,
+          "terms": [
+            "DoubleFlip.signed_angle_lifts"
+          ],
+          "scope": "When the two endpoint sines have opposite signs, negative on the left and positive on the right, the indicated angles recover both signed circle coordinates. Their difference lies strictly between zero and a full turn, including at a cosine zero."
+        },
+        {
+          "id": "prop:double-flip-cone",
+          "line": 2123,
+          "terms": [
+            "DoubleFlip.moving_angle_rates"
+          ],
+          "scope": "At fixed rescaled angle and nonzero limiting width the scale derivatives at zero are C₀/k and −C₁/k. This verifies the linear coefficients. The cubic remainder estimate is open."
         }
       ]
     },
@@ -22871,6 +22889,26 @@
       "dependency": "DoubleFlip.moving_circle_smooth",
       "path": "value/body/body/body/body/body/body/body/value/body/body/arg/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
       "scope": "At each fixed rescaled angle with nonzero limiting width, the second angular derivative of the squared-modulus correction converges to the second derivative of the profile M. This result concerns the modulus contribution only."
+    },
+    "DoubleFlip.signed_angle_lifts": {
+      "module": "SE2Conjugate.DoubleFlipAngleLift",
+      "article": "first_caustic_se2",
+      "claim": "prop:double-flip-cone",
+      "line": 2123,
+      "line_end": 2125,
+      "dependency": "Real.arctan_mem_Ioo",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/value/fn",
+      "scope": "When the two endpoint sines have opposite signs, negative on the left and positive on the right, the indicated angles recover both signed circle coordinates. Their difference lies strictly between zero and a full turn, including at a cosine zero."
+    },
+    "DoubleFlip.moving_angle_rates": {
+      "module": "SE2Conjugate.DoubleFlipAngleLift",
+      "article": "first_caustic_se2",
+      "claim": "prop:double-flip-cone",
+      "line": 2123,
+      "line_end": 2125,
+      "dependency": "DoubleFlip.moving_left_cosine_limit",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/value/arg/fn/fn/fn/fn/fn",
+      "scope": "At fixed rescaled angle and nonzero limiting width the scale derivatives at zero are C₀/k and −C₁/k. This verifies the linear coefficients. The cubic remainder estimate is open."
     }
   },
   "modules": {
@@ -23191,7 +23229,8 @@
     "SE2Conjugate.PositiveCurvatureSamples": "ca2f3067dfa0ea7fc516e986cc986ce0bd0a1e88da6286a48e8785fc806aadbe",
     "SE2Conjugate.PhysicalPositiveSamples": "eafe48ca73aea52682408aa6032d3902336c92d712a658b45add54c733879358",
     "SE2Conjugate.DoubleFlipSmoothCircle": "04725e72eb25394551da24e806e752ceb4ab246f5e27d1e43025dd60fe000e8f",
-    "SE2Conjugate.DoubleFlipModulusJet": "55b8275bf8dd4039522354af3fb8c7efd60802fd65e4fc3959c6dcaf8a1a691e"
+    "SE2Conjugate.DoubleFlipModulusJet": "55b8275bf8dd4039522354af3fb8c7efd60802fd65e4fc3959c6dcaf8a1a691e",
+    "SE2Conjugate.DoubleFlipAngleLift": "3fa9d69330e9ace3b4d7427ddf3357decb5ddb4fee3307797955f4ab1c7ff6ca"
   },
   "compiled_supplement": {
     "file": "se2-cusp-certificate-objects.zip",

@@ -16,6 +16,9 @@ PAPERS = {
     'inversion_counts_se2': ('Geodesic counts', 'se2-geodesic-counts'),
 }
 NAMES = {
+    'signed_angle_lifts': 'Choosing the forward endpoint angles',
+    'moving_angle_rates': 'First scale derivatives of the endpoint angles',
+
     'moving_circle_smooth': 'Smoothness of the rescaled circle coordinates',
     'moving_modulus_second_limit': 'Differentiating the squared-modulus limit twice',
 
