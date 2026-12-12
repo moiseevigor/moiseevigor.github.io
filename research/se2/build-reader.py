@@ -16,6 +16,10 @@ PAPERS = {
     'inversion_counts_se2': ('Geodesic counts', 'se2-geodesic-counts'),
 }
 NAMES = {
+    'drift_endpoint_error': 'Control the regular part of the elliptic drift',
+    'drift_endpoint_limit': 'Prove convergence to a universal drift constant',
+    'fixed_cell_physical_exponent': 'Prove the exponential law on every existing fixed-cell arm',
+
     'fixed_cell_longitudinal': 'Control the longitudinal displacement',
     'fixed_cell_modulus_limit': 'Force a fixed-cell source toward modulus one',
     'fixed_cell_endpoint_error': 'Control the moving endpoint angle',
