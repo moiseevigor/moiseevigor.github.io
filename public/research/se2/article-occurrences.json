@@ -5082,7 +5082,7 @@
           "kind": "proposition",
           "line": 5265,
           "statement_sha256": "aa115ebeb4e809c5845d9fc3f32674848153e8255784ee75bec64a55be4409d5",
-          "coverage": "At the critical target both threshold indices equal n and the winding-zero fiber has exactly 4n−2 sources. In every positive cell and all reflected sign representatives the central differential has rank one at K=2E and rank two otherwise. The ordinary cusp and fold classification remains open.",
+          "coverage": "At the critical target both threshold indices equal n and the winding-zero fiber has exactly 4n−2 sources. In every positive cell and all reflected sign representatives the central differential has rank one at K=2E and rank two otherwise. The ordinary cusp and fold classification remains open. Away from zero amplitude sine, heading gives a smooth local source coordinate and its zero slice recovers the restricted endpoint.",
           "evidence": [
             "SE2Inverse.ZeroHeading.critical_overlap_physical_count",
             "SE2Inverse.ZeroHeading.critical_target_minimum",
@@ -5092,7 +5092,10 @@
             "SE2Inverse.ZeroHeading.central_endpoint_differential",
             "SE2Inverse.ZeroHeading.central_endpoint_rank",
             "SE2Inverse.ZeroHeading.cell_chart_reflection",
-            "SE2Inverse.ZeroHeading.reflected_central_endpoint_rank"
+            "SE2Inverse.ZeroHeading.reflected_central_endpoint_rank",
+            "SE2Inverse.ZeroHeading.midpoint_heading_inverse",
+            "SE2Inverse.ZeroHeading.midpoint_heading_smooth",
+            "SE2Inverse.ZeroHeading.reduced_heading_slice"
           ]
         },
         {
@@ -9410,6 +9413,30 @@
             "SE2Inverse.ZeroHeading.reflected_central_endpoint_rank"
           ],
           "scope": "For every positive cell, either source sign and every zero of the midpoint cosine, the central endpoint differential has rank one exactly at K=2E and rank two otherwise."
+        },
+        {
+          "id": "prop:zero-rank",
+          "line": 5275,
+          "terms": [
+            "SE2Inverse.ZeroHeading.midpoint_heading_inverse"
+          ],
+          "scope": "At a complementary quarter turn with nonzero amplitude sine, the heading is a nonzero multiple of the sine of the midpoint displacement. An inverse sine gives both inverse identities on explicit intervals."
+        },
+        {
+          "id": "prop:zero-rank",
+          "line": 5275,
+          "terms": [
+            "SE2Inverse.ZeroHeading.midpoint_heading_smooth"
+          ],
+          "scope": "At zero heading and nonzero amplitude sine, the midpoint inverse is jointly smooth in modulus, amplitude and heading for each fixed quarter-turn representative."
+        },
+        {
+          "id": "prop:zero-rank",
+          "line": 5274,
+          "terms": [
+            "SE2Inverse.ZeroHeading.reduced_heading_slice"
+          ],
+          "scope": "After solving for midpoint angle, the horizontal endpoint is even in heading. At zero heading it agrees exactly with the signed restricted map."
         }
       ]
     }
@@ -23314,6 +23341,36 @@
       "dependency": "SE2Inverse.ZeroHeading.central_endpoint_rank",
       "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/arg/arg/arg/arg/arg/fn/fn/fn/fn",
       "scope": "For every positive cell, either source sign and every zero of the midpoint cosine, the central endpoint differential has rank one exactly at K=2E and rank two otherwise."
+    },
+    "SE2Inverse.ZeroHeading.midpoint_heading_inverse": {
+      "module": "SE2Conjugate.ZeroHeadingLocalInverse",
+      "article": "inversion_counts_se2",
+      "claim": "prop:zero-rank",
+      "line": 5275,
+      "line_end": 5277,
+      "dependency": "SE2Inverse.ZeroHeading.heading_at_quarter_turn",
+      "path": "value/body/body/body/body/body/body/body/body/body/fn/arg/body/body/arg/fn/arg/arg/arg/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "At a complementary quarter turn with nonzero amplitude sine, the heading is a nonzero multiple of the sine of the midpoint displacement. An inverse sine gives both inverse identities on explicit intervals."
+    },
+    "SE2Inverse.ZeroHeading.midpoint_heading_smooth": {
+      "module": "SE2Conjugate.ZeroHeadingLocalInverse",
+      "article": "inversion_counts_se2",
+      "claim": "prop:zero-rank",
+      "line": 5275,
+      "line_end": 5277,
+      "dependency": "SE2Inverse.ZeroHeading.heading_slope_ne_zero",
+      "path": "value/body/body/body/body/body/body/body/body/body/value/arg/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "At zero heading and nonzero amplitude sine, the midpoint inverse is jointly smooth in modulus, amplitude and heading for each fixed quarter-turn representative."
+    },
+    "SE2Inverse.ZeroHeading.reduced_heading_slice": {
+      "module": "SE2Conjugate.ZeroHeadingLocalInverse",
+      "article": "inversion_counts_se2",
+      "claim": "prop:zero-rank",
+      "line": 5274,
+      "line_end": 5277,
+      "dependency": "Real.arcsin_neg",
+      "path": "value/body/body/body/body/body/body/body/body/arg/body/body/arg/fn/arg/fn/arg/arg/fn/arg/arg/arg/fn/arg/arg/arg/arg/arg/arg/fn/arg/arg/fn/arg/arg/arg/arg/fn",
+      "scope": "After solving for midpoint angle, the horizontal endpoint is even in heading. At zero heading it agrees exactly with the signed restricted map."
     }
   },
   "modules": {
@@ -23656,7 +23713,8 @@
     "SE2Conjugate.ZeroHeadingCentralColumns": "9a02bc9747578b41009ac9fe4830d71cb0d6ee6dcbde10908dacd9cdc4e21b56",
     "SE2Conjugate.ZeroHeadingCentralDifferential": "efda8845949e71a333e1f58bcf9f7ef6dcf68b07636f6d366f46e630e77642d2",
     "SE2Conjugate.ZeroHeadingCentralRank": "6d4bd63d18d470057d9737b28bcd92fc3e1a12e4000af744f556749aa4179b4e",
-    "SE2Conjugate.ZeroHeadingCentralReflection": "c3de70d49d088da19c25fd66ff3a825dc641e00c63af03e23f438478cc95fc77"
+    "SE2Conjugate.ZeroHeadingCentralReflection": "c3de70d49d088da19c25fd66ff3a825dc641e00c63af03e23f438478cc95fc77",
+    "SE2Conjugate.ZeroHeadingLocalInverse": "0856a5f9147568a82d4e351b2c9c8655a01941c50144bf914a8cea5dd26ff098"
   },
   "compiled_supplement": {
     "file": "se2-cusp-certificate-objects.zip",

@@ -16,6 +16,10 @@ PAPERS = {
     'inversion_counts_se2': ('Geodesic counts', 'se2-geodesic-counts'),
 }
 NAMES = {
+    'midpoint_heading_inverse': 'Recovering the midpoint angle from heading',
+    'midpoint_heading_smooth': 'Smoothness of the midpoint inverse',
+    'reduced_heading_slice': 'The restricted map inside the full endpoint',
+
     'cell_chart_reflection': 'Reflection of the full endpoint chart',
     'reflected_central_endpoint_rank': 'Rank at every reflected central source',
 
