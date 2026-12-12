@@ -16,6 +16,10 @@ PAPERS = {
     'inversion_counts_se2': ('Geodesic counts', 'se2-geodesic-counts'),
 }
 NAMES = {
+    'flip_numerator_chart': 'Two independent offsets',
+    'neighborhood_critical_level': 'Why bounded levels disappear',
+    'neighborhood_level_clause': 'The level bound throughout the double-flip neighborhood',
+
     'central_critical_graph': 'The critical curve at a regular central source',
 
     'squared_horizontal_realization': 'The squared midpoint sine',
@@ -1097,6 +1101,8 @@ def build():
                     records[key]['read'] = '/articles/se2-conjugate-locus/#outer-critical-peak'
                 if (paper, item['id']) == ('first_caustic_se2', 'prop:bisector-branches'):
                     records[key]['read'] = '/articles/se2-conjugate-locus/#bisector-boundary'
+                if (paper, item['id']) == ('first_caustic_se2', 'prop:double-flip-neighborhood'):
+                    records[key]['read'] = '/articles/se2-conjugate-locus/#double-flip-neighborhood'
                 if (paper, item['id']) == ('first_caustic_se2', 'prop:double-flip-cone'):
                     records[key]['read'] = '/articles/se2-conjugate-locus/#double-flip-cone'
                 if (paper, item['id']) == ('first_caustic_se2', 'prop:corner-bounds'):

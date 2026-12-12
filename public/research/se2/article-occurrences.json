@@ -1105,7 +1105,13 @@
           "kind": "proposition",
           "line": 2226,
           "statement_sha256": "41a86037f201aa1bcde6602e5300bedf8d3a1edb245aa69bc06a7abe0934ac11",
-          "previous_id": "source-line-2226"
+          "previous_id": "source-line-2226",
+          "evidence": [
+            "DoubleFlip.flip_numerator_chart",
+            "DoubleFlip.neighborhood_critical_level",
+            "DoubleFlip.neighborhood_level_clause"
+          ],
+          "coverage": "Lean proves the level exceeds one throughout the stated neighborhood, uniformly on compact sets of interior squared moduli. Its stronger bound excludes every fixed finite level as the two offsets tend to zero independently. Strict negativity of the physical second derivative throughout the neighborhood remains open in Lean."
         },
         {
           "id": "lem:positive-superlevels",
@@ -3647,6 +3653,30 @@
             "DoubleFlip.elliptic_arc_smooth"
           ],
           "scope": "The elliptic arc is jointly C³ for C³ squared modulus and endpoint angles when the squared modulus lies in (0,1). The uniform differentiated remainder is open."
+        },
+        {
+          "id": "prop:double-flip-neighborhood",
+          "line": 2228,
+          "terms": [
+            "DoubleFlip.flip_numerator_chart"
+          ],
+          "scope": "The regular fixed-target numerator in the angular chart agrees with its expression in the independent offsets μ and η−π/2."
+        },
+        {
+          "id": "prop:double-flip-neighborhood",
+          "line": 2228,
+          "terms": [
+            "DoubleFlip.neighborhood_critical_level"
+          ],
+          "scope": "For every fixed level threshold and compact set of interior squared moduli, all positive zeros of the regular numerator have greater level sufficiently near the double flip. The proof uses the limiting numerator 4m(1−m), uniformly positive on the compact set."
+        },
+        {
+          "id": "prop:double-flip-neighborhood",
+          "line": 2228,
+          "terms": [
+            "DoubleFlip.neighborhood_level_clause"
+          ],
+          "scope": "The physical level exceeds one at every positive critical root in a single neighborhood uniform in the squared modulus. The two angular offsets are independent and their ratio may diverge."
         }
       ]
     },
@@ -23865,6 +23895,36 @@
       "dependency": "SE2Inverse.ZeroHeading.central_cusp_derivative_tests",
       "path": "value/body/body/body/body/body/body/fn/arg/fn/fn/fn/fn/fn",
       "scope": "Geometric consequence of the two derivative tests. In the regular positive representative, the reduced endpoint differential has a nonzero kernel precisely on an analytic graph V=h(U,b). At fixed central U its first derivative in b is zero and its second derivative is 6C, where C is the heading cubic coefficient."
+    },
+    "DoubleFlip.flip_numerator_chart": {
+      "module": "SE2Conjugate.DoubleFlipNeighborhood",
+      "article": "first_caustic_se2",
+      "claim": "prop:double-flip-neighborhood",
+      "line": 2228,
+      "line_end": 2235,
+      "dependency": "DoubleFlip.circle_regular_numerator",
+      "path": "value/body/body/fn/fn",
+      "scope": "The regular fixed-target numerator in the angular chart agrees with its expression in the independent offsets μ and η−π/2."
+    },
+    "DoubleFlip.neighborhood_critical_level": {
+      "module": "SE2Conjugate.DoubleFlipNeighborhood",
+      "article": "first_caustic_se2",
+      "claim": "prop:double-flip-neighborhood",
+      "line": 2228,
+      "line_end": 2235,
+      "dependency": "DoubleFlip.flip_center_value",
+      "path": "value/body/body/body/body/body/body/body/body/body/value/arg/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/value/fn/arg/arg/arg/fn/fn/fn",
+      "scope": "For every fixed level threshold and compact set of interior squared moduli, all positive zeros of the regular numerator have greater level sufficiently near the double flip. The proof uses the limiting numerator 4m(1−m), uniformly positive on the compact set."
+    },
+    "DoubleFlip.neighborhood_level_clause": {
+      "module": "SE2Conjugate.DoubleFlipNeighborhood",
+      "article": "first_caustic_se2",
+      "claim": "prop:double-flip-neighborhood",
+      "line": 2228,
+      "line_end": 2235,
+      "dependency": "DoubleFlip.neighborhood_critical_level",
+      "path": "value/body/body/body/fn/arg/arg/fn/fn/fn/fn",
+      "scope": "The physical level exceeds one at every positive critical root in a single neighborhood uniform in the squared modulus. The two angular offsets are independent and their ratio may diverge."
     }
   },
   "modules": {
@@ -24225,7 +24285,8 @@
     "SE2Conjugate.CentralCuspGraph": "1f189b9f797f1c0ee2a05cfbdf046ec1bd880dad063f17dfc9ef0233134b1452",
     "SE2Conjugate.CentralCuspUnfolding": "3b14fe2ddd3a5179b143dc0f8a7e242f104257b0ba89429f836ee8ba3d6b3dea",
     "SE2Conjugate.CentralCuspCubic": "b7b05acc03d1f761ab04d929a7645962068b64c1b8be93a85fa4cee413b1b73d",
-    "SE2Conjugate.CentralCriticalCurve": "8648178a217d5194a1c088868f50e6ffc6bff13519605ee200b6c58695657571"
+    "SE2Conjugate.CentralCriticalCurve": "8648178a217d5194a1c088868f50e6ffc6bff13519605ee200b6c58695657571",
+    "SE2Conjugate.DoubleFlipNeighborhood": "659379dd3ff05a62036b8190ac466a4826810789183928bdaaed0e0fa08ed12f"
   },
   "compiled_supplement": {
     "file": "se2-cusp-certificate-objects.zip",
