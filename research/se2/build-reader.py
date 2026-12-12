@@ -16,6 +16,9 @@ PAPERS = {
     'inversion_counts_se2': ('Geodesic counts', 'se2-geodesic-counts'),
 }
 NAMES = {
+    'moving_circle_smooth': 'Smoothness of the rescaled circle coordinates',
+    'moving_modulus_second_limit': 'Differentiating the squared-modulus limit twice',
+
     'positive_sample_extrapolation': 'Four positive samples control the missing endpoint',
     'positive_sample_sign': 'Testing the curvature at four positive displacements',
     'positive_curvature_representation': 'The physical polynomial at positive displacements',

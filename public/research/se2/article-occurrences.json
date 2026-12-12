@@ -1086,9 +1086,11 @@
             "SE2Inverse.Trial.Frame.physical_curvature_cubic",
             "DoubleFlip.positive_sample_extrapolation",
             "DoubleFlip.positive_sample_sign",
-            "SE2Inverse.Trial.Frame.positive_curvature_representation"
+            "SE2Inverse.Trial.Frame.positive_curvature_representation",
+            "DoubleFlip.moving_circle_smooth",
+            "DoubleFlip.moving_modulus_second_limit"
           ],
-          "coverage": "Lean verifies uniform convergence of the critical quadratic, the critical level bound, and the limiting level profile and its first two derivatives. On each admissible principal slice the exact scaled curvature is cubic in displacement. The physical polynomial covers every positive displacement. The sign criterion for a cubic uses only the four admissible samples at 1, 2, 3 and 4. These limits and the claimed second-order rates for the two lower critical coefficients remain open."
+          "coverage": "Lean verifies uniform convergence of the critical quadratic, the critical level bound, and the limiting level profile and its first two derivatives. The modulus correction converges after two angular derivatives at each fixed angle of nonzero limiting width. On each admissible principal slice the exact scaled curvature is cubic in displacement. The physical polynomial covers every positive displacement. The sign criterion for a cubic uses only the four admissible samples at 1, 2, 3 and 4. These limits and the claimed second-order rates for the two lower critical coefficients remain open."
         },
         {
           "id": "prop:double-flip-neighborhood",
@@ -3557,6 +3559,22 @@
             "SE2Inverse.Trial.Frame.positive_curvature_representation"
           ],
           "scope": "On an admissible principal slice with positive scale, every positive scaled displacement gives an admissible target. One cubic represents the normalized physical curvature on that whole half-line."
+        },
+        {
+          "id": "prop:double-flip-cone",
+          "line": 2139,
+          "terms": [
+            "DoubleFlip.moving_circle_smooth"
+          ],
+          "scope": "At zero angular scale, the scaled left cosine and squared-modulus correction are jointly three times continuously differentiable for smooth parameter families wherever the limiting width is nonzero and the modulus is interior."
+        },
+        {
+          "id": "prop:double-flip-cone",
+          "line": 2139,
+          "terms": [
+            "DoubleFlip.moving_modulus_second_limit"
+          ],
+          "scope": "At each fixed rescaled angle with nonzero limiting width, the second angular derivative of the squared-modulus correction converges to the second derivative of the profile M. This result concerns the modulus contribution only."
         }
       ]
     },
@@ -22833,6 +22851,26 @@
       "dependency": "SE2Inverse.Trial.Frame.physical_curvature_cubic",
       "path": "value/body/body/body/body/body/body/body/body/fn/arg/fn/fn/fn/fn/fn/fn/fn",
       "scope": "On an admissible principal slice with positive scale, every positive scaled displacement gives an admissible target. One cubic represents the normalized physical curvature on that whole half-line."
+    },
+    "DoubleFlip.moving_circle_smooth": {
+      "module": "SE2Conjugate.DoubleFlipSmoothCircle",
+      "article": "first_caustic_se2",
+      "claim": "prop:double-flip-cone",
+      "line": 2139,
+      "line_end": 2143,
+      "dependency": "DoubleFlip.scaled_rotation_bounds",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/value/arg/fn/arg/arg/arg/arg/fn/fn/fn/fn/fn",
+      "scope": "At zero angular scale, the scaled left cosine and squared-modulus correction are jointly three times continuously differentiable for smooth parameter families wherever the limiting width is nonzero and the modulus is interior."
+    },
+    "DoubleFlip.moving_modulus_second_limit": {
+      "module": "SE2Conjugate.DoubleFlipModulusJet",
+      "article": "first_caustic_se2",
+      "claim": "prop:double-flip-cone",
+      "line": 2139,
+      "line_end": 2143,
+      "dependency": "DoubleFlip.moving_circle_smooth",
+      "path": "value/body/body/body/body/body/body/body/value/body/body/arg/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "At each fixed rescaled angle with nonzero limiting width, the second angular derivative of the squared-modulus correction converges to the second derivative of the profile M. This result concerns the modulus contribution only."
     }
   },
   "modules": {
@@ -23151,7 +23189,9 @@
     "SE2Conjugate.PhysicalFrameCurvature": "aceb25aefda3a37ee97bd7974a5c1014bbed2a427adbf1807bf3974bd5088a99",
     "SE2Conjugate.PositiveSampleExtrapolation": "0365548e1c8a97e2365295860f0a33d3f74f73aeaf4f5adad66727ab5772bda8",
     "SE2Conjugate.PositiveCurvatureSamples": "ca2f3067dfa0ea7fc516e986cc986ce0bd0a1e88da6286a48e8785fc806aadbe",
-    "SE2Conjugate.PhysicalPositiveSamples": "eafe48ca73aea52682408aa6032d3902336c92d712a658b45add54c733879358"
+    "SE2Conjugate.PhysicalPositiveSamples": "eafe48ca73aea52682408aa6032d3902336c92d712a658b45add54c733879358",
+    "SE2Conjugate.DoubleFlipSmoothCircle": "04725e72eb25394551da24e806e752ceb4ab246f5e27d1e43025dd60fe000e8f",
+    "SE2Conjugate.DoubleFlipModulusJet": "55b8275bf8dd4039522354af3fb8c7efd60802fd65e4fc3959c6dcaf8a1a691e"
   },
   "compiled_supplement": {
     "file": "se2-cusp-certificate-objects.zip",
