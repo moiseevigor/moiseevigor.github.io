@@ -5082,7 +5082,7 @@
           "kind": "proposition",
           "line": 5265,
           "statement_sha256": "aa115ebeb4e809c5845d9fc3f32674848153e8255784ee75bec64a55be4409d5",
-          "coverage": "At the critical target both threshold indices equal n and the winding-zero fiber has exactly 4n−2 sources. In every positive cell and all reflected sign representatives the central differential has rank one at K=2E and rank two otherwise. The ordinary cusp and fold classification remains open. Away from zero amplitude sine, heading gives a smooth local source coordinate and its zero slice recovers the restricted endpoint. On each fixed-V critical fiber the horizontal displacement is exactly a positive square in a local coordinate. A normal form varying jointly with the transverse coordinates is still open.",
+          "coverage": "At the critical target both threshold indices equal n and the winding-zero fiber has exactly 4n−2 sources. In every positive cell and all reflected sign representatives the central differential has rank one at K=2E and rank two otherwise. The ordinary cusp and fold classification remains open. Away from zero amplitude sine, heading gives a smooth local source coordinate and its zero slice recovers the restricted endpoint. On each fixed-V critical fiber the horizontal displacement is exactly a positive square in a local coordinate. A normal form varying jointly with the transverse coordinates is still open. At noncentral complementary critical points, the physical endpoint has smooth local coordinates (k,V,W) in which only the first target component remains to be determined. Its parameter-dependent square factor remains open.",
           "evidence": [
             "SE2Inverse.ZeroHeading.critical_overlap_physical_count",
             "SE2Inverse.ZeroHeading.critical_target_minimum",
@@ -5098,7 +5098,10 @@
             "SE2Inverse.ZeroHeading.reduced_heading_slice",
             "SE2Inverse.ZeroHeading.critical_level_analytic_graph",
             "SE2Inverse.ZeroHeading.Scalar.positive_square",
-            "SE2Inverse.ZeroHeading.critical_fiber_square"
+            "SE2Inverse.ZeroHeading.critical_fiber_square",
+            "SE2Inverse.ZeroHeading.reduced_horizontal_smooth",
+            "SE2Inverse.ZeroHeading.fold_vertical_coordinates",
+            "SE2Inverse.ZeroHeading.fold_coordinate_realization"
           ]
         },
         {
@@ -9464,6 +9467,30 @@
             "SE2Inverse.ZeroHeading.critical_fiber_square"
           ],
           "scope": "In every positive cell, including the critical modulus, horizontal displacement above the critical value on the fixed-V fiber equals the square of a local coordinate with positive derivative and a two-sided inverse. The coordinate is constructed on that fiber."
+        },
+        {
+          "id": "prop:zero-rank",
+          "line": 5275,
+          "terms": [
+            "SE2Inverse.ZeroHeading.reduced_horizontal_smooth"
+          ],
+          "scope": "Using heading as the third source coordinate, the two horizontal endpoint components are jointly smooth in modulus, amplitude and heading near a noncentral complementary critical amplitude."
+        },
+        {
+          "id": "prop:zero-rank",
+          "line": 5275,
+          "terms": [
+            "SE2Inverse.ZeroHeading.fold_vertical_coordinates"
+          ],
+          "scope": "Near the critical amplitude with nonzero sine, modulus, vertical endpoint coordinate and heading determine a unique nearby reduced amplitude, smoothly. The proof uses the nonzero amplitude derivative of the vertical component."
+        },
+        {
+          "id": "prop:zero-rank",
+          "line": 5275,
+          "terms": [
+            "SE2Inverse.ZeroHeading.fold_coordinate_realization"
+          ],
+          "scope": "Smooth amplitude and midpoint-angle functions reconstruct the physical chart endpoint (U(k,V,W),V,W) throughout a neighborhood of the noncentral complementary critical point. The remaining horizontal component is a smooth scalar family."
         }
       ]
     }
@@ -23428,6 +23455,36 @@
       "dependency": "SE2Inverse.ZeroHeading.critical_level_curvature",
       "path": "value/body/body/body/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/body/fn/arg/fn/fn/fn/fn/fn/fn/fn/fn",
       "scope": "In every positive cell, including the critical modulus, horizontal displacement above the critical value on the fixed-V fiber equals the square of a local coordinate with positive derivative and a two-sided inverse. The coordinate is constructed on that fiber."
+    },
+    "SE2Inverse.ZeroHeading.reduced_horizontal_smooth": {
+      "module": "SE2Conjugate.ZeroHeadingReducedFamily",
+      "article": "inversion_counts_se2",
+      "claim": "prop:zero-rank",
+      "line": 5275,
+      "line_end": 5277,
+      "dependency": "SE2Inverse.ZeroHeading.midpoint_heading_smooth",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/arg/body/body/arg/body/body/body/body/value/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "Using heading as the third source coordinate, the two horizontal endpoint components are jointly smooth in modulus, amplitude and heading near a noncentral complementary critical amplitude."
+    },
+    "SE2Inverse.ZeroHeading.fold_vertical_coordinates": {
+      "module": "SE2Conjugate.ZeroHeadingFoldCoordinates",
+      "article": "inversion_counts_se2",
+      "claim": "prop:zero-rank",
+      "line": 5275,
+      "line_end": 5277,
+      "dependency": "SE2Inverse.ZeroHeading.real_cell_root_v_rate",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/arg/body/body/arg/body/body/value/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "Near the critical amplitude with nonzero sine, modulus, vertical endpoint coordinate and heading determine a unique nearby reduced amplitude, smoothly. The proof uses the nonzero amplitude derivative of the vertical component."
+    },
+    "SE2Inverse.ZeroHeading.fold_coordinate_realization": {
+      "module": "SE2Conjugate.ZeroHeadingFoldCoordinates",
+      "article": "inversion_counts_se2",
+      "claim": "prop:zero-rank",
+      "line": 5275,
+      "line_end": 5277,
+      "dependency": "SE2Inverse.ZeroHeading.midpoint_heading_inverse",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/fn/arg/body/fn/arg/body/body/body/body/body/body/body/body/body/body/body/arg/arg/arg/arg/arg/arg/arg/arg/arg/arg/arg/arg/arg/arg/body/body/body/body/body/arg/fn/fn/arg/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "Smooth amplitude and midpoint-angle functions reconstruct the physical chart endpoint (U(k,V,W),V,W) throughout a neighborhood of the noncentral complementary critical point. The remaining horizontal component is a smooth scalar family."
     }
   },
   "modules": {
@@ -23774,7 +23831,9 @@
     "SE2Conjugate.ZeroHeadingLocalInverse": "0856a5f9147568a82d4e351b2c9c8655a01941c50144bf914a8cea5dd26ff098",
     "SE2Conjugate.ZeroHeadingFoldGraph": "96bb8a3c4c33897119c8949aca094b2132bf7f7d1f7b7d2585d731e2e6aa829e",
     "SE2Conjugate.PositiveScalarSquare": "07b13b23b9ec14b5a6f3cc963e3510be5164171c9977fedeafce715b03d903e6",
-    "SE2Conjugate.ZeroHeadingFoldSquare": "15e7cc78b06544140ae14347ca4b49e08a154dda89813b5d3ac14e0e3b7d777b"
+    "SE2Conjugate.ZeroHeadingFoldSquare": "15e7cc78b06544140ae14347ca4b49e08a154dda89813b5d3ac14e0e3b7d777b",
+    "SE2Conjugate.ZeroHeadingReducedFamily": "4cadbcd6e778660324637c869fc148302cd4847f0b795d9bd4f8c980e48ae3f3",
+    "SE2Conjugate.ZeroHeadingFoldCoordinates": "5538c8a72171cd2820826a7155a1ef249293670a3a369f6f3493d8c5d62e7d7c"
   },
   "compiled_supplement": {
     "file": "se2-cusp-certificate-objects.zip",

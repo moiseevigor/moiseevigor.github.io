@@ -16,6 +16,10 @@ PAPERS = {
     'inversion_counts_se2': ('Geodesic counts', 'se2-geodesic-counts'),
 }
 NAMES = {
+    'reduced_horizontal_smooth': 'The horizontal endpoint with heading free',
+    'fold_vertical_coordinates': 'Solving jointly for amplitude',
+    'fold_coordinate_realization': 'Realizing nearby vertical coordinates and headings',
+
     'critical_level_analytic_graph': 'An analytic graph for the fixed-V fiber',
     'positive_square': 'A positive square at an analytic minimum',
     'critical_fiber_square': 'The exact square on the complementary fold fiber',
