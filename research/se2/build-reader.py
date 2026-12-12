@@ -16,6 +16,10 @@ PAPERS = {
     'inversion_counts_se2': ('Geodesic counts', 'se2-geodesic-counts'),
 }
 NAMES = {
+    'positive_sample_extrapolation': 'Four positive samples control the missing endpoint',
+    'positive_sample_sign': 'Testing the curvature at four positive displacements',
+    'positive_curvature_representation': 'The physical polynomial at positive displacements',
+
     'scaled_curvature_cubic': 'Why angle differentiation gives a cubic',
     'affine_representation': 'Smooth coefficients of the physical level',
     'physical_curvature_cubic': 'The exact physical curvature is cubic',

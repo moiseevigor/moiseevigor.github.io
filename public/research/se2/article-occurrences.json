@@ -1083,9 +1083,12 @@
             "SE2Inverse.Trial.physical_level_longitudinal_difference",
             "RotatingLevel.scaled_curvature_cubic",
             "SE2Inverse.Trial.Frame.affine_representation",
-            "SE2Inverse.Trial.Frame.physical_curvature_cubic"
+            "SE2Inverse.Trial.Frame.physical_curvature_cubic",
+            "DoubleFlip.positive_sample_extrapolation",
+            "DoubleFlip.positive_sample_sign",
+            "SE2Inverse.Trial.Frame.positive_curvature_representation"
           ],
-          "coverage": "Lean verifies uniform convergence of the critical quadratic, the critical level bound, and the limiting level profile and its first two derivatives. On each admissible principal slice the exact scaled curvature is cubic in displacement. Four sample limits would give uniform sign transfer. These limits and the claimed second-order rates for the two lower critical coefficients remain open."
+          "coverage": "Lean verifies uniform convergence of the critical quadratic, the critical level bound, and the limiting level profile and its first two derivatives. On each admissible principal slice the exact scaled curvature is cubic in displacement. The physical polynomial covers every positive displacement. The sign criterion for a cubic uses only the four admissible samples at 1, 2, 3 and 4. These limits and the claimed second-order rates for the two lower critical coefficients remain open."
         },
         {
           "id": "prop:double-flip-neighborhood",
@@ -3530,6 +3533,30 @@
             "SE2Inverse.Trial.Frame.physical_curvature_cubic"
           ],
           "scope": "Fix the heading, transverse displacement, principal half-angle and nonzero scale, with an admissible reference target at longitudinal displacement one. A single polynomial of degree at most three equals the scaled fixed-target curvature at every admissible displacement on that slice."
+        },
+        {
+          "id": "prop:double-flip-cone",
+          "line": 2167,
+          "terms": [
+            "DoubleFlip.positive_sample_extrapolation"
+          ],
+          "scope": "An error cubic bounded by δ at displacements 1, 2, 3 and 4 has absolute value less than 15δ at zero. The same bound holds at the other three nodes used by the original interpolation argument."
+        },
+        {
+          "id": "prop:double-flip-cone",
+          "line": 2167,
+          "terms": [
+            "DoubleFlip.positive_sample_sign"
+          ],
+          "scope": "On compact parameter sets, sufficiently small sample errors at 1, 2, 3 and 4 give the negative sign at every positive critical root, provided the observed function agrees with a cubic on the positive half-line."
+        },
+        {
+          "id": "prop:double-flip-cone",
+          "line": 2162,
+          "terms": [
+            "SE2Inverse.Trial.Frame.positive_curvature_representation"
+          ],
+          "scope": "On an admissible principal slice with positive scale, every positive scaled displacement gives an admissible target. One cubic represents the normalized physical curvature on that whole half-line."
         }
       ]
     },
@@ -22776,6 +22803,36 @@
       "dependency": "RotatingLevel.scaled_curvature_cubic",
       "path": "value/body/body/body/body/body/body/body/body/body/arg/body/body/arg/body/body/fn/arg/fn/fn/fn/fn/fn/fn/fn/fn",
       "scope": "Fix the heading, transverse displacement, principal half-angle and nonzero scale, with an admissible reference target at longitudinal displacement one. A single polynomial of degree at most three equals the scaled fixed-target curvature at every admissible displacement on that slice."
+    },
+    "DoubleFlip.positive_sample_extrapolation": {
+      "module": "SE2Conjugate.PositiveSampleExtrapolation",
+      "article": "first_caustic_se2",
+      "claim": "prop:double-flip-cone",
+      "line": 2167,
+      "line_end": 2169,
+      "dependency": "abs_lt",
+      "path": "value/body/body/body/body/value/fn/arg/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "An error cubic bounded by δ at displacements 1, 2, 3 and 4 has absolute value less than 15δ at zero. The same bound holds at the other three nodes used by the original interpolation argument."
+    },
+    "DoubleFlip.positive_sample_sign": {
+      "module": "SE2Conjugate.PositiveCurvatureSamples",
+      "article": "first_caustic_se2",
+      "claim": "prop:double-flip-cone",
+      "line": 2167,
+      "line_end": 2177,
+      "dependency": "DoubleFlip.four_sample_critical_sign",
+      "path": "value/body/body/body/fn/arg/fn/fn/fn",
+      "scope": "On compact parameter sets, sufficiently small sample errors at 1, 2, 3 and 4 give the negative sign at every positive critical root, provided the observed function agrees with a cubic on the positive half-line."
+    },
+    "SE2Inverse.Trial.Frame.positive_curvature_representation": {
+      "module": "SE2Conjugate.PhysicalPositiveSamples",
+      "article": "first_caustic_se2",
+      "claim": "prop:double-flip-cone",
+      "line": 2162,
+      "line_end": 2169,
+      "dependency": "SE2Inverse.Trial.Frame.physical_curvature_cubic",
+      "path": "value/body/body/body/body/body/body/body/body/fn/arg/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "On an admissible principal slice with positive scale, every positive scaled displacement gives an admissible target. One cubic represents the normalized physical curvature on that whole half-line."
     }
   },
   "modules": {
@@ -23091,7 +23148,10 @@
     "SE2Conjugate.LongitudinalLevel": "71765219fbde3a84630d5a4aee6fbff57a1e35f26079d6dda31717d267eec1b2",
     "SE2Conjugate.RotatingLevelDegree": "2bd5fca657c14a5a298c697d23fd64c1f3b8556c1c0df0bb11b70d3afb41b2ff",
     "SE2Conjugate.PhysicalFrameLevel": "7d382ee7d4e6b3cd9beead6334f370fe1836d61cad4f148894603fafb1da6bc3",
-    "SE2Conjugate.PhysicalFrameCurvature": "aceb25aefda3a37ee97bd7974a5c1014bbed2a427adbf1807bf3974bd5088a99"
+    "SE2Conjugate.PhysicalFrameCurvature": "aceb25aefda3a37ee97bd7974a5c1014bbed2a427adbf1807bf3974bd5088a99",
+    "SE2Conjugate.PositiveSampleExtrapolation": "0365548e1c8a97e2365295860f0a33d3f74f73aeaf4f5adad66727ab5772bda8",
+    "SE2Conjugate.PositiveCurvatureSamples": "ca2f3067dfa0ea7fc516e986cc986ce0bd0a1e88da6286a48e8785fc806aadbe",
+    "SE2Conjugate.PhysicalPositiveSamples": "eafe48ca73aea52682408aa6032d3902336c92d712a658b45add54c733879358"
   },
   "compiled_supplement": {
     "file": "se2-cusp-certificate-objects.zip",
