@@ -16,6 +16,10 @@ PAPERS = {
     'inversion_counts_se2': ('Geodesic counts', 'se2-geodesic-counts'),
 }
 NAMES = {
+    'ray_reciprocal_drift_bound': 'Controlling the period error along a fixed ray',
+    'physical_zero_ray_count': 'Rounding the maximum and central indices',
+    'physical_zero_farfield': 'The zero-heading far-field count',
+
     'inverse_maximum_central_le': 'The central index bounds the maximum from below',
     'inverse_maximum_radius_cap': 'An upper bound on the maximum at every radius',
 
@@ -1050,6 +1054,8 @@ def build():
                     records[key]['read'] = '/articles/se2-conjugate-locus/#complementary-corner-roots'
                 if paper == 'inversion_counts_se2' and item['id'] in ('prop:zero-rank', 'prop:zero-farfield'):
                     records[key]['read'] = '/articles/se2-geodesic-counts/#physical-zero-count'
+                if (paper, item['id']) == ('inversion_counts_se2', 'prop:zero-farfield'):
+                    records[key]['read'] = '/articles/se2-geodesic-counts/#zero-heading-ray-law'
                 if (paper, item['id']) == ('inversion_counts_se2', 'prop:period-action'):
                     records[key]['read'] = '/articles/se2-geodesic-counts/#period-action'
                 if (paper, item['id']) == ('inversion_counts_se2', 'lem:dilation-action'):

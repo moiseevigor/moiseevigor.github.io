@@ -5092,11 +5092,14 @@
           "kind": "proposition",
           "line": 5314,
           "statement_sha256": "e0c1936ac6d955e4caac1d575b3ac23dc5687fbf64920227af8f99d7828f88af",
-          "coverage": "The two-sided manuscript estimate for the actual maximum M and the inverse-square modulus deficit are compiled. The fixed-direction bounded remainder in the physical count remains open.",
+          "coverage": "For each off-axis unit direction e there are positive constants C and R₀ such that for R ≥ R₀ the physical winding-zero count differs from R/(K−E), equivalently 4R/L, by at most C. The Lean modulus is |eₓ|.",
           "evidence": [
             "SE2Inverse.ZeroHeading.threshold_direction_deficit",
             "SE2Inverse.ZeroHeading.inverse_maximum_central_le",
-            "SE2Inverse.ZeroHeading.inverse_maximum_radius_cap"
+            "SE2Inverse.ZeroHeading.inverse_maximum_radius_cap",
+            "SE2Inverse.ZeroHeading.ray_reciprocal_drift_bound",
+            "SE2Inverse.ZeroHeading.physical_zero_ray_count",
+            "SE2Inverse.ZeroHeading.physical_zero_farfield"
           ]
         }
       ],
@@ -9294,7 +9297,7 @@
           "terms": [
             "SE2Inverse.ZeroHeading.threshold_direction_deficit"
           ],
-          "scope": "For positive half-coordinates u,v and radius ρ, the actual least squared modulus r satisfies ρ²(ν²−r)=r(1−r), where ν=v/ρ. Hence 0 < ν²−r ≤ 1/(4ρ²). The bounded count remainder along the ray remains open."
+          "scope": "For positive half-coordinates u,v and radius ρ, the actual least squared modulus r satisfies ρ²(ν²−r)=r(1−r), where ν=v/ρ. Hence 0 < ν²−r ≤ 1/(4ρ²)."
         },
         {
           "id": "prop:zero-farfield",
@@ -9310,7 +9313,31 @@
           "terms": [
             "SE2Inverse.ZeroHeading.inverse_maximum_radius_cap"
           ],
-          "scope": "For every off-axis target, M ≤ (ρ+1)/(2D(k_min))+1. The proof uses the real-label minimum and a radius estimate on the physical endpoint. The fixed-direction bounded count remainder remains open."
+          "scope": "For every off-axis target, M ≤ (ρ+1)/(2D(k_min))+1. The proof uses the real-label minimum and a radius estimate on the physical endpoint."
+        },
+        {
+          "id": "prop:zero-farfield",
+          "line": 5332,
+          "terms": [
+            "SE2Inverse.ZeroHeading.ray_reciprocal_drift_bound"
+          ],
+          "scope": "Differentiability of the reciprocal drift at the fixed interior direction bounds the radius-weighted change due to the inverse-square modulus deficit."
+        },
+        {
+          "id": "prop:zero-farfield",
+          "line": 5335,
+          "terms": [
+            "SE2Inverse.ZeroHeading.physical_zero_ray_count"
+          ],
+          "scope": "The physical winding-zero count differs from 2ρ/(K−E) by a bounded amount at fixed absolute horizontal direction cosine. The floor corrections include integer threshold coincidences."
+        },
+        {
+          "id": "prop:zero-farfield",
+          "line": 5314,
+          "terms": [
+            "SE2Inverse.ZeroHeading.physical_zero_farfield"
+          ],
+          "scope": "For each off-axis unit direction e there are positive constants C and R₀ such that for R ≥ R₀ the physical winding-zero count differs from R/(K−E), equivalently 4R/L, by at most C. The Lean modulus is |eₓ|."
         }
       ]
     }
@@ -23084,7 +23111,7 @@
       "line_end": 5334,
       "dependency": "SE2Inverse.ZeroHeading.threshold_quadratic",
       "path": "value/body/body/body/body/body/body/body/body/body/fn/arg/fn/fn/fn/fn",
-      "scope": "For positive half-coordinates u,v and radius ρ, the actual least squared modulus r satisfies ρ²(ν²−r)=r(1−r), where ν=v/ρ. Hence 0 < ν²−r ≤ 1/(4ρ²). The bounded count remainder along the ray remains open."
+      "scope": "For positive half-coordinates u,v and radius ρ, the actual least squared modulus r satisfies ρ²(ν²−r)=r(1−r), where ν=v/ρ. Hence 0 < ν²−r ≤ 1/(4ρ²)."
     },
     "SE2Inverse.ZeroHeading.inverse_maximum_central_le": {
       "module": "SE2Conjugate.ZeroHeadingIndexBounds",
@@ -23104,7 +23131,37 @@
       "line_end": 5331,
       "dependency": "SE2Inverse.ZeroHeading.inverse_maximum_comparison",
       "path": "value/body/body/body/body/body/body/arg/body/body/arg/body/body/body/body/body/body/body/fn/arg/body/body/arg/body/body/arg/body/body/value/fn/arg/arg/arg/fn/fn/fn/fn/fn/fn",
-      "scope": "For every off-axis target, M ≤ (ρ+1)/(2D(k_min))+1. The proof uses the real-label minimum and a radius estimate on the physical endpoint. The fixed-direction bounded count remainder remains open."
+      "scope": "For every off-axis target, M ≤ (ρ+1)/(2D(k_min))+1. The proof uses the real-label minimum and a radius estimate on the physical endpoint."
+    },
+    "SE2Inverse.ZeroHeading.ray_reciprocal_drift_bound": {
+      "module": "SE2Conjugate.ZeroHeadingRayDrift",
+      "article": "inversion_counts_se2",
+      "claim": "prop:zero-farfield",
+      "line": 5332,
+      "line_end": 5337,
+      "dependency": "DoubleFlip.reciprocal_drift_rate",
+      "path": "value/body/body/fn/arg/arg/arg/fn/fn",
+      "scope": "Differentiability of the reciprocal drift at the fixed interior direction bounds the radius-weighted change due to the inverse-square modulus deficit."
+    },
+    "SE2Inverse.ZeroHeading.physical_zero_ray_count": {
+      "module": "SE2Conjugate.ZeroHeadingRayCount",
+      "article": "inversion_counts_se2",
+      "claim": "prop:zero-farfield",
+      "line": 5335,
+      "line_end": 5338,
+      "dependency": "SE2Inverse.ZeroHeading.physical_zero_count",
+      "path": "value/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/arg/arg/arg/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/arg/body/body/arg/body/body/fn/arg/body/body/body/body/fn/arg/body/body/body/value/fn/fn/fn/fn",
+      "scope": "The physical winding-zero count differs from 2ρ/(K−E) by a bounded amount at fixed absolute horizontal direction cosine. The floor corrections include integer threshold coincidences."
+    },
+    "SE2Inverse.ZeroHeading.physical_zero_farfield": {
+      "module": "SE2Conjugate.ZeroHeadingRayCount",
+      "article": "inversion_counts_se2",
+      "claim": "prop:zero-farfield",
+      "line": 5314,
+      "line_end": 5323,
+      "dependency": "SE2Inverse.ZeroHeading.physical_zero_ray_count",
+      "path": "value/body/body/body/body/body/body/fn/arg/fn/fn",
+      "scope": "For each off-axis unit direction e there are positive constants C and R₀ such that for R ≥ R₀ the physical winding-zero count differs from R/(K−E), equivalently 4R/L, by at most C. The Lean modulus is |eₓ|."
     }
   },
   "modules": {
@@ -23435,18 +23492,28 @@
     "SE2Conjugate.DoubleFlipArcSmooth": "9c0e32ea7862c4c41e596cef2a6fa7e721347e7490f05acfc5cc763932241efe",
     "SE2Conjugate.ZeroHeadingCriticalCount": "f60151fb8101f98a14d8fa992c6719a44205b970dc5da0e264384ec474f0a459",
     "SE2Conjugate.ZeroHeadingFarField": "532ba234671a50756113684db46daa3c78b1d39db8b0fcc94ca484bb0352377c",
-    "SE2Conjugate.ZeroHeadingIndexBounds": "60c91142e2dfea664e4b5498f81ace18498453ca987104a7f389bf8a046fb975"
+    "SE2Conjugate.ZeroHeadingIndexBounds": "60c91142e2dfea664e4b5498f81ace18498453ca987104a7f389bf8a046fb975",
+    "SE2Conjugate.ZeroHeadingRayDrift": "7ac13e1ffb2583a2d6ba0cde05d0fd8aa0918c6b8631c122de0ad4c06f6eee5b",
+    "SE2Conjugate.ZeroHeadingRayCount": "706637bf0838447a6fa055dd884f4016a3d681fd0dcf9908553be8fe57b1c677",
+    "SE2Conjugate.CovectorChart": "cb5ae04ac6cafa13766d5bc5ee83f0928794b98f0f27cf2848d2ca7de399f4b1",
+    "SE2Conjugate.Riccati": "afaac7d44867620caaeb0e0876d603fc0c56616c4b5bb6ffad10f8aa10c525bc",
+    "SE2Conjugate.Tangency": "52ae94f2fd374051bae91ec5cf5c03c67b5a2510c7df2775243b3c620323f230",
+    "SE2Conjugate.ArticleExtension": "d6f74a19f2afc9dfcdc879b20a27a1d01ce36c49c00aa09c21b9597f30767025"
   },
   "compiled_supplement": {
     "file": "se2-cusp-certificate-objects.zip",
-    "sha256": "35ec4d72565f9e363034e187e26adace846be5db741cb52ab080d06004ac7ef3",
+    "sha256": "2933f37e83fe581df4e992da0d3c55897f0058d56f179dbb37c2619184e4e267",
     "modules": [
       "SE2Conjugate.RightCuspHighCertificate",
       "SE2Conjugate.RightCuspLowCertificate",
       "SE2Conjugate.Midpoint",
       "SE2Conjugate.AmplitudeChart",
       "SE2Conjugate.Addition",
-      "SE2Conjugate.Reduction"
+      "SE2Conjugate.Reduction",
+      "SE2Conjugate.CovectorChart",
+      "SE2Conjugate.Riccati",
+      "SE2Conjugate.Tangency",
+      "SE2Conjugate.ArticleExtension"
     ]
   }
 }
