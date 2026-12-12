@@ -16,6 +16,11 @@ PAPERS = {
     'inversion_counts_se2': ('Geodesic counts', 'se2-geodesic-counts'),
 }
 NAMES = {
+    'squared_horizontal_realization': 'The squared midpoint sine',
+    'central_squared_rates': 'Motion of modulus and amplitude',
+    'central_cubic_expansion': 'The nonzero central cubic',
+    'central_cusp_derivative_tests': 'Both derivative tests in one chart',
+
     'central_unfolding_rate': 'The central cusp unfolding derivative',
 
     'cell_map_analytic': 'Analyticity of the full cell chart',
