@@ -16,6 +16,15 @@ PAPERS = {
     'inversion_counts_se2': ('Geodesic counts', 'se2-geodesic-counts'),
 }
 NAMES = {
+    'density_identity': 'Combine the two derivative terms',
+    'weighted_drift_rate': 'Differentiate the weighted drift',
+    'weighted_drift_rate_positive': 'Strict positivity of the modulus derivative',
+    'quarter_rate_positive': 'Positive complete quarter derivative',
+    'acute_level_rate_positive_of_quarter': 'Differentiate the positive period contribution',
+    'acute_level_rate_positive': 'Simplicity on the positive arc',
+    'complementary_level_rate_positive_of_quarter': 'Differentiate the reflected drift',
+    'complementary_level_rate_positive': 'Simplicity on the complementary arc',
+
     'acute_integral_eq': 'Recover the acute elliptic drift',
     'acute_level_strictMono': 'Order the positive-arc level',
     'acute_level_continuous': 'Continuity of the acute level',

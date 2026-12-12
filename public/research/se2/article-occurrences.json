@@ -4729,7 +4729,7 @@
           "line": 3565,
           "statement_sha256": "b37f5e8ba293271161afdcf627b6343de94086b1017f4208520fdd3f0e9a91b0",
           "previous_id": "source-line-3565",
-          "coverage": "At fixed cutoff Lean verifies both weighted drift comparisons and existence and uniqueness of the squared modulus at every positive level on the positive arc for periods one and above and on the negative arc for all periods. The positive period-zero arc takes exactly the open interval up to its explicit finite ceiling. The derivatives and analytic graph, exhaustive critical-source cover, fold classification and resulting physical counts remain separate obligations.",
+          "coverage": "At fixed cutoff Lean verifies both weighted drift comparisons and existence and uniqueness of the squared modulus at every positive level on the positive arc for periods one and above and on the negative arc for all periods. The positive period-zero arc takes exactly the open interval up to its explicit finite ceiling. Lean verifies the displayed weighted drift derivative and strict positivity of the squared-modulus derivative on both signed levels in every period. Analytic dependence, conversion to the target-coordinate derivative, the exhaustive critical-source cover, fold classification and resulting physical counts remain separate obligations.",
           "evidence": [
             "SE2Inverse.WeightedDrift.weighted_drift_strictMono",
             "SE2Inverse.ComplementDrift.complementary_level_strictMono",
@@ -4744,7 +4744,15 @@
             "SE2Inverse.AcuteDrift.acute_range_of_quarter_limit",
             "SE2Inverse.AcuteDrift.acute_modulus_unique",
             "SE2Inverse.AcuteDrift.acute_zero_limit",
-            "SE2Inverse.AcuteDrift.acute_zero_range"
+            "SE2Inverse.AcuteDrift.acute_zero_range",
+            "SE2Inverse.WeightedDrift.density_identity",
+            "SE2Inverse.WeightedDrift.weighted_drift_rate",
+            "SE2Inverse.WeightedDrift.weighted_drift_rate_positive",
+            "SE2Inverse.WeightedDrift.quarter_rate_positive",
+            "SE2Inverse.AcuteDrift.acute_level_rate_positive_of_quarter",
+            "SE2Inverse.AcuteDrift.acute_level_rate_positive",
+            "SE2Inverse.ComplementDrift.complementary_level_rate_positive_of_quarter",
+            "SE2Inverse.ComplementDrift.complementary_level_rate_positive"
           ]
         },
         {
@@ -10454,6 +10462,70 @@
             "SE2Inverse.AcuteDrift.acute_zero_range"
           ],
           "scope": "Additional scalar consequence: in period zero the positive arc takes exactly the levels strictly between zero and the finite ceiling, each once. Neither endpoint occurs."
+        },
+        {
+          "id": "prop:nine-source-interval",
+          "line": 3630,
+          "terms": [
+            "SE2Inverse.WeightedDrift.density_identity"
+          ],
+          "scope": "The derivative of the square-root weight and the derivative of the short kernel combine into a density with factor r minus t squared."
+        },
+        {
+          "id": "prop:nine-source-interval",
+          "line": 3630,
+          "terms": [
+            "SE2Inverse.WeightedDrift.weighted_drift_rate"
+          ],
+          "scope": "Lean verifies the displayed integral for the derivative at fixed cutoff throughout zero less than r less than one and m greater than r."
+        },
+        {
+          "id": "prop:nine-source-interval",
+          "line": 3631,
+          "terms": [
+            "SE2Inverse.WeightedDrift.weighted_drift_rate_positive"
+          ],
+          "scope": "The derivative density is nonnegative throughout the integration interval and positive at half the upper limit."
+        },
+        {
+          "id": "prop:nine-source-interval",
+          "line": 3636,
+          "terms": [
+            "SE2Inverse.WeightedDrift.quarter_rate_positive"
+          ],
+          "scope": "The complete quarter drift has positive derivative throughout the interior squared-modulus interval."
+        },
+        {
+          "id": "prop:nine-source-interval",
+          "line": 3636,
+          "terms": [
+            "SE2Inverse.AcuteDrift.acute_level_rate_positive_of_quarter"
+          ],
+          "scope": "The complete period contribution has nonnegative derivative and the weighted acute contribution has strictly positive derivative."
+        },
+        {
+          "id": "prop:nine-source-interval",
+          "line": 3636,
+          "terms": [
+            "SE2Inverse.AcuteDrift.acute_level_rate_positive"
+          ],
+          "scope": "At fixed cutoff the positive-arc level has positive modulus derivative everywhere, including period zero."
+        },
+        {
+          "id": "prop:nine-source-interval",
+          "line": 3636,
+          "terms": [
+            "SE2Inverse.ComplementDrift.complementary_level_rate_positive_of_quarter"
+          ],
+          "scope": "The decreasing short integral is subtracted from an increasing complete period term on the complementary arc."
+        },
+        {
+          "id": "prop:nine-source-interval",
+          "line": 3636,
+          "terms": [
+            "SE2Inverse.ComplementDrift.complementary_level_rate_positive"
+          ],
+          "scope": "At fixed cutoff the complementary level has positive modulus derivative throughout every period."
         }
       ]
     }
@@ -25478,6 +25550,86 @@
       "dependency": "SE2Inverse.AcuteDrift.acute_zero_limit",
       "path": "value/body/body/body/value/fn/fn",
       "scope": "Additional scalar consequence: in period zero the positive arc takes exactly the levels strictly between zero and the finite ceiling, each once. Neither endpoint occurs."
+    },
+    "SE2Inverse.WeightedDrift.density_identity": {
+      "module": "SE2Conjugate.DriftRateDensity",
+      "article": "inversion_counts_se2",
+      "claim": "prop:nine-source-interval",
+      "line": 3630,
+      "line_end": 3635,
+      "dependency": "JacobiConcrete.Seam.slopeDensity",
+      "path": "value/body/body/body/body/body/body/fn/fn/arg/body/fn/arg/arg/arg/fn/fn",
+      "scope": "The derivative of the square-root weight and the derivative of the short kernel combine into a density with factor r minus t squared."
+    },
+    "SE2Inverse.WeightedDrift.weighted_drift_rate": {
+      "module": "SE2Conjugate.WeightedDriftRate",
+      "article": "inversion_counts_se2",
+      "claim": "prop:nine-source-interval",
+      "line": 3630,
+      "line_end": 3635,
+      "dependency": "SE2Inverse.WeightedDrift.density_identity",
+      "path": "value/body/body/body/body/body/body/body/body/body/arg/arg/body/body/body/arg/arg/arg/arg/arg/arg/arg/arg/body/body/fn/fn/fn/fn/fn/fn",
+      "scope": "Lean verifies the displayed integral for the derivative at fixed cutoff throughout zero less than r less than one and m greater than r."
+    },
+    "SE2Inverse.WeightedDrift.weighted_drift_rate_positive": {
+      "module": "SE2Conjugate.DriftRateSign",
+      "article": "inversion_counts_se2",
+      "claim": "prop:nine-source-interval",
+      "line": 3631,
+      "line_end": 3636,
+      "dependency": "SE2Inverse.WeightedDrift.weighted_drift_rate",
+      "path": "value/body/body/body/body/fn/arg/arg/arg/arg/fn/fn/fn/fn",
+      "scope": "The derivative density is nonnegative throughout the integration interval and positive at half the upper limit."
+    },
+    "SE2Inverse.WeightedDrift.quarter_rate_positive": {
+      "module": "SE2Conjugate.QuarterDriftRate",
+      "article": "inversion_counts_se2",
+      "claim": "prop:nine-source-interval",
+      "line": 3636,
+      "line_end": 3640,
+      "dependency": "JacobiConcrete.Seam.drift_derivative",
+      "path": "value/body/body/body/fn/arg/body/arg/arg/fn/arg/fn/arg/fn/fn",
+      "scope": "The complete quarter drift has positive derivative throughout the interior squared-modulus interval."
+    },
+    "SE2Inverse.AcuteDrift.acute_level_rate_positive_of_quarter": {
+      "module": "SE2Conjugate.AcuteDriftRateProof",
+      "article": "inversion_counts_se2",
+      "claim": "prop:nine-source-interval",
+      "line": 3636,
+      "line_end": 3644,
+      "dependency": "SE2Inverse.WeightedDrift.weighted_drift_rate_positive",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/value/fn/fn/fn/fn",
+      "scope": "The complete period contribution has nonnegative derivative and the weighted acute contribution has strictly positive derivative."
+    },
+    "SE2Inverse.AcuteDrift.acute_level_rate_positive": {
+      "module": "SE2Conjugate.AcuteDriftSimple",
+      "article": "inversion_counts_se2",
+      "claim": "prop:nine-source-interval",
+      "line": 3636,
+      "line_end": 3644,
+      "dependency": "SE2Inverse.WeightedDrift.quarter_rate_positive",
+      "path": "value/body/body/body/body/body/fn/arg/fn/fn",
+      "scope": "At fixed cutoff the positive-arc level has positive modulus derivative everywhere, including period zero."
+    },
+    "SE2Inverse.ComplementDrift.complementary_level_rate_positive_of_quarter": {
+      "module": "SE2Conjugate.ComplementDriftRateProof",
+      "article": "inversion_counts_se2",
+      "claim": "prop:nine-source-interval",
+      "line": 3636,
+      "line_end": 3644,
+      "dependency": "JacobiConcrete.Seam.short_slope_negative",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/value/fn/fn/fn/fn/fn",
+      "scope": "The decreasing short integral is subtracted from an increasing complete period term on the complementary arc."
+    },
+    "SE2Inverse.ComplementDrift.complementary_level_rate_positive": {
+      "module": "SE2Conjugate.ComplementDriftSimple",
+      "article": "inversion_counts_se2",
+      "claim": "prop:nine-source-interval",
+      "line": 3636,
+      "line_end": 3644,
+      "dependency": "SE2Inverse.WeightedDrift.quarter_rate_positive",
+      "path": "value/body/body/body/body/body/fn/arg/fn/fn",
+      "scope": "At fixed cutoff the complementary level has positive modulus derivative throughout every period."
     }
   },
   "modules": {
@@ -25888,11 +26040,19 @@
     "SE2Conjugate.AcuteDriftRange": "db10e1ed83a4240fecd12f087d38491ca85ae18f734cdc3d97ca4331a71300cd",
     "SE2Conjugate.AcuteUnique": "4e0116c9f7c951816c90647960e4d6b969ed6e67c2e99db4959c6a49076b30be",
     "SE2Conjugate.AcuteZeroLimit": "8e35a4ada93b91016c7ee63b73a06215419b38eba26f5e9950ce499f49673c16",
-    "SE2Conjugate.AcuteZeroRange": "a2db61c6d6b1a7daf1759112454b315edc81b5e3addea7ffad3e199f75413d34"
+    "SE2Conjugate.AcuteZeroRange": "a2db61c6d6b1a7daf1759112454b315edc81b5e3addea7ffad3e199f75413d34",
+    "SE2Conjugate.DriftRateDensity": "7ddcfaff83d88974624cb2e94a6974c4fed432c19b4bc42b1890746cf1192bc6",
+    "SE2Conjugate.WeightedDriftRate": "7c611c86bb92b50bdbcda2bff400aa2e7f5a88cd2a97d38bded2924922ffd847",
+    "SE2Conjugate.DriftRateSign": "73328695ac4f488d191465bbfe15eba22862bd90fae512b848f2450cb426d2f5",
+    "SE2Conjugate.QuarterDriftRate": "2bc445fb863cefc2809e1a092103766bae06c3d7b614163b36926e9a49bcc8df",
+    "SE2Conjugate.AcuteDriftRateProof": "ee65480600a0b9fbafe67658d473c665d2003d0916b715318975e7be596b1292",
+    "SE2Conjugate.AcuteDriftSimple": "e7d50ac0521783b192141437db23dd821553b9dad3e74345bff605f038de8c64",
+    "SE2Conjugate.ComplementDriftRateProof": "b3a23f859180855c1bd83b17a4f367a75c7d13c64454c38056fba40ccb8e8288",
+    "SE2Conjugate.ComplementDriftSimple": "30bd8281936a5fee939fff146dac2453c29bb029681a89c4580804652ddb0bf5"
   },
   "compiled_supplement": {
     "file": "se2-cusp-certificate-objects.zip",
-    "sha256": "c179dbe93924178038a098c248f5baa8ce54eb01b001f924dae2bcb6e679996f",
+    "sha256": "70338a284bad9949c3ce05432ad685253c1a28f4bee4dba231b9a97e1c0bca88",
     "modules": [
       "SE2Conjugate.RightCuspHighCertificate",
       "SE2Conjugate.RightCuspLowCertificate",
@@ -25942,7 +26102,15 @@
       "SE2Conjugate.AcuteDriftRange",
       "SE2Conjugate.AcuteUnique",
       "SE2Conjugate.AcuteZeroLimit",
-      "SE2Conjugate.AcuteZeroRange"
+      "SE2Conjugate.AcuteZeroRange",
+      "SE2Conjugate.DriftRateDensity",
+      "SE2Conjugate.WeightedDriftRate",
+      "SE2Conjugate.DriftRateSign",
+      "SE2Conjugate.QuarterDriftRate",
+      "SE2Conjugate.AcuteDriftRateProof",
+      "SE2Conjugate.AcuteDriftSimple",
+      "SE2Conjugate.ComplementDriftRateProof",
+      "SE2Conjugate.ComplementDriftSimple"
     ]
   }
 }
