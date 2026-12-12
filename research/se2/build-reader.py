@@ -16,6 +16,14 @@ PAPERS = {
     'inversion_counts_se2': ('Geodesic counts', 'se2-geodesic-counts'),
 }
 NAMES = {
+    'separatrix_flow_solves': 'Solve the upper-energy Hamiltonian equations',
+    'separatrix_projection_square': 'Write transverse displacement as an integral of a square',
+    'separatrix_flow_transverse': 'Exclude a seam endpoint at positive travel time',
+    'upper_energy_transverse': 'Apply the exclusion to every moving boundary trajectory',
+    'zero_seam_no_upper_energy': 'Exclude the upper energy boundary at winding zero',
+    'zero_seam_full_physical_count': 'Count all physical seam sources at winding zero',
+    'seam_all_windings_unique_regular': 'Count one regular physical source in every winding class',
+
     'zero_seam_lift_iff': 'Recover the Cartesian position and real heading',
     'zero_seam_data_reaches': 'Reconstruct physical momentum and travel time',
     'zero_seam_data_surjective': 'Recover the chart from every oscillating physical source',

@@ -5030,7 +5030,7 @@
           "kind": "proposition",
           "line": 4575,
           "statement_sha256": "f9ab28d8860256bc26f943409766bc7cc6e936abb65816f35240720387b927ba",
-          "coverage": "Lean verifies one regular oscillating physical source in each nonzero winding and exactly one oscillating physical source at winding zero. For cell zero the modulus is simple, the orientation is forced, the midpoint and travel time are unique and both coordinate Jacobians are nonsingular. Rotating Hamiltonian trajectories and the lower equilibrium energy are excluded. The full physical count reduces exactly to exclusion of the upper energy boundary. Its signed separatrix chart has nonzero first coordinate, but connecting every boundary-energy physical trajectory to this exclusion and proving minimality remain separate obligations.",
+          "coverage": "At U = 0 with V and W nonzero, Lean proves exactly one physical source in each integer winding class and verifies its oscillating endpoint is regular. At winding zero the source has positive half-time below K. Identifying the cut time and inferring global minimality still use the external optimal synthesis.",
           "evidence": [
             "JacobiConcrete.Winding.useam_regular_nonzero_windings",
             "JacobiConcrete.Winding.zero_seam_level_rate",
@@ -5050,7 +5050,14 @@
             "JacobiConcrete.Winding.rotating_flow_nonzero_u",
             "JacobiConcrete.Winding.zero_seam_energy_range",
             "JacobiConcrete.Winding.zero_seam_full_count_iff",
-            "SE2Inverse.Separatrix.separatrix_chart_nonzero_u"
+            "SE2Inverse.Separatrix.separatrix_chart_nonzero_u",
+            "JacobiConcrete.Winding.separatrix_flow_solves",
+            "JacobiConcrete.Winding.separatrix_projection_square",
+            "JacobiConcrete.Winding.separatrix_flow_transverse",
+            "JacobiConcrete.Winding.upper_energy_transverse",
+            "JacobiConcrete.Winding.zero_seam_no_upper_energy",
+            "JacobiConcrete.Winding.zero_seam_full_physical_count",
+            "JacobiConcrete.Winding.seam_all_windings_unique_regular"
           ]
         },
         {
@@ -11366,6 +11373,62 @@
             "SE2Inverse.Separatrix.separatrix_chart_nonzero_u"
           ],
           "scope": "The strict inequality tanh(p) < p at positive half-time makes the first rectified coordinate nonzero in the signed separatrix endpoint equations."
+        },
+        {
+          "id": "prop:Useam-full",
+          "line": 4598,
+          "terms": [
+            "JacobiConcrete.Winding.separatrix_flow_solves"
+          ],
+          "scope": "The explicit moving upper-energy flow solves the Hamiltonian equations with unit momentum."
+        },
+        {
+          "id": "prop:Useam-full",
+          "line": 4598,
+          "terms": [
+            "JacobiConcrete.Winding.separatrix_projection_square"
+          ],
+          "scope": "Center the amplitude at the mean of its endpoint values. The cosine boundary terms cancel and the signed transverse displacement, multiplied by the cosine of that mean, equals an integral of a square."
+        },
+        {
+          "id": "prop:Useam-full",
+          "line": 4598,
+          "terms": [
+            "JacobiConcrete.Winding.separatrix_flow_transverse"
+          ],
+          "scope": "The increasing amplitude makes the continuous squared sine strictly positive near the endpoint, so its integral is positive."
+        },
+        {
+          "id": "prop:Useam-full",
+          "line": 4598,
+          "terms": [
+            "JacobiConcrete.Winding.upper_energy_transverse"
+          ],
+          "scope": "The initial momentum determines an explicit moving separatrix solution. Uniqueness of the Hamiltonian flow transfers its nonzero displacement to every moving upper-energy solution."
+        },
+        {
+          "id": "prop:Useam-full",
+          "line": 4598,
+          "terms": [
+            "JacobiConcrete.Winding.zero_seam_no_upper_energy"
+          ],
+          "scope": "Both the moving and equilibrium branches miss the displaced seam target with nonzero finite heading parameter."
+        },
+        {
+          "id": "prop:Useam-full",
+          "line": 4575,
+          "terms": [
+            "JacobiConcrete.Winding.zero_seam_full_physical_count"
+          ],
+          "scope": "At U = 0 and nonzero V and W, exactly one pair of initial momentum and positive travel time reaches the target at winding zero."
+        },
+        {
+          "id": "prop:Useam-full",
+          "line": 4575,
+          "terms": [
+            "JacobiConcrete.Winding.seam_all_windings_unique_regular"
+          ],
+          "scope": "At U = 0 with V and W nonzero, every integer winding class has exactly one physical source. It is oscillating and its endpoint is regular."
         }
       ]
     }
@@ -27390,6 +27453,76 @@
       "dependency": "SE2Inverse.Separatrix.hyperbolic_deficit_pos",
       "path": "value/body/body/body/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/value/arg/body/arg/arg/fn/arg/arg/arg/fn/fn",
       "scope": "The strict inequality tanh(p) < p at positive half-time makes the first rectified coordinate nonzero in the signed separatrix endpoint equations."
+    },
+    "JacobiConcrete.Winding.separatrix_flow_solves": {
+      "module": "SE2Conjugate.SeparatrixFlow",
+      "article": "inversion_counts_se2",
+      "claim": "prop:Useam-full",
+      "line": 4598,
+      "line_end": 4600,
+      "dependency": "JacobiConcrete.Winding.separatrix_rates",
+      "path": "value/body/body/body/body/body/body/body/body/body/value/fn/arg/arg/fn",
+      "scope": "The explicit moving upper-energy flow solves the Hamiltonian equations with unit momentum."
+    },
+    "JacobiConcrete.Winding.separatrix_projection_square": {
+      "module": "SE2Conjugate.SeparatrixProjection",
+      "article": "inversion_counts_se2",
+      "claim": "prop:Useam-full",
+      "line": 4598,
+      "line_end": 4600,
+      "dependency": "JacobiConcrete.Winding.separatrix_flow_solves",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/value/body/value/arg/fn/fn/fn/fn/fn/fn",
+      "scope": "Center the amplitude at the mean of its endpoint values. The cosine boundary terms cancel and the signed transverse displacement, multiplied by the cosine of that mean, equals an integral of a square."
+    },
+    "JacobiConcrete.Winding.separatrix_flow_transverse": {
+      "module": "SE2Conjugate.ZeroSeamBoundaryFlow",
+      "article": "inversion_counts_se2",
+      "claim": "prop:Useam-full",
+      "line": 4598,
+      "line_end": 4600,
+      "dependency": "JacobiConcrete.Winding.separatrix_projection_square",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/value/fn/fn/fn/fn/fn/fn",
+      "scope": "The increasing amplitude makes the continuous squared sine strictly positive near the endpoint, so its integral is positive."
+    },
+    "JacobiConcrete.Winding.upper_energy_transverse": {
+      "module": "SE2Conjugate.ZeroSeamBoundaryFlow",
+      "article": "inversion_counts_se2",
+      "claim": "prop:Useam-full",
+      "line": 4598,
+      "line_end": 4600,
+      "dependency": "JacobiConcrete.Winding.separatrix_flow_transverse",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/body/body/arg/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "The initial momentum determines an explicit moving separatrix solution. Uniqueness of the Hamiltonian flow transfers its nonzero displacement to every moving upper-energy solution."
+    },
+    "JacobiConcrete.Winding.zero_seam_no_upper_energy": {
+      "module": "SE2Conjugate.ZeroSeamBoundaryFlow",
+      "article": "inversion_counts_se2",
+      "claim": "prop:Useam-full",
+      "line": 4598,
+      "line_end": 4601,
+      "dependency": "JacobiConcrete.Winding.upper_energy_transverse",
+      "path": "value/body/body/body/body/body/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "Both the moving and equilibrium branches miss the displaced seam target with nonzero finite heading parameter."
+    },
+    "JacobiConcrete.Winding.zero_seam_full_physical_count": {
+      "module": "SE2Conjugate.ZeroSeamBoundaryFlow",
+      "article": "inversion_counts_se2",
+      "claim": "prop:Useam-full",
+      "line": 4575,
+      "line_end": 4580,
+      "dependency": "JacobiConcrete.Winding.zero_seam_no_upper_energy",
+      "path": "value/body/body/body/body/arg/body/arg/body/body/arg/body/body/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "At U = 0 and nonzero V and W, exactly one pair of initial momentum and positive travel time reaches the target at winding zero."
+    },
+    "JacobiConcrete.Winding.seam_all_windings_unique_regular": {
+      "module": "SE2Conjugate.SeamAllWindingCount",
+      "article": "inversion_counts_se2",
+      "claim": "prop:Useam-full",
+      "line": 4575,
+      "line_end": 4580,
+      "dependency": "JacobiConcrete.Winding.zero_seam_full_physical_count",
+      "path": "value/body/body/body/body/body/body/body/body/fn/arg/body/fn/fn/arg/arg/body/body/arg/body/body/fn/fn/arg/body/body/body/body/fn/fn/arg/body/body/body/body/fn/fn/arg/body/body/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/body/body/body/body/arg/arg/arg/body/body/fn/fn/fn/fn/arg/fn/fn/fn/fn",
+      "scope": "At U = 0 with V and W nonzero, every integer winding class has exactly one physical source. It is oscillating and its endpoint is regular."
     }
   },
   "modules": {
@@ -27865,11 +27998,15 @@
     "SE2Conjugate.ZeroSeamRaw": "62977f9827a5223c73899e5abcc97953864081bb96e20209201eb33925d58ab9",
     "SE2Conjugate.ZeroSeamRotating": "fcd235f7fb5154ee7edecdd2cb610103d079354589f587209dd4162ad18f79e7",
     "SE2Conjugate.ZeroSeamFiberSplit": "6ae4189648c0352ae39a1c7452af5cb656bb745a0dd2004a197a8b97628546ad",
-    "SE2Conjugate.ZeroSeamSeparatrixChart": "07da27a331639943d81d7f2033057c15665516055233d4e979cb84efcdd22ec5"
+    "SE2Conjugate.ZeroSeamSeparatrixChart": "07da27a331639943d81d7f2033057c15665516055233d4e979cb84efcdd22ec5",
+    "SE2Conjugate.SeparatrixFlow": "b1d9326cd7f7831f7d2402e9c15f4a5910ec048310ef34655742ef552d00db65",
+    "SE2Conjugate.SeparatrixProjection": "28cc502023fd7a6bf96364e3127a741f6d3a13cec5e5bb9ade37e7a17a35426d",
+    "SE2Conjugate.ZeroSeamBoundaryFlow": "e48a58b46d502d44b726ccc030f80956f99e800c1eb9de7ba141f014f9a47a37",
+    "SE2Conjugate.SeamAllWindingCount": "3770122d848abeb9f5032ed412c236ea38a7e06d60c4da918ce8e8827e326258"
   },
   "compiled_supplement": {
     "file": "se2-cusp-certificate-objects.zip",
-    "sha256": "649a9ea5c8f96a3122e2b4973c1d8526c2ad750087caba424440467cf035da9c",
+    "sha256": "24e3d52d17a57449837c470351841931cec692928038ceab5dcc52f36459c24a",
     "modules": [
       "SE2Conjugate.RightCuspHighCertificate",
       "SE2Conjugate.RightCuspLowCertificate",
@@ -27984,7 +28121,11 @@
       "SE2Conjugate.ZeroSeamRaw",
       "SE2Conjugate.ZeroSeamRotating",
       "SE2Conjugate.ZeroSeamFiberSplit",
-      "SE2Conjugate.ZeroSeamSeparatrixChart"
+      "SE2Conjugate.ZeroSeamSeparatrixChart",
+      "SE2Conjugate.SeparatrixFlow",
+      "SE2Conjugate.SeparatrixProjection",
+      "SE2Conjugate.ZeroSeamBoundaryFlow",
+      "SE2Conjugate.SeamAllWindingCount"
     ]
   }
 }
