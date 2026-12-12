@@ -16,6 +16,10 @@ PAPERS = {
     'inversion_counts_se2': ('Geodesic counts', 'se2-geodesic-counts'),
 }
 NAMES = {
+    'nine_residual_on_arc': 'The spatial residual vanishes on the arc',
+    'nine_residual_transverse': 'Transversality of the spatial equation',
+    'nine_scalar_regular': 'Simple roots and the residual Jacobian',
+
     'full_winding_cardinal': 'Split the full fiber by winding',
     'full_winding_infinite': 'Infinitely many physical sources',
     'full_winding_countable_iff': 'Exactly what full-fiber countability requires',

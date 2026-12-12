@@ -4657,13 +4657,16 @@
           "line": 3374,
           "statement_sha256": "8db27c78b6ce5c3dd2751a0e77c8dec7df56022cbd4e3488625c31f90fa5cd78",
           "previous_id": "source-line-3374",
-          "coverage": "At the prescribed target Lean verifies the countably infinite nonzero-winding family. For the zero-winding calculation it verifies the two signed parameter intervals, strict positivity of the reconstructed radicals, the modulus identity and the sign needed to reverse the squaring step in the spatial midpoint equation. The nine roots, their regularity, period counts and time ordering still require the manuscript certificates.",
+          "coverage": "At the prescribed target Lean verifies the countably infinite nonzero-winding family. For the zero-winding calculation it verifies the two signed parameter intervals, strict positivity of the reconstructed radicals, the modulus identity and the sign needed to reverse the squaring step in the spatial midpoint equation. The nine roots, their regularity, period counts and time ordering still require the manuscript certificates. The signed spatial residual vanishes on the explicit arc and has strictly negative normal derivative. A simple scalar root gives a nonsingular two-dimensional residual Jacobian. Passing to the full physical exponential map requires the remaining coordinate changes.",
           "evidence": [
             "JacobiConcrete.Winding.nine_source_nonzero_windings",
             "SE2Inverse.NineSource.nine_modulus_deficit",
             "SE2Inverse.NineSource.nine_admissible_arcs",
             "SE2Inverse.NineSource.nine_signed_midpoint",
-            "SE2Inverse.NineSource.nine_radicals_and_modulus"
+            "SE2Inverse.NineSource.nine_radicals_and_modulus",
+            "SE2Inverse.NineSource.nine_residual_on_arc",
+            "SE2Inverse.NineSource.nine_residual_transverse",
+            "SE2Inverse.NineSource.nine_scalar_regular"
           ]
         },
         {
@@ -10082,6 +10085,30 @@
             "SE2Inverse.NineSource.nine_radicals_and_modulus"
           ],
           "scope": "The rational sine squared lies strictly between a² and one and satisfies the remaining modulus equation."
+        },
+        {
+          "id": "prop:period-action-example",
+          "line": 3436,
+          "terms": [
+            "SE2Inverse.NineSource.nine_residual_on_arc"
+          ],
+          "scope": "The explicit rational sine-squared graph solves the original signed spatial equation on both open arcs."
+        },
+        {
+          "id": "prop:period-action-example",
+          "line": 3501,
+          "terms": [
+            "SE2Inverse.NineSource.nine_residual_transverse"
+          ],
+          "scope": "The exact derivative with respect to the squared sine is strictly negative wherever the two radicals are positive and 0 < |a| < 1."
+        },
+        {
+          "id": "prop:period-action-example",
+          "line": 3505,
+          "terms": [
+            "SE2Inverse.NineSource.nine_scalar_regular"
+          ],
+          "scope": "The two-dimensional residual Jacobian is nonsingular exactly when the negative restricted first residual has nonzero derivative. Its determinant equals minus the spatial normal derivative times the scalar derivative."
         }
       ]
     }
@@ -24706,6 +24733,36 @@
       "dependency": "SE2Inverse.NineSource.arcSinSq",
       "path": "value/body/body/body/fn/fn/arg/body/fn/arg/arg/fn",
       "scope": "The rational sine squared lies strictly between a² and one and satisfies the remaining modulus equation."
+    },
+    "SE2Inverse.NineSource.nine_residual_on_arc": {
+      "module": "SE2Conjugate.NineResidualRank",
+      "article": "inversion_counts_se2",
+      "claim": "prop:period-action-example",
+      "line": 3436,
+      "line_end": 3439,
+      "dependency": "SE2Inverse.NineSource.nine_signed_midpoint",
+      "path": "value/body/body/body/body/arg/body/body/arg/body/body/body/body/body/body/body/body/value/fn/arg/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "The explicit rational sine-squared graph solves the original signed spatial equation on both open arcs."
+    },
+    "SE2Inverse.NineSource.nine_residual_transverse": {
+      "module": "SE2Conjugate.NineResidualRank",
+      "article": "inversion_counts_se2",
+      "claim": "prop:period-action-example",
+      "line": 3501,
+      "line_end": 3505,
+      "dependency": "Real.sq_sqrt",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/value/fn/fn",
+      "scope": "The exact derivative with respect to the squared sine is strictly negative wherever the two radicals are positive and 0 < |a| < 1."
+    },
+    "SE2Inverse.NineSource.nine_scalar_regular": {
+      "module": "SE2Conjugate.NineResidualRank",
+      "article": "inversion_counts_se2",
+      "claim": "prop:period-action-example",
+      "line": 3505,
+      "line_end": 3508,
+      "dependency": "SE2Inverse.NineSource.nine_residual_transverse",
+      "path": "value/body/body/body/body/body/body/body/body/body/arg/body/body/arg/body/body/body/body/body/body/body/body/body/body/body/body/body/body/value/fn/fn/fn/fn/fn/fn",
+      "scope": "The two-dimensional residual Jacobian is nonsingular exactly when the negative restricted first residual has nonzero derivative. Its determinant equals minus the spatial normal derivative times the scalar derivative."
     }
   },
   "modules": {
@@ -25092,7 +25149,8 @@
     "SE2Conjugate.NineSourceArcs": "e62cc1d725ee54292c78a3f68dc1f919058499ff8ed27a5f36b024165fcfe82a",
     "SE2Conjugate.PhaseDistribution": "88110dd0d2335e9a80893580d638b6cd7ba55e4867ff1f0e6a891b00595c7b96",
     "SE2Conjugate.FirstCell": "76c3a476df22c855c5e02353c64f08e3e368f38d3289206f5dd9c97c69bbe43c",
-    "SE2Conjugate.EndpointPeriods": "e8a10df37770cedccd6f7c5e400a6693ae40f8108eaee3c57fd40da76ee4c3de"
+    "SE2Conjugate.EndpointPeriods": "e8a10df37770cedccd6f7c5e400a6693ae40f8108eaee3c57fd40da76ee4c3de",
+    "SE2Conjugate.NineResidualRank": "bcf883c3ca6065072b9225e384a89c617de8aedf28915946a8485bfe7909eb00"
   },
   "compiled_supplement": {
     "file": "se2-cusp-certificate-objects.zip",
