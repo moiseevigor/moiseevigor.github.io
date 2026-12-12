@@ -16,6 +16,15 @@ PAPERS = {
     'inversion_counts_se2': ('Geodesic counts', 'se2-geodesic-counts'),
 }
 NAMES = {
+    'cell_coordinate_ratio': 'Rescale the logarithmic drift',
+    'cell_coordinate_strict': 'Differentiate through the modulus endpoint',
+    'fixed_cell_implicit_branch': 'Continue a simple endpoint root',
+    'signed_cut_modulus_slope': 'Evaluate the endpoint slope',
+    'arm_equation_iff': 'Undo the exponential change of variable',
+    'physical_arm_equation': 'Recover the physical cell level',
+    'signed_cut_physical_iff': 'Check admissibility near the endpoint',
+    'fixed_cell_cut_unique': 'Count the root near each signed cut',
+
     'landen_modulus_data': 'Transform the complementary squared modulus',
     'landen_speed': 'Transform the elliptic speed',
     'landen_complete_first': 'Prove Landen duplication for the first integral',

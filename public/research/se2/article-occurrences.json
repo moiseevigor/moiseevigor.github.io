@@ -4338,7 +4338,7 @@
           "kind": "proposition",
           "line": 1649,
           "statement_sha256": "292b80d28a70cabf04f5255ff1c7e0ed82706b9016ceb5f9bbc02336b28738cf",
-          "coverage": "For each fixed cell on an existing admissible arm of the bounded chart with positive shifted level and stabilized signs, Lean proves the modulus formula with its exact prefactor and relative inverse-radius error. It derives both the physical longitudinal estimate and the logarithmic elliptic remainder. Eventual existence and uniqueness on each arm and the resulting counts of three or four sources remain open in Lean.",
+          "coverage": "For each fixed cell on an existing admissible arm of the bounded chart with positive shifted level and stabilized signs, Lean proves the modulus formula with its exact prefactor and relative inverse-radius error. It derives both the physical longitudinal estimate and the logarithmic elliptic remainder. For principal angles and each nonzero signed cut with positive shifted level, Lean proves eventual existence and uniqueness of the physical transverse root in a fixed neighborhood. Exhaustion and the global three-or-four count remain open.",
           "evidence": [
             "SE2Inverse.Trial.fixed_cell_drift_offset",
             "SE2Inverse.Trial.fixed_cell_scale_identity",
@@ -4361,7 +4361,15 @@
             "SE2Inverse.Boundary.fixed_cell_prefactor_value",
             "SE2Inverse.Boundary.second_integral_log_bound",
             "SE2Inverse.Boundary.drift_endpoint_log_error",
-            "SE2Inverse.RayProfile.fixed_cell_physical_scale"
+            "SE2Inverse.RayProfile.fixed_cell_physical_scale",
+            "SE2Inverse.Boundary.cell_coordinate_ratio",
+            "SE2Inverse.Boundary.cell_coordinate_strict",
+            "SE2Inverse.RayProfile.fixed_cell_implicit_branch",
+            "SE2Inverse.RayProfile.signed_cut_modulus_slope",
+            "SE2Inverse.RayProfile.arm_equation_iff",
+            "SE2Inverse.RayProfile.physical_arm_equation",
+            "SE2Inverse.RayProfile.signed_cut_physical_iff",
+            "SE2Inverse.RayProfile.fixed_cell_cut_unique"
           ]
         },
         {
@@ -11630,6 +11638,70 @@
             "SE2Inverse.RayProfile.fixed_cell_physical_scale"
           ],
           "scope": "For a fixed cell and any eventually admissible family with fixed arm signs and positive shifted level, the predicted exponential has exact prefactor eight times exp(-2) and relative error of order inverse radius."
+        },
+        {
+          "id": "prop:scale",
+          "line": 1675,
+          "terms": [
+            "SE2Inverse.Boundary.cell_coordinate_ratio"
+          ],
+          "scope": "Below modulus one the regular coordinate divided by the modulus deficit is exactly an exponential of the renormalized drift."
+        },
+        {
+          "id": "prop:scale",
+          "line": 1668,
+          "terms": [
+            "SE2Inverse.Boundary.cell_coordinate_strict"
+          ],
+          "scope": "The regular coordinate extends across modulus one with a strictly negative derivative."
+        },
+        {
+          "id": "prop:scale",
+          "line": 1650,
+          "terms": [
+            "SE2Inverse.RayProfile.fixed_cell_implicit_branch"
+          ],
+          "scope": "A simple transverse root of the limiting equation determines one nearby differentiable branch in inverse radius."
+        },
+        {
+          "id": "prop:scale",
+          "line": 1668,
+          "terms": [
+            "SE2Inverse.RayProfile.signed_cut_modulus_slope"
+          ],
+          "scope": "At the signed cut x=P−Q the transverse derivative of the squared modulus equals −2PQ/x."
+        },
+        {
+          "id": "prop:scale",
+          "line": 1668,
+          "terms": [
+            "SE2Inverse.RayProfile.arm_equation_iff"
+          ],
+          "scope": "For positive shifted level and inverse radius, every zero of the regular equation has modulus below one and satisfies the original drift identity."
+        },
+        {
+          "id": "prop:scale",
+          "line": 1668,
+          "terms": [
+            "SE2Inverse.RayProfile.physical_arm_equation"
+          ],
+          "scope": "At an admissible trial with the indicated signs, the regular equation is equivalent to hitting the given integer cell level."
+        },
+        {
+          "id": "prop:scale",
+          "line": 1668,
+          "terms": [
+            "SE2Inverse.RayProfile.signed_cut_physical_iff"
+          ],
+          "scope": "Near each nonzero signed cut of positive shifted level, every positive inverse-radius zero is physical and conversely."
+        },
+        {
+          "id": "prop:scale",
+          "line": 1650,
+          "terms": [
+            "SE2Inverse.RayProfile.fixed_cell_cut_unique"
+          ],
+          "scope": "For principal angles, each nonzero signed cut with positive shifted level has a fixed neighborhood containing exactly one admissible transverse root at every sufficiently large radius."
         }
       ]
     }
@@ -27944,6 +28016,86 @@
       "dependency": "SE2Inverse.Boundary.drift_endpoint_log_error",
       "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/arg/body/body/arg/body/body/fn/arg",
       "scope": "For a fixed cell and any eventually admissible family with fixed arm signs and positive shifted level, the predicted exponential has exact prefactor eight times exp(-2) and relative error of order inverse radius."
+    },
+    "SE2Inverse.Boundary.cell_coordinate_ratio": {
+      "module": "SE2Conjugate.FixedCellCoordinate",
+      "article": "inversion_counts_se2",
+      "claim": "prop:scale",
+      "line": 1675,
+      "line_end": 1679,
+      "dependency": "Real.exp_sub",
+      "path": "value/body/body/arg/arg/arg/arg/fn/arg/arg/arg/fn/fn",
+      "scope": "Below modulus one the regular coordinate divided by the modulus deficit is exactly an exponential of the renormalized drift."
+    },
+    "SE2Inverse.Boundary.cell_coordinate_strict": {
+      "module": "SE2Conjugate.FixedCellCoordinate",
+      "article": "inversion_counts_se2",
+      "claim": "prop:scale",
+      "line": 1668,
+      "line_end": 1671,
+      "dependency": "SE2Inverse.Boundary.cell_coordinate_ratio",
+      "path": "value/body/body/value/body/body/arg/arg/fn/arg/arg/body/body/arg/fn/fn",
+      "scope": "The regular coordinate extends across modulus one with a strictly negative derivative."
+    },
+    "SE2Inverse.RayProfile.fixed_cell_implicit_branch": {
+      "module": "SE2Conjugate.FixedCellImplicit",
+      "article": "inversion_counts_se2",
+      "claim": "prop:scale",
+      "line": 1650,
+      "line_end": 1652,
+      "dependency": "HasStrictFDerivAt.eventually_apply_eq_iff_implicitFunctionOfProdDomain",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/arg/body/body/body/body/body/body/body/body/body/body/body/body/value/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "A simple transverse root of the limiting equation determines one nearby differentiable branch in inverse radius."
+    },
+    "SE2Inverse.RayProfile.signed_cut_modulus_slope": {
+      "module": "SE2Conjugate.FixedCellArm",
+      "article": "inversion_counts_se2",
+      "claim": "prop:scale",
+      "line": 1668,
+      "line_end": 1671,
+      "dependency": "Real.sin_sq_add_cos_sq",
+      "path": "value/body/body/body/body/body/body/body/body/body/value/arg/fn/arg/arg/body/arg/arg/fn/arg/fn/arg/fn/arg/arg/arg/fn",
+      "scope": "At the signed cut x=P−Q the transverse derivative of the squared modulus equals −2PQ/x."
+    },
+    "SE2Inverse.RayProfile.arm_equation_iff": {
+      "module": "SE2Conjugate.FixedCellArm",
+      "article": "inversion_counts_se2",
+      "claim": "prop:scale",
+      "line": 1668,
+      "line_end": 1671,
+      "dependency": "Real.exp_injective",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/arg/arg/arg/arg/arg/fn/arg/body/body/arg/arg/arg/fn/arg/arg/body/arg/arg/arg/arg/arg/fn/arg/arg/arg/fn/fn/arg",
+      "scope": "For positive shifted level and inverse radius, every zero of the regular equation has modulus below one and satisfies the original drift identity."
+    },
+    "SE2Inverse.RayProfile.physical_arm_equation": {
+      "module": "SE2Conjugate.FixedCellArm",
+      "article": "inversion_counts_se2",
+      "claim": "prop:scale",
+      "line": 1668,
+      "line_end": 1671,
+      "dependency": "SE2Inverse.Trial.physical_tail_formula",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/arg/body/body/body/body/body/value/fn/fn/fn/fn/fn",
+      "scope": "At an admissible trial with the indicated signs, the regular equation is equivalent to hitting the given integer cell level."
+    },
+    "SE2Inverse.RayProfile.signed_cut_physical_iff": {
+      "module": "SE2Conjugate.FixedCellCutSource",
+      "article": "inversion_counts_se2",
+      "claim": "prop:scale",
+      "line": 1668,
+      "line_end": 1671,
+      "dependency": "SE2Inverse.RayProfile.physical_arm_equation",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/arg/arg/arg/arg/arg/arg/arg/arg/arg/body/body/body/body/body/body/body/body/fn/arg/body/fn/arg/body/fn/arg/body/fn/arg/body/body/body/body/body/body/body/body/body/body/arg/body/body/arg/body/body/fn/arg/body/fn/arg/body/body/body/body/body/arg/body/body/arg/body/body/body/body/body/value/body/value/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "Near each nonzero signed cut of positive shifted level, every positive inverse-radius zero is physical and conversely."
+    },
+    "SE2Inverse.RayProfile.fixed_cell_cut_unique": {
+      "module": "SE2Conjugate.FixedCellCutSource",
+      "article": "inversion_counts_se2",
+      "claim": "prop:scale",
+      "line": 1650,
+      "line_end": 1652,
+      "dependency": "SE2Inverse.RayProfile.fixed_cell_implicit_branch",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/fn/arg/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "For principal angles, each nonzero signed cut with positive shifted level has a fixed neighborhood containing exactly one admissible transverse root at every sufficiently large radius."
     }
   },
   "modules": {
@@ -28431,11 +28583,15 @@
     "SE2Conjugate.LandenIntegral": "f37a725bfffce362635d7ae6d1f48ea8ef711b67a4e9bfa043d77c52f6ca3c41",
     "SE2Conjugate.FixedCellPrefactor": "afb604ea2f83adeb64abcfb702f82d424c3e2aa4f30804a9b2ab7c412dfd0ce2",
     "SE2Conjugate.FixedCellEllipticError": "9a0a3d6cfa3da77712cfe2486e424bd5e0ddfae56a73b97e331070cf657594c0",
-    "SE2Conjugate.FixedCellPhysicalScale": "076815fd252c1c400feab6f3c4c19360111eeccac5686776d0e60e39c54a899f"
+    "SE2Conjugate.FixedCellPhysicalScale": "076815fd252c1c400feab6f3c4c19360111eeccac5686776d0e60e39c54a899f",
+    "SE2Conjugate.FixedCellCoordinate": "49db7231a2be8873f48d69743cdbc401b3531c0fc6c769684f79d5aae5668a38",
+    "SE2Conjugate.FixedCellImplicit": "aa8795738a0c718537cb3a488dd2bd3831852850492d04723d18a81bc49ac65c",
+    "SE2Conjugate.FixedCellArm": "5f608e33dff93588b9730520f09bb108adf73095c42f2dfdc7a30421e458b119",
+    "SE2Conjugate.FixedCellCutSource": "5e61cc4f96e3e05a4cdd7766eacc9473a31f7b385fae62d955395b19bb45ebe2"
   },
   "compiled_supplement": {
     "file": "se2-cusp-certificate-objects.zip",
-    "sha256": "23a7c04f3dcc03d59a3005186bf20de052dbc5fac9e84f7cec2194964c629297",
+    "sha256": "57c67ad2f882ed34a826a90d0b5c7fe541cd9ecc78c280df9dfd2f99c3adf81d",
     "modules": [
       "SE2Conjugate.RightCuspHighCertificate",
       "SE2Conjugate.RightCuspLowCertificate",
@@ -28562,7 +28718,11 @@
       "SE2Conjugate.LandenIntegral",
       "SE2Conjugate.FixedCellPrefactor",
       "SE2Conjugate.FixedCellEllipticError",
-      "SE2Conjugate.FixedCellPhysicalScale"
+      "SE2Conjugate.FixedCellPhysicalScale",
+      "SE2Conjugate.FixedCellCoordinate",
+      "SE2Conjugate.FixedCellImplicit",
+      "SE2Conjugate.FixedCellArm",
+      "SE2Conjugate.FixedCellCutSource"
     ]
   }
 }
