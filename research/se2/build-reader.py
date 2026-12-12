@@ -16,6 +16,11 @@ PAPERS = {
     'inversion_counts_se2': ('Geodesic counts', 'se2-geodesic-counts'),
 }
 NAMES = {
+    'critical_offset_fiber': 'One physical source at each admissible root',
+    'critical_window_transfer': 'Transfer a complete root count to sources',
+    'critical_admissible_neighborhood': 'Admissibility around the critical offset',
+    'critical_physical_counts': 'Count the complete selected physical families',
+
     'critical_count_window': 'Choose one interval for all nearby scales',
     'critical_signed_window_counts': 'Count both signed residuals at finite scale',
 
