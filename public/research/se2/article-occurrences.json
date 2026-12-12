@@ -4338,7 +4338,7 @@
           "kind": "proposition",
           "line": 1649,
           "statement_sha256": "292b80d28a70cabf04f5255ff1c7e0ed82706b9016ceb5f9bbc02336b28738cf",
-          "coverage": "Lean verifies the finite drift offset under the endpoint limits and fixed-arm hypotheses, and the leading exponential equivalent given a vanishing elliptic logarithmic remainder. From the two manuscript drift estimates Lean also derives the relative error of order inverse radius. Proving those quantitative input estimates for each arm and the eventual source counts and uniqueness remain open in Lean.",
+          "coverage": "Lean verifies the finite drift offset under the endpoint limits and fixed-arm hypotheses, and the leading exponential equivalent given a vanishing elliptic logarithmic remainder. From the two manuscript drift estimates Lean also derives the relative error of order inverse radius. For any eventually admissible fixed-cell family on the bounded ray chart with fixed signs, Lean derives the longitudinal input estimate and the approach to modulus one. The quantitative elliptic remainder and the eventual existence and uniqueness of the sources on each arm remain open in Lean.",
           "evidence": [
             "SE2Inverse.Trial.fixed_cell_drift_offset",
             "SE2Inverse.Trial.fixed_cell_scale_identity",
@@ -4346,7 +4346,11 @@
             "SE2Inverse.Trial.fixed_cell_relative_error",
             "SE2Inverse.Trial.fixed_cell_log_envelope",
             "SE2Inverse.Trial.fixed_cell_inverse_radius",
-            "SE2Inverse.Trial.fixed_cell_short_error"
+            "SE2Inverse.Trial.fixed_cell_short_error",
+            "SE2Inverse.RayProfile.fixed_cell_longitudinal",
+            "SE2Inverse.RayProfile.fixed_cell_modulus_limit",
+            "SE2Inverse.RayProfile.fixed_cell_endpoint_error",
+            "SE2Inverse.RayProfile.fixed_cell_physical_drift"
           ]
         },
         {
@@ -11495,6 +11499,38 @@
             "SE2Inverse.Trial.fixed_cell_short_error"
           ],
           "scope": "For either signed endpoint strictly inside the sine interval, the short-integral error is of order the maximum of the squared-modulus and sine errors."
+        },
+        {
+          "id": "prop:scale",
+          "line": 1671,
+          "terms": [
+            "SE2Inverse.RayProfile.fixed_cell_longitudinal"
+          ],
+          "scope": "On the physical ray chart with transverse coordinate of magnitude at most two and radius greater than two, the longitudinal coordinate differs from the radius by at most four divided by the radius."
+        },
+        {
+          "id": "prop:scale",
+          "line": 1668,
+          "terms": [
+            "SE2Inverse.RayProfile.fixed_cell_modulus_limit"
+          ],
+          "scope": "Any admissible family at fixed cell level and diverging longitudinal displacement has squared modulus tending to one. The residual is smaller than one cell drift and the drift is bounded on every subinterval ending below modulus one."
+        },
+        {
+          "id": "prop:scale",
+          "line": 1671,
+          "terms": [
+            "SE2Inverse.RayProfile.fixed_cell_endpoint_error"
+          ],
+          "scope": "On a strict sine interval the signed short integral has an error of order the maximum of the squared-modulus deficit and the transverse coordinate divided by the radius."
+        },
+        {
+          "id": "prop:scale",
+          "line": 1668,
+          "terms": [
+            "SE2Inverse.RayProfile.fixed_cell_physical_drift"
+          ],
+          "scope": "For any eventually admissible fixed-cell family in the bounded ray chart with fixed signs and arm coefficient, the longitudinal drift error is bounded by a constant times the sum of inverse radius and squared-modulus deficit. The endpoint and modulus limits follow from the physical coordinates and residual range."
         }
       ]
     }
@@ -27659,6 +27695,46 @@
       "dependency": "JacobiConcrete.Seam.short_joint_derivative",
       "path": "value/body/body/body/arg/arg/arg/fn/fn/fn/fn",
       "scope": "For either signed endpoint strictly inside the sine interval, the short-integral error is of order the maximum of the squared-modulus and sine errors."
+    },
+    "SE2Inverse.RayProfile.fixed_cell_longitudinal": {
+      "module": "SE2Conjugate.FixedCellPhysical",
+      "article": "inversion_counts_se2",
+      "claim": "prop:scale",
+      "line": 1671,
+      "line_end": 1674,
+      "dependency": "SE2Inverse.RayProfile.ray_trial_coordinates",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/fn/arg/arg/arg/arg/arg/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "On the physical ray chart with transverse coordinate of magnitude at most two and radius greater than two, the longitudinal coordinate differs from the radius by at most four divided by the radius."
+    },
+    "SE2Inverse.RayProfile.fixed_cell_modulus_limit": {
+      "module": "SE2Conjugate.FixedCellPhysical",
+      "article": "inversion_counts_se2",
+      "claim": "prop:scale",
+      "line": 1668,
+      "line_end": 1671,
+      "dependency": "SE2Inverse.Trial.residual_range",
+      "path": "value/body/body/body/body/arg/fn/arg/body/body/body/body/body/arg/arg/arg/arg/body/body/body/arg/body/body/fn/arg/fn/fn",
+      "scope": "Any admissible family at fixed cell level and diverging longitudinal displacement has squared modulus tending to one. The residual is smaller than one cell drift and the drift is bounded on every subinterval ending below modulus one."
+    },
+    "SE2Inverse.RayProfile.fixed_cell_endpoint_error": {
+      "module": "SE2Conjugate.FixedCellPhysical",
+      "article": "inversion_counts_se2",
+      "claim": "prop:scale",
+      "line": 1671,
+      "line_end": 1674,
+      "dependency": "JacobiConcrete.Seam.short_joint_derivative",
+      "path": "value/body/body/body/body/body/body/body/body/value/arg/fn/fn/fn/fn",
+      "scope": "On a strict sine interval the signed short integral has an error of order the maximum of the squared-modulus deficit and the transverse coordinate divided by the radius."
+    },
+    "SE2Inverse.RayProfile.fixed_cell_physical_drift": {
+      "module": "SE2Conjugate.FixedCellPhysical",
+      "article": "inversion_counts_se2",
+      "claim": "prop:scale",
+      "line": 1668,
+      "line_end": 1674,
+      "dependency": "SE2Inverse.RayProfile.fixed_cell_modulus_limit",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/value/fn/fn/fn/fn",
+      "scope": "For any eventually admissible fixed-cell family in the bounded ray chart with fixed signs and arm coefficient, the longitudinal drift error is bounded by a constant times the sum of inverse radius and squared-modulus deficit. The endpoint and modulus limits follow from the physical coordinates and residual range."
     }
   },
   "modules": {
@@ -28140,11 +28216,12 @@
     "SE2Conjugate.ZeroSeamBoundaryFlow": "e48a58b46d502d44b726ccc030f80956f99e800c1eb9de7ba141f014f9a47a37",
     "SE2Conjugate.SeamAllWindingCount": "3770122d848abeb9f5032ed412c236ea38a7e06d60c4da918ce8e8827e326258",
     "SE2Conjugate.FixedCellScale": "c962b5cae4cedcfd7eb0b67281342698f092b8ed55bb37bf983584b768eaaf80",
-    "SE2Conjugate.FixedCellRate": "1e62f9e4b144e7467e732927ca05231ee202af46502c2b5d7a91d3227761f36b"
+    "SE2Conjugate.FixedCellRate": "1e62f9e4b144e7467e732927ca05231ee202af46502c2b5d7a91d3227761f36b",
+    "SE2Conjugate.FixedCellPhysical": "278ba7e51f798415f22090309e8a9c9a2026d6fedb73c19290d318b40ef774ae"
   },
   "compiled_supplement": {
     "file": "se2-cusp-certificate-objects.zip",
-    "sha256": "590668038b1875b9b7d8a9b3b149180701c33b37eb79d753f94020dc9571755a",
+    "sha256": "6f40298b7b61c92033df252fae3a622a5ee551e9cb4e958b1129907b28c64b5f",
     "modules": [
       "SE2Conjugate.RightCuspHighCertificate",
       "SE2Conjugate.RightCuspLowCertificate",
@@ -28265,7 +28342,8 @@
       "SE2Conjugate.ZeroSeamBoundaryFlow",
       "SE2Conjugate.SeamAllWindingCount",
       "SE2Conjugate.FixedCellScale",
-      "SE2Conjugate.FixedCellRate"
+      "SE2Conjugate.FixedCellRate",
+      "SE2Conjugate.FixedCellPhysical"
     ]
   }
 }

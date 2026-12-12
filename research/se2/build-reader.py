@@ -16,6 +16,11 @@ PAPERS = {
     'inversion_counts_se2': ('Geodesic counts', 'se2-geodesic-counts'),
 }
 NAMES = {
+    'fixed_cell_longitudinal': 'Control the longitudinal displacement',
+    'fixed_cell_modulus_limit': 'Force a fixed-cell source toward modulus one',
+    'fixed_cell_endpoint_error': 'Control the moving endpoint angle',
+    'fixed_cell_physical_drift': 'Derive the numerator estimate on a physical arm',
+
     'fixed_cell_relative_error': 'Bound the relative modulus error',
     'fixed_cell_log_envelope': 'Bound the logarithm on the deficit interval',
     'fixed_cell_inverse_radius': 'Derive the inverse-radius error from the two drift estimates',
