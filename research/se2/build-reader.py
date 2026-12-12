@@ -16,6 +16,11 @@ PAPERS = {
     'inversion_counts_se2': ('Geodesic counts', 'se2-geodesic-counts'),
 }
 NAMES = {
+    'cell_map_analytic': 'Analyticity of the full cell chart',
+    'central_midpoint_parity': 'Reflection about the central midpoint',
+    'central_horizontal_graph': 'Recovering modulus and amplitude',
+    'central_reduced_parity': 'Symmetry after fixing the horizontal target',
+
     'smooth_unit_integral': 'Smooth dependence under a fixed integral',
     'smooth_fold_factor': 'Smoothness of the curvature factor',
     'signed_fold_coordinate': 'The signed square coordinate',
