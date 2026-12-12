@@ -5082,11 +5082,13 @@
           "kind": "proposition",
           "line": 5265,
           "statement_sha256": "aa115ebeb4e809c5845d9fc3f32674848153e8255784ee75bec64a55be4409d5",
-          "coverage": "For each positive cell n at K=2E, the critical target has S=M=n and exactly 4n−2 physical winding-zero sources for every coordinate sign choice. The full-map rank and cusp classification remain open here.",
+          "coverage": "For each positive cell n at K=2E, the critical target has S=M=n and exactly 4n−2 physical winding-zero sources for every coordinate sign choice. The full-map rank and cusp classification remain open here. The three coordinate derivative columns in the physical amplitude chart are verified for every positive cell in the displayed sign representative.",
           "evidence": [
             "SE2Inverse.ZeroHeading.critical_overlap_physical_count",
             "SE2Inverse.ZeroHeading.critical_target_minimum",
-            "SE2Inverse.ZeroHeading.critical_target_physical_count"
+            "SE2Inverse.ZeroHeading.critical_target_physical_count",
+            "SE2Inverse.ZeroHeading.full_cell_chart_endpoint",
+            "SE2Inverse.ZeroHeading.central_endpoint_columns"
           ]
         },
         {
@@ -9356,6 +9358,22 @@
             "SE2Inverse.ZeroHeading.critical_target_physical_count"
           ],
           "scope": "For each positive cell n at K=2E, the critical target has S=M=n and exactly 4n−2 physical winding-zero sources for every coordinate sign choice. The full-map rank and cusp classification remain open here."
+        },
+        {
+          "id": "prop:zero-rank",
+          "line": 5275,
+          "terms": [
+            "SE2Inverse.ZeroHeading.full_cell_chart_endpoint"
+          ],
+          "scope": "The three chart coordinates agree exactly with the rotating half-angle endpoint for every cell and both free amplitudes, including nearby points with nonzero heading."
+        },
+        {
+          "id": "prop:zero-rank",
+          "line": 5277,
+          "terms": [
+            "SE2Inverse.ZeroHeading.central_endpoint_columns"
+          ],
+          "scope": "At A=0 and η=π/2 all three coordinate derivatives of the actual endpoint chart give the displayed matrix for every positive cell, with the indicated parity. This record uses the positive sign representative."
         }
       ]
     }
@@ -23200,6 +23218,26 @@
       "dependency": "SE2Inverse.ZeroHeading.critical_overlap_physical_count",
       "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/fn/arg/body/body/body/arg/arg/fn/fn/fn/fn/fn/fn/fn/fn",
       "scope": "For each positive cell n at K=2E, the critical target has S=M=n and exactly 4n−2 physical winding-zero sources for every coordinate sign choice. The full-map rank and cusp classification remain open here."
+    },
+    "SE2Inverse.ZeroHeading.full_cell_chart_endpoint": {
+      "module": "SE2Conjugate.ZeroHeadingFullChart",
+      "article": "inversion_counts_se2",
+      "claim": "prop:zero-rank",
+      "line": 5275,
+      "line_end": 5280,
+      "dependency": "SE2Inverse.ZeroHeading.complementary_drift",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/fn/arg/body/fn/arg/body/fn/arg/body/body/body/body/body/arg/arg/value/fn/fn/fn/fn",
+      "scope": "The three chart coordinates agree exactly with the rotating half-angle endpoint for every cell and both free amplitudes, including nearby points with nonzero heading."
+    },
+    "SE2Inverse.ZeroHeading.central_endpoint_columns": {
+      "module": "SE2Conjugate.ZeroHeadingCentralColumns",
+      "article": "inversion_counts_se2",
+      "claim": "prop:zero-rank",
+      "line": 5277,
+      "line_end": 5287,
+      "dependency": "SE2Inverse.ZeroHeading.real_cell_v_amplitude_rate",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/value/fn/fn/fn/fn",
+      "scope": "At A=0 and η=π/2 all three coordinate derivatives of the actual endpoint chart give the displayed matrix for every positive cell, with the indicated parity. This record uses the positive sign representative."
     }
   },
   "modules": {
@@ -23537,7 +23575,9 @@
     "SE2Conjugate.Riccati": "afaac7d44867620caaeb0e0876d603fc0c56616c4b5bb6ffad10f8aa10c525bc",
     "SE2Conjugate.Tangency": "52ae94f2fd374051bae91ec5cf5c03c67b5a2510c7df2775243b3c620323f230",
     "SE2Conjugate.ArticleExtension": "d6f74a19f2afc9dfcdc879b20a27a1d01ce36c49c00aa09c21b9597f30767025",
-    "SE2Conjugate.ZeroHeadingCriticalTarget": "287832a1769549e625c2a409dfb770f05b4846fc5e52acf801f0fe88527b3122"
+    "SE2Conjugate.ZeroHeadingCriticalTarget": "287832a1769549e625c2a409dfb770f05b4846fc5e52acf801f0fe88527b3122",
+    "SE2Conjugate.ZeroHeadingFullChart": "53bb4c32b8b56ebd94b90b535755c4dac94859186d009b35f81aaf1d8edd8415",
+    "SE2Conjugate.ZeroHeadingCentralColumns": "9a02bc9747578b41009ac9fe4830d71cb0d6ee6dcbde10908dacd9cdc4e21b56"
   },
   "compiled_supplement": {
     "file": "se2-cusp-certificate-objects.zip",

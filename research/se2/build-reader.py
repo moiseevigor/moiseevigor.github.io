@@ -16,6 +16,9 @@ PAPERS = {
     'inversion_counts_se2': ('Geodesic counts', 'se2-geodesic-counts'),
 }
 NAMES = {
+    'full_cell_chart_endpoint': 'The physical endpoint in a full cell chart',
+    'central_endpoint_columns': 'The three derivative columns at a central source',
+
     'critical_target_minimum': 'Why the critical target is a complementary fold threshold',
     'critical_target_physical_count': 'Exactly 4n−2 sources at the critical target',
 
