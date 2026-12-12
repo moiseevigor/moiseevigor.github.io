@@ -1078,9 +1078,11 @@
             "DoubleFlip.four_sample_transfer",
             "DoubleFlip.four_sample_critical_sign",
             "DoubleFlip.moving_modulus_identity",
-            "DoubleFlip.moving_modulus_limit"
+            "DoubleFlip.moving_modulus_limit",
+            "SE2Inverse.Trial.residual_eq_of_transverse",
+            "SE2Inverse.Trial.physical_level_longitudinal_difference"
           ],
-          "coverage": "Lean proves uniform convergence of the physical critical quadratic and the critical level bound. It verifies the rescaled target rotation, the limits of the moving left cosine and squared-modulus correction, and both derivatives of the limiting level profile. Four curvature samples suffice for sign transfer provided the exact curvature is cubic. Identifying that exact cubic and proving its physical sample limits remain open, as do the claimed second-order rates for the two lower critical coefficients."
+          "coverage": "Lean proves uniform convergence of the physical critical quadratic and the critical level bound. It verifies the rescaled target rotation, the limits of the moving left cosine and squared-modulus correction, and both derivatives of the limiting level profile. At fixed heading, slope and transverse displacement, the exact level is affine in longitudinal displacement, including at a cosine zero. Four curvature samples suffice for sign transfer provided the exact curvature is cubic. Identifying that exact cubic and proving its physical sample limits remain open, as do the claimed second-order rates for the two lower critical coefficients."
         },
         {
           "id": "prop:double-flip-neighborhood",
@@ -3485,6 +3487,22 @@
             "DoubleFlip.moving_modulus_limit"
           ],
           "scope": "For each rescaled angle with nonzero limiting width the exact squared-modulus correction divided by t² tends to the manuscript profile M(w)."
+        },
+        {
+          "id": "prop:double-flip-cone",
+          "line": 2163,
+          "terms": [
+            "SE2Inverse.Trial.residual_eq_of_transverse"
+          ],
+          "scope": "At fixed heading, slope and transverse coordinate, two admissible targets have the same modulus and forward-arc displacement. The proof includes targets with a vanishing endpoint cosine."
+        },
+        {
+          "id": "prop:double-flip-cone",
+          "line": 2164,
+          "terms": [
+            "SE2Inverse.Trial.physical_level_longitudinal_difference"
+          ],
+          "scope": "On each admissible slice the difference between physical levels is exactly the difference in longitudinal displacement divided by the cell drift. This supplies the single linear factor in the curvature argument."
         }
       ]
     },
@@ -22681,6 +22699,26 @@
       "dependency": "DoubleFlip.moving_left_cosine_limit",
       "path": "value/body/body/body/body/body/value/fn/fn/fn/fn/fn",
       "scope": "For each rescaled angle with nonzero limiting width the exact squared-modulus correction divided by t² tends to the manuscript profile M(w)."
+    },
+    "SE2Inverse.Trial.residual_eq_of_transverse": {
+      "module": "SE2Conjugate.LongitudinalLevel",
+      "article": "first_caustic_se2",
+      "claim": "prop:double-flip-cone",
+      "line": 2163,
+      "line_end": 2166,
+      "dependency": "SE2Inverse.Trial.residual_of_lifts",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/body/body/arg/arg/arg/fn/arg/arg/arg/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "At fixed heading, slope and transverse coordinate, two admissible targets have the same modulus and forward-arc displacement. The proof includes targets with a vanishing endpoint cosine."
+    },
+    "SE2Inverse.Trial.physical_level_longitudinal_difference": {
+      "module": "SE2Conjugate.LongitudinalLevel",
+      "article": "first_caustic_se2",
+      "claim": "prop:double-flip-cone",
+      "line": 2164,
+      "line_end": 2166,
+      "dependency": "SE2Inverse.Trial.residual_eq_of_transverse",
+      "path": "value/body/body/body/body/body/body/body/fn/arg/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "On each admissible slice the difference between physical levels is exactly the difference in longitudinal displacement divided by the cell drift. This supplies the single linear factor in the curvature argument."
     }
   },
   "modules": {
@@ -22992,7 +23030,8 @@
     "SE2Conjugate.DoubleFlipMovingWidth": "226a3ab30f1db163717b9f8d89370e5789a731585fa8a17103a155ce077f4e86",
     "SE2Conjugate.DoubleFlipMovingCircle": "59c19c99288a0ffb04761d2bf61e0ace6260a3e59b1fd010e09dd9afa2420b34",
     "SE2Conjugate.DoubleFlipInterpolation": "5dabc83cb3e3e9d3bef7394e084f36b7e8259751837a1f842353b898e02825bd",
-    "SE2Conjugate.DoubleFlipFourSamples": "d5460c76ae05d05c6e37ba7a60f8c5bf16fc6ed2839ad7f394ae803d8bebdcd0"
+    "SE2Conjugate.DoubleFlipFourSamples": "d5460c76ae05d05c6e37ba7a60f8c5bf16fc6ed2839ad7f394ae803d8bebdcd0",
+    "SE2Conjugate.LongitudinalLevel": "71765219fbde3a84630d5a4aee6fbff57a1e35f26079d6dda31717d267eec1b2"
   },
   "compiled_supplement": {
     "file": "se2-cusp-certificate-objects.zip",

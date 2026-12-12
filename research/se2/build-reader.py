@@ -16,6 +16,9 @@ PAPERS = {
     'inversion_counts_se2': ('Geodesic counts', 'se2-geodesic-counts'),
 }
 NAMES = {
+    'residual_eq_of_transverse': 'The forward displacement is constant along a longitudinal slice',
+    'physical_level_longitudinal_difference': 'The physical level is affine in longitudinal displacement',
+
     'level_profile_first': 'First derivative of the rescaled level profile',
     'level_profile_second': 'Second derivative of the rescaled level profile',
     'fixed_target_scaled_rotation': 'Exact rotation of the fixed target',
