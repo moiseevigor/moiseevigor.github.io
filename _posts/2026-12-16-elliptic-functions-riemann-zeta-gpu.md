@@ -6,7 +6,7 @@ date: 2026-12-16 12:00:00 +0000
 categories: [mathematics]
 tags: [elliptic-functions, riemann-zeta, riemann-hypothesis, theta-functions, gpu, pytorch, number-theory]
 permalink: /mathematics/elliptic-functions-riemann-zeta-gpu/
-image: /public/img/posts/riemann-zeta-gpu/z_and_xi.png
+image: /public/img/posts/riemann-zeta-gpu/thumb.png
 result: '$\vartheta_3(q)^2 = \tfrac{2K(m)}{\pi}\ \Rightarrow\ \Xi(t)=\tfrac12-(t^2+\tfrac14)\int_1^\infty \psi(x)\,x^{-3/4}\cos(\tfrac t2\ln x)\,dx$'
 math: true
 published: true
@@ -23,6 +23,24 @@ This post follows that thread in three steps:
 3. a batched evaluation of Hardy's $Z(t)$ in PyTorch, timed on an NVIDIA L4 and used to count 1.75 million zeta zeros.
 
 Every number below comes from the script [`python/examples/riemann_zeta_gpu.py`](https://github.com/moiseevigor/elliptic/blob/master/python/examples/riemann_zeta_gpu.py) and is checked against [mpmath](https://mpmath.org) at 40–50 digits.
+
+## Watch zeta pass through zero
+
+As $t$ grows, the point $\zeta(\tfrac12+it)$ draws loops in the complex plane. Each time the curve passes through the origin, $t$ is the ordinate of a zero. The Riemann hypothesis says that every non-trivial zero is one of these passes on the line $\operatorname{Re}s=\tfrac12$.
+
+<link rel="stylesheet" href="/public/css/riemann-zeta-anim.css">
+<div class="zeta-anim" data-zeta-spiral>
+  <div class="zeta-controls">
+    <button type="button" data-play>Play</button>
+    <label>Speed <select data-speed aria-label="Animation speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="3">3×</option></select></label>
+    <label class="grow">t <input data-t type="range" min="0" max="100" step="0.02" value="0" aria-label="Height t on the critical line"></label>
+  </div>
+  <canvas role="img" aria-label="Animated path of zeta(1/2 + it) in the complex plane for t from 0 to 100"></canvas>
+  <p data-readout role="status" aria-live="off"></p>
+  <p data-zeros></p>
+  <p class="zeta-legend">Horizontal axis: Re ζ(½+it); vertical axis: Im ζ(½+it), both dimensionless and on the same linear scale. Colour runs from dark blue (t = 0) to yellow (t = 100). The dark dot is the origin; a red ripple marks each zero. Values are <code>elliptic.zeta</code> at steps of 0.02 in t, and zeros are bisected sign changes of <code>elliptic.hardyZ</code>, matching <code>mpmath.zetazero</code> to 10⁻⁹.</p>
+  <noscript>Enable JavaScript to run the animation.</noscript>
+</div>
 
 ## A short history
 
@@ -193,6 +211,34 @@ and the mean spacing between zeros at height $t$ is $2\pi/\ln(t/2\pi)$. Counting
 
 The coarse grids miss zeros: 2 below $10^4$, and 24 of 1.75 million below $10^6$. That is not a bug in $Z$. Where two zeros sit closer together than the grid step, the grid steps over both sign changes at once. Such near-collisions are called **Lehmer pairs**, and they are the reason RH verification uses smarter sampling: Gram points, Turing's method for certifying the count, and the Odlyzko–Schönhage algorithm. Odlyzko–Schönhage evaluates $Z$ at many points at once with FFTs, so about $T^{1/2}$ values near height $T$ cost $O(T^{1/2+\varepsilon})$ in total instead of $O(T^{1/2})$ each. Lehmer pairs are also where the de Bruijn–Newman constant comes from: if zeros came even closer, $\Lambda$ would be forced lower.
 
+## Hearing the primes in the zeros
+
+Riemann's explicit formula turns the zeros back into primes. With the Chebyshev function $\psi(x)=\sum_{p^k\le x}\ln p$, a staircase that jumps by $\ln p$ at every prime power,
+
+$$
+\psi(x) = x - \sum_{\rho} \frac{x^{\rho}}{\rho} - \ln 2\pi - \tfrac12 \ln\!\left(1-x^{-2}\right),
+$$
+
+valid at every $x$ that is not a prime power. For a zero $\rho=\tfrac12+i\gamma$ and its conjugate, the two terms add to the wave $2\sqrt{x}\,\dfrac{\tfrac12\cos(\gamma\ln x)+\gamma\sin(\gamma\ln x)}{\tfrac14+\gamma^2}$. Its amplitude grows like $\sqrt x$ *because* the zero sits on the line $\operatorname{Re}\rho=\tfrac12$. A zero off the line would add a wave growing like $x^{\operatorname{Re}\rho}$, and the primes would be distributed less evenly.
+
+Press Play to add the first 1 000 zeros one wave at a time. The plot subtracts the main term $x$, so what remains is the part of the primes the zeros have to explain: the saw-tooth $\psi(x)-x$. With a dozen zeros the orange curve follows its swings; with 1 000 it lands on every step. Untick "subtract x" to see the plain staircase.
+
+<div class="zeta-anim" data-zeta-primes>
+  <div class="zeta-controls">
+    <button type="button" data-play>Play</button>
+    <label>x up to <select data-range aria-label="Range of x"><option value="50">50</option><option value="100" selected>100</option><option value="1000">1 000</option><option value="10000">10 000</option></select></label>
+    <label><input type="checkbox" data-detrend checked> subtract x</label>
+    <label class="grow">zeros <input data-k type="range" min="0" max="1000" step="1" value="0" aria-label="Number of zeros in the explicit formula"></label>
+  </div>
+  <canvas role="img" aria-label="Chebyshev psi staircase and its explicit-formula approximation using a chosen number of zeta zeros"></canvas>
+  <p data-readout role="status" aria-live="off"></p>
+  <p class="zeta-legend">Horizontal axis: x (linear). Vertical axis: ψ(x), or ψ(x) − x with "subtract x" (dimensionless, linear). Dark staircase: the exact ψ(x) from a sieve. Orange: the explicit formula truncated after the first K conjugate pairs of zeros; with K = 0 it is the smooth main term x − ln 2π − ½ ln(1 − x⁻²). The readout gives the mean absolute gap between the two curves, measured away from the jumps. The truncated sum converges slowly; near a jump it overshoots by a fixed fraction of the step, as a Fourier series does (Gibbs phenomenon).</p>
+  <noscript>Enable JavaScript to run the animation.</noscript>
+</div>
+<script type="module" src="/public/js/riemann-zeta-anim.js"></script>
+
+The zeros behave like frequencies. The first one, $\gamma_1\approx 14.13$, gives the slowest wave in $\ln x$, and higher zeros add finer detail. This is why mathematicians speak of the "music of the primes", and why one false zero off the critical line would change how the primes are spread out. [Download the data script](/public/code/riemann_zeta_anim_data.py) to recompute the curve and the 1 000 zeros with `elliptic`.
+
 ## What the library has, and what it lacks
 
 [`elliptic`](https://github.com/moiseevigor/elliptic) covers the elliptic side: $F, E, \Pi$, Jacobi sn/cn/dn (real and complex), theta functions, Weierstrass $\wp, \zeta, \sigma$, Carlson and Bulirsch forms, nome and AGM. With this post it also gets the Riemann side, on NumPy, PyTorch (CPU/CUDA) and JAX:
@@ -233,6 +279,9 @@ For certified results, interval or ball arithmetic ([Arb, now part of FLINT](htt
 - **$Z(t)$** — Hardy's function $e^{i\theta(t)}\zeta(\tfrac12+it)$; real, $\lvert Z\rvert = \lvert\zeta\rvert$ on the critical line.
 - **$N(T)$, $S(T)$** — number of zeros with $0<\operatorname{Im}\rho<T$, and its oscillating part.
 - **Mean spacing** — $2\pi/\ln(t/2\pi)$, the average gap between consecutive zeros at height $t$.
+- **$\psi(x)$ (Chebyshev)** — $\sum_{p^k\le x}\ln p$, a staircase jumping by $\ln p$ at each prime power $p^k$; $\psi(x)\sim x$ is the prime number theorem. Not to be confused with the theta series $\psi(x)$ above; context makes clear which is meant.
+- **Explicit formula** — $\psi(x)=x-\sum_\rho x^\rho/\rho-\ln 2\pi-\tfrac12\ln(1-x^{-2})$ (von Mangoldt, 1895), the sum taken over zeros $\rho$ in order of $\lvert\operatorname{Im}\rho\rvert$.
+- **$K$ (zeros used)** — the number of conjugate pairs $\rho,\bar\rho$ kept in the truncated explicit formula.
 - **Lehmer pair** — two consecutive zeros much closer than the mean spacing.
 - **Gram point** — $g_n$ with $\theta(g_n)=n\pi$; $Z$ usually alternates sign between them.
 - **$\Lambda$** — de Bruijn–Newman constant; RH $\iff \Lambda\le 0$, and $\Lambda \ge 0$ is known.
