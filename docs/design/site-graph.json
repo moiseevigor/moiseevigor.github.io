@@ -1,0 +1,5655 @@
+{
+ "schema": "site-graph/1",
+ "generator": "scripts/build-site-graph.cjs",
+ "nodes": [
+  {
+   "id": "appendix:_appendices/2026-05-01-geometry-of-seeing-A1-lie-groups.md",
+   "type": "appendix",
+   "file": "_appendices/2026-05-01-geometry-of-seeing-A1-lie-groups.md",
+   "url": "/mathematics/2026/05/01/geometry-of-seeing-A1-lie-groups/",
+   "title": "Appendix A1 — Lie Groups, Lie Algebras, and the Exponential Map of SE(2)",
+   "date": "2026-05-01",
+   "layout": "distill",
+   "categories": [
+    "mathematics"
+   ],
+   "published": true,
+   "hidden": false,
+   "thumbnail": {
+    "path": "/public/img/posts/geometry-seeing-1.svg",
+    "format": "svg",
+    "width": 220,
+    "height": 148,
+    "vector": true
+   },
+   "series": "geometry-of-seeing",
+   "part": "A1"
+  },
+  {
+   "id": "appendix:_appendices/2026-05-02-geometry-of-seeing-A2-distributions-contact.md",
+   "type": "appendix",
+   "file": "_appendices/2026-05-02-geometry-of-seeing-A2-distributions-contact.md",
+   "url": "/mathematics/2026/05/02/geometry-of-seeing-A2-distributions-contact/",
+   "title": "Appendix A2 — Distributions, Frobenius, and Contact Geometry",
+   "date": "2026-05-02",
+   "layout": "distill",
+   "categories": [
+    "mathematics"
+   ],
+   "published": true,
+   "hidden": false,
+   "thumbnail": {
+    "path": "/public/img/posts/geometry-seeing-1.svg",
+    "format": "svg",
+    "width": 220,
+    "height": 148,
+    "vector": true
+   },
+   "series": "geometry-of-seeing",
+   "part": "A2"
+  },
+  {
+   "id": "appendix:_appendices/2026-05-03-geometry-of-seeing-A3-pmp.md",
+   "type": "appendix",
+   "file": "_appendices/2026-05-03-geometry-of-seeing-A3-pmp.md",
+   "url": "/mathematics/2026/05/03/geometry-of-seeing-A3-pmp/",
+   "title": "Appendix A3 — Calculus of Variations and the Pontryagin Maximum Principle",
+   "date": "2026-05-03",
+   "layout": "distill",
+   "categories": [
+    "mathematics"
+   ],
+   "published": true,
+   "hidden": false,
+   "thumbnail": {
+    "path": "/public/img/posts/geometry-seeing-2.svg",
+    "format": "svg",
+    "width": 220,
+    "height": 148,
+    "vector": true
+   },
+   "series": "geometry-of-seeing",
+   "part": "A3"
+  },
+  {
+   "id": "appendix:_appendices/2026-05-04-geometry-of-seeing-A4-jacobi-elliptic.md",
+   "type": "appendix",
+   "file": "_appendices/2026-05-04-geometry-of-seeing-A4-jacobi-elliptic.md",
+   "url": "/mathematics/2026/05/04/geometry-of-seeing-A4-jacobi-elliptic/",
+   "title": "Appendix A4 — Jacobi Elliptic Functions, Elliptic Integrals, and the AGM",
+   "date": "2026-05-04",
+   "layout": "distill",
+   "categories": [
+    "mathematics"
+   ],
+   "published": true,
+   "hidden": false,
+   "thumbnail": {
+    "path": "/public/img/posts/geometry-seeing-2.svg",
+    "format": "svg",
+    "width": 220,
+    "height": 148,
+    "vector": true
+   },
+   "series": "geometry-of-seeing",
+   "part": "A4"
+  },
+  {
+   "id": "appendix:_appendices/2026-05-05-geometry-of-seeing-A5-sr-exponential.md",
+   "type": "appendix",
+   "file": "_appendices/2026-05-05-geometry-of-seeing-A5-sr-exponential.md",
+   "url": "/mathematics/2026/05/05/geometry-of-seeing-A5-sr-exponential/",
+   "title": "Appendix A5 — The Sub-Riemannian Exponential Map of SE(2)",
+   "date": "2026-05-05",
+   "layout": "distill",
+   "categories": [
+    "mathematics"
+   ],
+   "published": true,
+   "hidden": false,
+   "thumbnail": {
+    "path": "/public/img/posts/geometry-seeing-1.svg",
+    "format": "svg",
+    "width": 220,
+    "height": 148,
+    "vector": true
+   },
+   "series": "geometry-of-seeing",
+   "part": "A5"
+  },
+  {
+   "id": "appendix:_appendices/2026-07-06-cosmic-web-B1-transport-models.md",
+   "type": "appendix",
+   "file": "_appendices/2026-07-06-cosmic-web-B1-transport-models.md",
+   "url": "/mathematics/2026/07/06/cosmic-web-B1-transport-models/",
+   "title": "Appendix B1 — How the Universe Moves Its Matter: Transport Models",
+   "date": "2026-07-06",
+   "layout": "distill",
+   "categories": [
+    "mathematics"
+   ],
+   "published": true,
+   "hidden": false,
+   "series": "geometry-of-cosmic-web",
+   "part": "B1"
+  },
+  {
+   "id": "appendix:_appendices/2026-07-07-cosmic-web-B2-tidal-frame.md",
+   "type": "appendix",
+   "file": "_appendices/2026-07-07-cosmic-web-B2-tidal-frame.md",
+   "url": "/mathematics/2026/07/07/cosmic-web-B2-tidal-frame/",
+   "title": "Appendix B2 — The Tidal Frame: How Collapse Chooses Directions",
+   "date": "2026-07-07",
+   "layout": "distill",
+   "categories": [
+    "mathematics"
+   ],
+   "published": true,
+   "hidden": false,
+   "series": "geometry-of-cosmic-web",
+   "part": "B2"
+  },
+  {
+   "id": "appendix:_appendices/2026-07-08-cosmic-web-B3-honest-benchmarks.md",
+   "type": "appendix",
+   "file": "_appendices/2026-07-08-cosmic-web-B3-honest-benchmarks.md",
+   "url": "/mathematics/2026/07/08/cosmic-web-B3-honest-benchmarks/",
+   "title": "Appendix B3 — How to Grade a Model Honestly",
+   "date": "2026-07-08",
+   "layout": "distill",
+   "categories": [
+    "mathematics"
+   ],
+   "published": true,
+   "hidden": false,
+   "series": "geometry-of-cosmic-web",
+   "part": "B3"
+  },
+  {
+   "id": "appendix:_appendices/2026-07-09-cosmic-web-B4-transverse-damping.md",
+   "type": "appendix",
+   "file": "_appendices/2026-07-09-cosmic-web-B4-transverse-damping.md",
+   "url": "/mathematics/2026/07/09/cosmic-web-B4-transverse-damping/",
+   "title": "Appendix B4 — The Transverse-Damping Model, in Full",
+   "date": "2026-07-09",
+   "layout": "distill",
+   "categories": [
+    "mathematics"
+   ],
+   "published": true,
+   "hidden": false,
+   "series": "geometry-of-cosmic-web",
+   "part": "B4"
+  },
+  {
+   "id": "appendix:_appendices/2026-07-10-cosmic-web-B5-reading-gas-maps.md",
+   "type": "appendix",
+   "file": "_appendices/2026-07-10-cosmic-web-B5-reading-gas-maps.md",
+   "url": "/mathematics/2026/07/10/cosmic-web-B5-reading-gas-maps/",
+   "title": "Appendix B5 — Reading the Sky's Hot Gas",
+   "date": "2026-07-10",
+   "layout": "distill",
+   "categories": [
+    "mathematics"
+   ],
+   "published": true,
+   "hidden": false,
+   "series": "geometry-of-cosmic-web",
+   "part": "B5"
+  },
+  {
+   "id": "appendix:_appendices/2026-07-28-caustics-to-groups-C1-model-groups-by-example.md",
+   "type": "appendix",
+   "file": "_appendices/2026-07-28-caustics-to-groups-C1-model-groups-by-example.md",
+   "url": "/mathematics/2026/07/28/caustics-to-groups-C1-model-groups-by-example/",
+   "title": "Appendix C1 — The Model Groups, by Example: Real-World Sub-Riemannian Systems",
+   "date": "2026-07-28",
+   "layout": "distill",
+   "categories": [
+    "mathematics"
+   ],
+   "published": true,
+   "hidden": false,
+   "series": "caustics-to-groups",
+   "part": "C1"
+  },
+  {
+   "id": "appendix:_appendices/2026-07-29-caustics-to-groups-C2-lagrangian-singularities.md",
+   "type": "appendix",
+   "file": "_appendices/2026-07-29-caustics-to-groups-C2-lagrangian-singularities.md",
+   "url": "/mathematics/2026/07/29/caustics-to-groups-C2-lagrangian-singularities/",
+   "title": "Appendix C2 — Caustics as Lagrangian Singularities (Arnol'd's ADE List)",
+   "date": "2026-07-29",
+   "layout": "distill",
+   "categories": [
+    "mathematics"
+   ],
+   "published": true,
+   "hidden": false,
+   "series": "caustics-to-groups",
+   "part": "C2"
+  },
+  {
+   "id": "appendix:_appendices/2026-07-30-caustics-to-groups-C3-tangent-cone-growth-vectors.md",
+   "type": "appendix",
+   "file": "_appendices/2026-07-30-caustics-to-groups-C3-tangent-cone-growth-vectors.md",
+   "url": "/mathematics/2026/07/30/caustics-to-groups-C3-tangent-cone-growth-vectors/",
+   "title": "Appendix C3 — The Tangent Cone: Carnot Groups and Growth Vectors",
+   "date": "2026-07-30",
+   "layout": "distill",
+   "categories": [
+    "mathematics"
+   ],
+   "published": true,
+   "hidden": false,
+   "series": "caustics-to-groups",
+   "part": "C3"
+  },
+  {
+   "id": "appendix:_appendices/2026-07-31-caustics-to-groups-C4-conjugate-locus-moduli.md",
+   "type": "appendix",
+   "file": "_appendices/2026-07-31-caustics-to-groups-C4-conjugate-locus-moduli.md",
+   "url": "/mathematics/2026/07/31/caustics-to-groups-C4-conjugate-locus-moduli/",
+   "title": "Appendix C4 — The Conjugate Locus at the Pole: Astroids and Their Moduli",
+   "date": "2026-07-31",
+   "layout": "distill",
+   "categories": [
+    "mathematics"
+   ],
+   "published": true,
+   "hidden": false,
+   "series": "caustics-to-groups",
+   "part": "C4"
+  },
+  {
+   "id": "appendix:_appendices/2026-08-01-caustics-to-groups-C5-abnormal-geodesics.md",
+   "type": "appendix",
+   "file": "_appendices/2026-08-01-caustics-to-groups-C5-abnormal-geodesics.md",
+   "url": "/mathematics/2026/08/01/caustics-to-groups-C5-abnormal-geodesics/",
+   "title": "Appendix C5 — Abnormal Geodesics: The Yes/No Fingerprint",
+   "date": "2026-08-01",
+   "layout": "distill",
+   "categories": [
+    "mathematics"
+   ],
+   "published": true,
+   "hidden": false,
+   "series": "caustics-to-groups",
+   "part": "C5"
+  },
+  {
+   "id": "appendix:_appendices/2026-08-02-caustics-to-groups-C6-nilpotent-deviation.md",
+   "type": "appendix",
+   "file": "_appendices/2026-08-02-caustics-to-groups-C6-nilpotent-deviation.md",
+   "url": "/mathematics/2026/08/02/caustics-to-groups-C6-nilpotent-deviation/",
+   "title": "Appendix C6 — The Nilpotent-Deviation Statistic",
+   "date": "2026-08-02",
+   "layout": "distill",
+   "categories": [
+    "mathematics"
+   ],
+   "published": true,
+   "hidden": false,
+   "series": "caustics-to-groups",
+   "part": "C6"
+  },
+  {
+   "id": "appendix:_appendices/2026-08-17-forbidden-directions-D1-connections-holonomy.md",
+   "type": "appendix",
+   "file": "_appendices/2026-08-17-forbidden-directions-D1-connections-holonomy.md",
+   "url": "/mathematics/2026/08/17/forbidden-directions-D1-connections-holonomy/",
+   "title": "Appendix D1 — Connections, Holonomy, and Curvature",
+   "date": "2026-08-17",
+   "layout": "distill",
+   "categories": [
+    "mathematics"
+   ],
+   "published": true,
+   "hidden": false,
+   "series": "preferred-directions",
+   "part": "D1"
+  },
+  {
+   "id": "appendix:_appendices/2026-08-18-forbidden-directions-D2-selection-rule.md",
+   "type": "appendix",
+   "file": "_appendices/2026-08-18-forbidden-directions-D2-selection-rule.md",
+   "url": "/mathematics/2026/08/18/forbidden-directions-D2-selection-rule/",
+   "title": "Appendix D2 — The Selection Rule: Why Anisotropic Transport Isn't Sub-Riemannian",
+   "date": "2026-08-18",
+   "layout": "distill",
+   "categories": [
+    "mathematics"
+   ],
+   "published": true,
+   "hidden": false,
+   "series": "preferred-directions",
+   "part": "D2"
+  },
+  {
+   "id": "appendix:_appendices/2026-08-19-forbidden-directions-D3-the-law-derived.md",
+   "type": "appendix",
+   "file": "_appendices/2026-08-19-forbidden-directions-D3-the-law-derived.md",
+   "url": "/mathematics/2026/08/19/forbidden-directions-D3-the-law-derived/",
+   "title": "Appendix D3 — The Law Q = d + k + 2, Derived",
+   "date": "2026-08-19",
+   "layout": "distill",
+   "categories": [
+    "mathematics"
+   ],
+   "published": true,
+   "hidden": false,
+   "series": "preferred-directions",
+   "part": "D3"
+  },
+  {
+   "id": "appendix:_appendices/2026-08-20-forbidden-directions-D4-geodesic-flow.md",
+   "type": "appendix",
+   "file": "_appendices/2026-08-20-forbidden-directions-D4-geodesic-flow.md",
+   "url": "/mathematics/2026/08/20/forbidden-directions-D4-geodesic-flow/",
+   "title": "Appendix D4 — The Magnetic Geodesic Flow and Its Conjugate Locus",
+   "date": "2026-08-20",
+   "layout": "distill",
+   "categories": [
+    "mathematics"
+   ],
+   "published": true,
+   "hidden": false,
+   "series": "preferred-directions",
+   "part": "D4"
+  },
+  {
+   "id": "appendix:_appendices/2026-08-21-forbidden-directions-D5-gradient-formula.md",
+   "type": "appendix",
+   "file": "_appendices/2026-08-21-forbidden-directions-D5-gradient-formula.md",
+   "url": "/mathematics/2026/08/21/forbidden-directions-D5-gradient-formula/",
+   "title": "Appendix D5 — The Nilpotent-Deviation Gradient Formula",
+   "date": "2026-08-21",
+   "layout": "distill",
+   "categories": [
+    "mathematics"
+   ],
+   "published": true,
+   "hidden": false,
+   "series": "preferred-directions",
+   "part": "D5"
+  },
+  {
+   "id": "article:_articles/2026-09-05-magnetic-flux-lifts.md",
+   "type": "article",
+   "file": "_articles/2026-09-05-magnetic-flux-lifts.md",
+   "url": "/articles/magnetic-flux-lifts/",
+   "title": "Growth Vectors and Caustics of Magnetic Flux Lifts",
+   "date": "2026-09-05",
+   "layout": "distill",
+   "categories": [
+    "articles"
+   ],
+   "published": true,
+   "hidden": false
+  },
+  {
+   "id": "article:_articles/2026-10-07-se2-conjugate-locus.md",
+   "type": "article",
+   "file": "_articles/2026-10-07-se2-conjugate-locus.md",
+   "url": "/articles/se2-conjugate-locus/",
+   "title": "The Conjugate Locus of Rotating Geodesics on SE(2)",
+   "date": "2026-10-07",
+   "layout": "distill",
+   "categories": [
+    "articles"
+   ],
+   "published": true,
+   "hidden": false
+  },
+  {
+   "id": "article:_articles/2026-10-07-se2-conjugate-times.md",
+   "type": "article",
+   "file": "_articles/2026-10-07-se2-conjugate-times.md",
+   "url": "/articles/se2-conjugate-times/",
+   "title": "All Conjugate Times of the Rotating Geodesics on SE(2)",
+   "date": "2026-10-07",
+   "layout": "distill",
+   "categories": [
+    "articles"
+   ],
+   "published": true,
+   "hidden": false
+  },
+  {
+   "id": "article:_articles/2026-10-07-se2-geodesic-counts.md",
+   "type": "article",
+   "file": "_articles/2026-10-07-se2-geodesic-counts.md",
+   "url": "/articles/se2-geodesic-counts/",
+   "title": "Inverting the Exponential Map and Counting Geodesics on SE(2)",
+   "date": "2026-10-07",
+   "layout": "distill",
+   "categories": [
+    "articles"
+   ],
+   "published": true,
+   "hidden": false
+  },
+  {
+   "id": "asset:/public/code/prime_spirals.py",
+   "type": "code"
+  },
+  {
+   "id": "asset:/public/code/riemann_zeta_anim_data.py",
+   "type": "code"
+  },
+  {
+   "id": "asset:/public/css/galaxy-spirals.css",
+   "type": "style"
+  },
+  {
+   "id": "asset:/public/css/prime-spirals.css",
+   "type": "style"
+  },
+  {
+   "id": "asset:/public/css/projects.css",
+   "type": "style"
+  },
+  {
+   "id": "asset:/public/css/proof-atlas-article.css",
+   "type": "style"
+  },
+  {
+   "id": "asset:/public/css/proof-atlas-library.css",
+   "type": "style"
+  },
+  {
+   "id": "asset:/public/css/proof-atlas-manual.css",
+   "type": "style"
+  },
+  {
+   "id": "asset:/public/css/proof-atlas.css",
+   "type": "style"
+  },
+  {
+   "id": "asset:/public/css/riemann-zeta-anim.css",
+   "type": "style"
+  },
+  {
+   "id": "asset:/public/css/se2-overview.css",
+   "type": "style"
+  },
+  {
+   "id": "asset:/public/css/starbirth-formation.css",
+   "type": "style"
+  },
+  {
+   "id": "asset:/public/css/starbirth-program.css",
+   "type": "style"
+  },
+  {
+   "id": "asset:/public/css/starbirth-ranking.css",
+   "type": "style"
+  },
+  {
+   "id": "asset:/public/data/cosmic-web/post_data.js",
+   "type": "data"
+  },
+  {
+   "id": "asset:/public/data/proof-atlas/application-types-manifest.js",
+   "type": "data"
+  },
+  {
+   "id": "asset:/public/data/proof-atlas/article-proof-steps.js",
+   "type": "data"
+  },
+  {
+   "id": "asset:/public/data/proof-atlas/beta-reductions-manifest.js",
+   "type": "data"
+  },
+  {
+   "id": "asset:/public/data/proof-atlas/compiled-replay-manifest.js",
+   "type": "data"
+  },
+  {
+   "id": "asset:/public/data/proof-atlas/compiled-replay/",
+   "type": "data"
+  },
+  {
+   "id": "asset:/public/data/proof-atlas/compositional-types-manifest.js",
+   "type": "data"
+  },
+  {
+   "id": "asset:/public/data/proof-atlas/constructors-manifest.js",
+   "type": "data"
+  },
+  {
+   "id": "asset:/public/data/proof-atlas/context-modules-manifest.js",
+   "type": "data"
+  },
+  {
+   "id": "asset:/public/data/proof-atlas/context-types-manifest.js",
+   "type": "data"
+  },
+  {
+   "id": "asset:/public/data/proof-atlas/crossing-article-index.js",
+   "type": "data"
+  },
+  {
+   "id": "asset:/public/data/proof-atlas/crossing-declarations.js",
+   "type": "data"
+  },
+  {
+   "id": "asset:/public/data/proof-atlas/crossing-structure.js",
+   "type": "data"
+  },
+  {
+   "id": "asset:/public/data/proof-atlas/crossing-terms.js",
+   "type": "data"
+  },
+  {
+   "id": "asset:/public/data/proof-atlas/eliminations-manifest.js",
+   "type": "data"
+  },
+  {
+   "id": "asset:/public/data/proof-atlas/goedel-sample-manifest.js",
+   "type": "data"
+  },
+  {
+   "id": "asset:/public/data/proof-atlas/goedel-sample/",
+   "type": "data"
+  },
+  {
+   "id": "asset:/public/data/proof-atlas/goedel-sample/NOTICE.txt",
+   "type": "data"
+  },
+  {
+   "id": "asset:/public/data/proof-atlas/large-source-cuts-manifest.js",
+   "type": "data"
+  },
+  {
+   "id": "asset:/public/data/proof-atlas/lean-expr-grammar.js",
+   "type": "data"
+  },
+  {
+   "id": "asset:/public/data/proof-atlas/lean-syntax-reference.js",
+   "type": "data"
+  },
+  {
+   "id": "asset:/public/data/proof-atlas/let-result-pools-manifest.js",
+   "type": "data"
+  },
+  {
+   "id": "asset:/public/data/proof-atlas/let-result-pools/",
+   "type": "data"
+  },
+  {
+   "id": "asset:/public/data/proof-atlas/library-manifest.js",
+   "type": "data"
+  },
+  {
+   "id": "asset:/public/data/proof-atlas/native-query-pages-manifest.js",
+   "type": "data"
+  },
+  {
+   "id": "asset:/public/data/proof-atlas/occurrence-types-manifest.js",
+   "type": "data"
+  },
+  {
+   "id": "asset:/public/data/proof-atlas/packet-query-pages-manifest.js",
+   "type": "data"
+  },
+  {
+   "id": "asset:/public/data/proof-atlas/packet-types-manifest.js",
+   "type": "data"
+  },
+  {
+   "id": "asset:/public/data/proof-atlas/projected-context-modules-manifest.js",
+   "type": "data"
+  },
+  {
+   "id": "asset:/public/data/proof-atlas/projections-manifest.js",
+   "type": "data"
+  },
+  {
+   "id": "asset:/public/data/proof-atlas/recursion-examples-manifest.js",
+   "type": "data"
+  },
+  {
+   "id": "asset:/public/data/proof-atlas/reduced-replay-manifest.js",
+   "type": "data"
+  },
+  {
+   "id": "asset:/public/data/proof-atlas/source-pages-manifest.js",
+   "type": "data"
+  },
+  {
+   "id": "asset:/public/data/proof-atlas/source-references-manifest.js",
+   "type": "data"
+  },
+  {
+   "id": "asset:/public/data/riemann-zeta/",
+   "type": "data"
+  },
+  {
+   "id": "asset:/public/data/starbirth/ablation/comparison.csv",
+   "type": "data"
+  },
+  {
+   "id": "asset:/public/data/starbirth/ablation/README.md",
+   "type": "data"
+  },
+  {
+   "id": "asset:/public/data/starbirth/ablation/results.md",
+   "type": "data"
+  },
+  {
+   "id": "asset:/public/data/starbirth/ablation/summary.json",
+   "type": "data"
+  },
+  {
+   "id": "asset:/public/data/starbirth/c6828-results.md",
+   "type": "data"
+  },
+  {
+   "id": "asset:/public/data/starbirth/core-conclusion.md",
+   "type": "data"
+  },
+  {
+   "id": "asset:/public/data/starbirth/covariance-audit/protocol.md",
+   "type": "data"
+  },
+  {
+   "id": "asset:/public/data/starbirth/covariance-audit/results.md",
+   "type": "data"
+  },
+  {
+   "id": "asset:/public/data/starbirth/covariance-audit/source-inventory.csv",
+   "type": "data"
+  },
+  {
+   "id": "asset:/public/data/starbirth/covariance-audit/starbirth-covariance-audit.json",
+   "type": "data"
+  },
+  {
+   "id": "asset:/public/data/starbirth/covariance-audit/starbirth-covariance-verification.json",
+   "type": "data"
+  },
+  {
+   "id": "asset:/public/data/starbirth/flag-repair/checkpoint.json",
+   "type": "data"
+  },
+  {
+   "id": "asset:/public/data/starbirth/flag-repair/README.md",
+   "type": "data"
+  },
+  {
+   "id": "asset:/public/data/starbirth/flag-repair/results.md",
+   "type": "data"
+  },
+  {
+   "id": "asset:/public/data/starbirth/gas-velocity/README.md",
+   "type": "data"
+  },
+  {
+   "id": "asset:/public/data/starbirth/gas-velocity/results.md",
+   "type": "data"
+  },
+  {
+   "id": "asset:/public/data/starbirth/gas-velocity/starbirth-rgv-corrected_assessment.json",
+   "type": "data"
+  },
+  {
+   "id": "asset:/public/data/starbirth/irac-colours/alternative-note.md",
+   "type": "data"
+  },
+  {
+   "id": "asset:/public/data/starbirth/irac-colours/README.md",
+   "type": "data"
+  },
+  {
+   "id": "asset:/public/data/starbirth/irac-colours/results.md",
+   "type": "data"
+  },
+  {
+   "id": "asset:/public/data/starbirth/irac-colours/starbirth-ic-all-records.json",
+   "type": "data"
+  },
+  {
+   "id": "asset:/public/data/starbirth/irac-colours/starbirth-ic-comparison-cards.json",
+   "type": "data"
+  },
+  {
+   "id": "asset:/public/data/starbirth/irac-colours/starbirth-ic-verification.json",
+   "type": "data"
+  },
+  {
+   "id": "asset:/public/data/starbirth/matched-control/covariance-protocol.md",
+   "type": "data"
+  },
+  {
+   "id": "asset:/public/data/starbirth/matched-control/profile-support.csv",
+   "type": "data"
+  },
+  {
+   "id": "asset:/public/data/starbirth/matched-control/protocol.md",
+   "type": "data"
+  },
+  {
+   "id": "asset:/public/data/starbirth/matched-control/results.md",
+   "type": "data"
+  },
+  {
+   "id": "asset:/public/data/starbirth/matched-control/source-inventory.csv",
+   "type": "data"
+  },
+  {
+   "id": "asset:/public/data/starbirth/matched-control/starbirth-mc-covariance-diagnostic.json",
+   "type": "data"
+  },
+  {
+   "id": "asset:/public/data/starbirth/matched-control/starbirth-mc-covariance-verification.json",
+   "type": "data"
+  },
+  {
+   "id": "asset:/public/data/starbirth/matched-control/starbirth-mc-profile-gate.json",
+   "type": "data"
+  },
+  {
+   "id": "asset:/public/data/starbirth/matched-control/starbirth-mc-profile-verification.json",
+   "type": "data"
+  },
+  {
+   "id": "asset:/public/data/starbirth/matched-control/starbirth-mc-registration.json",
+   "type": "data"
+  },
+  {
+   "id": "asset:/public/data/starbirth/missing-view/association-results.md",
+   "type": "data"
+  },
+  {
+   "id": "asset:/public/data/starbirth/missing-view/molecular-edges.csv.gz",
+   "type": "data"
+  },
+  {
+   "id": "asset:/public/data/starbirth/missing-view/protocol.md",
+   "type": "data"
+  },
+  {
+   "id": "asset:/public/data/starbirth/missing-view/README.md",
+   "type": "data"
+  },
+  {
+   "id": "asset:/public/data/starbirth/missing-view/results.md",
+   "type": "data"
+  },
+  {
+   "id": "asset:/public/data/starbirth/missing-view/source-inventory.csv",
+   "type": "data"
+  },
+  {
+   "id": "asset:/public/data/starbirth/missing-view/sources.csv.gz",
+   "type": "data"
+  },
+  {
+   "id": "asset:/public/data/starbirth/missing-view/starbirth-mvr-checkpoint.json",
+   "type": "data"
+  },
+  {
+   "id": "asset:/public/data/starbirth/missing-view/starbirth-mvr-knowledge-supplement.json",
+   "type": "data"
+  },
+  {
+   "id": "asset:/public/data/starbirth/missing-view/starbirth-mvr-summary.json",
+   "type": "data"
+  },
+  {
+   "id": "asset:/public/data/starbirth/missing-view/starbirth-mvr-verification.json",
+   "type": "data"
+  },
+  {
+   "id": "asset:/public/data/starbirth/multisurvey/README.md",
+   "type": "data"
+  },
+  {
+   "id": "asset:/public/data/starbirth/n20-results.md",
+   "type": "data"
+  },
+  {
+   "id": "asset:/public/data/starbirth/native-glimpse/flag-policy.md",
+   "type": "data"
+  },
+  {
+   "id": "asset:/public/data/starbirth/native-glimpse/protocol.md",
+   "type": "data"
+  },
+  {
+   "id": "asset:/public/data/starbirth/native-glimpse/README.md",
+   "type": "data"
+  },
+  {
+   "id": "asset:/public/data/starbirth/native-glimpse/results.md",
+   "type": "data"
+  },
+  {
+   "id": "asset:/public/data/starbirth/native-glimpse/sources.csv",
+   "type": "data"
+  },
+  {
+   "id": "asset:/public/data/starbirth/native-glimpse/starbirth-ng-checkpoint.json",
+   "type": "data"
+  },
+  {
+   "id": "asset:/public/data/starbirth/native-glimpse/starbirth-ng-evidence-cards.json",
+   "type": "data"
+  },
+  {
+   "id": "asset:/public/data/starbirth/native-glimpse/starbirth-ng-verification.json",
+   "type": "data"
+  },
+  {
+   "id": "asset:/public/data/starbirth/native-glimpse/visit-source-edges.csv",
+   "type": "data"
+  },
+  {
+   "id": "asset:/public/data/starbirth/native-glimpse/visits.csv",
+   "type": "data"
+  },
+  {
+   "id": "asset:/public/data/starbirth/native-quality/results.md",
+   "type": "data"
+  },
+  {
+   "id": "asset:/public/data/starbirth/radio-context/radio_records.json.gz",
+   "type": "data"
+  },
+  {
+   "id": "asset:/public/data/starbirth/radio-context/README.md",
+   "type": "data"
+  },
+  {
+   "id": "asset:/public/data/starbirth/radio-context/results.md",
+   "type": "data"
+  },
+  {
+   "id": "asset:/public/data/starbirth/radio-context/starbirth-mmb-analysis-summary.json",
+   "type": "data"
+  },
+  {
+   "id": "asset:/public/data/starbirth/radio-context/starbirth-mmb-verification-verification.json",
+   "type": "data"
+  },
+  {
+   "id": "asset:/public/data/starbirth/README.md",
+   "type": "data"
+  },
+  {
+   "id": "asset:/public/data/starbirth/source-audit/protocol.md",
+   "type": "data"
+  },
+  {
+   "id": "asset:/public/data/starbirth/source-audit/results.md",
+   "type": "data"
+  },
+  {
+   "id": "asset:/public/data/starbirth/source-audit/source-inventory.csv",
+   "type": "data"
+  },
+  {
+   "id": "asset:/public/data/starbirth/source-audit/starbirth-source-audit.json",
+   "type": "data"
+  },
+  {
+   "id": "asset:/public/data/starbirth/source-audit/starbirth-source-verification.json",
+   "type": "data"
+  },
+  {
+   "id": "asset:/public/data/starbirth/source-inventory.csv",
+   "type": "data"
+  },
+  {
+   "id": "asset:/public/data/starbirth/starbirth-core-verification.json",
+   "type": "data"
+  },
+  {
+   "id": "asset:/public/data/starbirth/starbirth-e15.json",
+   "type": "data"
+  },
+  {
+   "id": "asset:/public/data/starbirth/starbirth-e27.json",
+   "type": "data"
+  },
+  {
+   "id": "asset:/public/data/starbirth/starbirth-e28.json",
+   "type": "data"
+  },
+  {
+   "id": "asset:/public/data/starbirth/temporal-missingness/positive-raw-evidence.csv.gz",
+   "type": "data"
+  },
+  {
+   "id": "asset:/public/data/starbirth/temporal-missingness/README.md",
+   "type": "data"
+  },
+  {
+   "id": "asset:/public/data/starbirth/temporal-missingness/results.md",
+   "type": "data"
+  },
+  {
+   "id": "asset:/public/data/starbirth/temporal-missingness/source-inventory.csv",
+   "type": "data"
+  },
+  {
+   "id": "asset:/public/data/starbirth/temporal-missingness/sources.csv.gz",
+   "type": "data"
+  },
+  {
+   "id": "asset:/public/data/starbirth/temporal-missingness/starbirth-tmd-summary.json",
+   "type": "data"
+  },
+  {
+   "id": "asset:/public/data/starbirth/temporal-missingness/starbirth-tmd-verification.json",
+   "type": "data"
+  },
+  {
+   "id": "asset:/public/data/starbirth/validation-cohort/population.csv.gz",
+   "type": "data"
+  },
+  {
+   "id": "asset:/public/data/starbirth/validation-cohort/README.md",
+   "type": "data"
+  },
+  {
+   "id": "asset:/public/data/starbirth/validation-cohort/results.md",
+   "type": "data"
+  },
+  {
+   "id": "asset:/public/data/starbirth/validation-cohort/review-cohort.csv.gz",
+   "type": "data"
+  },
+  {
+   "id": "asset:/public/data/starbirth/validation-design/population-design.csv.gz",
+   "type": "data"
+  },
+  {
+   "id": "asset:/public/data/starbirth/validation-design/README.md",
+   "type": "data"
+  },
+  {
+   "id": "asset:/public/data/v1_geodesics.js",
+   "type": "data"
+  },
+  {
+   "id": "asset:/public/data/v1_geodesics.json",
+   "type": "data"
+  },
+  {
+   "id": "asset:/public/img/posts/bistro-research/workflow.svg",
+   "type": "thumbnail"
+  },
+  {
+   "id": "asset:/public/img/posts/caustics-groups-1.svg",
+   "type": "thumbnail"
+  },
+  {
+   "id": "asset:/public/img/posts/caustics-groups-2.svg",
+   "type": "thumbnail"
+  },
+  {
+   "id": "asset:/public/img/posts/caustics-groups-3.svg",
+   "type": "thumbnail"
+  },
+  {
+   "id": "asset:/public/img/posts/caustics-groups-4.svg",
+   "type": "thumbnail"
+  },
+  {
+   "id": "asset:/public/img/posts/cosmic-web-1.svg",
+   "type": "thumbnail"
+  },
+  {
+   "id": "asset:/public/img/posts/cosmic-web-2.svg",
+   "type": "thumbnail"
+  },
+  {
+   "id": "asset:/public/img/posts/cosmic-web-3.svg",
+   "type": "thumbnail"
+  },
+  {
+   "id": "asset:/public/img/posts/cosmic-web-real-camels-slice.png",
+   "type": "image"
+  },
+  {
+   "id": "asset:/public/img/posts/cosmic-web/",
+   "type": "image"
+  },
+  {
+   "id": "asset:/public/img/posts/cosmic-web/slice_curved_2500.png",
+   "type": "image"
+  },
+  {
+   "id": "asset:/public/img/posts/cosmic-web/three_universes.png",
+   "type": "image"
+  },
+  {
+   "id": "asset:/public/img/posts/forbidden-directions-1.svg",
+   "type": "thumbnail"
+  },
+  {
+   "id": "asset:/public/img/posts/forbidden-directions-2.svg",
+   "type": "thumbnail"
+  },
+  {
+   "id": "asset:/public/img/posts/forbidden-directions-3.svg",
+   "type": "thumbnail"
+  },
+  {
+   "id": "asset:/public/img/posts/forbidden-directions-4.svg",
+   "type": "thumbnail"
+  },
+  {
+   "id": "asset:/public/img/posts/forbidden-directions-5.svg",
+   "type": "thumbnail"
+  },
+  {
+   "id": "asset:/public/img/posts/forbidden-directions-6.svg",
+   "type": "thumbnail"
+  },
+  {
+   "id": "asset:/public/img/posts/forbidden-directions-7.svg",
+   "type": "thumbnail"
+  },
+  {
+   "id": "asset:/public/img/posts/forbidden-directions-8.svg",
+   "type": "thumbnail"
+  },
+  {
+   "id": "asset:/public/img/posts/forbidden-directions-aia-flare.gif",
+   "type": "image"
+  },
+  {
+   "id": "asset:/public/img/posts/forbidden-directions-aia-overlay.png",
+   "type": "image"
+  },
+  {
+   "id": "asset:/public/img/posts/forbidden-directions-closed-form.png",
+   "type": "image"
+  },
+  {
+   "id": "asset:/public/img/posts/forbidden-directions-collider-anatomy.png",
+   "type": "image"
+  },
+  {
+   "id": "asset:/public/img/posts/forbidden-directions-collider.png",
+   "type": "image"
+  },
+  {
+   "id": "asset:/public/img/posts/forbidden-directions-coronal-skeleton.png",
+   "type": "image"
+  },
+  {
+   "id": "asset:/public/img/posts/forbidden-directions-emergence.png",
+   "type": "image"
+  },
+  {
+   "id": "asset:/public/img/posts/forbidden-directions-fold-crossover.png",
+   "type": "image"
+  },
+  {
+   "id": "asset:/public/img/posts/forbidden-directions-hmi-triptych.png",
+   "type": "image"
+  },
+  {
+   "id": "asset:/public/img/posts/forbidden-directions-jupiter-anatomy.png",
+   "type": "image"
+  },
+  {
+   "id": "asset:/public/img/posts/forbidden-directions-jupiter-dome.png",
+   "type": "image"
+  },
+  {
+   "id": "asset:/public/img/posts/forbidden-directions-jupiter-field.png",
+   "type": "image"
+  },
+  {
+   "id": "asset:/public/img/posts/forbidden-directions-jupiter-skeleton.png",
+   "type": "image"
+  },
+  {
+   "id": "asset:/public/img/posts/forbidden-directions-magnetosphere.png",
+   "type": "image"
+  },
+  {
+   "id": "asset:/public/img/posts/forbidden-directions-null-anatomy-earth.png",
+   "type": "image"
+  },
+  {
+   "id": "asset:/public/img/posts/forbidden-directions-null-anatomy-sun.png",
+   "type": "image"
+  },
+  {
+   "id": "asset:/public/img/posts/forbidden-directions-null-constellation.png",
+   "type": "image"
+  },
+  {
+   "id": "asset:/public/img/posts/forbidden-directions-null-gallery.png",
+   "type": "image"
+  },
+  {
+   "id": "asset:/public/img/posts/forbidden-directions-r2-noise.png",
+   "type": "image"
+  },
+  {
+   "id": "asset:/public/img/posts/forbidden-directions-race.png",
+   "type": "image"
+  },
+  {
+   "id": "asset:/public/img/posts/forbidden-directions-real-gallery.png",
+   "type": "image"
+  },
+  {
+   "id": "asset:/public/img/posts/forbidden-directions-solar-hunt.png",
+   "type": "image"
+  },
+  {
+   "id": "asset:/public/img/posts/forbidden-directions-solar-null.png",
+   "type": "image"
+  },
+  {
+   "id": "asset:/public/img/posts/forbidden-directions-solar-pair.png",
+   "type": "image"
+  },
+  {
+   "id": "asset:/public/img/posts/forbidden-directions-stability-walls.png",
+   "type": "image"
+  },
+  {
+   "id": "asset:/public/img/posts/foundation-models.svg",
+   "type": "thumbnail"
+  },
+  {
+   "id": "asset:/public/img/posts/galaxy-sim/thumb.png",
+   "type": "thumbnail"
+  },
+  {
+   "id": "asset:/public/img/posts/geometry-seeing-1.svg",
+   "type": "thumbnail"
+  },
+  {
+   "id": "asset:/public/img/posts/geometry-seeing-2.svg",
+   "type": "thumbnail"
+  },
+  {
+   "id": "asset:/public/img/posts/geometry-seeing-3.svg",
+   "type": "thumbnail"
+  },
+  {
+   "id": "asset:/public/img/posts/geometry-seeing-4.svg",
+   "type": "thumbnail"
+  },
+  {
+   "id": "asset:/public/img/posts/hidden-protostars-1.svg",
+   "type": "thumbnail"
+  },
+  {
+   "id": "asset:/public/img/posts/hidden-protostars-2.svg",
+   "type": "thumbnail"
+  },
+  {
+   "id": "asset:/public/img/posts/hidden-protostars-3.svg",
+   "type": "thumbnail"
+  },
+  {
+   "id": "asset:/public/img/posts/hidden-protostars-4.svg",
+   "type": "thumbnail"
+  },
+  {
+   "id": "asset:/public/img/posts/one-shot-three-events.svg",
+   "type": "thumbnail"
+  },
+  {
+   "id": "asset:/public/img/posts/prime-spirals/prime-sunflower.png",
+   "type": "image"
+  },
+  {
+   "id": "asset:/public/img/posts/prime-spirals/sacks.png",
+   "type": "image"
+  },
+  {
+   "id": "asset:/public/img/posts/prime-spirals/sunflower.png",
+   "type": "image"
+  },
+  {
+   "id": "asset:/public/img/posts/prime-spirals/thumb.png",
+   "type": "thumbnail"
+  },
+  {
+   "id": "asset:/public/img/posts/proof-atlas-1.svg",
+   "type": "thumbnail"
+  },
+  {
+   "id": "asset:/public/img/posts/resnet50.svg",
+   "type": "thumbnail"
+  },
+  {
+   "id": "asset:/public/img/posts/riemann-zeta-gpu/thumb.png",
+   "type": "thumbnail"
+  },
+  {
+   "id": "asset:/public/img/posts/riemann-zeta-gpu/z_and_xi.png",
+   "type": "image"
+  },
+  {
+   "id": "asset:/public/img/posts/se2-explained.svg",
+   "type": "thumbnail"
+  },
+  {
+   "id": "asset:/public/img/posts/se2-geodesics-program.svg",
+   "type": "thumbnail"
+  },
+  {
+   "id": "asset:/public/img/posts/se2-se3-singularity-program.svg",
+   "type": "thumbnail"
+  },
+  {
+   "id": "asset:/public/js/elliptic-core.js",
+   "type": "script"
+  },
+  {
+   "id": "asset:/public/js/galaxy-spirals.js",
+   "type": "script"
+  },
+  {
+   "id": "asset:/public/js/prime-spirals.js",
+   "type": "script"
+  },
+  {
+   "id": "asset:/public/js/proof-atlas-ai-sample.js",
+   "type": "script"
+  },
+  {
+   "id": "asset:/public/js/proof-atlas-application-map.js",
+   "type": "script"
+  },
+  {
+   "id": "asset:/public/js/proof-atlas-application-navigation.js",
+   "type": "script"
+  },
+  {
+   "id": "asset:/public/js/proof-atlas-article-index.js",
+   "type": "script"
+  },
+  {
+   "id": "asset:/public/js/proof-atlas-beta-reduction.js",
+   "type": "script"
+  },
+  {
+   "id": "asset:/public/js/proof-atlas-binding-uses.js",
+   "type": "script"
+  },
+  {
+   "id": "asset:/public/js/proof-atlas-constructor-diagram.js",
+   "type": "script"
+  },
+  {
+   "id": "asset:/public/js/proof-atlas-context-examples.js",
+   "type": "script"
+  },
+  {
+   "id": "asset:/public/js/proof-atlas-context-module-examples.js",
+   "type": "script"
+  },
+  {
+   "id": "asset:/public/js/proof-atlas-elimination.js",
+   "type": "script"
+  },
+  {
+   "id": "asset:/public/js/proof-atlas-expression-views.js",
+   "type": "script"
+  },
+  {
+   "id": "asset:/public/js/proof-atlas-geometry-core.js",
+   "type": "script"
+  },
+  {
+   "id": "asset:/public/js/proof-atlas-grammar.js",
+   "type": "script"
+  },
+  {
+   "id": "asset:/public/js/proof-atlas-language.js",
+   "type": "script"
+  },
+  {
+   "id": "asset:/public/js/proof-atlas-let-pools.js",
+   "type": "script"
+  },
+  {
+   "id": "asset:/public/js/proof-atlas-let-reduction.js",
+   "type": "script"
+  },
+  {
+   "id": "asset:/public/js/proof-atlas-library-data.js",
+   "type": "script"
+  },
+  {
+   "id": "asset:/public/js/proof-atlas-library.js",
+   "type": "script"
+  },
+  {
+   "id": "asset:/public/js/proof-atlas-manual-examples.js",
+   "type": "script"
+  },
+  {
+   "id": "asset:/public/js/proof-atlas-manual.js",
+   "type": "script"
+  },
+  {
+   "id": "asset:/public/js/proof-atlas-occurrence-types.js",
+   "type": "script"
+  },
+  {
+   "id": "asset:/public/js/proof-atlas-packed-routes.js",
+   "type": "script"
+  },
+  {
+   "id": "asset:/public/js/proof-atlas-proof-step-index.js",
+   "type": "script"
+  },
+  {
+   "id": "asset:/public/js/proof-atlas-reader.js",
+   "type": "script"
+  },
+  {
+   "id": "asset:/public/js/proof-atlas-recursion-examples.js",
+   "type": "script"
+  },
+  {
+   "id": "asset:/public/js/proof-atlas-recursive-inputs.js",
+   "type": "script"
+  },
+  {
+   "id": "asset:/public/js/proof-atlas-scales.js",
+   "type": "script"
+  },
+  {
+   "id": "asset:/public/js/proof-atlas-source-reference-examples.js",
+   "type": "script"
+  },
+  {
+   "id": "asset:/public/js/proof-atlas-source-references.js",
+   "type": "script"
+  },
+  {
+   "id": "asset:/public/js/proof-atlas-term-reader.js",
+   "type": "script"
+  },
+  {
+   "id": "asset:/public/js/proof-atlas.js",
+   "type": "script"
+  },
+  {
+   "id": "asset:/public/js/riemann-zeta-anim.js",
+   "type": "script"
+  },
+  {
+   "id": "asset:/public/js/se2/article-passages.js",
+   "type": "script"
+  },
+  {
+   "id": "asset:/public/js/se2/overview.js",
+   "type": "script"
+  },
+  {
+   "id": "asset:/public/js/starbirth-formation.js",
+   "type": "script"
+  },
+  {
+   "id": "asset:/public/js/starbirth-program.js",
+   "type": "script"
+  },
+  {
+   "id": "asset:/public/research/se2-projective-cut/event-witnesses.txt",
+   "type": "research-asset"
+  },
+  {
+   "id": "asset:/public/research/se2-projective-cut/experiments/c1-a.svg",
+   "type": "research-asset"
+  },
+  {
+   "id": "asset:/public/research/se2-projective-cut/experiments/c1-b.svg",
+   "type": "research-asset"
+  },
+  {
+   "id": "asset:/public/research/se2-projective-cut/experiments/c2-a.svg",
+   "type": "research-asset"
+  },
+  {
+   "id": "asset:/public/research/se2-projective-cut/experiments/c2-b.svg",
+   "type": "research-asset"
+  },
+  {
+   "id": "asset:/public/research/se2-projective-cut/experiments/c3-a.svg",
+   "type": "research-asset"
+  },
+  {
+   "id": "asset:/public/research/se2-projective-cut/experiments/c3-b.svg",
+   "type": "research-asset"
+  },
+  {
+   "id": "asset:/public/research/se2-projective-cut/experiments/c4-a.svg",
+   "type": "research-asset"
+  },
+  {
+   "id": "asset:/public/research/se2-projective-cut/experiments/c4-b.svg",
+   "type": "research-asset"
+  },
+  {
+   "id": "asset:/public/research/se2-projective-cut/experiments/conjecture-samples.txt",
+   "type": "research-asset"
+  },
+  {
+   "id": "asset:/public/research/se2-projective-cut/experiments/four-cut-locus-experiments.html",
+   "type": "research-asset"
+  },
+  {
+   "id": "asset:/public/research/se2-projective-cut/first-tie-two-paths.svg",
+   "type": "research-asset"
+  },
+  {
+   "id": "asset:/public/research/se2-projective-cut/one-shot-data.csv",
+   "type": "research-asset"
+  },
+  {
+   "id": "asset:/public/research/se2-projective-cut/one-shot-three-events.html",
+   "type": "research-asset"
+  },
+  {
+   "id": "asset:/public/research/se2/article-figures/higher_cells_strip.svg",
+   "type": "research-asset"
+  },
+  {
+   "id": "asset:/public/research/se2/article-figures/manuscript_first_root_map.svg",
+   "type": "research-asset"
+  },
+  {
+   "id": "asset:/public/research/se2/article-figures/manuscript_sign_chart.svg",
+   "type": "research-asset"
+  },
+  {
+   "id": "asset:/public/research/se2/article-figures/manuscript_zero_curve.svg",
+   "type": "research-asset"
+  },
+  {
+   "id": "asset:/public/research/se2/article-occurrences.json",
+   "type": "research-asset"
+  },
+  {
+   "id": "asset:/public/research/se2/bracket-endpoints.zip",
+   "type": "research-asset"
+  },
+  {
+   "id": "asset:/public/research/se2/coefficient-sign-chart.zip",
+   "type": "research-asset"
+  },
+  {
+   "id": "asset:/public/research/se2/conjugate_times_se2.pdf",
+   "type": "research-asset"
+  },
+  {
+   "id": "asset:/public/research/se2/conjugate_times_se2.tex",
+   "type": "research-asset"
+  },
+  {
+   "id": "asset:/public/research/se2/conjugate-times-folded-phase.pdf",
+   "type": "research-asset"
+  },
+  {
+   "id": "asset:/public/research/se2/conjugate-times-review.zip",
+   "type": "research-asset"
+  },
+  {
+   "id": "asset:/public/research/se2/corner-finiteness.zip",
+   "type": "research-asset"
+  },
+  {
+   "id": "asset:/public/research/se2/editions/69d016b9c5f96c98ac0fc534838f99af7d8c05095c53c8a3a1a5dfbd0b2f694d/conjugate_times_se2.tex",
+   "type": "research-asset"
+  },
+  {
+   "id": "asset:/public/research/se2/editions/e9065a352b303960117241373817571653b7a00011860aa3004d1e1c8b164405/first_caustic_se2.tex",
+   "type": "research-asset"
+  },
+  {
+   "id": "asset:/public/research/se2/exact-cell-count.zip",
+   "type": "research-asset"
+  },
+  {
+   "id": "asset:/public/research/se2/exceptional-phase.zip",
+   "type": "research-asset"
+  },
+  {
+   "id": "asset:/public/research/se2/first_caustic_se2.pdf",
+   "type": "research-asset"
+  },
+  {
+   "id": "asset:/public/research/se2/first_caustic_se2.tex",
+   "type": "research-asset"
+  },
+  {
+   "id": "asset:/public/research/se2/first-root-dependence.zip",
+   "type": "research-asset"
+  },
+  {
+   "id": "asset:/public/research/se2/floquet-form.zip",
+   "type": "research-asset"
+  },
+  {
+   "id": "asset:/public/research/se2/interior-tangencies.zip",
+   "type": "research-asset"
+  },
+  {
+   "id": "asset:/public/research/se2/inversion_counts_se2.pdf",
+   "type": "research-asset"
+  },
+  {
+   "id": "asset:/public/research/se2/inversion_counts_se2.tex",
+   "type": "research-asset"
+  },
+  {
+   "id": "asset:/public/research/se2/large-index-law.zip",
+   "type": "research-asset"
+  },
+  {
+   "id": "asset:/public/research/se2/ordinary-cell-endpoints.zip",
+   "type": "research-asset"
+  },
+  {
+   "id": "asset:/public/research/se2/reader/reader.css",
+   "type": "research-asset"
+  },
+  {
+   "id": "asset:/public/research/se2/reader/reader.js",
+   "type": "research-asset"
+  },
+  {
+   "id": "asset:/public/research/se2/riccati-deficit.zip",
+   "type": "research-asset"
+  },
+  {
+   "id": "asset:/public/research/se2/se2-article-bridges.zip",
+   "type": "research-asset"
+  },
+  {
+   "id": "asset:/public/research/se2/se2-cusp-certificate-objects.zip",
+   "type": "research-asset"
+  },
+  {
+   "id": "asset:/public/research/se2/se2-provenance.json",
+   "type": "research-asset"
+  },
+  {
+   "id": "asset:/public/research/se2/signed-crossing-order.zip",
+   "type": "research-asset"
+  },
+  {
+   "id": "include:categories_list",
+   "type": "include"
+  },
+  {
+   "id": "include:email_box.html",
+   "type": "include"
+  },
+  {
+   "id": "include:pages_list",
+   "type": "include"
+  },
+  {
+   "id": "include:proof-atlas-compiled-workspace.html",
+   "type": "include"
+  },
+  {
+   "id": "include:proof-atlas-reading-tools.html",
+   "type": "include"
+  },
+  {
+   "id": "include:publications_list.html",
+   "type": "include"
+  },
+  {
+   "id": "include:research-program-timeline.html",
+   "type": "include"
+  },
+  {
+   "id": "include:se2-assets.html",
+   "type": "include"
+  },
+  {
+   "id": "include:se2-figure.html",
+   "type": "include"
+  },
+  {
+   "id": "include:se2-overview-figure.html",
+   "type": "include"
+  },
+  {
+   "id": "include:singularity-axial-app.html",
+   "type": "include"
+  },
+  {
+   "id": "include:singularity-normal-app.html",
+   "type": "include"
+  },
+  {
+   "id": "include:singularity-transverse-app.html",
+   "type": "include"
+  },
+  {
+   "id": "include:starbirth-formation.html",
+   "type": "include"
+  },
+  {
+   "id": "include:starbirth-results.html",
+   "type": "include"
+  },
+  {
+   "id": "include:tags_list",
+   "type": "include"
+  },
+  {
+   "id": "layout:default",
+   "type": "layout"
+  },
+  {
+   "id": "layout:distill",
+   "type": "layout"
+  },
+  {
+   "id": "layout:page",
+   "type": "layout"
+  },
+  {
+   "id": "layout:post",
+   "type": "layout"
+  },
+  {
+   "id": "page:404.html",
+   "type": "page",
+   "file": "404.html",
+   "url": "404.html",
+   "title": "404: Page not found",
+   "date": null,
+   "layout": "default",
+   "categories": [],
+   "published": true,
+   "hidden": false
+  },
+  {
+   "id": "page:about.html",
+   "type": "page",
+   "file": "about.html",
+   "url": "/about/",
+   "title": "About",
+   "date": null,
+   "layout": "page",
+   "categories": [],
+   "published": true,
+   "hidden": false
+  },
+  {
+   "id": "page:archives.html",
+   "type": "page",
+   "file": "archives.html",
+   "url": "/archives/",
+   "title": null,
+   "date": null,
+   "layout": "page",
+   "categories": [],
+   "published": true,
+   "hidden": false
+  },
+  {
+   "id": "page:articles.markdown",
+   "type": "page",
+   "file": "articles.markdown",
+   "url": "/articles/",
+   "title": "Articles",
+   "date": null,
+   "layout": "page",
+   "categories": [],
+   "published": true,
+   "hidden": false
+  },
+  {
+   "id": "page:categories.html",
+   "type": "page",
+   "file": "categories.html",
+   "url": "/categories/",
+   "title": "Categories",
+   "date": null,
+   "layout": "page",
+   "categories": [],
+   "published": true,
+   "hidden": false
+  },
+  {
+   "id": "page:index.html",
+   "type": "page",
+   "file": "index.html",
+   "url": "/",
+   "title": "Home",
+   "date": null,
+   "layout": "default",
+   "categories": [],
+   "published": true,
+   "hidden": false
+  },
+  {
+   "id": "page:lab.html",
+   "type": "page",
+   "file": "lab.html",
+   "url": "/lab/",
+   "title": "Lab",
+   "date": null,
+   "layout": "default",
+   "categories": [],
+   "published": true,
+   "hidden": false
+  },
+  {
+   "id": "page:projects.markdown",
+   "type": "page",
+   "file": "projects.markdown",
+   "url": "/projects/",
+   "title": "Projects",
+   "date": null,
+   "layout": "default",
+   "categories": [],
+   "published": true,
+   "hidden": false
+  },
+  {
+   "id": "page:projects/geometry-of-seeing.md",
+   "type": "page",
+   "file": "projects/geometry-of-seeing.md",
+   "url": "/projects/geometry-of-seeing/",
+   "title": "Geometry of Seeing",
+   "date": "2026-04-26",
+   "layout": "distill",
+   "categories": [
+    "projects"
+   ],
+   "published": true,
+   "hidden": false
+  },
+  {
+   "id": "page:projects/proof-atlas/app/index.html",
+   "type": "page",
+   "file": "projects/proof-atlas/app/index.html",
+   "url": "/projects/proof-atlas/app/",
+   "title": "Proof Atlas — Interactive App",
+   "date": null,
+   "layout": "default",
+   "categories": [],
+   "published": true,
+   "hidden": false
+  },
+  {
+   "id": "page:projects/proof-atlas/article/index.html",
+   "type": "page",
+   "file": "projects/proof-atlas/article/index.html",
+   "url": "/projects/proof-atlas/article/",
+   "title": "All Conjugate Times of the Rotating Geodesics in the Sub-Riemannian Problem on SE(2)",
+   "date": "2026-10-12",
+   "layout": "distill",
+   "categories": [],
+   "published": true,
+   "hidden": false
+  },
+  {
+   "id": "page:projects/proof-atlas/grammar/index.html",
+   "type": "page",
+   "file": "projects/proof-atlas/grammar/index.html",
+   "url": "/projects/proof-atlas/grammar/",
+   "title": "Proof Atlas — Visual Grammar of Lean",
+   "date": null,
+   "layout": "default",
+   "categories": [],
+   "published": true,
+   "hidden": false
+  },
+  {
+   "id": "page:projects/proof-atlas/index.html",
+   "type": "page",
+   "file": "projects/proof-atlas/index.html",
+   "url": "/projects/proof-atlas/",
+   "title": "Proof Atlas",
+   "date": null,
+   "layout": "default",
+   "categories": [],
+   "published": true,
+   "hidden": false
+  },
+  {
+   "id": "page:projects/proof-atlas/language/index.html",
+   "type": "page",
+   "file": "projects/proof-atlas/language/index.html",
+   "url": "/projects/proof-atlas/language/",
+   "title": "The Visual Grammar of Lean",
+   "date": null,
+   "layout": "default",
+   "categories": [],
+   "published": true,
+   "hidden": false
+  },
+  {
+   "id": "page:projects/proof-atlas/library/index.html",
+   "type": "page",
+   "file": "projects/proof-atlas/library/index.html",
+   "url": "/projects/proof-atlas/library/",
+   "title": "Proof Atlas — complete proof library",
+   "date": null,
+   "layout": "default",
+   "categories": [],
+   "published": true,
+   "hidden": false
+  },
+  {
+   "id": "page:projects/proof-atlas/manual/index.html",
+   "type": "page",
+   "file": "projects/proof-atlas/manual/index.html",
+   "url": "/projects/proof-atlas/manual/",
+   "title": "Proof Atlas geometric syntax: visual manual",
+   "date": null,
+   "layout": "default",
+   "categories": [],
+   "published": true,
+   "hidden": false
+  },
+  {
+   "id": "page:projects/proof-atlas/se2-articles.html",
+   "type": "page",
+   "file": "projects/proof-atlas/se2-articles.html",
+   "url": "/projects/proof-atlas/se2-articles/",
+   "title": "SE(2) proof reader",
+   "date": null,
+   "layout": "default",
+   "categories": [],
+   "published": true,
+   "hidden": false
+  },
+  {
+   "id": "page:projects/proof-atlas/se2-proof-reference.html",
+   "type": "page",
+   "file": "projects/proof-atlas/se2-proof-reference.html",
+   "url": "/projects/proof-atlas/se2-proof-reference/",
+   "title": "SE(2) article proof steps",
+   "date": null,
+   "layout": "default",
+   "categories": [],
+   "published": true,
+   "hidden": false
+  },
+  {
+   "id": "page:tags.html",
+   "type": "page",
+   "file": "tags.html",
+   "url": "/tags/",
+   "title": "Tags",
+   "date": null,
+   "layout": "page",
+   "categories": [],
+   "published": true,
+   "hidden": false
+  },
+  {
+   "id": "pages:tag",
+   "type": "page-group",
+   "title": "Tag index pages",
+   "count": 62
+  },
+  {
+   "id": "post:_posts/2014-11-20-ssd-definitive-guide.markdown",
+   "type": "post",
+   "file": "_posts/2014-11-20-ssd-definitive-guide.markdown",
+   "url": "/2014/11/20/ssd-definitive-guide/",
+   "title": "SSD - the definitive guide for Linux!",
+   "date": "2014-11-20",
+   "layout": "post",
+   "categories": [],
+   "published": true,
+   "hidden": false
+  },
+  {
+   "id": "post:_posts/2014-11-24-manage-wisely-cache-setting-ceph.markdown",
+   "type": "post",
+   "file": "_posts/2014-11-24-manage-wisely-cache-setting-ceph.markdown",
+   "url": "/2014/11/24/manage-wisely-cache-setting-ceph/",
+   "title": "Manage wisely your cache setting in Ceph",
+   "date": "2014-11-24",
+   "layout": "post",
+   "categories": [],
+   "published": true,
+   "hidden": false
+  },
+  {
+   "id": "post:_posts/2014-11-26-speedup-your-kvm-migration-proxmox.markdown",
+   "type": "post",
+   "file": "_posts/2014-11-26-speedup-your-kvm-migration-proxmox.markdown",
+   "url": "/2014/11/26/speedup-your-kvm-migration-proxmox/",
+   "title": "Speedup your KVM migration in Proxmox",
+   "date": "2014-11-26",
+   "layout": "post",
+   "categories": [],
+   "published": true,
+   "hidden": false
+  },
+  {
+   "id": "post:_posts/2014-12-16-encoding-hell-grep-and-iconv-salvage.markdown",
+   "type": "post",
+   "file": "_posts/2014-12-16-encoding-hell-grep-and-iconv-salvage.markdown",
+   "url": "/2014/12/16/encoding-hell-grep-and-iconv-salvage/",
+   "title": "Encoding hell, grep and iconv salvage!",
+   "date": "2014-12-16",
+   "layout": "post",
+   "categories": [],
+   "published": true,
+   "hidden": false
+  },
+  {
+   "id": "post:_posts/2015-01-22-block-denial-of-service-wordpress-joomla-drupal-fail2ban.markdown",
+   "type": "post",
+   "file": "_posts/2015-01-22-block-denial-of-service-wordpress-joomla-drupal-fail2ban.markdown",
+   "url": "/2015/01/22/block-denial-of-service-wordpress-joomla-drupal-fail2ban/",
+   "title": "Block denial-of-service attacks on Wordpress and Joomla with Fail2Ban in ISPConfig",
+   "date": "2015-01-22",
+   "layout": "post",
+   "categories": [],
+   "published": true,
+   "hidden": false
+  },
+  {
+   "id": "post:_posts/2015-01-23-speedup-mysql-tmpfs-linux.markdown",
+   "type": "post",
+   "file": "_posts/2015-01-23-speedup-mysql-tmpfs-linux.markdown",
+   "url": "/2015/01/23/speedup-mysql-tmpfs-linux/",
+   "title": "Speedup MySQL with tmpfs",
+   "date": "2015-01-23",
+   "layout": "post",
+   "categories": [],
+   "published": true,
+   "hidden": false
+  },
+  {
+   "id": "post:_posts/2015-01-30-get-file-creation-time-on-linux-with-ext4.markdown",
+   "type": "post",
+   "file": "_posts/2015-01-30-get-file-creation-time-on-linux-with-ext4.markdown",
+   "url": "/2015/01/30/get-file-creation-time-on-linux-with-ext4/",
+   "title": "Get file creation time on Linux with EXT4",
+   "date": "2015-01-30",
+   "layout": "post",
+   "categories": [],
+   "published": true,
+   "hidden": false
+  },
+  {
+   "id": "post:_posts/2015-02-17-find-all-tables-without-primary-key-in-mysql.markdown",
+   "type": "post",
+   "file": "_posts/2015-02-17-find-all-tables-without-primary-key-in-mysql.markdown",
+   "url": "/2015/02/17/find-all-tables-without-primary-key-in-mysql/",
+   "title": "Find all tables without primary key in MySQL",
+   "date": "2015-02-17",
+   "layout": "post",
+   "categories": [],
+   "published": true,
+   "hidden": false
+  },
+  {
+   "id": "post:_posts/2015-02-17-the-rmagick-gem-trouble-on-linux.markdown",
+   "type": "post",
+   "file": "_posts/2015-02-17-the-rmagick-gem-trouble-on-linux.markdown",
+   "url": "/2015/02/17/the-rmagick-gem-trouble-on-linux/",
+   "title": "The rmagick gem trouble on Linux",
+   "date": "2015-02-17",
+   "layout": "post",
+   "categories": [],
+   "published": true,
+   "hidden": false
+  },
+  {
+   "id": "post:_posts/2015-02-24-subversion-commands-and-manipulation-tips.markdown",
+   "type": "post",
+   "file": "_posts/2015-02-24-subversion-commands-and-manipulation-tips.markdown",
+   "url": "/2015/02/24/subversion-commands-and-manipulation-tips/",
+   "title": "Subversion commands",
+   "date": "2015-02-24",
+   "layout": "post",
+   "categories": [],
+   "published": true,
+   "hidden": false
+  },
+  {
+   "id": "post:_posts/2015-02-27-allow-optional-trailing-slash-in-apache-with-rewrite-module.markdown",
+   "type": "post",
+   "file": "_posts/2015-02-27-allow-optional-trailing-slash-in-apache-with-rewrite-module.markdown",
+   "url": "/2015/02/27/allow-optional-trailing-slash-in-apache-with-rewrite-module/",
+   "title": "Allow optional trailing slash in Apache with Rewrite module",
+   "date": "2015-02-27",
+   "layout": "post",
+   "categories": [],
+   "published": true,
+   "hidden": false
+  },
+  {
+   "id": "post:_posts/2015-02-27-encode-string-to-html-entities-jquery.markdown",
+   "type": "post",
+   "file": "_posts/2015-02-27-encode-string-to-html-entities-jquery.markdown",
+   "url": "/2015/02/27/encode-string-to-html-entities-jquery/",
+   "title": "Encode string to HTML entities via jQuery",
+   "date": "2015-02-27",
+   "layout": "post",
+   "categories": [],
+   "published": true,
+   "hidden": false
+  },
+  {
+   "id": "post:_posts/2015-04-10-current-projects-elliptic-email2db-blog-obre.markdown",
+   "type": "post",
+   "file": "_posts/2015-04-10-current-projects-elliptic-email2db-blog-obre.markdown",
+   "url": "/2015/04/10/current-projects-elliptic-email2db-blog-obre/",
+   "title": "My current projects",
+   "date": "2015-04-10",
+   "layout": "post",
+   "categories": [],
+   "published": true,
+   "hidden": false
+  },
+  {
+   "id": "post:_posts/2015-04-10-learning-nosql-php-and-linux-scalability.markdown",
+   "type": "post",
+   "file": "_posts/2015-04-10-learning-nosql-php-and-linux-scalability.markdown",
+   "url": "/learning-nosql-php-linux/",
+   "title": "Learning NoSQL, PHP and Linux",
+   "date": "2015-04-10",
+   "layout": "page",
+   "categories": [],
+   "published": true,
+   "hidden": false
+  },
+  {
+   "id": "post:_posts/2015-04-20-fail2ban-starting-error-ubuntu.markdown",
+   "type": "post",
+   "file": "_posts/2015-04-20-fail2ban-starting-error-ubuntu.markdown",
+   "url": "/2015/04/20/fail2ban-starting-error-ubuntu/",
+   "title": "Fail2Ban starting 200/error on Ubuntu 10.04 or older",
+   "date": "2015-04-20",
+   "layout": "post",
+   "categories": [],
+   "published": true,
+   "hidden": false
+  },
+  {
+   "id": "post:_posts/2015-05-18-apache2-ah01630-client-denied-by-server-configuration.markdown",
+   "type": "post",
+   "file": "_posts/2015-05-18-apache2-ah01630-client-denied-by-server-configuration.markdown",
+   "url": "/2015/05/18/apache2-ah01630-client-denied-by-server-configuration/",
+   "title": "Apache2: AH01630: client denied by server configuration",
+   "date": "2015-05-18",
+   "layout": "post",
+   "categories": [],
+   "published": true,
+   "hidden": false
+  },
+  {
+   "id": "post:_posts/2015-06-05-clone-repository-from-svn-to-git.markdown",
+   "type": "post",
+   "file": "_posts/2015-06-05-clone-repository-from-svn-to-git.markdown",
+   "url": "/2015/06/05/clone-repository-from-svn-to-git/",
+   "title": "Clone repository from Subversion to Git",
+   "date": "2015-06-05",
+   "layout": "post",
+   "categories": [],
+   "published": true,
+   "hidden": false
+  },
+  {
+   "id": "post:_posts/2015-12-06-remove-old-kernels.markdown",
+   "type": "post",
+   "file": "_posts/2015-12-06-remove-old-kernels.markdown",
+   "url": "/2015/12/06/remove-old-kernels/",
+   "title": "Remove old kernels in Ubuntu",
+   "date": "2015-12-06",
+   "layout": "post",
+   "categories": [],
+   "published": true,
+   "hidden": false
+  },
+  {
+   "id": "post:_posts/2015-12-08-show-git-branch-in-shell-bash.markdown",
+   "type": "post",
+   "file": "_posts/2015-12-08-show-git-branch-in-shell-bash.markdown",
+   "url": "/2015/12/08/show-git-branch-in-shell-bash/",
+   "title": "Show git branch in the bash command prompt",
+   "date": "2015-12-08",
+   "layout": "post",
+   "categories": [],
+   "published": true,
+   "hidden": false
+  },
+  {
+   "id": "post:_posts/2016-05-01-oracle-fixed-length-char-field-in-django-model.markdown",
+   "type": "post",
+   "file": "_posts/2016-05-01-oracle-fixed-length-char-field-in-django-model.markdown",
+   "url": "/2016/05/01/oracle-fixed-length-char-field-in-django-model/",
+   "title": "Oracle fixed length CHAR field in Django",
+   "date": "2016-05-01",
+   "layout": "post",
+   "categories": [],
+   "published": true,
+   "hidden": false
+  },
+  {
+   "id": "post:_posts/2016-05-24-find-and-substitute-string-sed-linux.markdown",
+   "type": "post",
+   "file": "_posts/2016-05-24-find-and-substitute-string-sed-linux.markdown",
+   "url": "/2016/05/24/find-and-substitute-string-sed-linux/",
+   "title": "Find and substitute the string in all files with `sed` command on GNU/Linux",
+   "date": "2016-05-24",
+   "layout": "post",
+   "categories": [],
+   "published": true,
+   "hidden": false
+  },
+  {
+   "id": "post:_posts/2017-03-14-convert-http-to-https-links-sed-linux.markdown",
+   "type": "post",
+   "file": "_posts/2017-03-14-convert-http-to-https-links-sed-linux.markdown",
+   "url": "/2017/03/14/convert-http-to-https-links-sed-linux/",
+   "title": "Convert your sitelinks to https with `sed`",
+   "date": "2017-03-14",
+   "layout": "post",
+   "categories": [],
+   "published": true,
+   "hidden": false
+  },
+  {
+   "id": "post:_posts/2017-03-27-ceph-proxmox-surviving-guide.markdown",
+   "type": "post",
+   "file": "_posts/2017-03-27-ceph-proxmox-surviving-guide.markdown",
+   "url": "/2017/03/27/ceph-proxmox-surviving-guide/",
+   "title": "Survival guide with Ceph and Proxmox",
+   "date": "2017-03-27",
+   "layout": "post",
+   "categories": [],
+   "published": true,
+   "hidden": false
+  },
+  {
+   "id": "post:_posts/2017-05-16-jsconf-takeaway.markdown",
+   "type": "post",
+   "file": "_posts/2017-05-16-jsconf-takeaway.markdown",
+   "url": "/2017/05/16/jsconf-takeaway/",
+   "title": "An opinionated take-away from JSConf 2017, Verona",
+   "date": "2017-05-16",
+   "layout": "post",
+   "categories": [],
+   "published": true,
+   "hidden": false
+  },
+  {
+   "id": "post:_posts/2018-02-13-compile-opencv-in-one-line.markdown",
+   "type": "post",
+   "file": "_posts/2018-02-13-compile-opencv-in-one-line.markdown",
+   "url": "/2018/02/13/compile-opencv-in-one-line/",
+   "title": "Compile OpenCV 3.4.1 in one line",
+   "date": "2018-02-13",
+   "layout": "post",
+   "categories": [],
+   "published": true,
+   "hidden": false
+  },
+  {
+   "id": "post:_posts/2019-11-11-how-to-fully-automate-a-store.markdown",
+   "type": "post",
+   "file": "_posts/2019-11-11-how-to-fully-automate-a-store.markdown",
+   "url": "/2019/11/11/how-to-fully-automate-a-store/",
+   "title": "How to fully automate a store: a Made In Italy use case",
+   "date": "2019-11-11",
+   "layout": "post",
+   "categories": [],
+   "published": true,
+   "hidden": false
+  },
+  {
+   "id": "post:_posts/2019-11-28-software-2-0.markdown",
+   "type": "post",
+   "file": "_posts/2019-11-28-software-2-0.markdown",
+   "url": "/2019/11/28/software-2-0/",
+   "title": "Software that crafts itself, the AI frontier",
+   "date": "2019-11-28",
+   "layout": "post",
+   "categories": [],
+   "published": true,
+   "hidden": false
+  },
+  {
+   "id": "post:_posts/2022-11-27-docker-cleanup.markdown",
+   "type": "post",
+   "file": "_posts/2022-11-27-docker-cleanup.markdown",
+   "url": "/2022/11/27/docker-cleanup/",
+   "title": "Cleaning up Docker space",
+   "date": "2022-11-27",
+   "layout": "post",
+   "categories": [],
+   "published": true,
+   "hidden": false
+  },
+  {
+   "id": "post:_posts/2022-12-02-monitor-gpu-utilization-nvidia-smi.markdown",
+   "type": "post",
+   "file": "_posts/2022-12-02-monitor-gpu-utilization-nvidia-smi.markdown",
+   "url": "/2022/12/02/monitor-gpu-utilization-nvidia-smi/",
+   "title": "Monitor GPU utilization with nvidia-smi",
+   "date": "2022-12-02",
+   "layout": "post",
+   "categories": [],
+   "published": true,
+   "hidden": false
+  },
+  {
+   "id": "post:_posts/2022-12-03-fix-error-matplotlib-is-currently-using-agg.markdown",
+   "type": "post",
+   "file": "_posts/2022-12-03-fix-error-matplotlib-is-currently-using-agg.markdown",
+   "url": "/2022/12/03/fix-error-matplotlib-is-currently-using-agg/",
+   "title": "Fixing error 'Matplotlib is currently using agg'",
+   "date": "2022-12-03",
+   "layout": "post",
+   "categories": [],
+   "published": true,
+   "hidden": false
+  },
+  {
+   "id": "post:_posts/2022-12-09-find-all-tables-without-primary-key-in-postgresql.markdown",
+   "type": "post",
+   "file": "_posts/2022-12-09-find-all-tables-without-primary-key-in-postgresql.markdown",
+   "url": "/2022/12/09/find-all-tables-without-primary-key-in-postgresql/",
+   "title": "Find all tables without primary key in PostgreSQL",
+   "date": "2022-12-09",
+   "layout": "post",
+   "categories": [],
+   "published": true,
+   "hidden": false
+  },
+  {
+   "id": "post:_posts/2022-12-18-one-pager-training-resnet-on-imagenet.markdown",
+   "type": "post",
+   "file": "_posts/2022-12-18-one-pager-training-resnet-on-imagenet.markdown",
+   "url": "/2022/12/18/one-pager-training-resnet-on-imagenet/",
+   "title": "Train Resnet50 on ImageNet with PyTorch",
+   "date": "2022-12-18",
+   "layout": "post",
+   "categories": [],
+   "published": true,
+   "hidden": false,
+   "thumbnail": {
+    "path": "/public/img/posts/resnet50.svg",
+    "format": "svg",
+    "width": 220,
+    "height": 148,
+    "vector": true
+   }
+  },
+  {
+   "id": "post:_posts/2025-06-27-foundation-models.markdown",
+   "type": "post",
+   "file": "_posts/2025-06-27-foundation-models.markdown",
+   "url": "/2025/06/27/foundation-models/",
+   "title": "Foundation Models, The AI Frontier",
+   "date": "2025-06-27",
+   "layout": "distill",
+   "categories": [],
+   "published": true,
+   "hidden": false,
+   "thumbnail": {
+    "path": "/public/img/posts/foundation-models.svg",
+    "format": "svg",
+    "width": 220,
+    "height": 148,
+    "vector": true
+   }
+  },
+  {
+   "id": "post:_posts/2026-04-25-geometry-of-seeing-visual-cortex-se2.md",
+   "type": "post",
+   "file": "_posts/2026-04-25-geometry-of-seeing-visual-cortex-se2.md",
+   "url": "/mathematics/2026/04/25/geometry-of-seeing-visual-cortex-se2/",
+   "title": "The Visual Cortex as a Contact Manifold",
+   "date": "2026-04-25",
+   "layout": "distill",
+   "categories": [
+    "mathematics"
+   ],
+   "published": true,
+   "hidden": false,
+   "thumbnail": {
+    "path": "/public/img/posts/geometry-seeing-1.svg",
+    "format": "svg",
+    "width": 220,
+    "height": 148,
+    "vector": true
+   },
+   "series": "geometry-of-seeing",
+   "part": "1"
+  },
+  {
+   "id": "post:_posts/2026-04-28-geometry-of-seeing-elastica-jacobi.md",
+   "type": "post",
+   "file": "_posts/2026-04-28-geometry-of-seeing-elastica-jacobi.md",
+   "url": "/mathematics/2026/04/28/geometry-of-seeing-elastica-jacobi/",
+   "title": "Euler's Elastica and Jacobi Elliptic Functions",
+   "date": "2026-04-28",
+   "layout": "distill",
+   "categories": [
+    "mathematics"
+   ],
+   "published": true,
+   "hidden": true,
+   "thumbnail": {
+    "path": "/public/img/posts/geometry-seeing-2.svg",
+    "format": "svg",
+    "width": 220,
+    "height": 148,
+    "vector": true
+   },
+   "series": "geometry-of-seeing",
+   "part": "2"
+  },
+  {
+   "id": "post:_posts/2026-05-05-geometry-of-seeing-maxwell-strata.md",
+   "type": "post",
+   "file": "_posts/2026-05-05-geometry-of-seeing-maxwell-strata.md",
+   "url": "/mathematics/2026/05/05/geometry-of-seeing-maxwell-strata/",
+   "title": "Maxwell Strata: When Optimal Paths Fork",
+   "date": "2026-05-05",
+   "layout": "distill",
+   "categories": [
+    "mathematics"
+   ],
+   "published": true,
+   "hidden": true,
+   "thumbnail": {
+    "path": "/public/img/posts/geometry-seeing-3.svg",
+    "format": "svg",
+    "width": 220,
+    "height": 148,
+    "vector": true
+   },
+   "series": "geometry-of-seeing",
+   "part": "3"
+  },
+  {
+   "id": "post:_posts/2026-05-15-geometry-of-seeing-cut-time-open-problem.md",
+   "type": "post",
+   "file": "_posts/2026-05-15-geometry-of-seeing-cut-time-open-problem.md",
+   "url": "/mathematics/2026/05/15/geometry-of-seeing-cut-time-open-problem/",
+   "title": "The Exact Cut Time on SE(2) — and the Open Problem Beyond It",
+   "date": "2026-05-15",
+   "layout": "distill",
+   "categories": [
+    "mathematics"
+   ],
+   "published": true,
+   "hidden": true,
+   "thumbnail": {
+    "path": "/public/img/posts/geometry-seeing-4.svg",
+    "format": "svg",
+    "width": 220,
+    "height": 148,
+    "vector": true
+   },
+   "series": "geometry-of-seeing",
+   "part": "4"
+  },
+  {
+   "id": "post:_posts/2026-07-03-geometry-of-cosmic-web-research-program.md",
+   "type": "post",
+   "file": "_posts/2026-07-03-geometry-of-cosmic-web-research-program.md",
+   "url": "/mathematics/2026/07/03/geometry-of-cosmic-web-research-program/",
+   "title": "The Cosmic Web: A Transport Correction and Its Limits",
+   "date": "2026-07-03",
+   "layout": "distill",
+   "categories": [
+    "mathematics"
+   ],
+   "published": true,
+   "hidden": false,
+   "thumbnail": {
+    "path": "/public/img/posts/cosmic-web-1.svg",
+    "format": "svg",
+    "width": 220,
+    "height": 148,
+    "vector": true
+   },
+   "series": "geometry-of-cosmic-web",
+   "part": "1"
+  },
+  {
+   "id": "post:_posts/2026-07-04-cosmic-web-two-models.md",
+   "type": "post",
+   "file": "_posts/2026-07-04-cosmic-web-two-models.md",
+   "url": "/mathematics/2026/07/04/cosmic-web-two-models/",
+   "title": "Two Ways to See a Cosmic Filament",
+   "date": "2026-07-04",
+   "layout": "distill",
+   "categories": [
+    "mathematics"
+   ],
+   "published": true,
+   "hidden": true,
+   "thumbnail": {
+    "path": "/public/img/posts/cosmic-web-2.svg",
+    "format": "svg",
+    "width": 220,
+    "height": 148,
+    "vector": true
+   },
+   "series": "geometry-of-cosmic-web",
+   "part": "2"
+  },
+  {
+   "id": "post:_posts/2026-07-11-cosmic-web-spacetime-geometry.md",
+   "type": "post",
+   "file": "_posts/2026-07-11-cosmic-web-spacetime-geometry.md",
+   "url": "/mathematics/2026/07/11/cosmic-web-spacetime-geometry/",
+   "title": "From Cosmic Filaments to Curved Spacetime",
+   "date": "2026-07-11",
+   "layout": "distill",
+   "categories": [
+    "mathematics"
+   ],
+   "published": true,
+   "hidden": true,
+   "thumbnail": {
+    "path": "/public/img/posts/cosmic-web-3.svg",
+    "format": "svg",
+    "width": 220,
+    "height": 148,
+    "vector": true
+   },
+   "series": "geometry-of-cosmic-web",
+   "part": "3"
+  },
+  {
+   "id": "post:_posts/2026-07-15-caustics-to-groups-research-program.md",
+   "type": "post",
+   "file": "_posts/2026-07-15-caustics-to-groups-research-program.md",
+   "url": "/mathematics/2026/07/15/caustics-to-groups-research-program/",
+   "title": "From Caustics to Groups: Identifiability and Its Limits",
+   "date": "2026-07-15",
+   "layout": "distill",
+   "categories": [
+    "mathematics"
+   ],
+   "published": true,
+   "hidden": false,
+   "thumbnail": {
+    "path": "/public/img/posts/caustics-groups-1.svg",
+    "format": "svg",
+    "width": 220,
+    "height": 148,
+    "vector": true
+   },
+   "series": "caustics-to-groups",
+   "part": "1"
+  },
+  {
+   "id": "post:_posts/2026-07-18-caustics-to-groups-forward-map.md",
+   "type": "post",
+   "file": "_posts/2026-07-18-caustics-to-groups-forward-map.md",
+   "url": "/mathematics/2026/07/18/caustics-to-groups-forward-map/",
+   "title": "The Forward Map: Caustics of the Model Groups",
+   "date": "2026-07-18",
+   "layout": "distill",
+   "categories": [
+    "mathematics"
+   ],
+   "published": true,
+   "hidden": true,
+   "thumbnail": {
+    "path": "/public/img/posts/caustics-groups-2.svg",
+    "format": "svg",
+    "width": 220,
+    "height": 148,
+    "vector": true
+   },
+   "series": "caustics-to-groups",
+   "part": "2"
+  },
+  {
+   "id": "post:_posts/2026-07-22-caustics-to-groups-inverse-map.md",
+   "type": "post",
+   "file": "_posts/2026-07-22-caustics-to-groups-inverse-map.md",
+   "url": "/mathematics/2026/07/22/caustics-to-groups-inverse-map/",
+   "title": "The Inverse Map: Reading the Fingerprint",
+   "date": "2026-07-22",
+   "layout": "distill",
+   "categories": [
+    "mathematics"
+   ],
+   "published": true,
+   "hidden": true,
+   "thumbnail": {
+    "path": "/public/img/posts/caustics-groups-3.svg",
+    "format": "svg",
+    "width": 220,
+    "height": 148,
+    "vector": true
+   },
+   "series": "caustics-to-groups",
+   "part": "3"
+  },
+  {
+   "id": "post:_posts/2026-07-26-caustics-to-groups-in-the-wild.md",
+   "type": "post",
+   "file": "_posts/2026-07-26-caustics-to-groups-in-the-wild.md",
+   "url": "/mathematics/2026/07/26/caustics-to-groups-in-the-wild/",
+   "title": "Synthetic SE(3): What the Abstention Test Establishes",
+   "date": "2026-07-26",
+   "layout": "distill",
+   "categories": [
+    "mathematics"
+   ],
+   "published": true,
+   "hidden": true,
+   "thumbnail": {
+    "path": "/public/img/posts/caustics-groups-4.svg",
+    "format": "svg",
+    "width": 220,
+    "height": 148,
+    "vector": true
+   },
+   "series": "caustics-to-groups",
+   "part": "4"
+  },
+  {
+   "id": "post:_posts/2026-08-05-forbidden-directions-research-program.md",
+   "type": "post",
+   "file": "_posts/2026-08-05-forbidden-directions-research-program.md",
+   "url": "/mathematics/2026/08/05/forbidden-directions-research-program/",
+   "title": "Forbidden Directions: Exact Magnetic Laws and Estimator Limits",
+   "date": "2026-08-05",
+   "layout": "distill",
+   "categories": [
+    "mathematics"
+   ],
+   "published": true,
+   "hidden": false,
+   "thumbnail": {
+    "path": "/public/img/posts/forbidden-directions-1.svg",
+    "format": "svg",
+    "width": 220,
+    "height": 148,
+    "vector": true
+   },
+   "series": "preferred-directions",
+   "part": "1"
+  },
+  {
+   "id": "post:_posts/2026-08-08-forbidden-directions-magnetic-contact.md",
+   "type": "post",
+   "file": "_posts/2026-08-08-forbidden-directions-magnetic-contact.md",
+   "url": "/mathematics/2026/08/08/forbidden-directions-magnetic-contact/",
+   "title": "The Magnetic Contact Geometry: Larmor Motion Is Heisenberg",
+   "date": "2026-08-08",
+   "layout": "distill",
+   "categories": [
+    "mathematics"
+   ],
+   "published": true,
+   "hidden": true,
+   "thumbnail": {
+    "path": "/public/img/posts/forbidden-directions-2.svg",
+    "format": "svg",
+    "width": 220,
+    "height": 148,
+    "vector": true
+   },
+   "series": "preferred-directions",
+   "part": "2"
+  },
+  {
+   "id": "post:_posts/2026-08-11-forbidden-directions-reading-gradient.md",
+   "type": "post",
+   "file": "_posts/2026-08-11-forbidden-directions-reading-gradient.md",
+   "url": "/mathematics/2026/08/11/forbidden-directions-reading-gradient/",
+   "title": "Reading the Field Gradient from the Caustic",
+   "date": "2026-08-11",
+   "layout": "distill",
+   "categories": [
+    "mathematics"
+   ],
+   "published": true,
+   "hidden": true,
+   "thumbnail": {
+    "path": "/public/img/posts/forbidden-directions-3.svg",
+    "format": "svg",
+    "width": 220,
+    "height": 148,
+    "vector": true
+   },
+   "series": "preferred-directions",
+   "part": "3"
+  },
+  {
+   "id": "post:_posts/2026-08-14-forbidden-directions-finding-nulls.md",
+   "type": "post",
+   "file": "_posts/2026-08-14-forbidden-directions-finding-nulls.md",
+   "url": "/mathematics/2026/08/14/forbidden-directions-finding-nulls/",
+   "title": "Finding Magnetic Nulls with a Growth Vector",
+   "date": "2026-08-14",
+   "layout": "distill",
+   "categories": [
+    "mathematics"
+   ],
+   "published": true,
+   "hidden": true,
+   "thumbnail": {
+    "path": "/public/img/posts/forbidden-directions-4.svg",
+    "format": "svg",
+    "width": 220,
+    "height": 148,
+    "vector": true
+   },
+   "series": "preferred-directions",
+   "part": "4"
+  },
+  {
+   "id": "post:_posts/2026-08-24-forbidden-directions-null-gallery.md",
+   "type": "post",
+   "file": "_posts/2026-08-24-forbidden-directions-null-gallery.md",
+   "url": "/mathematics/2026/08/24/forbidden-directions-null-gallery/",
+   "title": "The Null Gallery: Grounding the Estimator in the Real Sun",
+   "date": "2026-08-24",
+   "layout": "distill",
+   "categories": [
+    "mathematics"
+   ],
+   "published": true,
+   "hidden": true,
+   "thumbnail": {
+    "path": "/public/img/posts/forbidden-directions-5.svg",
+    "format": "svg",
+    "width": 220,
+    "height": 148,
+    "vector": true
+   },
+   "series": "preferred-directions",
+   "part": "5"
+  },
+  {
+   "id": "post:_posts/2026-08-27-forbidden-directions-transition-state.md",
+   "type": "post",
+   "file": "_posts/2026-08-27-forbidden-directions-transition-state.md",
+   "url": "/mathematics/2026/08/27/forbidden-directions-transition-state/",
+   "title": "The Transition State: Reading a Null Collision from One Point",
+   "date": "2026-08-27",
+   "layout": "distill",
+   "categories": [
+    "mathematics"
+   ],
+   "published": true,
+   "hidden": true,
+   "thumbnail": {
+    "path": "/public/img/posts/forbidden-directions-6.svg",
+    "format": "svg",
+    "width": 220,
+    "height": 148,
+    "vector": true
+   },
+   "series": "preferred-directions",
+   "part": "6"
+  },
+  {
+   "id": "post:_posts/2026-08-30-forbidden-directions-litmus-tests.md",
+   "type": "post",
+   "file": "_posts/2026-08-30-forbidden-directions-litmus-tests.md",
+   "url": "/mathematics/2026/08/30/forbidden-directions-litmus-tests/",
+   "title": "The Litmus Tests: What Survived Our Own Review",
+   "date": "2026-08-30",
+   "layout": "distill",
+   "categories": [
+    "mathematics"
+   ],
+   "published": true,
+   "hidden": true,
+   "thumbnail": {
+    "path": "/public/img/posts/forbidden-directions-7.svg",
+    "format": "svg",
+    "width": 220,
+    "height": 148,
+    "vector": true
+   },
+   "series": "preferred-directions",
+   "part": "7"
+  },
+  {
+   "id": "post:_posts/2026-09-02-forbidden-directions-jupiter.md",
+   "type": "post",
+   "file": "_posts/2026-09-02-forbidden-directions-jupiter.md",
+   "url": "/mathematics/2026/09/02/forbidden-directions-jupiter/",
+   "title": "Jupiter's Buried Skeleton: The Polar Patch as a Combination of Separatrices",
+   "date": "2026-09-02",
+   "layout": "distill",
+   "categories": [
+    "mathematics"
+   ],
+   "published": true,
+   "hidden": true,
+   "thumbnail": {
+    "path": "/public/img/posts/forbidden-directions-8.svg",
+    "format": "svg",
+    "width": 220,
+    "height": 148,
+    "vector": true
+   },
+   "series": "preferred-directions",
+   "part": "8"
+  },
+  {
+   "id": "post:_posts/2026-10-07-se2-geodesics-research-program.md",
+   "type": "post",
+   "file": "_posts/2026-10-07-se2-geodesics-research-program.md",
+   "url": "/mathematics/2026/10/07/se2-geodesics-research-program/",
+   "title": "Beyond the Shortest Path: Geodesics on SE(2)",
+   "date": "2026-10-07",
+   "layout": "distill",
+   "categories": [
+    "mathematics"
+   ],
+   "published": true,
+   "hidden": false,
+   "thumbnail": {
+    "path": "/public/img/posts/se2-geodesics-program.svg",
+    "format": "svg",
+    "width": 220,
+    "height": 148,
+    "vector": true
+   },
+   "series": "se2-geodesics",
+   "part": "1"
+  },
+  {
+   "id": "post:_posts/2026-10-08-shortest-paths-se2-overview.md",
+   "type": "post",
+   "file": "_posts/2026-10-08-shortest-paths-se2-overview.md",
+   "url": "/mathematics/se2-explained/",
+   "title": "The Shortest Path When You Cannot Move Sideways",
+   "date": "2026-10-08",
+   "layout": "distill",
+   "categories": [
+    "mathematics"
+   ],
+   "published": true,
+   "hidden": false,
+   "thumbnail": {
+    "path": "/public/img/posts/se2-explained.svg",
+    "format": "svg",
+    "width": 320,
+    "height": 220,
+    "vector": true
+   }
+  },
+  {
+   "id": "post:_posts/2026-10-11-hidden-protostars-column-uncertainty.md",
+   "type": "post",
+   "file": "_posts/2026-10-11-hidden-protostars-column-uncertainty.md",
+   "url": "/astrophysics/2026/10/11/hidden-protostars-column-uncertainty/",
+   "title": "Why matching dust clouds needs an error model",
+   "date": "2026-10-11",
+   "layout": "distill",
+   "categories": [
+    "astrophysics"
+   ],
+   "published": true,
+   "hidden": false,
+   "thumbnail": {
+    "path": "/public/img/posts/hidden-protostars-2.svg",
+    "format": "svg",
+    "width": 220,
+    "height": 148,
+    "vector": true
+   },
+   "series": "hidden-protostars",
+   "part": "2"
+  },
+  {
+   "id": "post:_posts/2026-10-11-hidden-protostars-research-program.md",
+   "type": "post",
+   "file": "_posts/2026-10-11-hidden-protostars-research-program.md",
+   "url": "/astrophysics/2026/10/11/hidden-protostars-research-program/",
+   "title": "Hidden Protostars: Survey Evidence and Its Limits",
+   "date": "2026-10-11",
+   "layout": "distill",
+   "categories": [
+    "astrophysics"
+   ],
+   "published": true,
+   "hidden": false,
+   "thumbnail": {
+    "path": "/public/img/posts/hidden-protostars-1.svg",
+    "format": "svg",
+    "width": 220,
+    "height": 148,
+    "vector": true
+   },
+   "series": "hidden-protostars",
+   "part": "1"
+  },
+  {
+   "id": "post:_posts/2026-10-11-proof-atlas-research-program.md",
+   "type": "post",
+   "file": "_posts/2026-10-11-proof-atlas-research-program.md",
+   "url": "/mathematics/2026/10/11/proof-atlas-research-program/",
+   "title": "Proof Atlas: Compiled Proof Graphs and Article Coverage",
+   "date": "2026-10-11",
+   "layout": "distill",
+   "categories": [
+    "mathematics"
+   ],
+   "published": true,
+   "hidden": false,
+   "thumbnail": {
+    "path": "/public/img/posts/proof-atlas-1.svg",
+    "format": "svg",
+    "width": 220,
+    "height": 148,
+    "vector": true
+   },
+   "series": "proof-atlas",
+   "part": "1"
+  },
+  {
+   "id": "post:_posts/2026-10-12-hidden-protostars-missing-view-ranking.md",
+   "type": "post",
+   "file": "_posts/2026-10-12-hidden-protostars-missing-view-ranking.md",
+   "url": "/astrophysics/2026/10/12/hidden-protostars-missing-view-ranking/",
+   "title": "A shared embedding did not beat the stronger baseline",
+   "date": "2026-10-12",
+   "layout": "distill",
+   "categories": [
+    "astrophysics"
+   ],
+   "published": true,
+   "hidden": false,
+   "thumbnail": {
+    "path": "/public/img/posts/hidden-protostars-3.svg",
+    "format": "svg",
+    "width": 220,
+    "height": 148,
+    "vector": true
+   },
+   "series": "hidden-protostars",
+   "part": "3"
+  },
+  {
+   "id": "post:_posts/2026-10-14-hidden-protostars-ablation.md",
+   "type": "post",
+   "file": "_posts/2026-10-14-hidden-protostars-ablation.md",
+   "url": "/astrophysics/2026/10/14/hidden-protostars-ablation/",
+   "title": "What sixteen ablations tell us about the embedding",
+   "date": "2026-10-14",
+   "layout": "distill",
+   "categories": [
+    "astrophysics"
+   ],
+   "published": true,
+   "hidden": false,
+   "thumbnail": {
+    "path": "/public/img/posts/hidden-protostars-4.svg",
+    "format": "svg",
+    "width": 220,
+    "height": 148,
+    "vector": true
+   },
+   "series": "hidden-protostars",
+   "part": "4"
+  },
+  {
+   "id": "post:_posts/2026-10-17-prime-spirals-sunflowers.md",
+   "type": "post",
+   "file": "_posts/2026-10-17-prime-spirals-sunflowers.md",
+   "url": "/mathematics/prime-spirals-sunflowers/",
+   "title": "Exploring prime spirals through sunflower geometry",
+   "date": "2026-10-17",
+   "layout": "post",
+   "categories": [
+    "mathematics"
+   ],
+   "published": true,
+   "hidden": false,
+   "thumbnail": {
+    "path": "/public/img/posts/prime-spirals/thumb.png",
+    "format": "png",
+    "width": 1200,
+    "height": 1200
+   }
+  },
+  {
+   "id": "post:_posts/2026-10-18-spiral-galaxy-simulator.md",
+   "type": "post",
+   "file": "_posts/2026-10-18-spiral-galaxy-simulator.md",
+   "url": "/astrophysics/spiral-galaxy-simulator/",
+   "title": "Grow your own spiral galaxy",
+   "date": "2026-10-18",
+   "layout": "post",
+   "categories": [
+    "astrophysics"
+   ],
+   "published": true,
+   "hidden": false,
+   "thumbnail": {
+    "path": "/public/img/posts/galaxy-sim/thumb.png",
+    "format": "png",
+    "width": 1500,
+    "height": 1000
+   }
+  },
+  {
+   "id": "post:_posts/2026-11-28-bistro-research.md",
+   "type": "post",
+   "file": "_posts/2026-11-28-bistro-research.md",
+   "url": "/software/bistro-research/",
+   "title": "Bistro Research: a shared record for people and their AI agents",
+   "date": "2026-11-28",
+   "layout": "post",
+   "categories": [
+    "software"
+   ],
+   "published": true,
+   "hidden": false,
+   "thumbnail": {
+    "path": "/public/img/posts/bistro-research/workflow.svg",
+    "format": "svg",
+    "width": 1400,
+    "height": 760,
+    "vector": true
+   }
+  },
+  {
+   "id": "post:_posts/2026-12-05-se2-projective-cut-locus.md",
+   "type": "post",
+   "file": "_posts/2026-12-05-se2-projective-cut-locus.md",
+   "url": "/mathematics/2026/12/05/se2-projective-cut-locus/",
+   "title": "The Same Line, a Different Cut Locus",
+   "date": "2026-12-05",
+   "layout": "distill",
+   "categories": [
+    "mathematics"
+   ],
+   "published": true,
+   "hidden": false,
+   "thumbnail": {
+    "path": "/public/img/posts/one-shot-three-events.svg",
+    "format": "svg",
+    "width": 740,
+    "height": 659,
+    "vector": true
+   },
+   "series": "se2-geodesics",
+   "part": "2"
+  },
+  {
+   "id": "post:_posts/2026-12-06-se2-se3-singularity-program.md",
+   "type": "post",
+   "file": "_posts/2026-12-06-se2-se3-singularity-program.md",
+   "url": "/mathematics/2026/12/06/se2-se3-singularity-program/",
+   "title": "The Shape of Focusing",
+   "date": "2026-12-06",
+   "layout": "distill",
+   "categories": [
+    "mathematics"
+   ],
+   "published": true,
+   "hidden": false,
+   "thumbnail": {
+    "path": "/public/img/posts/se2-se3-singularity-program.svg",
+    "format": "svg",
+    "width": 760,
+    "height": 368,
+    "vector": true
+   },
+   "series": "se2-geodesics",
+   "part": "3"
+  },
+  {
+   "id": "post:_posts/2026-12-16-elliptic-functions-riemann-zeta-gpu.md",
+   "type": "post",
+   "file": "_posts/2026-12-16-elliptic-functions-riemann-zeta-gpu.md",
+   "url": "/mathematics/elliptic-functions-riemann-zeta-gpu/",
+   "title": "From elliptic integrals to the zeros of zeta",
+   "date": "2026-12-16",
+   "layout": "post",
+   "categories": [
+    "mathematics"
+   ],
+   "published": true,
+   "hidden": false,
+   "thumbnail": {
+    "path": "/public/img/posts/riemann-zeta-gpu/thumb.png",
+    "format": "png",
+    "width": 1200,
+    "height": 1200
+   }
+  },
+  {
+   "id": "series:caustics-to-groups",
+   "type": "series",
+   "title": "From Caustics to Groups",
+   "status": "complete"
+  },
+  {
+   "id": "series:geometry-of-cosmic-web",
+   "type": "series",
+   "title": "Geometry of the Cosmic Web",
+   "status": "complete"
+  },
+  {
+   "id": "series:geometry-of-seeing",
+   "type": "series",
+   "title": "Geometry of Seeing",
+   "status": "complete"
+  },
+  {
+   "id": "series:hidden-protostars",
+   "type": "series",
+   "title": "Hidden protostars",
+   "status": "active"
+  },
+  {
+   "id": "series:preferred-directions",
+   "type": "series",
+   "title": "The Geometry of Forbidden Directions",
+   "status": "active"
+  },
+  {
+   "id": "series:proof-atlas",
+   "type": "series",
+   "title": "Proof Atlas: Compiled Proofs",
+   "status": "active"
+  },
+  {
+   "id": "series:se2-geodesics",
+   "type": "series",
+   "title": "Geodesics on SE(2)",
+   "status": "active"
+  }
+ ],
+ "edges": [
+  {
+   "from": "appendix:_appendices/2026-05-01-geometry-of-seeing-A1-lie-groups.md",
+   "rel": "has_thumbnail",
+   "to": "asset:/public/img/posts/geometry-seeing-1.svg"
+  },
+  {
+   "from": "appendix:_appendices/2026-05-01-geometry-of-seeing-A1-lie-groups.md",
+   "rel": "loads",
+   "to": "asset:/public/js/elliptic-core.js"
+  },
+  {
+   "from": "appendix:_appendices/2026-05-01-geometry-of-seeing-A1-lie-groups.md",
+   "rel": "part_of",
+   "to": "series:geometry-of-seeing"
+  },
+  {
+   "from": "appendix:_appendices/2026-05-01-geometry-of-seeing-A1-lie-groups.md",
+   "rel": "uses_layout",
+   "to": "layout:distill"
+  },
+  {
+   "from": "appendix:_appendices/2026-05-02-geometry-of-seeing-A2-distributions-contact.md",
+   "rel": "has_thumbnail",
+   "to": "asset:/public/img/posts/geometry-seeing-1.svg"
+  },
+  {
+   "from": "appendix:_appendices/2026-05-02-geometry-of-seeing-A2-distributions-contact.md",
+   "rel": "loads",
+   "to": "asset:/public/js/elliptic-core.js"
+  },
+  {
+   "from": "appendix:_appendices/2026-05-02-geometry-of-seeing-A2-distributions-contact.md",
+   "rel": "part_of",
+   "to": "series:geometry-of-seeing"
+  },
+  {
+   "from": "appendix:_appendices/2026-05-02-geometry-of-seeing-A2-distributions-contact.md",
+   "rel": "uses_layout",
+   "to": "layout:distill"
+  },
+  {
+   "from": "appendix:_appendices/2026-05-03-geometry-of-seeing-A3-pmp.md",
+   "rel": "has_thumbnail",
+   "to": "asset:/public/img/posts/geometry-seeing-2.svg"
+  },
+  {
+   "from": "appendix:_appendices/2026-05-03-geometry-of-seeing-A3-pmp.md",
+   "rel": "loads",
+   "to": "asset:/public/js/elliptic-core.js"
+  },
+  {
+   "from": "appendix:_appendices/2026-05-03-geometry-of-seeing-A3-pmp.md",
+   "rel": "part_of",
+   "to": "series:geometry-of-seeing"
+  },
+  {
+   "from": "appendix:_appendices/2026-05-03-geometry-of-seeing-A3-pmp.md",
+   "rel": "uses_layout",
+   "to": "layout:distill"
+  },
+  {
+   "from": "appendix:_appendices/2026-05-04-geometry-of-seeing-A4-jacobi-elliptic.md",
+   "rel": "has_thumbnail",
+   "to": "asset:/public/img/posts/geometry-seeing-2.svg"
+  },
+  {
+   "from": "appendix:_appendices/2026-05-04-geometry-of-seeing-A4-jacobi-elliptic.md",
+   "rel": "loads",
+   "to": "asset:/public/js/elliptic-core.js"
+  },
+  {
+   "from": "appendix:_appendices/2026-05-04-geometry-of-seeing-A4-jacobi-elliptic.md",
+   "rel": "part_of",
+   "to": "series:geometry-of-seeing"
+  },
+  {
+   "from": "appendix:_appendices/2026-05-04-geometry-of-seeing-A4-jacobi-elliptic.md",
+   "rel": "uses_layout",
+   "to": "layout:distill"
+  },
+  {
+   "from": "appendix:_appendices/2026-05-05-geometry-of-seeing-A5-sr-exponential.md",
+   "rel": "has_thumbnail",
+   "to": "asset:/public/img/posts/geometry-seeing-1.svg"
+  },
+  {
+   "from": "appendix:_appendices/2026-05-05-geometry-of-seeing-A5-sr-exponential.md",
+   "rel": "loads",
+   "to": "asset:/public/js/elliptic-core.js"
+  },
+  {
+   "from": "appendix:_appendices/2026-05-05-geometry-of-seeing-A5-sr-exponential.md",
+   "rel": "part_of",
+   "to": "series:geometry-of-seeing"
+  },
+  {
+   "from": "appendix:_appendices/2026-05-05-geometry-of-seeing-A5-sr-exponential.md",
+   "rel": "uses_layout",
+   "to": "layout:distill"
+  },
+  {
+   "from": "appendix:_appendices/2026-07-06-cosmic-web-B1-transport-models.md",
+   "rel": "part_of",
+   "to": "series:geometry-of-cosmic-web"
+  },
+  {
+   "from": "appendix:_appendices/2026-07-06-cosmic-web-B1-transport-models.md",
+   "rel": "uses_layout",
+   "to": "layout:distill"
+  },
+  {
+   "from": "appendix:_appendices/2026-07-07-cosmic-web-B2-tidal-frame.md",
+   "rel": "part_of",
+   "to": "series:geometry-of-cosmic-web"
+  },
+  {
+   "from": "appendix:_appendices/2026-07-07-cosmic-web-B2-tidal-frame.md",
+   "rel": "uses_layout",
+   "to": "layout:distill"
+  },
+  {
+   "from": "appendix:_appendices/2026-07-08-cosmic-web-B3-honest-benchmarks.md",
+   "rel": "part_of",
+   "to": "series:geometry-of-cosmic-web"
+  },
+  {
+   "from": "appendix:_appendices/2026-07-08-cosmic-web-B3-honest-benchmarks.md",
+   "rel": "uses_layout",
+   "to": "layout:distill"
+  },
+  {
+   "from": "appendix:_appendices/2026-07-09-cosmic-web-B4-transverse-damping.md",
+   "rel": "part_of",
+   "to": "series:geometry-of-cosmic-web"
+  },
+  {
+   "from": "appendix:_appendices/2026-07-09-cosmic-web-B4-transverse-damping.md",
+   "rel": "uses_layout",
+   "to": "layout:distill"
+  },
+  {
+   "from": "appendix:_appendices/2026-07-10-cosmic-web-B5-reading-gas-maps.md",
+   "rel": "part_of",
+   "to": "series:geometry-of-cosmic-web"
+  },
+  {
+   "from": "appendix:_appendices/2026-07-10-cosmic-web-B5-reading-gas-maps.md",
+   "rel": "uses_layout",
+   "to": "layout:distill"
+  },
+  {
+   "from": "appendix:_appendices/2026-07-28-caustics-to-groups-C1-model-groups-by-example.md",
+   "rel": "part_of",
+   "to": "series:caustics-to-groups"
+  },
+  {
+   "from": "appendix:_appendices/2026-07-28-caustics-to-groups-C1-model-groups-by-example.md",
+   "rel": "uses_layout",
+   "to": "layout:distill"
+  },
+  {
+   "from": "appendix:_appendices/2026-07-29-caustics-to-groups-C2-lagrangian-singularities.md",
+   "rel": "part_of",
+   "to": "series:caustics-to-groups"
+  },
+  {
+   "from": "appendix:_appendices/2026-07-29-caustics-to-groups-C2-lagrangian-singularities.md",
+   "rel": "uses_layout",
+   "to": "layout:distill"
+  },
+  {
+   "from": "appendix:_appendices/2026-07-30-caustics-to-groups-C3-tangent-cone-growth-vectors.md",
+   "rel": "part_of",
+   "to": "series:caustics-to-groups"
+  },
+  {
+   "from": "appendix:_appendices/2026-07-30-caustics-to-groups-C3-tangent-cone-growth-vectors.md",
+   "rel": "uses_layout",
+   "to": "layout:distill"
+  },
+  {
+   "from": "appendix:_appendices/2026-07-31-caustics-to-groups-C4-conjugate-locus-moduli.md",
+   "rel": "part_of",
+   "to": "series:caustics-to-groups"
+  },
+  {
+   "from": "appendix:_appendices/2026-07-31-caustics-to-groups-C4-conjugate-locus-moduli.md",
+   "rel": "uses_layout",
+   "to": "layout:distill"
+  },
+  {
+   "from": "appendix:_appendices/2026-08-01-caustics-to-groups-C5-abnormal-geodesics.md",
+   "rel": "part_of",
+   "to": "series:caustics-to-groups"
+  },
+  {
+   "from": "appendix:_appendices/2026-08-01-caustics-to-groups-C5-abnormal-geodesics.md",
+   "rel": "uses_layout",
+   "to": "layout:distill"
+  },
+  {
+   "from": "appendix:_appendices/2026-08-02-caustics-to-groups-C6-nilpotent-deviation.md",
+   "rel": "part_of",
+   "to": "series:caustics-to-groups"
+  },
+  {
+   "from": "appendix:_appendices/2026-08-02-caustics-to-groups-C6-nilpotent-deviation.md",
+   "rel": "uses_layout",
+   "to": "layout:distill"
+  },
+  {
+   "from": "appendix:_appendices/2026-08-17-forbidden-directions-D1-connections-holonomy.md",
+   "rel": "part_of",
+   "to": "series:preferred-directions"
+  },
+  {
+   "from": "appendix:_appendices/2026-08-17-forbidden-directions-D1-connections-holonomy.md",
+   "rel": "uses_layout",
+   "to": "layout:distill"
+  },
+  {
+   "from": "appendix:_appendices/2026-08-18-forbidden-directions-D2-selection-rule.md",
+   "rel": "part_of",
+   "to": "series:preferred-directions"
+  },
+  {
+   "from": "appendix:_appendices/2026-08-18-forbidden-directions-D2-selection-rule.md",
+   "rel": "uses_layout",
+   "to": "layout:distill"
+  },
+  {
+   "from": "appendix:_appendices/2026-08-19-forbidden-directions-D3-the-law-derived.md",
+   "rel": "part_of",
+   "to": "series:preferred-directions"
+  },
+  {
+   "from": "appendix:_appendices/2026-08-19-forbidden-directions-D3-the-law-derived.md",
+   "rel": "uses_layout",
+   "to": "layout:distill"
+  },
+  {
+   "from": "appendix:_appendices/2026-08-20-forbidden-directions-D4-geodesic-flow.md",
+   "rel": "part_of",
+   "to": "series:preferred-directions"
+  },
+  {
+   "from": "appendix:_appendices/2026-08-20-forbidden-directions-D4-geodesic-flow.md",
+   "rel": "uses_layout",
+   "to": "layout:distill"
+  },
+  {
+   "from": "appendix:_appendices/2026-08-21-forbidden-directions-D5-gradient-formula.md",
+   "rel": "part_of",
+   "to": "series:preferred-directions"
+  },
+  {
+   "from": "appendix:_appendices/2026-08-21-forbidden-directions-D5-gradient-formula.md",
+   "rel": "uses_layout",
+   "to": "layout:distill"
+  },
+  {
+   "from": "article:_articles/2026-09-05-magnetic-flux-lifts.md",
+   "rel": "uses_layout",
+   "to": "layout:distill"
+  },
+  {
+   "from": "article:_articles/2026-10-07-se2-conjugate-locus.md",
+   "rel": "includes",
+   "to": "include:se2-assets.html"
+  },
+  {
+   "from": "article:_articles/2026-10-07-se2-conjugate-locus.md",
+   "rel": "includes",
+   "to": "include:se2-figure.html"
+  },
+  {
+   "from": "article:_articles/2026-10-07-se2-conjugate-locus.md",
+   "rel": "links_research",
+   "to": "asset:/public/research/se2/editions/e9065a352b303960117241373817571653b7a00011860aa3004d1e1c8b164405/first_caustic_se2.tex"
+  },
+  {
+   "from": "article:_articles/2026-10-07-se2-conjugate-locus.md",
+   "rel": "links_research",
+   "to": "asset:/public/research/se2/first_caustic_se2.pdf"
+  },
+  {
+   "from": "article:_articles/2026-10-07-se2-conjugate-locus.md",
+   "rel": "links_research",
+   "to": "asset:/public/research/se2/first_caustic_se2.tex"
+  },
+  {
+   "from": "article:_articles/2026-10-07-se2-conjugate-locus.md",
+   "rel": "links_research",
+   "to": "asset:/public/research/se2/se2-provenance.json"
+  },
+  {
+   "from": "article:_articles/2026-10-07-se2-conjugate-locus.md",
+   "rel": "loads",
+   "to": "asset:/public/js/se2/article-passages.js"
+  },
+  {
+   "from": "article:_articles/2026-10-07-se2-conjugate-locus.md",
+   "rel": "uses_layout",
+   "to": "layout:distill"
+  },
+  {
+   "from": "article:_articles/2026-10-07-se2-conjugate-times.md",
+   "rel": "includes",
+   "to": "include:se2-assets.html"
+  },
+  {
+   "from": "article:_articles/2026-10-07-se2-conjugate-times.md",
+   "rel": "includes",
+   "to": "include:se2-figure.html"
+  },
+  {
+   "from": "article:_articles/2026-10-07-se2-conjugate-times.md",
+   "rel": "links_research",
+   "to": "asset:/public/research/se2/bracket-endpoints.zip"
+  },
+  {
+   "from": "article:_articles/2026-10-07-se2-conjugate-times.md",
+   "rel": "links_research",
+   "to": "asset:/public/research/se2/coefficient-sign-chart.zip"
+  },
+  {
+   "from": "article:_articles/2026-10-07-se2-conjugate-times.md",
+   "rel": "links_research",
+   "to": "asset:/public/research/se2/conjugate_times_se2.pdf"
+  },
+  {
+   "from": "article:_articles/2026-10-07-se2-conjugate-times.md",
+   "rel": "links_research",
+   "to": "asset:/public/research/se2/conjugate_times_se2.tex"
+  },
+  {
+   "from": "article:_articles/2026-10-07-se2-conjugate-times.md",
+   "rel": "links_research",
+   "to": "asset:/public/research/se2/conjugate-times-folded-phase.pdf"
+  },
+  {
+   "from": "article:_articles/2026-10-07-se2-conjugate-times.md",
+   "rel": "links_research",
+   "to": "asset:/public/research/se2/conjugate-times-review.zip"
+  },
+  {
+   "from": "article:_articles/2026-10-07-se2-conjugate-times.md",
+   "rel": "links_research",
+   "to": "asset:/public/research/se2/corner-finiteness.zip"
+  },
+  {
+   "from": "article:_articles/2026-10-07-se2-conjugate-times.md",
+   "rel": "links_research",
+   "to": "asset:/public/research/se2/editions/69d016b9c5f96c98ac0fc534838f99af7d8c05095c53c8a3a1a5dfbd0b2f694d/conjugate_times_se2.tex"
+  },
+  {
+   "from": "article:_articles/2026-10-07-se2-conjugate-times.md",
+   "rel": "links_research",
+   "to": "asset:/public/research/se2/exact-cell-count.zip"
+  },
+  {
+   "from": "article:_articles/2026-10-07-se2-conjugate-times.md",
+   "rel": "links_research",
+   "to": "asset:/public/research/se2/exceptional-phase.zip"
+  },
+  {
+   "from": "article:_articles/2026-10-07-se2-conjugate-times.md",
+   "rel": "links_research",
+   "to": "asset:/public/research/se2/first-root-dependence.zip"
+  },
+  {
+   "from": "article:_articles/2026-10-07-se2-conjugate-times.md",
+   "rel": "links_research",
+   "to": "asset:/public/research/se2/floquet-form.zip"
+  },
+  {
+   "from": "article:_articles/2026-10-07-se2-conjugate-times.md",
+   "rel": "links_research",
+   "to": "asset:/public/research/se2/interior-tangencies.zip"
+  },
+  {
+   "from": "article:_articles/2026-10-07-se2-conjugate-times.md",
+   "rel": "links_research",
+   "to": "asset:/public/research/se2/large-index-law.zip"
+  },
+  {
+   "from": "article:_articles/2026-10-07-se2-conjugate-times.md",
+   "rel": "links_research",
+   "to": "asset:/public/research/se2/ordinary-cell-endpoints.zip"
+  },
+  {
+   "from": "article:_articles/2026-10-07-se2-conjugate-times.md",
+   "rel": "links_research",
+   "to": "asset:/public/research/se2/riccati-deficit.zip"
+  },
+  {
+   "from": "article:_articles/2026-10-07-se2-conjugate-times.md",
+   "rel": "links_research",
+   "to": "asset:/public/research/se2/se2-provenance.json"
+  },
+  {
+   "from": "article:_articles/2026-10-07-se2-conjugate-times.md",
+   "rel": "links_research",
+   "to": "asset:/public/research/se2/signed-crossing-order.zip"
+  },
+  {
+   "from": "article:_articles/2026-10-07-se2-conjugate-times.md",
+   "rel": "loads",
+   "to": "asset:/public/js/se2/article-passages.js"
+  },
+  {
+   "from": "article:_articles/2026-10-07-se2-conjugate-times.md",
+   "rel": "uses_layout",
+   "to": "layout:distill"
+  },
+  {
+   "from": "article:_articles/2026-10-07-se2-geodesic-counts.md",
+   "rel": "includes",
+   "to": "include:se2-assets.html"
+  },
+  {
+   "from": "article:_articles/2026-10-07-se2-geodesic-counts.md",
+   "rel": "includes",
+   "to": "include:se2-figure.html"
+  },
+  {
+   "from": "article:_articles/2026-10-07-se2-geodesic-counts.md",
+   "rel": "links_research",
+   "to": "asset:/public/research/se2/inversion_counts_se2.pdf"
+  },
+  {
+   "from": "article:_articles/2026-10-07-se2-geodesic-counts.md",
+   "rel": "links_research",
+   "to": "asset:/public/research/se2/inversion_counts_se2.tex"
+  },
+  {
+   "from": "article:_articles/2026-10-07-se2-geodesic-counts.md",
+   "rel": "links_research",
+   "to": "asset:/public/research/se2/se2-provenance.json"
+  },
+  {
+   "from": "article:_articles/2026-10-07-se2-geodesic-counts.md",
+   "rel": "loads",
+   "to": "asset:/public/js/se2/article-passages.js"
+  },
+  {
+   "from": "article:_articles/2026-10-07-se2-geodesic-counts.md",
+   "rel": "uses_layout",
+   "to": "layout:distill"
+  },
+  {
+   "from": "asset:/public/js/proof-atlas-ai-sample.js",
+   "rel": "fetches",
+   "to": "asset:/public/data/proof-atlas/goedel-sample/"
+  },
+  {
+   "from": "asset:/public/js/proof-atlas-let-pools.js",
+   "rel": "fetches",
+   "to": "asset:/public/data/proof-atlas/let-result-pools/"
+  },
+  {
+   "from": "asset:/public/js/proof-atlas-library.js",
+   "rel": "fetches",
+   "to": "asset:/public/data/proof-atlas/compiled-replay/"
+  },
+  {
+   "from": "asset:/public/js/proof-atlas-library.js",
+   "rel": "fetches",
+   "to": "asset:/public/data/proof-atlas/constructors-manifest.js"
+  },
+  {
+   "from": "asset:/public/js/proof-atlas-library.js",
+   "rel": "fetches",
+   "to": "asset:/public/data/proof-atlas/goedel-sample/NOTICE.txt"
+  },
+  {
+   "from": "asset:/public/js/proof-atlas-library.js",
+   "rel": "fetches",
+   "to": "asset:/public/data/proof-atlas/large-source-cuts-manifest.js"
+  },
+  {
+   "from": "asset:/public/js/proof-atlas-library.js",
+   "rel": "fetches",
+   "to": "asset:/public/data/proof-atlas/native-query-pages-manifest.js"
+  },
+  {
+   "from": "asset:/public/js/proof-atlas-library.js",
+   "rel": "fetches",
+   "to": "asset:/public/data/proof-atlas/packet-query-pages-manifest.js"
+  },
+  {
+   "from": "asset:/public/js/proof-atlas-library.js",
+   "rel": "fetches",
+   "to": "asset:/public/data/proof-atlas/source-pages-manifest.js"
+  },
+  {
+   "from": "asset:/public/js/riemann-zeta-anim.js",
+   "rel": "fetches",
+   "to": "asset:/public/data/riemann-zeta/"
+  },
+  {
+   "from": "page:404.html",
+   "rel": "uses_layout",
+   "to": "layout:default"
+  },
+  {
+   "from": "page:about.html",
+   "rel": "includes",
+   "to": "include:email_box.html"
+  },
+  {
+   "from": "page:about.html",
+   "rel": "includes",
+   "to": "include:publications_list.html"
+  },
+  {
+   "from": "page:about.html",
+   "rel": "uses_layout",
+   "to": "layout:page"
+  },
+  {
+   "from": "page:archives.html",
+   "rel": "uses_layout",
+   "to": "layout:page"
+  },
+  {
+   "from": "page:articles.markdown",
+   "rel": "includes",
+   "to": "include:publications_list.html"
+  },
+  {
+   "from": "page:articles.markdown",
+   "rel": "uses_layout",
+   "to": "layout:page"
+  },
+  {
+   "from": "page:categories.html",
+   "rel": "includes",
+   "to": "include:categories_list"
+  },
+  {
+   "from": "page:categories.html",
+   "rel": "includes",
+   "to": "include:pages_list"
+  },
+  {
+   "from": "page:categories.html",
+   "rel": "uses_layout",
+   "to": "layout:page"
+  },
+  {
+   "from": "page:index.html",
+   "rel": "uses_layout",
+   "to": "layout:default"
+  },
+  {
+   "from": "page:lab.html",
+   "rel": "uses_layout",
+   "to": "layout:default"
+  },
+  {
+   "from": "page:projects.markdown",
+   "rel": "styled_by",
+   "to": "asset:/public/css/projects.css"
+  },
+  {
+   "from": "page:projects.markdown",
+   "rel": "uses_layout",
+   "to": "layout:default"
+  },
+  {
+   "from": "page:projects/geometry-of-seeing.md",
+   "rel": "uses_layout",
+   "to": "layout:distill"
+  },
+  {
+   "from": "page:projects/proof-atlas/app/index.html",
+   "rel": "links_data",
+   "to": "asset:/public/data/proof-atlas/crossing-article-index.js"
+  },
+  {
+   "from": "page:projects/proof-atlas/app/index.html",
+   "rel": "links_data",
+   "to": "asset:/public/data/proof-atlas/crossing-declarations.js"
+  },
+  {
+   "from": "page:projects/proof-atlas/app/index.html",
+   "rel": "links_data",
+   "to": "asset:/public/data/proof-atlas/crossing-structure.js"
+  },
+  {
+   "from": "page:projects/proof-atlas/app/index.html",
+   "rel": "links_data",
+   "to": "asset:/public/data/proof-atlas/crossing-terms.js"
+  },
+  {
+   "from": "page:projects/proof-atlas/app/index.html",
+   "rel": "links_data",
+   "to": "asset:/public/data/proof-atlas/lean-expr-grammar.js"
+  },
+  {
+   "from": "page:projects/proof-atlas/app/index.html",
+   "rel": "loads",
+   "to": "asset:/public/js/proof-atlas-application-map.js"
+  },
+  {
+   "from": "page:projects/proof-atlas/app/index.html",
+   "rel": "loads",
+   "to": "asset:/public/js/proof-atlas-application-navigation.js"
+  },
+  {
+   "from": "page:projects/proof-atlas/app/index.html",
+   "rel": "loads",
+   "to": "asset:/public/js/proof-atlas-article-index.js"
+  },
+  {
+   "from": "page:projects/proof-atlas/app/index.html",
+   "rel": "loads",
+   "to": "asset:/public/js/proof-atlas-library-data.js"
+  },
+  {
+   "from": "page:projects/proof-atlas/app/index.html",
+   "rel": "loads",
+   "to": "asset:/public/js/proof-atlas-reader.js"
+  },
+  {
+   "from": "page:projects/proof-atlas/app/index.html",
+   "rel": "loads",
+   "to": "asset:/public/js/proof-atlas-term-reader.js"
+  },
+  {
+   "from": "page:projects/proof-atlas/app/index.html",
+   "rel": "loads",
+   "to": "asset:/public/js/proof-atlas.js"
+  },
+  {
+   "from": "page:projects/proof-atlas/app/index.html",
+   "rel": "styled_by",
+   "to": "asset:/public/css/proof-atlas.css"
+  },
+  {
+   "from": "page:projects/proof-atlas/app/index.html",
+   "rel": "uses_layout",
+   "to": "layout:default"
+  },
+  {
+   "from": "page:projects/proof-atlas/article/index.html",
+   "rel": "includes",
+   "to": "include:proof-atlas-reading-tools.html"
+  },
+  {
+   "from": "page:projects/proof-atlas/article/index.html",
+   "rel": "links_research",
+   "to": "asset:/public/research/se2/article-figures/higher_cells_strip.svg"
+  },
+  {
+   "from": "page:projects/proof-atlas/article/index.html",
+   "rel": "links_research",
+   "to": "asset:/public/research/se2/article-figures/manuscript_first_root_map.svg"
+  },
+  {
+   "from": "page:projects/proof-atlas/article/index.html",
+   "rel": "links_research",
+   "to": "asset:/public/research/se2/article-figures/manuscript_sign_chart.svg"
+  },
+  {
+   "from": "page:projects/proof-atlas/article/index.html",
+   "rel": "links_research",
+   "to": "asset:/public/research/se2/article-figures/manuscript_zero_curve.svg"
+  },
+  {
+   "from": "page:projects/proof-atlas/article/index.html",
+   "rel": "links_research",
+   "to": "asset:/public/research/se2/conjugate_times_se2.pdf"
+  },
+  {
+   "from": "page:projects/proof-atlas/article/index.html",
+   "rel": "links_research",
+   "to": "asset:/public/research/se2/conjugate_times_se2.tex"
+  },
+  {
+   "from": "page:projects/proof-atlas/article/index.html",
+   "rel": "styled_by",
+   "to": "asset:/public/css/proof-atlas-article.css"
+  },
+  {
+   "from": "page:projects/proof-atlas/article/index.html",
+   "rel": "uses_layout",
+   "to": "layout:distill"
+  },
+  {
+   "from": "page:projects/proof-atlas/grammar/index.html",
+   "rel": "links_data",
+   "to": "asset:/public/data/proof-atlas/crossing-structure.js"
+  },
+  {
+   "from": "page:projects/proof-atlas/grammar/index.html",
+   "rel": "links_data",
+   "to": "asset:/public/data/proof-atlas/lean-expr-grammar.js"
+  },
+  {
+   "from": "page:projects/proof-atlas/grammar/index.html",
+   "rel": "links_data",
+   "to": "asset:/public/data/proof-atlas/lean-syntax-reference.js"
+  },
+  {
+   "from": "page:projects/proof-atlas/grammar/index.html",
+   "rel": "loads",
+   "to": "asset:/public/js/proof-atlas-grammar.js"
+  },
+  {
+   "from": "page:projects/proof-atlas/grammar/index.html",
+   "rel": "styled_by",
+   "to": "asset:/public/css/proof-atlas.css"
+  },
+  {
+   "from": "page:projects/proof-atlas/grammar/index.html",
+   "rel": "uses_layout",
+   "to": "layout:default"
+  },
+  {
+   "from": "page:projects/proof-atlas/index.html",
+   "rel": "uses_layout",
+   "to": "layout:default"
+  },
+  {
+   "from": "page:projects/proof-atlas/language/index.html",
+   "rel": "links_data",
+   "to": "asset:/public/data/proof-atlas/lean-expr-grammar.js"
+  },
+  {
+   "from": "page:projects/proof-atlas/language/index.html",
+   "rel": "loads",
+   "to": "asset:/public/js/proof-atlas-constructor-diagram.js"
+  },
+  {
+   "from": "page:projects/proof-atlas/language/index.html",
+   "rel": "loads",
+   "to": "asset:/public/js/proof-atlas-language.js"
+  },
+  {
+   "from": "page:projects/proof-atlas/language/index.html",
+   "rel": "loads",
+   "to": "asset:/public/js/proof-atlas-scales.js"
+  },
+  {
+   "from": "page:projects/proof-atlas/language/index.html",
+   "rel": "styled_by",
+   "to": "asset:/public/css/proof-atlas-manual.css"
+  },
+  {
+   "from": "page:projects/proof-atlas/language/index.html",
+   "rel": "styled_by",
+   "to": "asset:/public/css/proof-atlas.css"
+  },
+  {
+   "from": "page:projects/proof-atlas/language/index.html",
+   "rel": "uses_layout",
+   "to": "layout:default"
+  },
+  {
+   "from": "page:projects/proof-atlas/library/index.html",
+   "rel": "includes",
+   "to": "include:proof-atlas-compiled-workspace.html"
+  },
+  {
+   "from": "page:projects/proof-atlas/library/index.html",
+   "rel": "links_data",
+   "to": "asset:/public/data/proof-atlas/application-types-manifest.js"
+  },
+  {
+   "from": "page:projects/proof-atlas/library/index.html",
+   "rel": "links_data",
+   "to": "asset:/public/data/proof-atlas/article-proof-steps.js"
+  },
+  {
+   "from": "page:projects/proof-atlas/library/index.html",
+   "rel": "links_data",
+   "to": "asset:/public/data/proof-atlas/beta-reductions-manifest.js"
+  },
+  {
+   "from": "page:projects/proof-atlas/library/index.html",
+   "rel": "links_data",
+   "to": "asset:/public/data/proof-atlas/compiled-replay-manifest.js"
+  },
+  {
+   "from": "page:projects/proof-atlas/library/index.html",
+   "rel": "links_data",
+   "to": "asset:/public/data/proof-atlas/compositional-types-manifest.js"
+  },
+  {
+   "from": "page:projects/proof-atlas/library/index.html",
+   "rel": "links_data",
+   "to": "asset:/public/data/proof-atlas/context-modules-manifest.js"
+  },
+  {
+   "from": "page:projects/proof-atlas/library/index.html",
+   "rel": "links_data",
+   "to": "asset:/public/data/proof-atlas/context-types-manifest.js"
+  },
+  {
+   "from": "page:projects/proof-atlas/library/index.html",
+   "rel": "links_data",
+   "to": "asset:/public/data/proof-atlas/eliminations-manifest.js"
+  },
+  {
+   "from": "page:projects/proof-atlas/library/index.html",
+   "rel": "links_data",
+   "to": "asset:/public/data/proof-atlas/goedel-sample-manifest.js"
+  },
+  {
+   "from": "page:projects/proof-atlas/library/index.html",
+   "rel": "links_data",
+   "to": "asset:/public/data/proof-atlas/lean-expr-grammar.js"
+  },
+  {
+   "from": "page:projects/proof-atlas/library/index.html",
+   "rel": "links_data",
+   "to": "asset:/public/data/proof-atlas/let-result-pools-manifest.js"
+  },
+  {
+   "from": "page:projects/proof-atlas/library/index.html",
+   "rel": "links_data",
+   "to": "asset:/public/data/proof-atlas/library-manifest.js"
+  },
+  {
+   "from": "page:projects/proof-atlas/library/index.html",
+   "rel": "links_data",
+   "to": "asset:/public/data/proof-atlas/occurrence-types-manifest.js"
+  },
+  {
+   "from": "page:projects/proof-atlas/library/index.html",
+   "rel": "links_data",
+   "to": "asset:/public/data/proof-atlas/packet-query-pages-manifest.js"
+  },
+  {
+   "from": "page:projects/proof-atlas/library/index.html",
+   "rel": "links_data",
+   "to": "asset:/public/data/proof-atlas/packet-types-manifest.js"
+  },
+  {
+   "from": "page:projects/proof-atlas/library/index.html",
+   "rel": "links_data",
+   "to": "asset:/public/data/proof-atlas/projected-context-modules-manifest.js"
+  },
+  {
+   "from": "page:projects/proof-atlas/library/index.html",
+   "rel": "links_data",
+   "to": "asset:/public/data/proof-atlas/projections-manifest.js"
+  },
+  {
+   "from": "page:projects/proof-atlas/library/index.html",
+   "rel": "links_data",
+   "to": "asset:/public/data/proof-atlas/recursion-examples-manifest.js"
+  },
+  {
+   "from": "page:projects/proof-atlas/library/index.html",
+   "rel": "links_data",
+   "to": "asset:/public/data/proof-atlas/reduced-replay-manifest.js"
+  },
+  {
+   "from": "page:projects/proof-atlas/library/index.html",
+   "rel": "links_data",
+   "to": "asset:/public/data/proof-atlas/source-references-manifest.js"
+  },
+  {
+   "from": "page:projects/proof-atlas/library/index.html",
+   "rel": "loads",
+   "to": "asset:/public/js/proof-atlas-ai-sample.js"
+  },
+  {
+   "from": "page:projects/proof-atlas/library/index.html",
+   "rel": "loads",
+   "to": "asset:/public/js/proof-atlas-beta-reduction.js"
+  },
+  {
+   "from": "page:projects/proof-atlas/library/index.html",
+   "rel": "loads",
+   "to": "asset:/public/js/proof-atlas-binding-uses.js"
+  },
+  {
+   "from": "page:projects/proof-atlas/library/index.html",
+   "rel": "loads",
+   "to": "asset:/public/js/proof-atlas-context-examples.js"
+  },
+  {
+   "from": "page:projects/proof-atlas/library/index.html",
+   "rel": "loads",
+   "to": "asset:/public/js/proof-atlas-context-module-examples.js"
+  },
+  {
+   "from": "page:projects/proof-atlas/library/index.html",
+   "rel": "loads",
+   "to": "asset:/public/js/proof-atlas-elimination.js"
+  },
+  {
+   "from": "page:projects/proof-atlas/library/index.html",
+   "rel": "loads",
+   "to": "asset:/public/js/proof-atlas-expression-views.js"
+  },
+  {
+   "from": "page:projects/proof-atlas/library/index.html",
+   "rel": "loads",
+   "to": "asset:/public/js/proof-atlas-let-pools.js"
+  },
+  {
+   "from": "page:projects/proof-atlas/library/index.html",
+   "rel": "loads",
+   "to": "asset:/public/js/proof-atlas-let-reduction.js"
+  },
+  {
+   "from": "page:projects/proof-atlas/library/index.html",
+   "rel": "loads",
+   "to": "asset:/public/js/proof-atlas-library-data.js"
+  },
+  {
+   "from": "page:projects/proof-atlas/library/index.html",
+   "rel": "loads",
+   "to": "asset:/public/js/proof-atlas-library.js"
+  },
+  {
+   "from": "page:projects/proof-atlas/library/index.html",
+   "rel": "loads",
+   "to": "asset:/public/js/proof-atlas-occurrence-types.js"
+  },
+  {
+   "from": "page:projects/proof-atlas/library/index.html",
+   "rel": "loads",
+   "to": "asset:/public/js/proof-atlas-packed-routes.js"
+  },
+  {
+   "from": "page:projects/proof-atlas/library/index.html",
+   "rel": "loads",
+   "to": "asset:/public/js/proof-atlas-proof-step-index.js"
+  },
+  {
+   "from": "page:projects/proof-atlas/library/index.html",
+   "rel": "loads",
+   "to": "asset:/public/js/proof-atlas-recursion-examples.js"
+  },
+  {
+   "from": "page:projects/proof-atlas/library/index.html",
+   "rel": "loads",
+   "to": "asset:/public/js/proof-atlas-recursive-inputs.js"
+  },
+  {
+   "from": "page:projects/proof-atlas/library/index.html",
+   "rel": "loads",
+   "to": "asset:/public/js/proof-atlas-source-reference-examples.js"
+  },
+  {
+   "from": "page:projects/proof-atlas/library/index.html",
+   "rel": "loads",
+   "to": "asset:/public/js/proof-atlas-source-references.js"
+  },
+  {
+   "from": "page:projects/proof-atlas/library/index.html",
+   "rel": "styled_by",
+   "to": "asset:/public/css/proof-atlas-library.css"
+  },
+  {
+   "from": "page:projects/proof-atlas/library/index.html",
+   "rel": "uses_layout",
+   "to": "layout:default"
+  },
+  {
+   "from": "page:projects/proof-atlas/manual/index.html",
+   "rel": "links_data",
+   "to": "asset:/public/data/proof-atlas/lean-expr-grammar.js"
+  },
+  {
+   "from": "page:projects/proof-atlas/manual/index.html",
+   "rel": "loads",
+   "to": "asset:/public/js/proof-atlas-constructor-diagram.js"
+  },
+  {
+   "from": "page:projects/proof-atlas/manual/index.html",
+   "rel": "loads",
+   "to": "asset:/public/js/proof-atlas-geometry-core.js"
+  },
+  {
+   "from": "page:projects/proof-atlas/manual/index.html",
+   "rel": "loads",
+   "to": "asset:/public/js/proof-atlas-library-data.js"
+  },
+  {
+   "from": "page:projects/proof-atlas/manual/index.html",
+   "rel": "loads",
+   "to": "asset:/public/js/proof-atlas-manual-examples.js"
+  },
+  {
+   "from": "page:projects/proof-atlas/manual/index.html",
+   "rel": "loads",
+   "to": "asset:/public/js/proof-atlas-manual.js"
+  },
+  {
+   "from": "page:projects/proof-atlas/manual/index.html",
+   "rel": "styled_by",
+   "to": "asset:/public/css/proof-atlas-manual.css"
+  },
+  {
+   "from": "page:projects/proof-atlas/manual/index.html",
+   "rel": "uses_layout",
+   "to": "layout:default"
+  },
+  {
+   "from": "page:projects/proof-atlas/se2-articles.html",
+   "rel": "links_research",
+   "to": "asset:/public/research/se2/reader/reader.css"
+  },
+  {
+   "from": "page:projects/proof-atlas/se2-articles.html",
+   "rel": "links_research",
+   "to": "asset:/public/research/se2/reader/reader.js"
+  },
+  {
+   "from": "page:projects/proof-atlas/se2-articles.html",
+   "rel": "links_research",
+   "to": "asset:/public/research/se2/se2-article-bridges.zip"
+  },
+  {
+   "from": "page:projects/proof-atlas/se2-articles.html",
+   "rel": "uses_layout",
+   "to": "layout:default"
+  },
+  {
+   "from": "page:projects/proof-atlas/se2-proof-reference.html",
+   "rel": "links_research",
+   "to": "asset:/public/research/se2/article-occurrences.json"
+  },
+  {
+   "from": "page:projects/proof-atlas/se2-proof-reference.html",
+   "rel": "links_research",
+   "to": "asset:/public/research/se2/se2-article-bridges.zip"
+  },
+  {
+   "from": "page:projects/proof-atlas/se2-proof-reference.html",
+   "rel": "links_research",
+   "to": "asset:/public/research/se2/se2-cusp-certificate-objects.zip"
+  },
+  {
+   "from": "page:projects/proof-atlas/se2-proof-reference.html",
+   "rel": "uses_layout",
+   "to": "layout:default"
+  },
+  {
+   "from": "page:tags.html",
+   "rel": "includes",
+   "to": "include:pages_list"
+  },
+  {
+   "from": "page:tags.html",
+   "rel": "includes",
+   "to": "include:tags_list"
+  },
+  {
+   "from": "page:tags.html",
+   "rel": "uses_layout",
+   "to": "layout:page"
+  },
+  {
+   "from": "post:_posts/2014-11-20-ssd-definitive-guide.markdown",
+   "rel": "uses_layout",
+   "to": "layout:post"
+  },
+  {
+   "from": "post:_posts/2014-11-24-manage-wisely-cache-setting-ceph.markdown",
+   "rel": "uses_layout",
+   "to": "layout:post"
+  },
+  {
+   "from": "post:_posts/2014-11-26-speedup-your-kvm-migration-proxmox.markdown",
+   "rel": "uses_layout",
+   "to": "layout:post"
+  },
+  {
+   "from": "post:_posts/2014-12-16-encoding-hell-grep-and-iconv-salvage.markdown",
+   "rel": "uses_layout",
+   "to": "layout:post"
+  },
+  {
+   "from": "post:_posts/2015-01-22-block-denial-of-service-wordpress-joomla-drupal-fail2ban.markdown",
+   "rel": "uses_layout",
+   "to": "layout:post"
+  },
+  {
+   "from": "post:_posts/2015-01-23-speedup-mysql-tmpfs-linux.markdown",
+   "rel": "uses_layout",
+   "to": "layout:post"
+  },
+  {
+   "from": "post:_posts/2015-01-30-get-file-creation-time-on-linux-with-ext4.markdown",
+   "rel": "uses_layout",
+   "to": "layout:post"
+  },
+  {
+   "from": "post:_posts/2015-02-17-find-all-tables-without-primary-key-in-mysql.markdown",
+   "rel": "uses_layout",
+   "to": "layout:post"
+  },
+  {
+   "from": "post:_posts/2015-02-17-the-rmagick-gem-trouble-on-linux.markdown",
+   "rel": "uses_layout",
+   "to": "layout:post"
+  },
+  {
+   "from": "post:_posts/2015-02-24-subversion-commands-and-manipulation-tips.markdown",
+   "rel": "uses_layout",
+   "to": "layout:post"
+  },
+  {
+   "from": "post:_posts/2015-02-27-allow-optional-trailing-slash-in-apache-with-rewrite-module.markdown",
+   "rel": "uses_layout",
+   "to": "layout:post"
+  },
+  {
+   "from": "post:_posts/2015-02-27-encode-string-to-html-entities-jquery.markdown",
+   "rel": "uses_layout",
+   "to": "layout:post"
+  },
+  {
+   "from": "post:_posts/2015-04-10-current-projects-elliptic-email2db-blog-obre.markdown",
+   "rel": "uses_layout",
+   "to": "layout:post"
+  },
+  {
+   "from": "post:_posts/2015-04-10-learning-nosql-php-and-linux-scalability.markdown",
+   "rel": "uses_layout",
+   "to": "layout:page"
+  },
+  {
+   "from": "post:_posts/2015-04-20-fail2ban-starting-error-ubuntu.markdown",
+   "rel": "uses_layout",
+   "to": "layout:post"
+  },
+  {
+   "from": "post:_posts/2015-05-18-apache2-ah01630-client-denied-by-server-configuration.markdown",
+   "rel": "uses_layout",
+   "to": "layout:post"
+  },
+  {
+   "from": "post:_posts/2015-06-05-clone-repository-from-svn-to-git.markdown",
+   "rel": "uses_layout",
+   "to": "layout:post"
+  },
+  {
+   "from": "post:_posts/2015-12-06-remove-old-kernels.markdown",
+   "rel": "uses_layout",
+   "to": "layout:post"
+  },
+  {
+   "from": "post:_posts/2015-12-08-show-git-branch-in-shell-bash.markdown",
+   "rel": "uses_layout",
+   "to": "layout:post"
+  },
+  {
+   "from": "post:_posts/2016-05-01-oracle-fixed-length-char-field-in-django-model.markdown",
+   "rel": "uses_layout",
+   "to": "layout:post"
+  },
+  {
+   "from": "post:_posts/2016-05-24-find-and-substitute-string-sed-linux.markdown",
+   "rel": "uses_layout",
+   "to": "layout:post"
+  },
+  {
+   "from": "post:_posts/2017-03-14-convert-http-to-https-links-sed-linux.markdown",
+   "rel": "uses_layout",
+   "to": "layout:post"
+  },
+  {
+   "from": "post:_posts/2017-03-27-ceph-proxmox-surviving-guide.markdown",
+   "rel": "uses_layout",
+   "to": "layout:post"
+  },
+  {
+   "from": "post:_posts/2017-05-16-jsconf-takeaway.markdown",
+   "rel": "uses_layout",
+   "to": "layout:post"
+  },
+  {
+   "from": "post:_posts/2018-02-13-compile-opencv-in-one-line.markdown",
+   "rel": "uses_layout",
+   "to": "layout:post"
+  },
+  {
+   "from": "post:_posts/2019-11-11-how-to-fully-automate-a-store.markdown",
+   "rel": "uses_layout",
+   "to": "layout:post"
+  },
+  {
+   "from": "post:_posts/2019-11-28-software-2-0.markdown",
+   "rel": "uses_layout",
+   "to": "layout:post"
+  },
+  {
+   "from": "post:_posts/2022-11-27-docker-cleanup.markdown",
+   "rel": "uses_layout",
+   "to": "layout:post"
+  },
+  {
+   "from": "post:_posts/2022-12-02-monitor-gpu-utilization-nvidia-smi.markdown",
+   "rel": "uses_layout",
+   "to": "layout:post"
+  },
+  {
+   "from": "post:_posts/2022-12-03-fix-error-matplotlib-is-currently-using-agg.markdown",
+   "rel": "uses_layout",
+   "to": "layout:post"
+  },
+  {
+   "from": "post:_posts/2022-12-09-find-all-tables-without-primary-key-in-postgresql.markdown",
+   "rel": "uses_layout",
+   "to": "layout:post"
+  },
+  {
+   "from": "post:_posts/2022-12-18-one-pager-training-resnet-on-imagenet.markdown",
+   "rel": "has_thumbnail",
+   "to": "asset:/public/img/posts/resnet50.svg"
+  },
+  {
+   "from": "post:_posts/2022-12-18-one-pager-training-resnet-on-imagenet.markdown",
+   "rel": "uses_layout",
+   "to": "layout:post"
+  },
+  {
+   "from": "post:_posts/2025-06-27-foundation-models.markdown",
+   "rel": "has_thumbnail",
+   "to": "asset:/public/img/posts/foundation-models.svg"
+  },
+  {
+   "from": "post:_posts/2025-06-27-foundation-models.markdown",
+   "rel": "uses_layout",
+   "to": "layout:distill"
+  },
+  {
+   "from": "post:_posts/2026-04-25-geometry-of-seeing-visual-cortex-se2.md",
+   "rel": "has_thumbnail",
+   "to": "asset:/public/img/posts/geometry-seeing-1.svg"
+  },
+  {
+   "from": "post:_posts/2026-04-25-geometry-of-seeing-visual-cortex-se2.md",
+   "rel": "includes",
+   "to": "include:research-program-timeline.html"
+  },
+  {
+   "from": "post:_posts/2026-04-25-geometry-of-seeing-visual-cortex-se2.md",
+   "rel": "links_data",
+   "to": "asset:/public/data/v1_geodesics.js"
+  },
+  {
+   "from": "post:_posts/2026-04-25-geometry-of-seeing-visual-cortex-se2.md",
+   "rel": "links_data",
+   "to": "asset:/public/data/v1_geodesics.json"
+  },
+  {
+   "from": "post:_posts/2026-04-25-geometry-of-seeing-visual-cortex-se2.md",
+   "rel": "part_of",
+   "to": "series:geometry-of-seeing"
+  },
+  {
+   "from": "post:_posts/2026-04-25-geometry-of-seeing-visual-cortex-se2.md",
+   "rel": "uses_layout",
+   "to": "layout:distill"
+  },
+  {
+   "from": "post:_posts/2026-04-28-geometry-of-seeing-elastica-jacobi.md",
+   "rel": "has_thumbnail",
+   "to": "asset:/public/img/posts/geometry-seeing-2.svg"
+  },
+  {
+   "from": "post:_posts/2026-04-28-geometry-of-seeing-elastica-jacobi.md",
+   "rel": "part_of",
+   "to": "series:geometry-of-seeing"
+  },
+  {
+   "from": "post:_posts/2026-04-28-geometry-of-seeing-elastica-jacobi.md",
+   "rel": "uses_layout",
+   "to": "layout:distill"
+  },
+  {
+   "from": "post:_posts/2026-05-05-geometry-of-seeing-maxwell-strata.md",
+   "rel": "has_thumbnail",
+   "to": "asset:/public/img/posts/geometry-seeing-3.svg"
+  },
+  {
+   "from": "post:_posts/2026-05-05-geometry-of-seeing-maxwell-strata.md",
+   "rel": "loads",
+   "to": "asset:/public/js/elliptic-core.js"
+  },
+  {
+   "from": "post:_posts/2026-05-05-geometry-of-seeing-maxwell-strata.md",
+   "rel": "part_of",
+   "to": "series:geometry-of-seeing"
+  },
+  {
+   "from": "post:_posts/2026-05-05-geometry-of-seeing-maxwell-strata.md",
+   "rel": "uses_layout",
+   "to": "layout:distill"
+  },
+  {
+   "from": "post:_posts/2026-05-15-geometry-of-seeing-cut-time-open-problem.md",
+   "rel": "has_thumbnail",
+   "to": "asset:/public/img/posts/geometry-seeing-4.svg"
+  },
+  {
+   "from": "post:_posts/2026-05-15-geometry-of-seeing-cut-time-open-problem.md",
+   "rel": "loads",
+   "to": "asset:/public/js/elliptic-core.js"
+  },
+  {
+   "from": "post:_posts/2026-05-15-geometry-of-seeing-cut-time-open-problem.md",
+   "rel": "part_of",
+   "to": "series:geometry-of-seeing"
+  },
+  {
+   "from": "post:_posts/2026-05-15-geometry-of-seeing-cut-time-open-problem.md",
+   "rel": "uses_layout",
+   "to": "layout:distill"
+  },
+  {
+   "from": "post:_posts/2026-07-03-geometry-of-cosmic-web-research-program.md",
+   "rel": "has_thumbnail",
+   "to": "asset:/public/img/posts/cosmic-web-1.svg"
+  },
+  {
+   "from": "post:_posts/2026-07-03-geometry-of-cosmic-web-research-program.md",
+   "rel": "includes",
+   "to": "include:research-program-timeline.html"
+  },
+  {
+   "from": "post:_posts/2026-07-03-geometry-of-cosmic-web-research-program.md",
+   "rel": "part_of",
+   "to": "series:geometry-of-cosmic-web"
+  },
+  {
+   "from": "post:_posts/2026-07-03-geometry-of-cosmic-web-research-program.md",
+   "rel": "shows",
+   "to": "asset:/public/img/posts/cosmic-web-real-camels-slice.png"
+  },
+  {
+   "from": "post:_posts/2026-07-03-geometry-of-cosmic-web-research-program.md",
+   "rel": "uses_layout",
+   "to": "layout:distill"
+  },
+  {
+   "from": "post:_posts/2026-07-04-cosmic-web-two-models.md",
+   "rel": "has_thumbnail",
+   "to": "asset:/public/img/posts/cosmic-web-2.svg"
+  },
+  {
+   "from": "post:_posts/2026-07-04-cosmic-web-two-models.md",
+   "rel": "links_data",
+   "to": "asset:/public/data/cosmic-web/post_data.js"
+  },
+  {
+   "from": "post:_posts/2026-07-04-cosmic-web-two-models.md",
+   "rel": "part_of",
+   "to": "series:geometry-of-cosmic-web"
+  },
+  {
+   "from": "post:_posts/2026-07-04-cosmic-web-two-models.md",
+   "rel": "shows",
+   "to": "asset:/public/img/posts/cosmic-web/"
+  },
+  {
+   "from": "post:_posts/2026-07-04-cosmic-web-two-models.md",
+   "rel": "shows",
+   "to": "asset:/public/img/posts/cosmic-web/slice_curved_2500.png"
+  },
+  {
+   "from": "post:_posts/2026-07-04-cosmic-web-two-models.md",
+   "rel": "shows",
+   "to": "asset:/public/img/posts/cosmic-web/three_universes.png"
+  },
+  {
+   "from": "post:_posts/2026-07-04-cosmic-web-two-models.md",
+   "rel": "uses_layout",
+   "to": "layout:distill"
+  },
+  {
+   "from": "post:_posts/2026-07-11-cosmic-web-spacetime-geometry.md",
+   "rel": "has_thumbnail",
+   "to": "asset:/public/img/posts/cosmic-web-3.svg"
+  },
+  {
+   "from": "post:_posts/2026-07-11-cosmic-web-spacetime-geometry.md",
+   "rel": "part_of",
+   "to": "series:geometry-of-cosmic-web"
+  },
+  {
+   "from": "post:_posts/2026-07-11-cosmic-web-spacetime-geometry.md",
+   "rel": "uses_layout",
+   "to": "layout:distill"
+  },
+  {
+   "from": "post:_posts/2026-07-15-caustics-to-groups-research-program.md",
+   "rel": "has_thumbnail",
+   "to": "asset:/public/img/posts/caustics-groups-1.svg"
+  },
+  {
+   "from": "post:_posts/2026-07-15-caustics-to-groups-research-program.md",
+   "rel": "part_of",
+   "to": "series:caustics-to-groups"
+  },
+  {
+   "from": "post:_posts/2026-07-15-caustics-to-groups-research-program.md",
+   "rel": "uses_layout",
+   "to": "layout:distill"
+  },
+  {
+   "from": "post:_posts/2026-07-18-caustics-to-groups-forward-map.md",
+   "rel": "has_thumbnail",
+   "to": "asset:/public/img/posts/caustics-groups-2.svg"
+  },
+  {
+   "from": "post:_posts/2026-07-18-caustics-to-groups-forward-map.md",
+   "rel": "part_of",
+   "to": "series:caustics-to-groups"
+  },
+  {
+   "from": "post:_posts/2026-07-18-caustics-to-groups-forward-map.md",
+   "rel": "uses_layout",
+   "to": "layout:distill"
+  },
+  {
+   "from": "post:_posts/2026-07-22-caustics-to-groups-inverse-map.md",
+   "rel": "has_thumbnail",
+   "to": "asset:/public/img/posts/caustics-groups-3.svg"
+  },
+  {
+   "from": "post:_posts/2026-07-22-caustics-to-groups-inverse-map.md",
+   "rel": "part_of",
+   "to": "series:caustics-to-groups"
+  },
+  {
+   "from": "post:_posts/2026-07-22-caustics-to-groups-inverse-map.md",
+   "rel": "uses_layout",
+   "to": "layout:distill"
+  },
+  {
+   "from": "post:_posts/2026-07-26-caustics-to-groups-in-the-wild.md",
+   "rel": "has_thumbnail",
+   "to": "asset:/public/img/posts/caustics-groups-4.svg"
+  },
+  {
+   "from": "post:_posts/2026-07-26-caustics-to-groups-in-the-wild.md",
+   "rel": "part_of",
+   "to": "series:caustics-to-groups"
+  },
+  {
+   "from": "post:_posts/2026-07-26-caustics-to-groups-in-the-wild.md",
+   "rel": "shows",
+   "to": "asset:/public/img/posts/cosmic-web-real-camels-slice.png"
+  },
+  {
+   "from": "post:_posts/2026-07-26-caustics-to-groups-in-the-wild.md",
+   "rel": "uses_layout",
+   "to": "layout:distill"
+  },
+  {
+   "from": "post:_posts/2026-08-05-forbidden-directions-research-program.md",
+   "rel": "has_thumbnail",
+   "to": "asset:/public/img/posts/forbidden-directions-1.svg"
+  },
+  {
+   "from": "post:_posts/2026-08-05-forbidden-directions-research-program.md",
+   "rel": "includes",
+   "to": "include:research-program-timeline.html"
+  },
+  {
+   "from": "post:_posts/2026-08-05-forbidden-directions-research-program.md",
+   "rel": "part_of",
+   "to": "series:preferred-directions"
+  },
+  {
+   "from": "post:_posts/2026-08-05-forbidden-directions-research-program.md",
+   "rel": "uses_layout",
+   "to": "layout:distill"
+  },
+  {
+   "from": "post:_posts/2026-08-08-forbidden-directions-magnetic-contact.md",
+   "rel": "has_thumbnail",
+   "to": "asset:/public/img/posts/forbidden-directions-2.svg"
+  },
+  {
+   "from": "post:_posts/2026-08-08-forbidden-directions-magnetic-contact.md",
+   "rel": "part_of",
+   "to": "series:preferred-directions"
+  },
+  {
+   "from": "post:_posts/2026-08-08-forbidden-directions-magnetic-contact.md",
+   "rel": "uses_layout",
+   "to": "layout:distill"
+  },
+  {
+   "from": "post:_posts/2026-08-11-forbidden-directions-reading-gradient.md",
+   "rel": "has_thumbnail",
+   "to": "asset:/public/img/posts/forbidden-directions-3.svg"
+  },
+  {
+   "from": "post:_posts/2026-08-11-forbidden-directions-reading-gradient.md",
+   "rel": "part_of",
+   "to": "series:preferred-directions"
+  },
+  {
+   "from": "post:_posts/2026-08-11-forbidden-directions-reading-gradient.md",
+   "rel": "uses_layout",
+   "to": "layout:distill"
+  },
+  {
+   "from": "post:_posts/2026-08-14-forbidden-directions-finding-nulls.md",
+   "rel": "has_thumbnail",
+   "to": "asset:/public/img/posts/forbidden-directions-4.svg"
+  },
+  {
+   "from": "post:_posts/2026-08-14-forbidden-directions-finding-nulls.md",
+   "rel": "part_of",
+   "to": "series:preferred-directions"
+  },
+  {
+   "from": "post:_posts/2026-08-14-forbidden-directions-finding-nulls.md",
+   "rel": "shows",
+   "to": "asset:/public/img/posts/forbidden-directions-solar-null.png"
+  },
+  {
+   "from": "post:_posts/2026-08-14-forbidden-directions-finding-nulls.md",
+   "rel": "uses_layout",
+   "to": "layout:distill"
+  },
+  {
+   "from": "post:_posts/2026-08-24-forbidden-directions-null-gallery.md",
+   "rel": "has_thumbnail",
+   "to": "asset:/public/img/posts/forbidden-directions-5.svg"
+  },
+  {
+   "from": "post:_posts/2026-08-24-forbidden-directions-null-gallery.md",
+   "rel": "part_of",
+   "to": "series:preferred-directions"
+  },
+  {
+   "from": "post:_posts/2026-08-24-forbidden-directions-null-gallery.md",
+   "rel": "shows",
+   "to": "asset:/public/img/posts/forbidden-directions-hmi-triptych.png"
+  },
+  {
+   "from": "post:_posts/2026-08-24-forbidden-directions-null-gallery.md",
+   "rel": "shows",
+   "to": "asset:/public/img/posts/forbidden-directions-null-gallery.png"
+  },
+  {
+   "from": "post:_posts/2026-08-24-forbidden-directions-null-gallery.md",
+   "rel": "shows",
+   "to": "asset:/public/img/posts/forbidden-directions-r2-noise.png"
+  },
+  {
+   "from": "post:_posts/2026-08-24-forbidden-directions-null-gallery.md",
+   "rel": "shows",
+   "to": "asset:/public/img/posts/forbidden-directions-real-gallery.png"
+  },
+  {
+   "from": "post:_posts/2026-08-24-forbidden-directions-null-gallery.md",
+   "rel": "uses_layout",
+   "to": "layout:distill"
+  },
+  {
+   "from": "post:_posts/2026-08-27-forbidden-directions-transition-state.md",
+   "rel": "has_thumbnail",
+   "to": "asset:/public/img/posts/forbidden-directions-6.svg"
+  },
+  {
+   "from": "post:_posts/2026-08-27-forbidden-directions-transition-state.md",
+   "rel": "part_of",
+   "to": "series:preferred-directions"
+  },
+  {
+   "from": "post:_posts/2026-08-27-forbidden-directions-transition-state.md",
+   "rel": "shows",
+   "to": "asset:/public/img/posts/forbidden-directions-aia-flare.gif"
+  },
+  {
+   "from": "post:_posts/2026-08-27-forbidden-directions-transition-state.md",
+   "rel": "shows",
+   "to": "asset:/public/img/posts/forbidden-directions-aia-overlay.png"
+  },
+  {
+   "from": "post:_posts/2026-08-27-forbidden-directions-transition-state.md",
+   "rel": "shows",
+   "to": "asset:/public/img/posts/forbidden-directions-collider-anatomy.png"
+  },
+  {
+   "from": "post:_posts/2026-08-27-forbidden-directions-transition-state.md",
+   "rel": "shows",
+   "to": "asset:/public/img/posts/forbidden-directions-collider.png"
+  },
+  {
+   "from": "post:_posts/2026-08-27-forbidden-directions-transition-state.md",
+   "rel": "shows",
+   "to": "asset:/public/img/posts/forbidden-directions-coronal-skeleton.png"
+  },
+  {
+   "from": "post:_posts/2026-08-27-forbidden-directions-transition-state.md",
+   "rel": "shows",
+   "to": "asset:/public/img/posts/forbidden-directions-fold-crossover.png"
+  },
+  {
+   "from": "post:_posts/2026-08-27-forbidden-directions-transition-state.md",
+   "rel": "shows",
+   "to": "asset:/public/img/posts/forbidden-directions-magnetosphere.png"
+  },
+  {
+   "from": "post:_posts/2026-08-27-forbidden-directions-transition-state.md",
+   "rel": "shows",
+   "to": "asset:/public/img/posts/forbidden-directions-null-anatomy-earth.png"
+  },
+  {
+   "from": "post:_posts/2026-08-27-forbidden-directions-transition-state.md",
+   "rel": "shows",
+   "to": "asset:/public/img/posts/forbidden-directions-null-anatomy-sun.png"
+  },
+  {
+   "from": "post:_posts/2026-08-27-forbidden-directions-transition-state.md",
+   "rel": "shows",
+   "to": "asset:/public/img/posts/forbidden-directions-null-constellation.png"
+  },
+  {
+   "from": "post:_posts/2026-08-27-forbidden-directions-transition-state.md",
+   "rel": "shows",
+   "to": "asset:/public/img/posts/forbidden-directions-solar-hunt.png"
+  },
+  {
+   "from": "post:_posts/2026-08-27-forbidden-directions-transition-state.md",
+   "rel": "shows",
+   "to": "asset:/public/img/posts/forbidden-directions-solar-pair.png"
+  },
+  {
+   "from": "post:_posts/2026-08-27-forbidden-directions-transition-state.md",
+   "rel": "shows",
+   "to": "asset:/public/img/posts/forbidden-directions-stability-walls.png"
+  },
+  {
+   "from": "post:_posts/2026-08-27-forbidden-directions-transition-state.md",
+   "rel": "uses_layout",
+   "to": "layout:distill"
+  },
+  {
+   "from": "post:_posts/2026-08-30-forbidden-directions-litmus-tests.md",
+   "rel": "has_thumbnail",
+   "to": "asset:/public/img/posts/forbidden-directions-7.svg"
+  },
+  {
+   "from": "post:_posts/2026-08-30-forbidden-directions-litmus-tests.md",
+   "rel": "part_of",
+   "to": "series:preferred-directions"
+  },
+  {
+   "from": "post:_posts/2026-08-30-forbidden-directions-litmus-tests.md",
+   "rel": "shows",
+   "to": "asset:/public/img/posts/forbidden-directions-closed-form.png"
+  },
+  {
+   "from": "post:_posts/2026-08-30-forbidden-directions-litmus-tests.md",
+   "rel": "shows",
+   "to": "asset:/public/img/posts/forbidden-directions-emergence.png"
+  },
+  {
+   "from": "post:_posts/2026-08-30-forbidden-directions-litmus-tests.md",
+   "rel": "shows",
+   "to": "asset:/public/img/posts/forbidden-directions-race.png"
+  },
+  {
+   "from": "post:_posts/2026-08-30-forbidden-directions-litmus-tests.md",
+   "rel": "uses_layout",
+   "to": "layout:distill"
+  },
+  {
+   "from": "post:_posts/2026-09-02-forbidden-directions-jupiter.md",
+   "rel": "has_thumbnail",
+   "to": "asset:/public/img/posts/forbidden-directions-8.svg"
+  },
+  {
+   "from": "post:_posts/2026-09-02-forbidden-directions-jupiter.md",
+   "rel": "part_of",
+   "to": "series:preferred-directions"
+  },
+  {
+   "from": "post:_posts/2026-09-02-forbidden-directions-jupiter.md",
+   "rel": "shows",
+   "to": "asset:/public/img/posts/forbidden-directions-jupiter-anatomy.png"
+  },
+  {
+   "from": "post:_posts/2026-09-02-forbidden-directions-jupiter.md",
+   "rel": "shows",
+   "to": "asset:/public/img/posts/forbidden-directions-jupiter-dome.png"
+  },
+  {
+   "from": "post:_posts/2026-09-02-forbidden-directions-jupiter.md",
+   "rel": "shows",
+   "to": "asset:/public/img/posts/forbidden-directions-jupiter-field.png"
+  },
+  {
+   "from": "post:_posts/2026-09-02-forbidden-directions-jupiter.md",
+   "rel": "shows",
+   "to": "asset:/public/img/posts/forbidden-directions-jupiter-skeleton.png"
+  },
+  {
+   "from": "post:_posts/2026-09-02-forbidden-directions-jupiter.md",
+   "rel": "uses_layout",
+   "to": "layout:distill"
+  },
+  {
+   "from": "post:_posts/2026-10-07-se2-geodesics-research-program.md",
+   "rel": "has_thumbnail",
+   "to": "asset:/public/img/posts/se2-geodesics-program.svg"
+  },
+  {
+   "from": "post:_posts/2026-10-07-se2-geodesics-research-program.md",
+   "rel": "includes",
+   "to": "include:se2-assets.html"
+  },
+  {
+   "from": "post:_posts/2026-10-07-se2-geodesics-research-program.md",
+   "rel": "includes",
+   "to": "include:se2-figure.html"
+  },
+  {
+   "from": "post:_posts/2026-10-07-se2-geodesics-research-program.md",
+   "rel": "links_research",
+   "to": "asset:/public/research/se2/se2-article-bridges.zip"
+  },
+  {
+   "from": "post:_posts/2026-10-07-se2-geodesics-research-program.md",
+   "rel": "links_research",
+   "to": "asset:/public/research/se2/se2-provenance.json"
+  },
+  {
+   "from": "post:_posts/2026-10-07-se2-geodesics-research-program.md",
+   "rel": "part_of",
+   "to": "series:se2-geodesics"
+  },
+  {
+   "from": "post:_posts/2026-10-07-se2-geodesics-research-program.md",
+   "rel": "uses_layout",
+   "to": "layout:distill"
+  },
+  {
+   "from": "post:_posts/2026-10-08-shortest-paths-se2-overview.md",
+   "rel": "has_thumbnail",
+   "to": "asset:/public/img/posts/se2-explained.svg"
+  },
+  {
+   "from": "post:_posts/2026-10-08-shortest-paths-se2-overview.md",
+   "rel": "includes",
+   "to": "include:se2-assets.html"
+  },
+  {
+   "from": "post:_posts/2026-10-08-shortest-paths-se2-overview.md",
+   "rel": "includes",
+   "to": "include:se2-figure.html"
+  },
+  {
+   "from": "post:_posts/2026-10-08-shortest-paths-se2-overview.md",
+   "rel": "includes",
+   "to": "include:se2-overview-figure.html"
+  },
+  {
+   "from": "post:_posts/2026-10-08-shortest-paths-se2-overview.md",
+   "rel": "loads",
+   "to": "asset:/public/js/se2/overview.js"
+  },
+  {
+   "from": "post:_posts/2026-10-08-shortest-paths-se2-overview.md",
+   "rel": "styled_by",
+   "to": "asset:/public/css/se2-overview.css"
+  },
+  {
+   "from": "post:_posts/2026-10-08-shortest-paths-se2-overview.md",
+   "rel": "uses_layout",
+   "to": "layout:distill"
+  },
+  {
+   "from": "post:_posts/2026-10-11-hidden-protostars-column-uncertainty.md",
+   "rel": "has_thumbnail",
+   "to": "asset:/public/img/posts/hidden-protostars-2.svg"
+  },
+  {
+   "from": "post:_posts/2026-10-11-hidden-protostars-column-uncertainty.md",
+   "rel": "links_data",
+   "to": "asset:/public/data/starbirth/covariance-audit/protocol.md"
+  },
+  {
+   "from": "post:_posts/2026-10-11-hidden-protostars-column-uncertainty.md",
+   "rel": "links_data",
+   "to": "asset:/public/data/starbirth/covariance-audit/results.md"
+  },
+  {
+   "from": "post:_posts/2026-10-11-hidden-protostars-column-uncertainty.md",
+   "rel": "links_data",
+   "to": "asset:/public/data/starbirth/covariance-audit/source-inventory.csv"
+  },
+  {
+   "from": "post:_posts/2026-10-11-hidden-protostars-column-uncertainty.md",
+   "rel": "links_data",
+   "to": "asset:/public/data/starbirth/covariance-audit/starbirth-covariance-audit.json"
+  },
+  {
+   "from": "post:_posts/2026-10-11-hidden-protostars-column-uncertainty.md",
+   "rel": "links_data",
+   "to": "asset:/public/data/starbirth/covariance-audit/starbirth-covariance-verification.json"
+  },
+  {
+   "from": "post:_posts/2026-10-11-hidden-protostars-column-uncertainty.md",
+   "rel": "links_data",
+   "to": "asset:/public/data/starbirth/matched-control/covariance-protocol.md"
+  },
+  {
+   "from": "post:_posts/2026-10-11-hidden-protostars-column-uncertainty.md",
+   "rel": "links_data",
+   "to": "asset:/public/data/starbirth/matched-control/profile-support.csv"
+  },
+  {
+   "from": "post:_posts/2026-10-11-hidden-protostars-column-uncertainty.md",
+   "rel": "links_data",
+   "to": "asset:/public/data/starbirth/matched-control/protocol.md"
+  },
+  {
+   "from": "post:_posts/2026-10-11-hidden-protostars-column-uncertainty.md",
+   "rel": "links_data",
+   "to": "asset:/public/data/starbirth/matched-control/results.md"
+  },
+  {
+   "from": "post:_posts/2026-10-11-hidden-protostars-column-uncertainty.md",
+   "rel": "links_data",
+   "to": "asset:/public/data/starbirth/matched-control/source-inventory.csv"
+  },
+  {
+   "from": "post:_posts/2026-10-11-hidden-protostars-column-uncertainty.md",
+   "rel": "links_data",
+   "to": "asset:/public/data/starbirth/matched-control/starbirth-mc-covariance-diagnostic.json"
+  },
+  {
+   "from": "post:_posts/2026-10-11-hidden-protostars-column-uncertainty.md",
+   "rel": "links_data",
+   "to": "asset:/public/data/starbirth/matched-control/starbirth-mc-covariance-verification.json"
+  },
+  {
+   "from": "post:_posts/2026-10-11-hidden-protostars-column-uncertainty.md",
+   "rel": "links_data",
+   "to": "asset:/public/data/starbirth/matched-control/starbirth-mc-profile-gate.json"
+  },
+  {
+   "from": "post:_posts/2026-10-11-hidden-protostars-column-uncertainty.md",
+   "rel": "links_data",
+   "to": "asset:/public/data/starbirth/matched-control/starbirth-mc-profile-verification.json"
+  },
+  {
+   "from": "post:_posts/2026-10-11-hidden-protostars-column-uncertainty.md",
+   "rel": "links_data",
+   "to": "asset:/public/data/starbirth/matched-control/starbirth-mc-registration.json"
+  },
+  {
+   "from": "post:_posts/2026-10-11-hidden-protostars-column-uncertainty.md",
+   "rel": "links_data",
+   "to": "asset:/public/data/starbirth/source-audit/protocol.md"
+  },
+  {
+   "from": "post:_posts/2026-10-11-hidden-protostars-column-uncertainty.md",
+   "rel": "links_data",
+   "to": "asset:/public/data/starbirth/source-audit/results.md"
+  },
+  {
+   "from": "post:_posts/2026-10-11-hidden-protostars-column-uncertainty.md",
+   "rel": "links_data",
+   "to": "asset:/public/data/starbirth/source-audit/source-inventory.csv"
+  },
+  {
+   "from": "post:_posts/2026-10-11-hidden-protostars-column-uncertainty.md",
+   "rel": "links_data",
+   "to": "asset:/public/data/starbirth/source-audit/starbirth-source-audit.json"
+  },
+  {
+   "from": "post:_posts/2026-10-11-hidden-protostars-column-uncertainty.md",
+   "rel": "links_data",
+   "to": "asset:/public/data/starbirth/source-audit/starbirth-source-verification.json"
+  },
+  {
+   "from": "post:_posts/2026-10-11-hidden-protostars-column-uncertainty.md",
+   "rel": "part_of",
+   "to": "series:hidden-protostars"
+  },
+  {
+   "from": "post:_posts/2026-10-11-hidden-protostars-column-uncertainty.md",
+   "rel": "styled_by",
+   "to": "asset:/public/css/starbirth-program.css"
+  },
+  {
+   "from": "post:_posts/2026-10-11-hidden-protostars-column-uncertainty.md",
+   "rel": "uses_layout",
+   "to": "layout:distill"
+  },
+  {
+   "from": "post:_posts/2026-10-11-hidden-protostars-research-program.md",
+   "rel": "has_thumbnail",
+   "to": "asset:/public/img/posts/hidden-protostars-1.svg"
+  },
+  {
+   "from": "post:_posts/2026-10-11-hidden-protostars-research-program.md",
+   "rel": "includes",
+   "to": "include:research-program-timeline.html"
+  },
+  {
+   "from": "post:_posts/2026-10-11-hidden-protostars-research-program.md",
+   "rel": "includes",
+   "to": "include:starbirth-formation.html"
+  },
+  {
+   "from": "post:_posts/2026-10-11-hidden-protostars-research-program.md",
+   "rel": "includes",
+   "to": "include:starbirth-results.html"
+  },
+  {
+   "from": "post:_posts/2026-10-11-hidden-protostars-research-program.md",
+   "rel": "links_data",
+   "to": "asset:/public/data/starbirth/c6828-results.md"
+  },
+  {
+   "from": "post:_posts/2026-10-11-hidden-protostars-research-program.md",
+   "rel": "links_data",
+   "to": "asset:/public/data/starbirth/core-conclusion.md"
+  },
+  {
+   "from": "post:_posts/2026-10-11-hidden-protostars-research-program.md",
+   "rel": "links_data",
+   "to": "asset:/public/data/starbirth/matched-control/protocol.md"
+  },
+  {
+   "from": "post:_posts/2026-10-11-hidden-protostars-research-program.md",
+   "rel": "links_data",
+   "to": "asset:/public/data/starbirth/multisurvey/README.md"
+  },
+  {
+   "from": "post:_posts/2026-10-11-hidden-protostars-research-program.md",
+   "rel": "links_data",
+   "to": "asset:/public/data/starbirth/n20-results.md"
+  },
+  {
+   "from": "post:_posts/2026-10-11-hidden-protostars-research-program.md",
+   "rel": "links_data",
+   "to": "asset:/public/data/starbirth/README.md"
+  },
+  {
+   "from": "post:_posts/2026-10-11-hidden-protostars-research-program.md",
+   "rel": "links_data",
+   "to": "asset:/public/data/starbirth/source-inventory.csv"
+  },
+  {
+   "from": "post:_posts/2026-10-11-hidden-protostars-research-program.md",
+   "rel": "links_data",
+   "to": "asset:/public/data/starbirth/starbirth-core-verification.json"
+  },
+  {
+   "from": "post:_posts/2026-10-11-hidden-protostars-research-program.md",
+   "rel": "links_data",
+   "to": "asset:/public/data/starbirth/starbirth-e15.json"
+  },
+  {
+   "from": "post:_posts/2026-10-11-hidden-protostars-research-program.md",
+   "rel": "links_data",
+   "to": "asset:/public/data/starbirth/starbirth-e27.json"
+  },
+  {
+   "from": "post:_posts/2026-10-11-hidden-protostars-research-program.md",
+   "rel": "links_data",
+   "to": "asset:/public/data/starbirth/starbirth-e28.json"
+  },
+  {
+   "from": "post:_posts/2026-10-11-hidden-protostars-research-program.md",
+   "rel": "loads",
+   "to": "asset:/public/js/starbirth-formation.js"
+  },
+  {
+   "from": "post:_posts/2026-10-11-hidden-protostars-research-program.md",
+   "rel": "loads",
+   "to": "asset:/public/js/starbirth-program.js"
+  },
+  {
+   "from": "post:_posts/2026-10-11-hidden-protostars-research-program.md",
+   "rel": "part_of",
+   "to": "series:hidden-protostars"
+  },
+  {
+   "from": "post:_posts/2026-10-11-hidden-protostars-research-program.md",
+   "rel": "styled_by",
+   "to": "asset:/public/css/starbirth-formation.css"
+  },
+  {
+   "from": "post:_posts/2026-10-11-hidden-protostars-research-program.md",
+   "rel": "styled_by",
+   "to": "asset:/public/css/starbirth-program.css"
+  },
+  {
+   "from": "post:_posts/2026-10-11-hidden-protostars-research-program.md",
+   "rel": "uses_layout",
+   "to": "layout:distill"
+  },
+  {
+   "from": "post:_posts/2026-10-11-proof-atlas-research-program.md",
+   "rel": "has_thumbnail",
+   "to": "asset:/public/img/posts/proof-atlas-1.svg"
+  },
+  {
+   "from": "post:_posts/2026-10-11-proof-atlas-research-program.md",
+   "rel": "includes",
+   "to": "include:research-program-timeline.html"
+  },
+  {
+   "from": "post:_posts/2026-10-11-proof-atlas-research-program.md",
+   "rel": "part_of",
+   "to": "series:proof-atlas"
+  },
+  {
+   "from": "post:_posts/2026-10-11-proof-atlas-research-program.md",
+   "rel": "uses_layout",
+   "to": "layout:distill"
+  },
+  {
+   "from": "post:_posts/2026-10-12-hidden-protostars-missing-view-ranking.md",
+   "rel": "has_thumbnail",
+   "to": "asset:/public/img/posts/hidden-protostars-3.svg"
+  },
+  {
+   "from": "post:_posts/2026-10-12-hidden-protostars-missing-view-ranking.md",
+   "rel": "links_data",
+   "to": "asset:/public/data/starbirth/flag-repair/checkpoint.json"
+  },
+  {
+   "from": "post:_posts/2026-10-12-hidden-protostars-missing-view-ranking.md",
+   "rel": "links_data",
+   "to": "asset:/public/data/starbirth/flag-repair/README.md"
+  },
+  {
+   "from": "post:_posts/2026-10-12-hidden-protostars-missing-view-ranking.md",
+   "rel": "links_data",
+   "to": "asset:/public/data/starbirth/flag-repair/results.md"
+  },
+  {
+   "from": "post:_posts/2026-10-12-hidden-protostars-missing-view-ranking.md",
+   "rel": "links_data",
+   "to": "asset:/public/data/starbirth/gas-velocity/README.md"
+  },
+  {
+   "from": "post:_posts/2026-10-12-hidden-protostars-missing-view-ranking.md",
+   "rel": "links_data",
+   "to": "asset:/public/data/starbirth/gas-velocity/results.md"
+  },
+  {
+   "from": "post:_posts/2026-10-12-hidden-protostars-missing-view-ranking.md",
+   "rel": "links_data",
+   "to": "asset:/public/data/starbirth/gas-velocity/starbirth-rgv-corrected_assessment.json"
+  },
+  {
+   "from": "post:_posts/2026-10-12-hidden-protostars-missing-view-ranking.md",
+   "rel": "links_data",
+   "to": "asset:/public/data/starbirth/irac-colours/alternative-note.md"
+  },
+  {
+   "from": "post:_posts/2026-10-12-hidden-protostars-missing-view-ranking.md",
+   "rel": "links_data",
+   "to": "asset:/public/data/starbirth/irac-colours/README.md"
+  },
+  {
+   "from": "post:_posts/2026-10-12-hidden-protostars-missing-view-ranking.md",
+   "rel": "links_data",
+   "to": "asset:/public/data/starbirth/irac-colours/results.md"
+  },
+  {
+   "from": "post:_posts/2026-10-12-hidden-protostars-missing-view-ranking.md",
+   "rel": "links_data",
+   "to": "asset:/public/data/starbirth/irac-colours/starbirth-ic-all-records.json"
+  },
+  {
+   "from": "post:_posts/2026-10-12-hidden-protostars-missing-view-ranking.md",
+   "rel": "links_data",
+   "to": "asset:/public/data/starbirth/irac-colours/starbirth-ic-comparison-cards.json"
+  },
+  {
+   "from": "post:_posts/2026-10-12-hidden-protostars-missing-view-ranking.md",
+   "rel": "links_data",
+   "to": "asset:/public/data/starbirth/irac-colours/starbirth-ic-verification.json"
+  },
+  {
+   "from": "post:_posts/2026-10-12-hidden-protostars-missing-view-ranking.md",
+   "rel": "links_data",
+   "to": "asset:/public/data/starbirth/missing-view/association-results.md"
+  },
+  {
+   "from": "post:_posts/2026-10-12-hidden-protostars-missing-view-ranking.md",
+   "rel": "links_data",
+   "to": "asset:/public/data/starbirth/missing-view/molecular-edges.csv.gz"
+  },
+  {
+   "from": "post:_posts/2026-10-12-hidden-protostars-missing-view-ranking.md",
+   "rel": "links_data",
+   "to": "asset:/public/data/starbirth/missing-view/protocol.md"
+  },
+  {
+   "from": "post:_posts/2026-10-12-hidden-protostars-missing-view-ranking.md",
+   "rel": "links_data",
+   "to": "asset:/public/data/starbirth/missing-view/README.md"
+  },
+  {
+   "from": "post:_posts/2026-10-12-hidden-protostars-missing-view-ranking.md",
+   "rel": "links_data",
+   "to": "asset:/public/data/starbirth/missing-view/results.md"
+  },
+  {
+   "from": "post:_posts/2026-10-12-hidden-protostars-missing-view-ranking.md",
+   "rel": "links_data",
+   "to": "asset:/public/data/starbirth/missing-view/source-inventory.csv"
+  },
+  {
+   "from": "post:_posts/2026-10-12-hidden-protostars-missing-view-ranking.md",
+   "rel": "links_data",
+   "to": "asset:/public/data/starbirth/missing-view/sources.csv.gz"
+  },
+  {
+   "from": "post:_posts/2026-10-12-hidden-protostars-missing-view-ranking.md",
+   "rel": "links_data",
+   "to": "asset:/public/data/starbirth/missing-view/starbirth-mvr-checkpoint.json"
+  },
+  {
+   "from": "post:_posts/2026-10-12-hidden-protostars-missing-view-ranking.md",
+   "rel": "links_data",
+   "to": "asset:/public/data/starbirth/missing-view/starbirth-mvr-knowledge-supplement.json"
+  },
+  {
+   "from": "post:_posts/2026-10-12-hidden-protostars-missing-view-ranking.md",
+   "rel": "links_data",
+   "to": "asset:/public/data/starbirth/missing-view/starbirth-mvr-summary.json"
+  },
+  {
+   "from": "post:_posts/2026-10-12-hidden-protostars-missing-view-ranking.md",
+   "rel": "links_data",
+   "to": "asset:/public/data/starbirth/missing-view/starbirth-mvr-verification.json"
+  },
+  {
+   "from": "post:_posts/2026-10-12-hidden-protostars-missing-view-ranking.md",
+   "rel": "links_data",
+   "to": "asset:/public/data/starbirth/native-glimpse/flag-policy.md"
+  },
+  {
+   "from": "post:_posts/2026-10-12-hidden-protostars-missing-view-ranking.md",
+   "rel": "links_data",
+   "to": "asset:/public/data/starbirth/native-glimpse/protocol.md"
+  },
+  {
+   "from": "post:_posts/2026-10-12-hidden-protostars-missing-view-ranking.md",
+   "rel": "links_data",
+   "to": "asset:/public/data/starbirth/native-glimpse/README.md"
+  },
+  {
+   "from": "post:_posts/2026-10-12-hidden-protostars-missing-view-ranking.md",
+   "rel": "links_data",
+   "to": "asset:/public/data/starbirth/native-glimpse/results.md"
+  },
+  {
+   "from": "post:_posts/2026-10-12-hidden-protostars-missing-view-ranking.md",
+   "rel": "links_data",
+   "to": "asset:/public/data/starbirth/native-glimpse/sources.csv"
+  },
+  {
+   "from": "post:_posts/2026-10-12-hidden-protostars-missing-view-ranking.md",
+   "rel": "links_data",
+   "to": "asset:/public/data/starbirth/native-glimpse/starbirth-ng-checkpoint.json"
+  },
+  {
+   "from": "post:_posts/2026-10-12-hidden-protostars-missing-view-ranking.md",
+   "rel": "links_data",
+   "to": "asset:/public/data/starbirth/native-glimpse/starbirth-ng-evidence-cards.json"
+  },
+  {
+   "from": "post:_posts/2026-10-12-hidden-protostars-missing-view-ranking.md",
+   "rel": "links_data",
+   "to": "asset:/public/data/starbirth/native-glimpse/starbirth-ng-verification.json"
+  },
+  {
+   "from": "post:_posts/2026-10-12-hidden-protostars-missing-view-ranking.md",
+   "rel": "links_data",
+   "to": "asset:/public/data/starbirth/native-glimpse/visit-source-edges.csv"
+  },
+  {
+   "from": "post:_posts/2026-10-12-hidden-protostars-missing-view-ranking.md",
+   "rel": "links_data",
+   "to": "asset:/public/data/starbirth/native-glimpse/visits.csv"
+  },
+  {
+   "from": "post:_posts/2026-10-12-hidden-protostars-missing-view-ranking.md",
+   "rel": "links_data",
+   "to": "asset:/public/data/starbirth/native-quality/results.md"
+  },
+  {
+   "from": "post:_posts/2026-10-12-hidden-protostars-missing-view-ranking.md",
+   "rel": "links_data",
+   "to": "asset:/public/data/starbirth/radio-context/radio_records.json.gz"
+  },
+  {
+   "from": "post:_posts/2026-10-12-hidden-protostars-missing-view-ranking.md",
+   "rel": "links_data",
+   "to": "asset:/public/data/starbirth/radio-context/README.md"
+  },
+  {
+   "from": "post:_posts/2026-10-12-hidden-protostars-missing-view-ranking.md",
+   "rel": "links_data",
+   "to": "asset:/public/data/starbirth/radio-context/results.md"
+  },
+  {
+   "from": "post:_posts/2026-10-12-hidden-protostars-missing-view-ranking.md",
+   "rel": "links_data",
+   "to": "asset:/public/data/starbirth/radio-context/starbirth-mmb-analysis-summary.json"
+  },
+  {
+   "from": "post:_posts/2026-10-12-hidden-protostars-missing-view-ranking.md",
+   "rel": "links_data",
+   "to": "asset:/public/data/starbirth/radio-context/starbirth-mmb-verification-verification.json"
+  },
+  {
+   "from": "post:_posts/2026-10-12-hidden-protostars-missing-view-ranking.md",
+   "rel": "links_data",
+   "to": "asset:/public/data/starbirth/temporal-missingness/positive-raw-evidence.csv.gz"
+  },
+  {
+   "from": "post:_posts/2026-10-12-hidden-protostars-missing-view-ranking.md",
+   "rel": "links_data",
+   "to": "asset:/public/data/starbirth/temporal-missingness/README.md"
+  },
+  {
+   "from": "post:_posts/2026-10-12-hidden-protostars-missing-view-ranking.md",
+   "rel": "links_data",
+   "to": "asset:/public/data/starbirth/temporal-missingness/results.md"
+  },
+  {
+   "from": "post:_posts/2026-10-12-hidden-protostars-missing-view-ranking.md",
+   "rel": "links_data",
+   "to": "asset:/public/data/starbirth/temporal-missingness/source-inventory.csv"
+  },
+  {
+   "from": "post:_posts/2026-10-12-hidden-protostars-missing-view-ranking.md",
+   "rel": "links_data",
+   "to": "asset:/public/data/starbirth/temporal-missingness/sources.csv.gz"
+  },
+  {
+   "from": "post:_posts/2026-10-12-hidden-protostars-missing-view-ranking.md",
+   "rel": "links_data",
+   "to": "asset:/public/data/starbirth/temporal-missingness/starbirth-tmd-summary.json"
+  },
+  {
+   "from": "post:_posts/2026-10-12-hidden-protostars-missing-view-ranking.md",
+   "rel": "links_data",
+   "to": "asset:/public/data/starbirth/temporal-missingness/starbirth-tmd-verification.json"
+  },
+  {
+   "from": "post:_posts/2026-10-12-hidden-protostars-missing-view-ranking.md",
+   "rel": "part_of",
+   "to": "series:hidden-protostars"
+  },
+  {
+   "from": "post:_posts/2026-10-12-hidden-protostars-missing-view-ranking.md",
+   "rel": "styled_by",
+   "to": "asset:/public/css/starbirth-program.css"
+  },
+  {
+   "from": "post:_posts/2026-10-12-hidden-protostars-missing-view-ranking.md",
+   "rel": "styled_by",
+   "to": "asset:/public/css/starbirth-ranking.css"
+  },
+  {
+   "from": "post:_posts/2026-10-12-hidden-protostars-missing-view-ranking.md",
+   "rel": "uses_layout",
+   "to": "layout:distill"
+  },
+  {
+   "from": "post:_posts/2026-10-14-hidden-protostars-ablation.md",
+   "rel": "has_thumbnail",
+   "to": "asset:/public/img/posts/hidden-protostars-4.svg"
+  },
+  {
+   "from": "post:_posts/2026-10-14-hidden-protostars-ablation.md",
+   "rel": "links_data",
+   "to": "asset:/public/data/starbirth/ablation/comparison.csv"
+  },
+  {
+   "from": "post:_posts/2026-10-14-hidden-protostars-ablation.md",
+   "rel": "links_data",
+   "to": "asset:/public/data/starbirth/ablation/README.md"
+  },
+  {
+   "from": "post:_posts/2026-10-14-hidden-protostars-ablation.md",
+   "rel": "links_data",
+   "to": "asset:/public/data/starbirth/ablation/results.md"
+  },
+  {
+   "from": "post:_posts/2026-10-14-hidden-protostars-ablation.md",
+   "rel": "links_data",
+   "to": "asset:/public/data/starbirth/ablation/summary.json"
+  },
+  {
+   "from": "post:_posts/2026-10-14-hidden-protostars-ablation.md",
+   "rel": "links_data",
+   "to": "asset:/public/data/starbirth/validation-cohort/population.csv.gz"
+  },
+  {
+   "from": "post:_posts/2026-10-14-hidden-protostars-ablation.md",
+   "rel": "links_data",
+   "to": "asset:/public/data/starbirth/validation-cohort/README.md"
+  },
+  {
+   "from": "post:_posts/2026-10-14-hidden-protostars-ablation.md",
+   "rel": "links_data",
+   "to": "asset:/public/data/starbirth/validation-cohort/results.md"
+  },
+  {
+   "from": "post:_posts/2026-10-14-hidden-protostars-ablation.md",
+   "rel": "links_data",
+   "to": "asset:/public/data/starbirth/validation-cohort/review-cohort.csv.gz"
+  },
+  {
+   "from": "post:_posts/2026-10-14-hidden-protostars-ablation.md",
+   "rel": "links_data",
+   "to": "asset:/public/data/starbirth/validation-design/population-design.csv.gz"
+  },
+  {
+   "from": "post:_posts/2026-10-14-hidden-protostars-ablation.md",
+   "rel": "links_data",
+   "to": "asset:/public/data/starbirth/validation-design/README.md"
+  },
+  {
+   "from": "post:_posts/2026-10-14-hidden-protostars-ablation.md",
+   "rel": "part_of",
+   "to": "series:hidden-protostars"
+  },
+  {
+   "from": "post:_posts/2026-10-14-hidden-protostars-ablation.md",
+   "rel": "styled_by",
+   "to": "asset:/public/css/starbirth-program.css"
+  },
+  {
+   "from": "post:_posts/2026-10-14-hidden-protostars-ablation.md",
+   "rel": "styled_by",
+   "to": "asset:/public/css/starbirth-ranking.css"
+  },
+  {
+   "from": "post:_posts/2026-10-14-hidden-protostars-ablation.md",
+   "rel": "uses_layout",
+   "to": "layout:distill"
+  },
+  {
+   "from": "post:_posts/2026-10-17-prime-spirals-sunflowers.md",
+   "rel": "has_thumbnail",
+   "to": "asset:/public/img/posts/prime-spirals/thumb.png"
+  },
+  {
+   "from": "post:_posts/2026-10-17-prime-spirals-sunflowers.md",
+   "rel": "links_code",
+   "to": "asset:/public/code/prime_spirals.py"
+  },
+  {
+   "from": "post:_posts/2026-10-17-prime-spirals-sunflowers.md",
+   "rel": "loads",
+   "to": "asset:/public/js/prime-spirals.js"
+  },
+  {
+   "from": "post:_posts/2026-10-17-prime-spirals-sunflowers.md",
+   "rel": "shows",
+   "to": "asset:/public/img/posts/prime-spirals/prime-sunflower.png"
+  },
+  {
+   "from": "post:_posts/2026-10-17-prime-spirals-sunflowers.md",
+   "rel": "shows",
+   "to": "asset:/public/img/posts/prime-spirals/sacks.png"
+  },
+  {
+   "from": "post:_posts/2026-10-17-prime-spirals-sunflowers.md",
+   "rel": "shows",
+   "to": "asset:/public/img/posts/prime-spirals/sunflower.png"
+  },
+  {
+   "from": "post:_posts/2026-10-17-prime-spirals-sunflowers.md",
+   "rel": "styled_by",
+   "to": "asset:/public/css/prime-spirals.css"
+  },
+  {
+   "from": "post:_posts/2026-10-17-prime-spirals-sunflowers.md",
+   "rel": "uses_layout",
+   "to": "layout:post"
+  },
+  {
+   "from": "post:_posts/2026-10-18-spiral-galaxy-simulator.md",
+   "rel": "has_thumbnail",
+   "to": "asset:/public/img/posts/galaxy-sim/thumb.png"
+  },
+  {
+   "from": "post:_posts/2026-10-18-spiral-galaxy-simulator.md",
+   "rel": "loads",
+   "to": "asset:/public/js/galaxy-spirals.js"
+  },
+  {
+   "from": "post:_posts/2026-10-18-spiral-galaxy-simulator.md",
+   "rel": "styled_by",
+   "to": "asset:/public/css/galaxy-spirals.css"
+  },
+  {
+   "from": "post:_posts/2026-10-18-spiral-galaxy-simulator.md",
+   "rel": "uses_layout",
+   "to": "layout:post"
+  },
+  {
+   "from": "post:_posts/2026-11-28-bistro-research.md",
+   "rel": "has_thumbnail",
+   "to": "asset:/public/img/posts/bistro-research/workflow.svg"
+  },
+  {
+   "from": "post:_posts/2026-11-28-bistro-research.md",
+   "rel": "uses_layout",
+   "to": "layout:post"
+  },
+  {
+   "from": "post:_posts/2026-12-05-se2-projective-cut-locus.md",
+   "rel": "has_thumbnail",
+   "to": "asset:/public/img/posts/one-shot-three-events.svg"
+  },
+  {
+   "from": "post:_posts/2026-12-05-se2-projective-cut-locus.md",
+   "rel": "links_research",
+   "to": "asset:/public/research/se2-projective-cut/event-witnesses.txt"
+  },
+  {
+   "from": "post:_posts/2026-12-05-se2-projective-cut-locus.md",
+   "rel": "links_research",
+   "to": "asset:/public/research/se2-projective-cut/experiments/c1-a.svg"
+  },
+  {
+   "from": "post:_posts/2026-12-05-se2-projective-cut-locus.md",
+   "rel": "links_research",
+   "to": "asset:/public/research/se2-projective-cut/experiments/c1-b.svg"
+  },
+  {
+   "from": "post:_posts/2026-12-05-se2-projective-cut-locus.md",
+   "rel": "links_research",
+   "to": "asset:/public/research/se2-projective-cut/experiments/c2-a.svg"
+  },
+  {
+   "from": "post:_posts/2026-12-05-se2-projective-cut-locus.md",
+   "rel": "links_research",
+   "to": "asset:/public/research/se2-projective-cut/experiments/c2-b.svg"
+  },
+  {
+   "from": "post:_posts/2026-12-05-se2-projective-cut-locus.md",
+   "rel": "links_research",
+   "to": "asset:/public/research/se2-projective-cut/experiments/c3-a.svg"
+  },
+  {
+   "from": "post:_posts/2026-12-05-se2-projective-cut-locus.md",
+   "rel": "links_research",
+   "to": "asset:/public/research/se2-projective-cut/experiments/c3-b.svg"
+  },
+  {
+   "from": "post:_posts/2026-12-05-se2-projective-cut-locus.md",
+   "rel": "links_research",
+   "to": "asset:/public/research/se2-projective-cut/experiments/c4-a.svg"
+  },
+  {
+   "from": "post:_posts/2026-12-05-se2-projective-cut-locus.md",
+   "rel": "links_research",
+   "to": "asset:/public/research/se2-projective-cut/experiments/c4-b.svg"
+  },
+  {
+   "from": "post:_posts/2026-12-05-se2-projective-cut-locus.md",
+   "rel": "links_research",
+   "to": "asset:/public/research/se2-projective-cut/experiments/conjecture-samples.txt"
+  },
+  {
+   "from": "post:_posts/2026-12-05-se2-projective-cut-locus.md",
+   "rel": "links_research",
+   "to": "asset:/public/research/se2-projective-cut/experiments/four-cut-locus-experiments.html"
+  },
+  {
+   "from": "post:_posts/2026-12-05-se2-projective-cut-locus.md",
+   "rel": "links_research",
+   "to": "asset:/public/research/se2-projective-cut/first-tie-two-paths.svg"
+  },
+  {
+   "from": "post:_posts/2026-12-05-se2-projective-cut-locus.md",
+   "rel": "links_research",
+   "to": "asset:/public/research/se2-projective-cut/one-shot-data.csv"
+  },
+  {
+   "from": "post:_posts/2026-12-05-se2-projective-cut-locus.md",
+   "rel": "links_research",
+   "to": "asset:/public/research/se2-projective-cut/one-shot-three-events.html"
+  },
+  {
+   "from": "post:_posts/2026-12-05-se2-projective-cut-locus.md",
+   "rel": "part_of",
+   "to": "series:se2-geodesics"
+  },
+  {
+   "from": "post:_posts/2026-12-05-se2-projective-cut-locus.md",
+   "rel": "uses_layout",
+   "to": "layout:distill"
+  },
+  {
+   "from": "post:_posts/2026-12-06-se2-se3-singularity-program.md",
+   "rel": "has_thumbnail",
+   "to": "asset:/public/img/posts/se2-se3-singularity-program.svg"
+  },
+  {
+   "from": "post:_posts/2026-12-06-se2-se3-singularity-program.md",
+   "rel": "includes",
+   "to": "include:singularity-axial-app.html"
+  },
+  {
+   "from": "post:_posts/2026-12-06-se2-se3-singularity-program.md",
+   "rel": "includes",
+   "to": "include:singularity-normal-app.html"
+  },
+  {
+   "from": "post:_posts/2026-12-06-se2-se3-singularity-program.md",
+   "rel": "includes",
+   "to": "include:singularity-transverse-app.html"
+  },
+  {
+   "from": "post:_posts/2026-12-06-se2-se3-singularity-program.md",
+   "rel": "part_of",
+   "to": "series:se2-geodesics"
+  },
+  {
+   "from": "post:_posts/2026-12-06-se2-se3-singularity-program.md",
+   "rel": "uses_layout",
+   "to": "layout:distill"
+  },
+  {
+   "from": "post:_posts/2026-12-16-elliptic-functions-riemann-zeta-gpu.md",
+   "rel": "has_thumbnail",
+   "to": "asset:/public/img/posts/riemann-zeta-gpu/thumb.png"
+  },
+  {
+   "from": "post:_posts/2026-12-16-elliptic-functions-riemann-zeta-gpu.md",
+   "rel": "links_code",
+   "to": "asset:/public/code/riemann_zeta_anim_data.py"
+  },
+  {
+   "from": "post:_posts/2026-12-16-elliptic-functions-riemann-zeta-gpu.md",
+   "rel": "loads",
+   "to": "asset:/public/js/riemann-zeta-anim.js"
+  },
+  {
+   "from": "post:_posts/2026-12-16-elliptic-functions-riemann-zeta-gpu.md",
+   "rel": "shows",
+   "to": "asset:/public/img/posts/riemann-zeta-gpu/z_and_xi.png"
+  },
+  {
+   "from": "post:_posts/2026-12-16-elliptic-functions-riemann-zeta-gpu.md",
+   "rel": "styled_by",
+   "to": "asset:/public/css/riemann-zeta-anim.css"
+  },
+  {
+   "from": "post:_posts/2026-12-16-elliptic-functions-riemann-zeta-gpu.md",
+   "rel": "uses_layout",
+   "to": "layout:post"
+  }
+ ],
+ "warnings": [
+  "`_posts/2026-04-25-geometry-of-seeing-visual-cortex-se2.md` mentions `/public/data/v1_geodesics.json`, which does not exist"
+ ]
+}

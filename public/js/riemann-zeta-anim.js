@@ -6,7 +6,7 @@ const PLASMA = [[13,8,135],[84,2,163],[139,10,165],[185,50,137],[219,92,104],[24
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const load = name => fetch(BASE + name).then(r => r.json());
 let zerosP;
-const zeros = () => (zerosP ||= load('zeros.json'));
+const zeros = () => (zerosP ||= load('riemann-zeta-zeros.json'));
 
 export function plasma(u) {                       // u in [0,1] -> css colour
   const x = Math.min(1, Math.max(0, u)) * (PLASMA.length - 1), i = Math.min(PLASMA.length - 2, Math.floor(x)), f = x - i;
@@ -32,7 +32,7 @@ function onRedraw(root, draw) {
 
 // ---------------------------------------------------------------- spiral ----
 async function mountSpiral(root) {
-  const [sp, gam] = await Promise.all([load('spiral.json'), zeros()]);
+  const [sp, gam] = await Promise.all([load('riemann-zeta-spiral.json'), zeros()]);
   const n = sp.re.length, T = sp.t0 + sp.dt * (n - 1);
   const canvas = root.querySelector('canvas'), out = root.querySelector('[data-readout]');
   const play = root.querySelector('[data-play]'), scrub = root.querySelector('[data-t]');

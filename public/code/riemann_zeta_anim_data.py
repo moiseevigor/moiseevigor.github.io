@@ -2,8 +2,8 @@
 
     python riemann_zeta_anim_data.py OUTDIR
 
-spiral.json  zeta(1/2 + it) for t in [0, 100], step 0.02: [t0, dt, re..., im...]
-zeros.json   ordinates gamma_k of the first 1000 nontrivial zeros, found as sign
+riemann-zeta-spiral.json  zeta(1/2 + it) for t in [0, 100], step 0.02: [t0, dt, re..., im...]
+riemann-zeta-zeros.json   ordinates gamma_k of the first 1000 nontrivial zeros, found as sign
              changes of Hardy's Z(t) on a grid of step 0.01, refined by bisection,
              checked against mpmath.zetazero for k <= 50 and k = 1000.
 """
@@ -17,7 +17,7 @@ out.mkdir(parents=True, exist_ok=True)
 
 t = np.round(np.arange(0.0, 100.0 + 1e-9, 0.02), 2)
 z = elliptic.zeta(0.5 + 1j * t)
-(out / "spiral.json").write_text(json.dumps(
+(out / "riemann-zeta-spiral.json").write_text(json.dumps(
     {"t0": 0.0, "dt": 0.02, "re": [round(float(v), 4) for v in z.real], "im": [round(float(v), 4) for v in z.imag]},
     separators=(",", ":")))
 
@@ -40,5 +40,5 @@ mp.mp.dps = 30
 for k in list(range(1, 51)) + [1000]:
     ref = float(mp.im(mp.zetazero(k)))
     assert abs(gam[k - 1] - ref) < 1e-9, (k, gam[k - 1], ref)
-(out / "zeros.json").write_text(json.dumps([round(float(g), 9) for g in gam], separators=(",", ":")))
+(out / "riemann-zeta-zeros.json").write_text(json.dumps([round(float(g), 9) for g in gam], separators=(",", ":")))
 print(f"{len(gam)} zeros, last {gam[-1]:.6f}; spiral {len(t)} points")

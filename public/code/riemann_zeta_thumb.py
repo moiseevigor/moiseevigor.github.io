@@ -3,7 +3,7 @@ import json, sys
 import numpy as np, matplotlib
 matplotlib.use("Agg"); import matplotlib.pyplot as plt
 from matplotlib.collections import LineCollection
-d = json.load(open(sys.argv[2] if len(sys.argv) > 2 else "data/spiral.json")); g = json.load(open("data/zeros.json"))
+d = json.load(open(sys.argv[2] if len(sys.argv) > 2 else "data/riemann-zeta-spiral.json")); g = json.load(open("data/riemann-zeta-zeros.json"))
 re, im = np.array(d["re"]), np.array(d["im"]); t = d["t0"] + d["dt"] * np.arange(len(re))
 k = t <= 60
 pts = np.c_[re[k], im[k]][:, None, :]
