@@ -9,7 +9,7 @@ permalink: /mathematics/elliptic-functions-riemann-zeta-gpu/
 image: /public/img/posts/riemann-zeta-gpu/z_and_xi.png
 result: '$\vartheta_3(q)^2 = \tfrac{2K(m)}{\pi}\ \Rightarrow\ \Xi(t)=\tfrac12-(t^2+\tfrac14)\int_1^\infty \psi(x)\,x^{-3/4}\cos(\tfrac t2\ln x)\,dx$'
 math: true
-published: false
+published: true
 comments: false
 description: "How Jacobi's theta functions gave Riemann the functional equation of zeta, how to compute Riemann's Xi from the complete elliptic integral K, and how to evaluate Hardy's Z(t) in large batches with PyTorch on CPU or GPU."
 ---
