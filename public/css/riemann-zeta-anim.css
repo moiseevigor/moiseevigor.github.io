@@ -1,0 +1,13 @@
+.zeta-anim{border:1px solid var(--border,#aaa);border-radius:12px;padding:16px;margin:24px 0;font-family:var(--sans,sans-serif)}
+.zeta-anim canvas{display:block;width:100%;border-radius:8px;touch-action:pan-y}
+.zeta-anim .zeta-controls{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-bottom:10px;font-size:14px}
+.zeta-anim .zeta-controls label{display:flex;align-items:center;gap:6px}
+.zeta-anim .zeta-controls .grow{flex:1 1 220px}
+.zeta-anim input[type=range]{flex:1;accent-color:#d9480f}
+.zeta-anim button{padding:6px 14px;background:var(--bg,#fff);color:inherit;border:1px solid #888;border-radius:5px;cursor:pointer;font-size:13px;min-width:5.5em}
+.zeta-anim select{padding:4px;background:var(--bg,#fff);color:inherit;border:1px solid #888;border-radius:4px}
+.zeta-anim :focus-visible{outline:3px solid #d9480f;outline-offset:2px}
+.zeta-anim [data-readout],.zeta-anim [data-zeros],.zeta-anim .zeta-legend{font-size:13px;line-height:1.6;margin:8px 0;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.zeta-anim [data-zeros]{color:var(--text-muted,#666)}
+:root[data-theme="dark"] img[src*="/riemann-zeta-gpu/thumb"]{background-color:transparent}
+@media(max-width:480px){.zeta-anim{padding:10px}}
