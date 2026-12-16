@@ -105,6 +105,8 @@ include:
   - "frontier-chain.json"
   - "public/data"
   # Jekyll 3 filters static files by basename: namespace these explicit exceptions.
+  - "riemann-zeta-spiral.json"
+  - "riemann-zeta-zeros.json"
   - "starbirth-e15.json"
   - "starbirth-e27.json"
   - "starbirth-e28.json"
