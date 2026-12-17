@@ -3364,9 +3364,18 @@
             "SE2.InversionChart.transverse_component",
             "SE2.InversionChart.residual_derivative",
             "SE2.InversionChart.residual_at_hit",
-            "SE2.InversionChart.regular_iff_slope"
+            "SE2.InversionChart.regular_iff_slope",
+            "SE2.InversionChart.stationary_residual_second",
+            "SE2.InversionChart.residual_off_hit",
+            "SE2.InversionChart.stationary_determinant_derivative",
+            "SE2.InversionChart.stationary_chart_rate",
+            "SE2.InversionChart.stationary_kernel_line",
+            "SE2.InversionChart.determinant_direction",
+            "SE2.InversionChart.stationary_level_order",
+            "SE2.InversionChart.stationary_scalar_square",
+            "SE2.InversionChart.stationary_local_counts"
           ],
-          "coverage": "Lean proves the spatial determinant and transverse unit projection for the rotating frame, and the simple-root criterion under explicit local reconstruction and differentiability hypotheses. Identification of the physical source chart and the second-order fold classification remain open."
+          "coverage": "Lean proves the spatial determinant, unit transverse projection, simple-root criterion, moving-frame kernel line and signed stationary determinant derivative under the chart hypotheses. On a fixed analytic scalar slice Lean constructs a signed square coordinate with a differentiable inverse at the critical point. The physical source-chart identification and a joint fold normal form for the full endpoint map remain open. The nearby scalar level cardinalities are exactly zero, one and two on the same neighborhood."
         },
         {
           "id": "prop:cellbounds",
@@ -3654,7 +3663,16 @@
           "kind": "proposition",
           "line": 1124,
           "statement_sha256": "6cabeb6bc1228bacd0b7b09480875be7109640aaabf302b8a35cb832087dcbee",
-          "previous_id": "source-line-1124"
+          "previous_id": "source-line-1124",
+          "evidence": [
+            "JacobiConcrete.Seam.short_minimum_local_count",
+            "JacobiConcrete.AmplitudeChart.seam_join_endpoint_det",
+            "JacobiConcrete.AmplitudeChart.seam_join_initial_det",
+            "JacobiConcrete.AmplitudeChart.seam_join_det_ratio",
+            "JacobiConcrete.AmplitudeChart.join_endpoint_strict",
+            "JacobiConcrete.AmplitudeChart.seam_join_physical_local"
+          ],
+          "coverage": "At each common branch endpoint Lean proves the physical Jacobian m² and exactly one local positive-rotation source for every sufficiently close target. At the short minimum the zero, one and two counts are checked on the actual short-branch modulus interval. Off-seam exclusion there and the long-cusp source counts remain open."
         },
         {
           "id": "lem:ray-maxwell-regular",
@@ -8369,6 +8387,126 @@
             "SE2.InversionChart.regular_iff_slope"
           ],
           "scope": "Given the local reconstruction identity and the stated chart derivatives, the spatial determinant is nonzero exactly when the level slope is nonzero."
+        },
+        {
+          "id": "prop:fold",
+          "line": 477,
+          "terms": [
+            "SE2.InversionChart.stationary_residual_second"
+          ],
+          "scope": "At a stationary hit the second derivative of the reconstructed residual is the level curvature times the length and the squared slope-coordinate derivative."
+        },
+        {
+          "id": "prop:fold",
+          "line": 475,
+          "terms": [
+            "SE2.InversionChart.residual_off_hit"
+          ],
+          "scope": "Along a fixed target the residual derivative equals minus the chart determinant plus the residual times the transverse partial derivative."
+        },
+        {
+          "id": "prop:fold",
+          "line": 477,
+          "terms": [
+            "SE2.InversionChart.stationary_determinant_derivative"
+          ],
+          "scope": "At a stationary hit both the residual and its first derivative vanish, leaving the determinant rate equal to minus the second derivative of the residual."
+        },
+        {
+          "id": "prop:fold",
+          "line": 480,
+          "terms": [
+            "SE2.InversionChart.stationary_chart_rate"
+          ],
+          "scope": "Under local reconstruction and differentiability, the spatial determinant along the fixed target has derivative minus the length times the squared slope factor times the second level derivative."
+        },
+        {
+          "id": "prop:fold",
+          "line": 480,
+          "terms": [
+            "SE2.InversionChart.stationary_kernel_line"
+          ],
+          "scope": "At zero determinant the kernel of the displayed moving-frame matrix is exactly the line spanned by (1,-Z)."
+        },
+        {
+          "id": "prop:fold",
+          "line": 480,
+          "terms": [
+            "SE2.InversionChart.determinant_direction"
+          ],
+          "scope": "At a hit the tangent to the fixed-target curve is (1,-Z), so its determinant rate evaluates the chart derivative on that vector."
+        },
+        {
+          "id": "prop:fold",
+          "line": 480,
+          "terms": [
+            "SE2.InversionChart.stationary_level_order"
+          ],
+          "scope": "For an analytic scalar level with vanishing slope and nonzero curvature, subtracting its value gives a zero of exact order two."
+        },
+        {
+          "id": "prop:fold",
+          "line": 480,
+          "terms": [
+            "SE2.InversionChart.stationary_scalar_square"
+          ],
+          "scope": "An analytic scalar level with a nondegenerate stationary point equals its critical value plus or minus a square in an orientation-preserving coordinate with a differentiable local inverse. This result concerns one fixed slice."
+        },
+        {
+          "id": "prop:fold",
+          "line": 480,
+          "terms": [
+            "SE2.InversionChart.stationary_local_counts"
+          ],
+          "scope": "On one fixed source neighborhood a nondegenerate analytic scalar level has exactly zero, one or two preimages on the empty side, at the critical value and on the occupied side respectively."
+        },
+        {
+          "id": "prop:seam-local-counts",
+          "line": 1131,
+          "terms": [
+            "JacobiConcrete.Seam.short_minimum_local_count"
+          ],
+          "scope": "For each positive period, every interior squared-modulus interval around the actual short-branch minimum has zero, one or two modulus preimages according to the radius. The two boundary radii give an explicit upper cutoff."
+        },
+        {
+          "id": "prop:seam-local-counts",
+          "line": 1150,
+          "terms": [
+            "JacobiConcrete.AmplitudeChart.seam_join_endpoint_det"
+          ],
+          "scope": "For every period the determinant in the two amplitudes and the modulus k is 4k³ divided by 1−k²."
+        },
+        {
+          "id": "prop:seam-local-counts",
+          "line": 1168,
+          "terms": [
+            "JacobiConcrete.AmplitudeChart.seam_join_initial_det"
+          ],
+          "scope": "In the same amplitude and modulus coordinates the initial covector and time chart has determinant 4 divided by k(1−k²)."
+        },
+        {
+          "id": "prop:seam-local-counts",
+          "line": 1166,
+          "terms": [
+            "JacobiConcrete.AmplitudeChart.seam_join_det_ratio"
+          ],
+          "scope": "The common modulus-coordinate factor cancels between the endpoint and source Jacobians, giving k to the fourth power, or m squared."
+        },
+        {
+          "id": "prop:seam-local-counts",
+          "line": 1148,
+          "terms": [
+            "JacobiConcrete.AmplitudeChart.join_endpoint_strict"
+          ],
+          "scope": "The physical endpoint in amplitude coordinates has a strict derivative throughout the interior modulus range."
+        },
+        {
+          "id": "prop:seam-local-counts",
+          "line": 1168,
+          "terms": [
+            "JacobiConcrete.AmplitudeChart.seam_join_physical_local"
+          ],
+          "scope": "In the positive-rotation time and initial-covector chart the endpoint determinant is m squared. Every sufficiently close target has exactly one source in a single fixed neighborhood of the join."
         }
       ]
     }
@@ -21133,6 +21271,156 @@
       "dependency": "SE2.InversionChart.residual_at_hit",
       "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/value/fn/fn/fn/fn/fn/fn/fn/fn/fn",
       "scope": "Given the local reconstruction identity and the stated chart derivatives, the spatial determinant is nonzero exactly when the level slope is nonzero."
+    },
+    "SE2.InversionChart.stationary_residual_second": {
+      "module": "SE2Conjugate.InversionChartStationary",
+      "article": "inversion_counts_se2",
+      "claim": "prop:fold",
+      "line": 477,
+      "line_end": 482,
+      "dependency": "HasDerivAt.mul",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/value/arg/arg/arg/arg/arg/arg/body/body/body/body/arg/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "At a stationary hit the second derivative of the reconstructed residual is the level curvature times the length and the squared slope-coordinate derivative."
+    },
+    "SE2.InversionChart.residual_off_hit": {
+      "module": "SE2Conjugate.InversionChartStationary",
+      "article": "inversion_counts_se2",
+      "claim": "prop:fold",
+      "line": 475,
+      "line_end": 482,
+      "dependency": "HasFDerivAt.comp_hasDerivAt",
+      "path": "value/body/body/body/body/body/body/body/body/body/value/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "Along a fixed target the residual derivative equals minus the chart determinant plus the residual times the transverse partial derivative."
+    },
+    "SE2.InversionChart.stationary_determinant_derivative": {
+      "module": "SE2Conjugate.InversionChartStationary",
+      "article": "inversion_counts_se2",
+      "claim": "prop:fold",
+      "line": 477,
+      "line_end": 482,
+      "dependency": "SE2.InversionChart.residual_off_hit",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/value/arg/arg/arg/arg/arg/body/body/body/body/value/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "At a stationary hit both the residual and its first derivative vanish, leaving the determinant rate equal to minus the second derivative of the residual."
+    },
+    "SE2.InversionChart.stationary_chart_rate": {
+      "module": "SE2Conjugate.InversionChartStationary",
+      "article": "inversion_counts_se2",
+      "claim": "prop:fold",
+      "line": 480,
+      "line_end": 483,
+      "dependency": "SE2.InversionChart.stationary_residual_second",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/body/value/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "Under local reconstruction and differentiability, the spatial determinant along the fixed target has derivative minus the length times the squared slope factor times the second level derivative."
+    },
+    "SE2.InversionChart.stationary_kernel_line": {
+      "module": "SE2Conjugate.InversionChartStationary",
+      "article": "inversion_counts_se2",
+      "claim": "prop:fold",
+      "line": 480,
+      "line_end": 482,
+      "dependency": "congrArg",
+      "path": "value/body/body/body/body/body/body/body/fn/arg/body/fn/arg/arg/fn/arg/fn/fn/fn/fn/fn/fn",
+      "scope": "At zero determinant the kernel of the displayed moving-frame matrix is exactly the line spanned by (1,-Z)."
+    },
+    "SE2.InversionChart.determinant_direction": {
+      "module": "SE2Conjugate.InversionChartStationary",
+      "article": "inversion_counts_se2",
+      "claim": "prop:fold",
+      "line": 480,
+      "line_end": 483,
+      "dependency": "HasFDerivAt.comp_hasDerivAt",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/value/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "At a hit the tangent to the fixed-target curve is (1,-Z), so its determinant rate evaluates the chart derivative on that vector."
+    },
+    "SE2.InversionChart.stationary_level_order": {
+      "module": "SE2Conjugate.InversionScalarSquare",
+      "article": "inversion_counts_se2",
+      "claim": "prop:fold",
+      "line": 480,
+      "line_end": 484,
+      "dependency": "AnalyticAt.analyticOrderAt_deriv_add_one",
+      "path": "value/body/body/body/body/body/body/fn/arg/arg/arg/arg/fn/fn/fn/fn/fn/fn/fn/fn/fn/fn",
+      "scope": "For an analytic scalar level with vanishing slope and nonzero curvature, subtracting its value gives a zero of exact order two."
+    },
+    "SE2.InversionChart.stationary_scalar_square": {
+      "module": "SE2Conjugate.InversionScalarSquare",
+      "article": "inversion_counts_se2",
+      "claim": "prop:fold",
+      "line": 480,
+      "line_end": 484,
+      "dependency": "SE2.InversionChart.stationary_level_order",
+      "path": "value/body/body/body/body/body/body/value/fn/fn/fn/fn/fn",
+      "scope": "An analytic scalar level with a nondegenerate stationary point equals its critical value plus or minus a square in an orientation-preserving coordinate with a differentiable local inverse. This result concerns one fixed slice."
+    },
+    "SE2.InversionChart.stationary_local_counts": {
+      "module": "SE2Conjugate.InversionScalarCount",
+      "article": "inversion_counts_se2",
+      "claim": "prop:fold",
+      "line": 480,
+      "line_end": 484,
+      "dependency": "SE2.InversionChart.stationary_scalar_square",
+      "path": "value/body/body/body/body/body/fn/arg/fn/fn/fn/fn/fn",
+      "scope": "On one fixed source neighborhood a nondegenerate analytic scalar level has exactly zero, one or two preimages on the empty side, at the critical value and on the occupied side respectively."
+    },
+    "JacobiConcrete.Seam.short_minimum_local_count": {
+      "module": "SE2Conjugate.SeamShortLocal",
+      "article": "inversion_counts_se2",
+      "claim": "prop:seam-local-counts",
+      "line": 1131,
+      "line_end": 1134,
+      "dependency": "JacobiConcrete.Seam.minimum_branches",
+      "path": "value/body/body/body/body/body/fn/arg/fn/fn/fn/fn/fn",
+      "scope": "For each positive period, every interior squared-modulus interval around the actual short-branch minimum has zero, one or two modulus preimages according to the radius. The two boundary radii give an explicit upper cutoff."
+    },
+    "JacobiConcrete.AmplitudeChart.seam_join_endpoint_det": {
+      "module": "SE2Conjugate.SeamJoinJacobian",
+      "article": "inversion_counts_se2",
+      "claim": "prop:seam-local-counts",
+      "line": 1150,
+      "line_end": 1167,
+      "dependency": "JacobiConcrete.AmplitudeChart.endpoint_det",
+      "path": "value/body/body/body/arg/body/body/arg/body/body/arg/body/body/fn/arg/arg/arg/fn/fn/fn/fn/fn",
+      "scope": "For every period the determinant in the two amplitudes and the modulus k is 4k³ divided by 1−k²."
+    },
+    "JacobiConcrete.AmplitudeChart.seam_join_initial_det": {
+      "module": "SE2Conjugate.SeamJoinJacobian",
+      "article": "inversion_counts_se2",
+      "claim": "prop:seam-local-counts",
+      "line": 1168,
+      "line_end": 1176,
+      "dependency": "JacobiConcrete.AmplitudeChart.initialChart_det",
+      "path": "value/body/body/body/arg/body/body/arg/body/body/arg/body/body/fn/arg/arg/arg/fn/fn/fn/fn/fn",
+      "scope": "In the same amplitude and modulus coordinates the initial covector and time chart has determinant 4 divided by k(1−k²)."
+    },
+    "JacobiConcrete.AmplitudeChart.seam_join_det_ratio": {
+      "module": "SE2Conjugate.SeamJoinJacobian",
+      "article": "inversion_counts_se2",
+      "claim": "prop:seam-local-counts",
+      "line": 1166,
+      "line_end": 1178,
+      "dependency": "JacobiConcrete.AmplitudeChart.seam_join_endpoint_det",
+      "path": "value/body/body/body/fn/arg/arg/arg/fn/fn/fn",
+      "scope": "The common modulus-coordinate factor cancels between the endpoint and source Jacobians, giving k to the fourth power, or m squared."
+    },
+    "JacobiConcrete.AmplitudeChart.join_endpoint_strict": {
+      "module": "SE2Conjugate.SeamJoinJacobian",
+      "article": "inversion_counts_se2",
+      "claim": "prop:seam-local-counts",
+      "line": 1148,
+      "line_end": 1161,
+      "dependency": "JacobiConcrete.AmplitudeChart.first_strict",
+      "path": "value/body/body/body/body/body/value/fn/arg/fn/arg/fn/arg/fn/fn/fn/fn",
+      "scope": "The physical endpoint in amplitude coordinates has a strict derivative throughout the interior modulus range."
+    },
+    "JacobiConcrete.AmplitudeChart.seam_join_physical_local": {
+      "module": "SE2Conjugate.SeamJoinJacobian",
+      "article": "inversion_counts_se2",
+      "claim": "prop:seam-local-counts",
+      "line": 1168,
+      "line_end": 1178,
+      "dependency": "JacobiConcrete.AmplitudeChart.seam_join_det_ratio",
+      "path": "value/body/body/body/body/body/body/body/body/body/body/arg/body/body/body/body/body/body/body/body/body/body/body/value/arg/fn/fn/fn",
+      "scope": "In the positive-rotation time and initial-covector chart the endpoint determinant is m squared. Every sufficiently close target has exactly one source in a single fixed neighborhood of the join."
     }
   },
   "modules": {
@@ -21409,7 +21697,12 @@
     "SE2Conjugate.DilationObstruction": "08d8ec978fa8bc411eb2328d4f8c72ca0358273549e1127ef6217c42c52f83ea",
     "SE2Conjugate.ExteriorPeriods": "1fdc4510d76a615f413fd737f227e5b84dd0390b2024a1a00a7fe4889064f7a4",
     "SE2Conjugate.ExteriorHalf": "295185e7048d5791da293dc448be491cb5ea851778cdfe1144b9878da25fdf74",
-    "SE2Conjugate.InversionChartDifferential": "ab44ac0d8852b53649a231313edc2dd0f4277e05fbf0015cb84260bdf66ed1f1"
+    "SE2Conjugate.InversionChartDifferential": "ab44ac0d8852b53649a231313edc2dd0f4277e05fbf0015cb84260bdf66ed1f1",
+    "SE2Conjugate.InversionChartStationary": "0499e43c8dfcd732310796d39d9d0023a24ef4d8eaeaded92236901192e57b30",
+    "SE2Conjugate.InversionScalarSquare": "ba29d583eb4a6efd1aa71d5ab360046541c9fdbc62b3af4413ac706a1e03b8c3",
+    "SE2Conjugate.InversionScalarCount": "eb0e70c05f3934c4db0d1b21814695eb286f4d2628287255d779f9e94c5869a2",
+    "SE2Conjugate.SeamShortLocal": "61d0dcdb2c5af442691cd0491184d9ef69b40641f7c4239373a873cd66ec7746",
+    "SE2Conjugate.SeamJoinJacobian": "7387d18669ad760f43d9e35cbf850631f93fa5a73ecf85b3234f04c02de984ba"
   },
   "compiled_supplement": {
     "file": "se2-cusp-certificate-objects.zip",

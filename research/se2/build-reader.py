@@ -16,6 +16,26 @@ PAPERS = {
     'inversion_counts_se2': ('Geodesic counts', 'se2-geodesic-counts'),
 }
 NAMES = {
+    'seam_join_endpoint_det': 'Endpoint Jacobian at the join',
+    'seam_join_initial_det': 'Covector Jacobian at the join',
+    'seam_join_det_ratio': 'The determinant ratio is m squared',
+    'join_endpoint_strict': 'Strict derivative of the amplitude endpoint',
+    'seam_join_physical_local': 'Exactly one source near the join',
+
+    'short_minimum_local_count': 'Local count at a short-branch minimum',
+
+    'stationary_local_counts': 'Zero, one or two nearby roots',
+
+    'stationary_level_order': 'A stationary level has a double root',
+    'stationary_scalar_square': 'A signed square on a fixed slice',
+
+    'stationary_residual_second': 'Curvature at a stationary integer hit',
+    'residual_off_hit': 'The residual away from a hit',
+    'stationary_determinant_derivative': 'Derivative of the spatial determinant',
+    'stationary_chart_rate': 'The signed stationary determinant rate',
+    'stationary_kernel_line': 'The kernel is a line',
+    'determinant_direction': 'Derivative along the kernel direction',
+
     'spatial_determinant': 'Determinant in the rotating frame',
     'transverse_component': 'The transverse column has a unit component',
     'residual_derivative': 'Differentiate the scalar level at a hit',
