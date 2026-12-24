@@ -100,13 +100,11 @@ Article links are curated correspondences with source hashes, labels and express
 
 For the crossing lemma, `exists_branch` and `unique_branch` expose the mathematical mechanism:
 
-$$
-\underbrace{\text{continuity + endpoint coverage}}_{\text{existence}}
-\quad + \quad
-\underbrace{\text{monotonicity + endpoint identification}}_{\text{uniqueness}}
-\quad\Longrightarrow\quad
-\text{exactly one crossing}.
-$$
+| To establish | Use |
+|:--|:--|
+| Existence | Continuity and endpoint coverage |
+| Uniqueness | Monotonicity and endpoint identification |
+| Exactly one crossing | Existence and uniqueness together |
 
 Intermediate-value reasoning supplies existence. Strict branch monotonicity and identification of glued endpoints supply uniqueness. A degree-one winding argument alone would not prove injectivity. The compiled library contains both supporting proofs, but this concept map is still a human interpretation anchored to them.
 
