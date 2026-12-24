@@ -3035,6 +3035,29 @@
    }
   },
   {
+   "id": "post:_posts/2026-12-24-proof-atlas-article-evidence.md",
+   "type": "post",
+   "file": "_posts/2026-12-24-proof-atlas-article-evidence.md",
+   "url": "/mathematics/2026/12/24/proof-atlas-article-evidence/",
+   "title": "Proof Atlas: How many admissions decisions reverse a comparison?",
+   "date": "2026-12-24",
+   "layout": "distill",
+   "categories": [
+    "mathematics"
+   ],
+   "published": true,
+   "hidden": false,
+   "thumbnail": {
+    "path": "/public/img/posts/proof-atlas-1.svg",
+    "format": "svg",
+    "width": 220,
+    "height": 148,
+    "vector": true
+   },
+   "series": "proof-atlas",
+   "part": "2"
+  },
+  {
    "id": "series:caustics-to-groups",
    "type": "series",
    "title": "From Caustics to Groups",
@@ -5647,6 +5670,21 @@
    "from": "post:_posts/2026-12-16-elliptic-functions-riemann-zeta-gpu.md",
    "rel": "uses_layout",
    "to": "layout:post"
+  },
+  {
+   "from": "post:_posts/2026-12-24-proof-atlas-article-evidence.md",
+   "rel": "has_thumbnail",
+   "to": "asset:/public/img/posts/proof-atlas-1.svg"
+  },
+  {
+   "from": "post:_posts/2026-12-24-proof-atlas-article-evidence.md",
+   "rel": "part_of",
+   "to": "series:proof-atlas"
+  },
+  {
+   "from": "post:_posts/2026-12-24-proof-atlas-article-evidence.md",
+   "rel": "uses_layout",
+   "to": "layout:distill"
   }
  ],
  "warnings": [
