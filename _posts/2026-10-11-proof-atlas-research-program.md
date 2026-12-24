@@ -24,7 +24,7 @@ research_timeline_milestones:
   - anchor: structure-does-not-yet-explain-the-proof
     title: What structural evidence cannot yet explain
     scope: interpretation and reader benefit remain unmeasured
-last_modified_at: 2026-10-14
+last_modified_at: 2026-12-24
 image: /public/img/posts/proof-atlas-1.svg
 result: '739 + 1,359 declarations · 1,277,896 shared nodes'
 comments: false
@@ -33,6 +33,8 @@ description: >
 ---
 
 <div class="l-body" markdown="1">
+
+[Part 2](/mathematics/2026/12/24/proof-atlas-article-evidence/) follows two sensitivity bounds from an admissions table to the separate construction and minimality arguments in Lean.
 
 **Goal.** Connect the steps of a mathematical article to the exact objects checked by Lean, a computer proof checker. A reader should be able to follow a claim in the article to a proof or see precisely what remains unchecked. To get there, we first need a representation that preserves the structure of the checked proofs and records which supporting results they use.
 

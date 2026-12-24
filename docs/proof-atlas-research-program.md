@@ -27,6 +27,8 @@ The [SE(2) article reader](/projects/proof-atlas/article/) is a separate applica
 
 ## Current position
 
+The [admissions case study](/mathematics/2026/12/24/proof-atlas-article-evidence/) gives a concrete test for navigation within a proof. A witness shows that nine changes suffice. A different part of the proof rules out every smaller set. The [standalone reader](https://moiseevigor.github.io/proof-atlas/) makes the proof and its inputs available for inspection. Whether readers can distinguish the two obligations more reliably with the diagrams remains unmeasured.
+
 | Layer | Supported capability | Remaining question |
 |---|---|---|
 | Kernel vocabulary | Twelve constructor forms, ordered fields, levels and lexical references. | How should richer payloads be presented consistently? |
